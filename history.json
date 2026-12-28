@@ -487,5 +487,14 @@
   "sha": "3393f09806b2b619a48c1740567ed823dfc33fe2",
   "subject": "Backport27: Slice 1 daemon spec and Backport27PTR (pointeruid)",
   "version": "0.1.0+1.3393f09"
+ },
+ "com.infernowolf19.backport27:0.1.0+3.500ac47": {
+  "date": "2026-12-28T23:14:21Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+3.500ac47_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 3,
+  "sha": "500ac4773be91f124fc475a22847b3c2af3b5501",
+  "subject": "Backport27BBD: use object_getIvar/object_setIvar in hook_updateClone for ARC",
+  "version": "0.1.0+3.500ac47"
  }
 }
