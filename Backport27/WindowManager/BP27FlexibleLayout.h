@@ -59,6 +59,7 @@ typedef NS_ENUM(NSInteger, BP27TilingZone) {
 @property (nonatomic) double screenScale;
 @property (nonatomic) double statusBarHeight;
 @property (nonatomic) double dockHeightWithPadding;
+@property (nonatomic) double slideOverBorderWidth;
 @property (nonatomic) double stripWidth;
 @property (nonatomic) double screenEdgePadding;
 @property (nonatomic) double interItemSpacing;

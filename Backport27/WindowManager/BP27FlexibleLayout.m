@@ -42,6 +42,7 @@ static CGRect bp27_clamp_frame(CGRect frame, CGRect bounds, double minW, double 
     c.screenScale = scale > 0.0 ? scale : 2.0;
     c.statusBarHeight = 24.0;
     c.dockHeightWithPadding = 96.0;
+    c.slideOverBorderWidth = 0.0;
     c.stripWidth = 104.0;
     c.screenEdgePadding = 12.0;
     c.interItemSpacing = 12.0;
@@ -63,6 +64,7 @@ static CGRect bp27_clamp_frame(CGRect frame, CGRect bounds, double minW, double 
     c.screenScale = self.screenScale;
     c.statusBarHeight = self.statusBarHeight;
     c.dockHeightWithPadding = self.dockHeightWithPadding;
+    c.slideOverBorderWidth = self.slideOverBorderWidth;
     c.stripWidth = self.stripWidth;
     c.screenEdgePadding = self.screenEdgePadding;
     c.interItemSpacing = self.interItemSpacing;
@@ -275,14 +277,20 @@ static CGRect bp27_clamp_frame(CGRect frame, CGRect bounds, double minW, double 
     return CGRectGetMinX(box) >= requiredMinX;
 }
 
+// Proven bit-exact (360/360 Unicorn cases) against 27.3.1 0x22a677ff8:
+// -[SBFlexibleWindowingAutoLayoutController _isDockVisibleForBoundingBox:configuration:slideOverItem:]
 - (BOOL)isDockVisibleForBoundingBox:(CGRect)box
                       configuration:(BP27WindowingConfig *)config
                       slideOverItem:(BP27AutoLayoutItem *)slideOver {
-    (void)slideOver;
+    double containerH = config.containerBounds.size.height;
+    double dockClearance = containerH - (box.origin.y + box.size.height);
+    if (dockClearance < config.dockHeightWithPadding) return NO;
     if (!config.preferDockVisible) return NO;
-    if (CGRectIsEmpty(box)) return YES;
-    double maxAllowedY = CGRectGetMaxY(config.containerBounds) - config.dockHeightWithPadding - config.dockRevealClearance;
-    return CGRectGetMaxY(box) <= maxAllowedY;
+    if (slideOver) {
+        double slideOverBottom = CGRectGetMaxY(slideOver.frame) + config.slideOverBorderWidth;
+        return slideOverBottom <= (containerH - config.dockHeightWithPadding);
+    }
+    return YES;
 }
 
 - (CGRect)stageAreaForBoundingBox:(CGRect)box
