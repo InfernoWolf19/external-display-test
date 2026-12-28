@@ -182,6 +182,29 @@ bool BP27_ReplaceMethod(Class cls, SEL sel, IMP imp, const char *fallbackTypes, 
     return true;
 }
 
+static Ivar bp27_lookup_obj_ivar(Class cls, const char *name) {
+    if (!cls || !name || !name[0]) return NULL;
+    Ivar iv = class_getInstanceVariable(cls, name);
+    if (!iv) return NULL;
+    const char *enc = ivar_getTypeEncoding(iv);
+    if (!enc || enc[0] != '@') return NULL;
+    return iv;
+}
+
+id BP27_GetObjIvar(id obj, const char *name) {
+    if (!obj) return nil;
+    Ivar iv = bp27_lookup_obj_ivar(object_getClass(obj), name);
+    return iv ? object_getIvar(obj, iv) : nil;
+}
+
+bool BP27_SetObjIvar(id obj, const char *name, id value) {
+    if (!obj) return false;
+    Ivar iv = bp27_lookup_obj_ivar(object_getClass(obj), name);
+    if (!iv) return false;
+    object_setIvar(obj, iv, value);
+    return true;
+}
+
 Class BP27_RegisterClassSafely(const BP27_ClassSpec *spec) {
     if (!spec || !spec->className || !spec->superclassName) return Nil;
     if (spec->preflight && !spec->preflight()) {

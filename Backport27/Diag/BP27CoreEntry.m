@@ -2,6 +2,7 @@
 // Calls BP27_InitPaths() first, checks target build (20A8372), and never touches SpringBoard singletons here.
 
 #import "Compat/BP27Compat.h"
+#import "Display/BP27DisplaySlice.h"
 #include <sys/sysctl.h>
 
 __attribute__((constructor)) static void bp27_core_init(void) {
@@ -19,10 +20,11 @@ __attribute__((constructor)) static void bp27_core_init(void) {
                          build[0] ? build : "?", kBP27TargetBuild);
             return;
         }
-        BP27_Log("core", @"Backport27Core 0.1.0 loaded (build %s, root=%s, slice=0 scaffold)",
+        BP27_Log("core", @"Backport27Core 0.1.0 loaded (build %s, root=%s, slice=2 display+focus)",
                  build, BP27_RootDir());
         // Vertical slices register here strictly in layer order after preflight checks pass:
-        //   Slice 2: Display & Focus Pipeline
+        BP27_RegisterDisplaySlice();
+        //   Slice 3: UIKitClient + AVKitClient
         //   Slice 4: WindowManager Core (SBFlexibleWindowing* + SB*WindowingModifier)
         //   Slice 5: WindowControls, Tiling, Menu Bar
         //   Slice 6: Overlays, Alerts, In-Call, PiP, SystemUI

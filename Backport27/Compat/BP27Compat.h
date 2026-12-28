@@ -62,6 +62,10 @@ bool BP27_AddMethod(Class cls, SEL sel, IMP imp, const char *types);
 // Safe method replacement on an existing class (saves original IMP if outOrig != NULL).
 bool BP27_ReplaceMethod(Class cls, SEL sel, IMP imp, const char *fallbackTypes, IMP *outOrig);
 
+// Safe object-typed ivar getter/setter (checks type encoding begins with '@' before calling object_getIvar/setIvar).
+id BP27_GetObjIvar(id obj, const char *name);
+bool BP27_SetObjIvar(id obj, const char *name, id value);
+
 #ifdef __cplusplus
 }
 #endif
