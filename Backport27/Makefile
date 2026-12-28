@@ -5,7 +5,7 @@ INSTALL_TARGET_PROCESSES = SpringBoard
 
 include $(THEOS)/makefiles/common.mk
 
-TWEAK_NAME = Backport27 Backport27Core Backport27PTR
+TWEAK_NAME = Backport27 Backport27Core Backport27PTR Backport27AUD Backport27BBD
 
 # Boot guard loader: pure C on libSystem only. The ONLY dylib with the SpringBoard filter plist.
 # CI fails the build if it links anything outside /usr/lib and /System/Library.
@@ -23,6 +23,19 @@ Backport27PTR_FILES = Daemons/PTR/BP27PTR.m
 Backport27PTR_ARCHS = arm64e
 Backport27PTR_CFLAGS = -fobjc-arc -Wall -Werror -Wno-deprecated-declarations
 Backport27PTR_FRAMEWORKS = Foundation UIKit QuartzCore
+
+# audio daemon component (filter: mediaserverd executable; arm64e; build 20A8372; QuiesceableWiredConnection bridge).
+Backport27AUD_FILES = Daemons/AUD/BP27AUD.c
+Backport27AUD_ARCHS = arm64e
+Backport27AUD_CFLAGS = -Wall -Werror -Wno-deprecated-declarations
+Backport27AUD_LDFLAGS = -lobjc
+Backport27AUD_FRAMEWORKS = CoreFoundation CydiaSubstrate
+
+# backboardd daemon component (filter: backboardd executable; arm64e; build 20A8372; clone mirroring + pointer exit).
+Backport27BBD_FILES = Daemons/BBD/BP27BBD.m
+Backport27BBD_ARCHS = arm64e
+Backport27BBD_CFLAGS = -fobjc-arc -Wall -Werror -Wno-deprecated-declarations
+Backport27BBD_FRAMEWORKS = Foundation CydiaSubstrate
 
 include $(THEOS_MAKE_PATH)/tweak.mk
 
