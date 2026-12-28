@@ -1,21 +1,21 @@
 Origin: infernowolf19
-Label: Backport162
+Label: Backport162 / Backport27
 Suite: stable
 Version: 1.0
 Codename: ios
 Architectures: iphoneos-arm64
 Components: main
-Description: Backport162 CI builds (iPadOS 16.2 Stage Manager / external display backport for iPadOS 16.0)
-Date: Sat, 21 Nov 2026 15:10:07 GMT
+Description: CI builds of Backport162 (iPadOS 16.2) and Backport27 (iPadOS 27.3.1) backports for iPadOS 16.0
+Date: Mon, 28 Dec 2026 23:10:32 GMT
 MD5Sum:
- fa90f5c8593305f7fce563e4b43e0e00 119564 Packages
- bbfb355fcb401641f8789b8c43225a36 15416 Packages.gz
- 46cd9dfdc365a908632d8903c44daff6 14089 Packages.bz2
+ a8d1c1a91c0593fcf48d208d38b74730 120955 Packages
+ dcd05e7dc3c118313f663d3204b1819d 15699 Packages.gz
+ 1601d36cbc3bb2f58351c94b55c809d0 14399 Packages.bz2
 SHA1:
- 851c01c719fc964f9da7ea97af58a6c468324e6f 119564 Packages
- 8f010aa4383516c170db1d3a69c62efdc3130373 15416 Packages.gz
- 18a7f4b3c2be71ea06f0609357dd820f279e680e 14089 Packages.bz2
+ 94d7024b4a3229832442b4bdd49cf9bb4c642436 120955 Packages
+ 5687e93435c4baf61144d10318ab1941972dc8a7 15699 Packages.gz
+ 51a4b3ca5ff4f731c059d61734af432dc9dc5082 14399 Packages.bz2
 SHA256:
- 15f4e16f89fb842c3e5f468c8c1411a83555582977e812a7446a6f71f622e681 119564 Packages
- 2d22c6361fa5e7b33bb1d98c9af18010e605fc28a5da942488fad51f5e74eb1e 15416 Packages.gz
- b2000dac04ee38d0fa0ad39f326fcc406ad0191e0505d98994fe6caeb87bb309 14089 Packages.bz2
+ 57a21c4cb57103b0b3e62aff457ed1d73b1415d0879d034633f4e2515fda028f 120955 Packages
+ 3226cfd29c2165471007d2a8bb6f852d7ffa2869be901975e21a32a7c027b427 15699 Packages.gz
+ e3d7ff923084cb139507136d19af6c669bd09742aa3d9277f0acb36cfb7f2e77 14399 Packages.bz2

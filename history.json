@@ -478,5 +478,14 @@
   "sha": "85c434289459410297314524b1101f0dcb0d779e",
   "subject": "DELTA-SWEEP Pass 9: the 2239 SpringBoard methods that exist only in 16.2 (1577 relevant): verdicts PORTED / NEEDED / CHAIN / UNREACHED / NOCALLER with the caller scan",
   "version": "0.7.9+415.85c4342"
+ },
+ "com.infernowolf19.backport27:0.1.0+1.3393f09": {
+  "date": "2026-12-28T23:10:32Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+1.3393f09_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 1,
+  "sha": "3393f09806b2b619a48c1740567ed823dfc33fe2",
+  "subject": "Backport27: Slice 1 daemon spec and Backport27PTR (pointeruid)",
+  "version": "0.1.0+1.3393f09"
  }
 }
