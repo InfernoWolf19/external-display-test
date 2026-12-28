@@ -515,6 +515,15 @@
   "subject": "Backport27: add a2c27 DSC 27.3.1 decoder/stub resolver and Unicorn-proven _isDockVisible",
   "version": "0.1.0+12.64d3cd7"
  },
+ "com.infernowolf19.backport27:0.1.0+13.b761375": {
+  "date": "2026-12-28T23:54:33Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+13.b761375_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 13,
+  "sha": "b76137584f2914a3d9132f0f57753f6aa8da07b0",
+  "subject": "Backport27: Unicorn-proven _isStripVisible (RTL) and 27.3.1 home-gesture spring physics",
+  "version": "0.1.0+13.b761375"
+ },
  "com.infernowolf19.backport27:0.1.0+3.500ac47": {
   "date": "2026-12-28T23:14:21Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+3.500ac47_iphoneos-arm64.deb",
