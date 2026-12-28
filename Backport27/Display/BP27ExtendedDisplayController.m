@@ -60,12 +60,13 @@ static BOOL bp27_hook_runtimeRequirementsMet(id self, SEL _cmd) {
     return met;
 }
 
-// Logs & forwards mirroring toggle cleanly on SBExternalDisplayService (exact 27.3.1 persistence semantics).
-static void bp27_hook_setMirroring(id self, SEL _cmd, BOOL enabled, id display) {
+// Logs & forwards mirroring toggle cleanly on SBExternalDisplayService (exact 20A8372 signature: NSNumber * enabled).
+static void bp27_hook_setMirroring(id self, SEL _cmd, id enabledNum, id display) {
     if (BP27_SwitchEnabled("display_policy")) {
+        BOOL enabled = [enabledNum respondsToSelector:@selector(boolValue)] ? [enabledNum boolValue] : NO;
         BP27_DebugLog("display", @"setDisplayMirroringEnabled:%d forDisplay:%@", enabled ? 1 : 0, display);
     }
-    ((void (*)(id, SEL, BOOL, id))gOrigSetMirroring)(self, _cmd, enabled, display);
+    ((void (*)(id, SEL, id, id))gOrigSetMirroring)(self, _cmd, enabledNum, display);
 }
 
 void BP27_RegisterExtendedDisplayController(void) {
@@ -91,6 +92,6 @@ void BP27_RegisterExtendedDisplayController(void) {
     if (svcCls) {
         BP27_ReplaceMethod(svcCls,
                            NSSelectorFromString(@"setDisplayMirroringEnabled:forDisplay:"),
-                           (IMP)bp27_hook_setMirroring, "v@:B@", &gOrigSetMirroring);
+                           (IMP)bp27_hook_setMirroring, "v@:@@", &gOrigSetMirroring);
     }
 }

@@ -51,34 +51,43 @@ static BOOL bp27_install_provider(id sb, BOOL early) {
         return NO;
     }
 
-    id extDefaults = ((id (*)(id, SEL))objc_msgSend)(Defaults, NSSelectorFromString(@"externalDisplayDefaults"));
-    id fbSceneMgr  = ((id (*)(id, SEL))objc_msgSend)(SceneMgr, NSSelectorFromString(@"sharedInstance"));
-    id eventQueue  = ((id (*)(id, SEL))objc_msgSend)(Queue, NSSelectorFromString(@"sharedInstance"));
-    id reg         = ((id (*)(id, SEL))objc_msgSend)(Registry, NSSelectorFromString(@"sharedInstance"));
-    id rootSets    = ((id (*)(id, SEL))objc_msgSend)(Domain, NSSelectorFromString(@"rootSettings"));
-    id availSets   = rootSets ? ((id (*)(id, SEL))objc_msgSend)(rootSets, NSSelectorFromString(@"availabilitySettings")) : nil;
-    if (!extDefaults || !fbSceneMgr || !eventQueue || !reg || !availSets) {
-        return NO;
-    }
-
-    gInstalling = YES;
     @try {
+        id localDefs   = [Defaults respondsToSelector:@selector(localDefaults)]
+            ? ((id (*)(id, SEL))objc_msgSend)(Defaults, @selector(localDefaults))
+            : nil;
+        id extDefaults = localDefs && [localDefs respondsToSelector:@selector(externalDisplayDefaults)]
+            ? ((id (*)(id, SEL))objc_msgSend)(localDefs, @selector(externalDisplayDefaults))
+            : nil;
+        id fbSceneMgr  = ((id (*)(id, SEL))objc_msgSend)(SceneMgr, NSSelectorFromString(@"sharedInstance"));
+        id eventQueue  = ((id (*)(id, SEL))objc_msgSend)(Queue, NSSelectorFromString(@"sharedInstance"));
+        id reg         = ((id (*)(id, SEL))objc_msgSend)(Registry, NSSelectorFromString(@"sharedInstance"));
+        id rootSets    = ((id (*)(id, SEL))objc_msgSend)(Domain, NSSelectorFromString(@"rootSettings"));
+        id availSets   = rootSets ? ((id (*)(id, SEL))objc_msgSend)(rootSets, NSSelectorFromString(@"availabilitySettings")) : nil;
+        if (!extDefaults || !fbSceneMgr || !eventQueue || !reg || !availSets) {
+            return NO;
+        }
+
+        gInstalling = YES;
         id resFactory = ((id (*)(id, SEL))objc_msgSend)([ResFact alloc], NSSelectorFromString(@"init"));
         id polFactory = ((id (*)(id, SEL, id, id, id, id, id))objc_msgSend)(
             [PolFact alloc],
-            NSSelectorFromString(@"initWithExternalDisplayDefaults:externalDisplayService:mousePointerManager:runtimeAvailabilitySettings:sceneManager:"),
-            extDefaults, service, pointerMgr, availSets, fbSceneMgr);
-        id provider = ((id (*)(id, SEL, id, id, id, id))objc_msgSend)(
+            NSSelectorFromString(@"initWithExternalDisplayService:externalDisplayDefaults:mousePointerManager:runtimeAvailabilitySettings:sceneManager:"),
+            service, extDefaults, pointerMgr, availSets, fbSceneMgr);
+        if (!resFactory || !polFactory) {
+            BP27_Anomaly("display", @"failed to create extended display factories");
+            return YES;
+        }
+        id provider = ((id (*)(id, SEL, id, id, id, id, id))objc_msgSend)(
             [Provider alloc],
-            NSSelectorFromString(@"initWithTransformerRegistry:workspaceEventQueue:displayControllerPolicyFactory:resolverFactory:"),
-            reg, eventQueue, polFactory, resFactory);
+            NSSelectorFromString(@"initWithTransformerRegistry:displayManager:workspaceEventQueue:displayModeResolverFactory:policyFactory:"),
+            reg, displayManager, eventQueue, resFactory, polFactory);
         if (!provider) {
             BP27_Anomaly("display", @"failed to allocate SBSceneHostingDisplayControllerProvider");
             return YES;
         }
         gResolverFactory = resFactory;
         gPolicyFactory = polFactory;
-        gExtendedProvider = provider;
+        gExtendedProvider = provider; // keeps strong reference backing _extendedDisplayControllerProvider
         BP27_SetObjIvar(sb, "_extendedDisplayControllerProvider", provider);
         ((void (*)(id, SEL, id))objc_msgSend)(displayManager, NSSelectorFromString(@"registerDisplayControllerProvider:"), provider);
         BP27_Log("display", @"registered extended display controller provider (%s)", early ? "early" : "late");

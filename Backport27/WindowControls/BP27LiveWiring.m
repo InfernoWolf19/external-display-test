@@ -200,31 +200,38 @@ static void bp27_hook_container_layoutSubviews(id self, SEL _cmd) {
 
 static void bp27_attach_menubar_to_scene(UIWindowScene *ws) {
     if (!ws || ![ws isKindOfClass:[UIWindowScene class]]) return;
+    Class sbWS = objc_getClass("SBWindowScene");
+    if (sbWS && ![ws isKindOfClass:sbWS]) return;
+    if (!ws.screen || ws.windows.count == 0) return;
     if (!BP27_SwitchEnabled("menu_bar")) return;
     if (objc_getAssociatedObject(ws, &kMenuBarWindowKey)) return;
 
-    BP27MenuBarWindow *win = [[BP27MenuBarWindow alloc] initWithWindowScene:ws];
-    BP27MenuBarViewController *vc = [[BP27MenuBarViewController alloc] init];
-    BP27MenuBarCoordinator *coord = [BP27MenuBarCoordinator new];
-    coord.menuBarWindow = win;
-    coord.menuBarVC = vc;
-    coord.windowScene = ws;
-    vc.delegate = coord;
-    objc_setAssociatedObject(vc, @selector(delegate), coord, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-    win.rootViewController = vc;
-    win.hidden = NO;
-    objc_setAssociatedObject(ws, &kMenuBarWindowKey, win, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    @try {
+        BP27MenuBarWindow *win = [[BP27MenuBarWindow alloc] initWithWindowScene:ws];
+        BP27MenuBarViewController *vc = [[BP27MenuBarViewController alloc] init];
+        BP27MenuBarCoordinator *coord = [BP27MenuBarCoordinator new];
+        coord.menuBarWindow = win;
+        coord.menuBarVC = vc;
+        coord.windowScene = ws;
+        vc.delegate = coord;
+        objc_setAssociatedObject(vc, @selector(delegate), coord, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+        win.rootViewController = vc;
+        win.hidden = NO;
+        objc_setAssociatedObject(ws, &kMenuBarWindowKey, win, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
 
-    UIWindow *hostWin = ws.windows.firstObject;
-    if (hostWin && !objc_getAssociatedObject(hostWin, &kMenuBarGestureKey)) {
-        UIScreenEdgePanGestureRecognizer *pan = [[UIScreenEdgePanGestureRecognizer alloc]
-            initWithTarget:coord action:@selector(handleTopEdgePan:)];
-        pan.edges = UIRectEdgeTop;
-        pan.cancelsTouchesInView = NO;
-        [hostWin addGestureRecognizer:pan];
-        objc_setAssociatedObject(hostWin, &kMenuBarGestureKey, pan, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+        UIWindow *hostWin = ws.windows.firstObject;
+        if (hostWin && !objc_getAssociatedObject(hostWin, &kMenuBarGestureKey)) {
+            UIScreenEdgePanGestureRecognizer *pan = [[UIScreenEdgePanGestureRecognizer alloc]
+                initWithTarget:coord action:@selector(handleTopEdgePan:)];
+            pan.edges = UIRectEdgeTop;
+            pan.cancelsTouchesInView = NO;
+            [hostWin addGestureRecognizer:pan];
+            objc_setAssociatedObject(hostWin, &kMenuBarGestureKey, pan, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+        }
+        BP27_DebugLog("live", @"attached BP27MenuBarWindow to scene %@", ws);
+    } @catch (NSException *ex) {
+        BP27_Anomaly("live", @"exception attaching menu bar to scene %@: %@", ws, ex);
     }
-    BP27_DebugLog("live", @"attached BP27MenuBarWindow to scene %@", ws);
 }
 
 void BP27_RegisterLiveWiring(void) {
