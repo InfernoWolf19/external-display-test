@@ -35,8 +35,11 @@ jobs:
           for t in Backport27 Backport27Core Backport27PTR Backport27AUD Backport27BBD Backport27AV Backport27UIK; do
             rm -rf .theos
             echo "=== $t"
-            make all FINALPACKAGE=1 ARCHS=arm64e TWEAK_NAME="$t"
+            make all FINALPACKAGE=1 ARCHS=arm64e TWEAK_NAME="$t" BP_SKIP_PREFS=1
           done
+          rm -rf .theos
+          echo "=== Backport27Prefs"
+          make all FINALPACKAGE=1 ARCHS=arm64e BP_ONLY_PREFS=1
           rm -rf .theos
           make package FINALPACKAGE=1
       - name: Verify boot guard packaging

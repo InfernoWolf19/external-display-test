@@ -13,7 +13,7 @@ Backport27_FILES = Guard/BPGuard.c
 Backport27_CFLAGS = -Wall -Wextra -Werror
 
 # Core SpringBoard tweak: installed outside DynamicLibraries and loaded solely by BPGuard.c.
-Backport27Core_FILES = Diag/BP27CoreEntry.m Compat/BP27Compat.m Display/BP27DisplayProvider.m Display/BP27ExtendedDisplayController.m Display/BP27KeyboardFocus.m WindowManager/BP27FlexibleLayout.m WindowManager/BP27WindowManagerSlice.m WindowControls/BP27WindowControls.m WindowControls/BP27MenuBar.m
+Backport27Core_FILES = Diag/BP27CoreEntry.m Compat/BP27Compat.m Display/BP27DisplayProvider.m Display/BP27ExtendedDisplayController.m Display/BP27KeyboardFocus.m WindowManager/BP27FlexibleLayout.m WindowManager/BP27WindowManagerSlice.m WindowControls/BP27WindowControls.m WindowControls/BP27MenuBar.m WindowControls/BP27LiveWiring.m SystemUI/BP27SystemUI.m
 Backport27Core_CFLAGS = -fobjc-arc -Wall -Werror -Wno-deprecated-declarations -I.
 Backport27Core_FRAMEWORKS = Foundation CoreGraphics UIKit QuartzCore
 Backport27Core_INSTALL_PATH = /usr/lib/Backport27
@@ -47,8 +47,26 @@ Backport27UIK_FILES = UIKitClient/BP27UIK.m
 Backport27UIK_CFLAGS = -fobjc-arc -Wall -Werror -Wno-deprecated-declarations
 Backport27UIK_FRAMEWORKS = Foundation UIKit
 
+ifneq ($(BP_ONLY_PREFS),1)
 include $(THEOS_MAKE_PATH)/tweak.mk
+endif
 
 # Drop the placeholder plist Theos copies next to the core dylib.
 after-stage::
 	$(ECHO_NOTHING)rm -f "$(THEOS_STAGING_DIR)/usr/lib/Backport27/Backport27Core.plist"$(ECHO_END)
+
+# Settings pane (PreferenceLoader bundle: live kill switches, debug log viewer, respring).
+ifneq ($(BP_SKIP_PREFS),1)
+BUNDLE_NAME = Backport27Prefs
+Backport27Prefs_FILES = Backport27Prefs/Backport27PrefsRootListController.m
+Backport27Prefs_INSTALL_PATH = /Library/PreferenceBundles
+Backport27Prefs_RESOURCE_DIRS = Backport27Prefs/Resources
+Backport27Prefs_CFLAGS = -fobjc-arc -Wall -Werror -Wno-deprecated-declarations
+Backport27Prefs_FRAMEWORKS = Foundation UIKit
+ifneq ($(wildcard $(SYSROOT)/System/Library/PrivateFrameworks/Preferences.framework),)
+Backport27Prefs_PRIVATE_FRAMEWORKS = Preferences
+else
+Backport27Prefs_LDFLAGS = -Wl,-undefined,dynamic_lookup
+endif
+include $(THEOS_MAKE_PATH)/bundle.mk
+endif

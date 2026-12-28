@@ -55,6 +55,8 @@ typedef NS_ENUM(NSUInteger, BP27WindowControlPlacement) {
 extern "C" {
 #endif
 void BP27_RegisterWindowControlsAndMenuBarSlice(void);
+void BP27_RegisterLiveWiring(void);
+void BP27_RegisterSystemUISlice(void);
 #ifdef __cplusplus
 }
 #endif
