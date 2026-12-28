@@ -5,7 +5,7 @@ INSTALL_TARGET_PROCESSES = SpringBoard
 
 include $(THEOS)/makefiles/common.mk
 
-TWEAK_NAME = Backport27 Backport27Core Backport27PTR Backport27AUD Backport27BBD
+TWEAK_NAME = Backport27 Backport27Core Backport27PTR Backport27AUD Backport27BBD Backport27AV Backport27UIK
 
 # Boot guard loader: pure C on libSystem only. The ONLY dylib with the SpringBoard filter plist.
 # CI fails the build if it links anything outside /usr/lib and /System/Library.
@@ -36,6 +36,16 @@ Backport27BBD_FILES = Daemons/BBD/BP27BBD.m
 Backport27BBD_ARCHS = arm64e
 Backport27BBD_CFLAGS = -fobjc-arc -Wall -Werror -Wno-deprecated-declarations
 Backport27BBD_FRAMEWORKS = Foundation CydiaSubstrate
+
+# AVKit second-screen routing component (filter: com.apple.AVKit).
+Backport27AV_FILES = AVKitClient/BP27AV.m
+Backport27AV_CFLAGS = -fobjc-arc -Wall -Werror -Wno-deprecated-declarations
+Backport27AV_FRAMEWORKS = Foundation UIKit
+
+# in-app UIKitCore client component (filter: com.apple.UIKit; excludes SpringBoard).
+Backport27UIK_FILES = UIKitClient/BP27UIK.m
+Backport27UIK_CFLAGS = -fobjc-arc -Wall -Werror -Wno-deprecated-declarations
+Backport27UIK_FRAMEWORKS = Foundation UIKit
 
 include $(THEOS_MAKE_PATH)/tweak.mk
 
