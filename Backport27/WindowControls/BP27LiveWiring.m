@@ -235,6 +235,14 @@ static void bp27_attach_menubar_to_scene(UIWindowScene *ws) {
 }
 
 void BP27_RegisterLiveWiring(void) {
+    // Safety gate: stand-in overlay wiring is disabled unless explicitly opted in via Backport27.enable.live_overlay.
+    // The real Backport27 window controls and menu bar will attach directly inside the lifted 27.3.1 windowing modifiers.
+    NSString *optIn = [NSString stringWithFormat:@"%s/Backport27.enable.live_overlay", BP27_TmpDir()];
+    if (![[NSFileManager defaultManager] fileExistsAtPath:optIn]) {
+        BP27_Log("live", @"stand-in overlay wiring disabled by default (awaiting faithful 27.3.1 windowing modifier port)");
+        return;
+    }
+
     Class containerCls = objc_getClass("SBFluidSwitcherItemContainer");
     if (containerCls) {
         BP27_ReplaceMethod(containerCls, @selector(layoutSubviews),
@@ -251,5 +259,5 @@ void BP27_RegisterLiveWiring(void) {
             bp27_attach_menubar_to_scene((UIWindowScene *)note.object);
         }
     }];
-    BP27_Log("live", @"live SpringBoard wiring registered (controls + menu bar)");
+    BP27_Log("live", @"opt-in live overlay wiring registered");
 }
