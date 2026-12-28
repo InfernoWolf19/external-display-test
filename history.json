@@ -514,5 +514,14 @@
   "sha": "ba9f4be1808190d5c3413d85fab1fc295616b24f",
   "subject": "Backport27: Slice 3 add Backport27AV and Backport27UIK (UIKit/AVKit clients)",
   "version": "0.1.0+5.ba9f4be"
+ },
+ "com.infernowolf19.backport27:0.1.0+6.b34bed4": {
+  "date": "2026-12-28T23:26:54Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+6.b34bed4_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 6,
+  "sha": "b34bed44dbd5adcea917d583aa6d57924ad48042",
+  "subject": "Backport27: Slice 4 FlexibleWindowing core engine and host geometry tests",
+  "version": "0.1.0+6.b34bed4"
  }
 }
