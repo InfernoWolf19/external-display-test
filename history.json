@@ -541,5 +541,14 @@
   "sha": "1db5e8433a2b567120e0d493fa0d275579e2f07b",
   "subject": "Backport27: complete live SpringBoard wiring, Slice 6 SystemUI, and Backport27Prefs bundle",
   "version": "0.1.0+8.1db5e84"
+ },
+ "com.infernowolf19.backport27:0.1.0+9.026dea4": {
+  "date": "2026-12-28T23:36:16Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+9.026dea4_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 9,
+  "sha": "026dea451eb6cb2a3901d203cda9904da9e463bb",
+  "subject": "Backport27: fix 4 SpringBoard boot crash bugs (DisplayProvider selectors + setDisplayMirroringEnabled NSNumber)",
+  "version": "0.1.0+9.026dea4"
  }
 }
