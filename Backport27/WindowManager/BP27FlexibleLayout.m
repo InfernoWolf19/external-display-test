@@ -1,0 +1,587 @@
+// BP27FlexibleLayout.m - Faithful Objective-C port of iPadOS 27.3.1 SBFlexibleWindowingAutoLayoutController
+// and supporting models (Item, Group, Space, Config, Strip).
+// Pure Foundation + CoreGraphics: compiles on both iOS and macOS host tests.
+
+#import "WindowManager/BP27FlexibleLayout.h"
+#include <math.h>
+#include <stdlib.h>
+
+static inline CGRect bp27_rect_from_center(CGPoint center, CGSize size) {
+    return CGRectMake(center.x - size.width * 0.5, center.y - size.height * 0.5, size.width, size.height);
+}
+
+static inline CGPoint bp27_rect_center(CGRect r) {
+    return CGPointMake(CGRectGetMidX(r), CGRectGetMidY(r));
+}
+
+static inline BOOL bp27_close(double a, double b, double tol) {
+    return fabs(a - b) <= tol;
+}
+
+static CGRect bp27_clamp_frame(CGRect frame, CGRect bounds, double minW, double minH, double margin) {
+    double maxW = MAX(minW, bounds.size.width);
+    double maxH = MAX(minH, bounds.size.height);
+    double w = MIN(MAX(frame.size.width, minW), maxW);
+    double h = MIN(MAX(frame.size.height, minH), maxH);
+    double minX = CGRectGetMinX(bounds) - MAX(0.0, w - margin);
+    double maxX = CGRectGetMaxX(bounds) - margin;
+    double minY = CGRectGetMinY(bounds);
+    double maxY = CGRectGetMaxY(bounds) - margin;
+    double x = MIN(MAX(frame.origin.x, minX), MAX(minX, maxX));
+    double y = MIN(MAX(frame.origin.y, minY), MAX(minY, maxY));
+    return CGRectMake(x, y, w, h);
+}
+
+// ------------------------------------------------------------------ BP27WindowingConfig
+
+@implementation BP27WindowingConfig
+
++ (instancetype)defaultConfigForContainerBounds:(CGRect)bounds screenScale:(double)scale {
+    BP27WindowingConfig *c = [BP27WindowingConfig new];
+    c.containerBounds = bounds;
+    c.screenScale = scale > 0.0 ? scale : 2.0;
+    c.statusBarHeight = 24.0;
+    c.dockHeightWithPadding = 96.0;
+    c.stripWidth = 104.0;
+    c.screenEdgePadding = 12.0;
+    c.interItemSpacing = 12.0;
+    c.minimumWindowWidth = 320.0;
+    c.minimumWindowHeight = 300.0;
+    c.snapDistance = 16.0;
+    c.cornerSnapTolerance = 20.0;
+    c.stripRevealClearance = 8.0;
+    c.dockRevealClearance = 8.0;
+    c.exposePadding = 24.0;
+    c.preferStripVisible = YES;
+    c.preferDockVisible = YES;
+    return c;
+}
+
+- (id)copyWithZone:(NSZone *)zone {
+    BP27WindowingConfig *c = [[[self class] allocWithZone:zone] init];
+    c.containerBounds = self.containerBounds;
+    c.screenScale = self.screenScale;
+    c.statusBarHeight = self.statusBarHeight;
+    c.dockHeightWithPadding = self.dockHeightWithPadding;
+    c.stripWidth = self.stripWidth;
+    c.screenEdgePadding = self.screenEdgePadding;
+    c.interItemSpacing = self.interItemSpacing;
+    c.minimumWindowWidth = self.minimumWindowWidth;
+    c.minimumWindowHeight = self.minimumWindowHeight;
+    c.snapDistance = self.snapDistance;
+    c.cornerSnapTolerance = self.cornerSnapTolerance;
+    c.stripRevealClearance = self.stripRevealClearance;
+    c.dockRevealClearance = self.dockRevealClearance;
+    c.exposePadding = self.exposePadding;
+    c.preferStripVisible = self.preferStripVisible;
+    c.preferDockVisible = self.preferDockVisible;
+    return c;
+}
+
+@end
+
+// ------------------------------------------------------------------ BP27AutoLayoutItem
+
+@implementation BP27AutoLayoutItem
+
+- (instancetype)initWithIdentifier:(NSString *)identifier size:(CGSize)size position:(CGPoint)position {
+    self = [super init];
+    if (self) {
+        _identifier = [identifier copy];
+        _size = size;
+        _position = position;
+        _compactedPosition = position;
+        _exposePosition = position;
+        _exposeScale = 1.0;
+    }
+    return self;
+}
+
+- (CGRect)frame {
+    return bp27_rect_from_center(_position, _size);
+}
+
+- (void)setFrame:(CGRect)frame {
+    _size = frame.size;
+    _position = bp27_rect_center(frame);
+}
+
+- (id)copyWithZone:(NSZone *)zone {
+    BP27AutoLayoutItem *c = [[[self class] allocWithZone:zone] initWithIdentifier:_identifier size:_size position:_position];
+    c.compactedPosition = _compactedPosition;
+    c.exposePosition = _exposePosition;
+    c.exposeScale = _exposeScale;
+    c.positionIsSystemManaged = _positionIsSystemManaged;
+    c.overlapped = _overlapped;
+    c.fullyOccluded = _fullyOccluded;
+    c.ownedDisplayRectCorners = _ownedDisplayRectCorners;
+    c.intersectedDisplayRectCorners = _intersectedDisplayRectCorners;
+    c.inSlideOver = _inSlideOver;
+    c.sceneRelevancyHint = _sceneRelevancyHint;
+    return c;
+}
+
+- (BOOL)isEqual:(id)object {
+    if (self == object) return YES;
+    if (![object isKindOfClass:[BP27AutoLayoutItem class]]) return NO;
+    BP27AutoLayoutItem *o = object;
+    return [_identifier isEqualToString:o.identifier] &&
+           CGSizeEqualToSize(_size, o.size) &&
+           CGPointEqualToPoint(_position, o.position) &&
+           _overlapped == o.overlapped &&
+           _fullyOccluded == o.fullyOccluded &&
+           _ownedDisplayRectCorners == o.ownedDisplayRectCorners;
+}
+
+- (NSUInteger)hash {
+    return _identifier.hash;
+}
+
+@end
+
+// ------------------------------------------------------------------ BP27AutoLayoutGroup
+
+@implementation BP27AutoLayoutGroup
+
+- (instancetype)initWithItems:(NSArray<BP27AutoLayoutItem *> *)items
+        resizeGrabberPosition:(CGPoint)grabberPosition
+           intersectionHeight:(double)intersectionHeight {
+    self = [super init];
+    if (self) {
+        _itemsInGroup = [items copy];
+        _resizeGrabberPosition = grabberPosition;
+        _intersectionHeight = intersectionHeight;
+    }
+    return self;
+}
+
+- (id)copyWithZone:(NSZone *)zone {
+    return [[[self class] allocWithZone:zone] initWithItems:_itemsInGroup
+                                      resizeGrabberPosition:_resizeGrabberPosition
+                                         intersectionHeight:_intersectionHeight];
+}
+
+- (BOOL)isEqual:(id)object {
+    if (self == object) return YES;
+    if (![object isKindOfClass:[BP27AutoLayoutGroup class]]) return NO;
+    BP27AutoLayoutGroup *o = object;
+    return [_itemsInGroup isEqualToArray:o.itemsInGroup];
+}
+
+- (NSUInteger)hash {
+    NSUInteger h = 0;
+    for (BP27AutoLayoutItem *it in _itemsInGroup) h ^= it.identifier.hash;
+    return h;
+}
+
+@end
+
+// ------------------------------------------------------------------ BP27AutoLayoutSpace
+
+@implementation BP27AutoLayoutSpace
+
+- (instancetype)initWithItems:(NSArray<BP27AutoLayoutItem *> *)items {
+    self = [super init];
+    if (self) {
+        NSMutableArray<BP27AutoLayoutItem *> *copied = [NSMutableArray arrayWithCapacity:items.count];
+        for (BP27AutoLayoutItem *it in items) [copied addObject:[it copy]];
+        _autoLayoutItems = [copied copy];
+        _groups = [NSSet set];
+    }
+    return self;
+}
+
+- (BP27AutoLayoutItem *)itemWithIdentifier:(NSString *)identifier {
+    for (BP27AutoLayoutItem *it in _autoLayoutItems) {
+        if ([it.identifier isEqualToString:identifier]) return it;
+    }
+    return nil;
+}
+
+- (id)copyWithZone:(NSZone *)zone {
+    BP27AutoLayoutSpace *s = [[[self class] allocWithZone:zone] initWithItems:_autoLayoutItems];
+    s.configuration = [_configuration copy];
+    s.boundingBox = _boundingBox;
+    s.stageArea = _stageArea;
+    s.compactedBoundingBox = _compactedBoundingBox;
+    s.exposeBoundingBox = _exposeBoundingBox;
+    s.stripVisible = _stripVisible;
+    s.dockVisible = _dockVisible;
+    s.groups = [_groups copy];
+    s.stageSpanningSplit = [_stageSpanningSplit copy];
+    s.ownedDisplayRectCorners = _ownedDisplayRectCorners;
+    s.occupiedAreaPercentage = _occupiedAreaPercentage;
+    return s;
+}
+
+@end
+
+// ------------------------------------------------------------------ BP27WindowingStrip
+
+@implementation BP27WindowingStrip
+
++ (instancetype)emptyStrip {
+    return [[self alloc] initWithIdentifiers:@[]];
+}
+
+- (instancetype)initWithIdentifiers:(NSArray<NSString *> *)identifiers {
+    self = [super init];
+    if (self) {
+        _identifiersInStrip = [identifiers copy];
+    }
+    return self;
+}
+
+- (BOOL)containsIdentifier:(NSString *)identifier {
+    return [_identifiersInStrip containsObject:identifier];
+}
+
+- (id)copyWithZone:(NSZone *)zone {
+    return [[[self class] allocWithZone:zone] initWithIdentifiers:_identifiersInStrip];
+}
+
+@end
+
+// ------------------------------------------------------------------ BP27FlexibleWindowingAutoLayoutController
+
+@implementation BP27FlexibleWindowingAutoLayoutController
+
+- (BP27AutoLayoutItem *)_slideOverItemInSpace:(BP27AutoLayoutSpace *)space {
+    for (BP27AutoLayoutItem *it in space.autoLayoutItems) {
+        if (it.isInSlideOver) return it;
+    }
+    return nil;
+}
+
+- (CGRect)boundingBoxForSpace:(BP27AutoLayoutSpace *)space configuration:(BP27WindowingConfig *)config {
+    (void)config;
+    CGRect box = CGRectNull;
+    for (BP27AutoLayoutItem *it in space.autoLayoutItems) {
+        if (it.isInSlideOver) continue;
+        CGRect f = it.frame;
+        box = CGRectIsNull(box) ? f : CGRectUnion(box, f);
+    }
+    return CGRectIsNull(box) ? CGRectZero : box;
+}
+
+- (BOOL)isStripVisibleForBoundingBox:(CGRect)box
+                       configuration:(BP27WindowingConfig *)config
+                 effectiveStripWidth:(double)stripWidth
+                       slideOverItem:(BP27AutoLayoutItem *)slideOver {
+    (void)slideOver;
+    if (!config.preferStripVisible || stripWidth <= 0.0) return NO;
+    if (CGRectIsEmpty(box)) return YES;
+    double requiredMinX = CGRectGetMinX(config.containerBounds) + stripWidth + config.stripRevealClearance;
+    return CGRectGetMinX(box) >= requiredMinX;
+}
+
+- (BOOL)isDockVisibleForBoundingBox:(CGRect)box
+                      configuration:(BP27WindowingConfig *)config
+                      slideOverItem:(BP27AutoLayoutItem *)slideOver {
+    (void)slideOver;
+    if (!config.preferDockVisible) return NO;
+    if (CGRectIsEmpty(box)) return YES;
+    double maxAllowedY = CGRectGetMaxY(config.containerBounds) - config.dockHeightWithPadding - config.dockRevealClearance;
+    return CGRectGetMaxY(box) <= maxAllowedY;
+}
+
+- (CGRect)stageAreaForBoundingBox:(CGRect)box
+                    configuration:(BP27WindowingConfig *)config
+              effectiveStripWidth:(double)stripWidth
+                    slideOverItem:(BP27AutoLayoutItem *)slideOver {
+    double pad = config.screenEdgePadding;
+    double left = CGRectGetMinX(config.containerBounds) + pad;
+    if ([self isStripVisibleForBoundingBox:box configuration:config effectiveStripWidth:stripWidth slideOverItem:slideOver]) {
+        left += stripWidth;
+    }
+    double top = CGRectGetMinY(config.containerBounds) + config.statusBarHeight + pad;
+    double right = CGRectGetMaxX(config.containerBounds) - pad;
+    double bottom = CGRectGetMaxY(config.containerBounds) - pad;
+    if ([self isDockVisibleForBoundingBox:box configuration:config slideOverItem:slideOver]) {
+        bottom -= config.dockHeightWithPadding;
+    }
+    return CGRectMake(left, top, MAX(0.0, right - left), MAX(0.0, bottom - top));
+}
+
+- (BP27SnappedEdge)_snapPositionOfItem:(BP27AutoLayoutItem *)item
+                                toRect:(CGRect)target
+                                config:(BP27WindowingConfig *)config
+                             adjacency:(BOOL)adjacency
+                              existing:(BP27SnappedEdge)mask {
+    CGRect f = item.frame;
+    double d = config.snapDistance;
+    double gap = config.interItemSpacing;
+
+    if (!adjacency) {
+        if (!(mask & BP27SnappedEdgeLeft) && bp27_close(CGRectGetMinX(f), CGRectGetMinX(target), d)) {
+            f.origin.x = CGRectGetMinX(target);
+            mask |= BP27SnappedEdgeLeft;
+        }
+        if (!(mask & BP27SnappedEdgeRight) && bp27_close(CGRectGetMaxX(f), CGRectGetMaxX(target), d)) {
+            f.origin.x = CGRectGetMaxX(target) - f.size.width;
+            mask |= BP27SnappedEdgeRight;
+        }
+        if (!(mask & BP27SnappedEdgeTop) && bp27_close(CGRectGetMinY(f), CGRectGetMinY(target), d)) {
+            f.origin.y = CGRectGetMinY(target);
+            mask |= BP27SnappedEdgeTop;
+        }
+        if (!(mask & BP27SnappedEdgeBottom) && bp27_close(CGRectGetMaxY(f), CGRectGetMaxY(target), d)) {
+            f.origin.y = CGRectGetMaxY(target) - f.size.height;
+            mask |= BP27SnappedEdgeBottom;
+        }
+    } else {
+        // Horizontal adjacency (item left next to target right, or item right next to target left)
+        if (!(mask & BP27SnappedEdgeLeft) && bp27_close(CGRectGetMinX(f), CGRectGetMaxX(target) + gap, d)) {
+            f.origin.x = CGRectGetMaxX(target) + gap;
+            mask |= BP27SnappedEdgeLeft;
+        } else if (!(mask & BP27SnappedEdgeRight) && bp27_close(CGRectGetMaxX(f), CGRectGetMinX(target) - gap, d)) {
+            f.origin.x = CGRectGetMinX(target) - gap - f.size.width;
+            mask |= BP27SnappedEdgeRight;
+        }
+    }
+
+    item.frame = f;
+    return mask;
+}
+
+- (BP27SnappedEdge)_snapSizeOfItem:(BP27AutoLayoutItem *)item
+                            toRect:(CGRect)target
+                            config:(BP27WindowingConfig *)config
+                          existing:(BP27SnappedEdge)mask {
+    CGRect f = item.frame;
+    double d = config.snapDistance;
+    if (!(mask & BP27SnappedEdgeRight) && bp27_close(CGRectGetMaxX(f), CGRectGetMaxX(target), d)) {
+        f.size.width = MAX(config.minimumWindowWidth, CGRectGetMaxX(target) - CGRectGetMinX(f));
+        mask |= BP27SnappedEdgeRight;
+    }
+    if (!(mask & BP27SnappedEdgeBottom) && bp27_close(CGRectGetMaxY(f), CGRectGetMaxY(target), d)) {
+        f.size.height = MAX(config.minimumWindowHeight, CGRectGetMaxY(target) - CGRectGetMinY(f));
+        mask |= BP27SnappedEdgeBottom;
+    }
+    item.frame = f;
+    return mask;
+}
+
+- (void)_updateOcclusionForSpace:(BP27AutoLayoutSpace *)space {
+    NSArray<BP27AutoLayoutItem *> *items = space.autoLayoutItems;
+    // Array order matches front-to-back z-order (index 0 = topmost, matching 27.3.1).
+    for (NSUInteger i = 0; i < items.count; i++) {
+        BP27AutoLayoutItem *it = items[i];
+        CGRect f = it.frame;
+        BOOL overlapped = NO;
+        BOOL fullyOccluded = NO;
+        for (NSUInteger j = 0; j < i; j++) {
+            CGRect front = items[j].frame;
+            if (CGRectIntersectsRect(f, front)) {
+                overlapped = YES;
+                if (CGRectContainsRect(front, f)) {
+                    fullyOccluded = YES;
+                    break;
+                }
+            }
+        }
+        it.overlapped = overlapped;
+        it.fullyOccluded = fullyOccluded;
+    }
+}
+
+- (void)_updateOccupiedAreaForSpace:(BP27AutoLayoutSpace *)space configuration:(BP27WindowingConfig *)config {
+    double stageTotal = config.containerBounds.size.width * config.containerBounds.size.height;
+    if (stageTotal <= 0.0) {
+        space.occupiedAreaPercentage = 0.0;
+        return;
+    }
+    // Simple exact-sum clamped to [0, 1] (matches occupied-area bound used for chrome auto-hide).
+    double sum = 0.0;
+    for (BP27AutoLayoutItem *it in space.autoLayoutItems) {
+        CGRect vis = CGRectIntersection(it.frame, config.containerBounds);
+        if (!CGRectIsNull(vis)) {
+            sum += vis.size.width * vis.size.height;
+        }
+    }
+    space.occupiedAreaPercentage = MIN(1.0, sum / stageTotal);
+}
+
+- (void)_updateOwnedRectCornersForSpace:(BP27AutoLayoutSpace *)space configuration:(BP27WindowingConfig *)config {
+    CGRect b = config.containerBounds;
+    double tol = config.cornerSnapTolerance;
+    BP27RectCorner spaceCorners = 0;
+    for (BP27AutoLayoutItem *it in space.autoLayoutItems) {
+        CGRect f = it.frame;
+        BP27RectCorner owned = 0;
+        if (CGRectGetMinX(f) <= CGRectGetMinX(b) + tol && CGRectGetMinY(f) <= CGRectGetMinY(b) + config.statusBarHeight + tol) {
+            owned |= BP27RectCornerTopLeft;
+        }
+        if (CGRectGetMaxX(f) >= CGRectGetMaxX(b) - tol && CGRectGetMinY(f) <= CGRectGetMinY(b) + config.statusBarHeight + tol) {
+            owned |= BP27RectCornerTopRight;
+        }
+        if (CGRectGetMinX(f) <= CGRectGetMinX(b) + tol && CGRectGetMaxY(f) >= CGRectGetMaxY(b) - tol) {
+            owned |= BP27RectCornerBottomLeft;
+        }
+        if (CGRectGetMaxX(f) >= CGRectGetMaxX(b) - tol && CGRectGetMaxY(f) >= CGRectGetMaxY(b) - tol) {
+            owned |= BP27RectCornerBottomRight;
+        }
+        it.ownedDisplayRectCorners = owned;
+        it.intersectedDisplayRectCorners = owned;
+        spaceCorners |= owned;
+    }
+    space.ownedDisplayRectCorners = spaceCorners;
+}
+
+- (void)_updateGroupingsForSpace:(BP27AutoLayoutSpace *)space configuration:(BP27WindowingConfig *)config {
+    NSMutableSet<BP27AutoLayoutGroup *> *groups = [NSMutableSet set];
+    BP27AutoLayoutGroup *spanningSplit = nil;
+    NSArray<BP27AutoLayoutItem *> *items = space.autoLayoutItems;
+    double tol = MAX(config.snapDistance, config.interItemSpacing + 4.0);
+
+    for (NSUInteger i = 0; i < items.count; i++) {
+        BP27AutoLayoutItem *a = items[i];
+        if (a.isInSlideOver) continue;
+        CGRect fa = a.frame;
+        for (NSUInteger j = i + 1; j < items.count; j++) {
+            BP27AutoLayoutItem *b = items[j];
+            if (b.isInSlideOver) continue;
+            CGRect fb = b.frame;
+            BOOL horizAdj = bp27_close(CGRectGetMaxX(fa) + config.interItemSpacing, CGRectGetMinX(fb), tol) ||
+                            bp27_close(CGRectGetMaxX(fb) + config.interItemSpacing, CGRectGetMinX(fa), tol);
+            if (!horizAdj) continue;
+            double overlapTop = MAX(CGRectGetMinY(fa), CGRectGetMinY(fb));
+            double overlapBot = MIN(CGRectGetMaxY(fa), CGRectGetMaxY(fb));
+            double overlapH = overlapBot - overlapTop;
+            if (overlapH < config.minimumWindowHeight * 0.5) continue;
+
+            CGRect left = (CGRectGetMinX(fa) < CGRectGetMinX(fb)) ? fa : fb;
+            CGRect right = (CGRectGetMinX(fa) < CGRectGetMinX(fb)) ? fb : fa;
+            CGPoint grabber = CGPointMake((CGRectGetMaxX(left) + CGRectGetMinX(right)) * 0.5,
+                                          (overlapTop + overlapBot) * 0.5);
+            BP27AutoLayoutGroup *g = [[BP27AutoLayoutGroup alloc] initWithItems:@[a, b]
+                                                          resizeGrabberPosition:grabber
+                                                             intersectionHeight:overlapH];
+            [groups addObject:g];
+            CGRect u = CGRectUnion(fa, fb);
+            if (u.size.width >= config.containerBounds.size.width - 2.0 * (config.screenEdgePadding + config.snapDistance)) {
+                spanningSplit = g;
+            }
+        }
+    }
+    space.groups = groups;
+    space.stageSpanningSplit = spanningSplit;
+}
+
+- (void)_updateCompactedFramesForSpace:(BP27AutoLayoutSpace *)space configuration:(BP27WindowingConfig *)config {
+    CGRect stage = space.stageArea;
+    CGRect compBox = CGRectNull;
+    for (BP27AutoLayoutItem *it in space.autoLayoutItems) {
+        CGRect f = bp27_clamp_frame(it.frame, stage, config.minimumWindowWidth, config.minimumWindowHeight,
+                                    MIN(config.minimumWindowWidth, stage.size.width));
+        it.compactedPosition = bp27_rect_center(f);
+        compBox = CGRectIsNull(compBox) ? f : CGRectUnion(compBox, f);
+    }
+    space.compactedBoundingBox = CGRectIsNull(compBox) ? CGRectZero : compBox;
+}
+
+- (void)_updateExposeFramesForSpace:(BP27AutoLayoutSpace *)space configuration:(BP27WindowingConfig *)config {
+    NSArray<BP27AutoLayoutItem *> *items = space.autoLayoutItems;
+    NSUInteger count = items.count;
+    if (count == 0) {
+        space.exposeBoundingBox = CGRectZero;
+        return;
+    }
+    CGRect stage = space.stageArea;
+    double pad = config.exposePadding;
+    NSUInteger cols = (NSUInteger)ceil(sqrt((double)count));
+    NSUInteger rows = (count + cols - 1) / cols;
+    double cellW = MAX(1.0, (stage.size.width - pad * (double)(cols + 1)) / (double)cols);
+    double cellH = MAX(1.0, (stage.size.height - pad * (double)(rows + 1)) / (double)rows);
+    CGRect expBox = CGRectNull;
+    for (NSUInteger idx = 0; idx < count; idx++) {
+        BP27AutoLayoutItem *it = items[idx];
+        NSUInteger r = idx / cols;
+        NSUInteger c = idx % cols;
+        double cx = CGRectGetMinX(stage) + pad + cellW * ((double)c + 0.5) + pad * (double)c;
+        double cy = CGRectGetMinY(stage) + pad + cellH * ((double)r + 0.5) + pad * (double)r;
+        double sx = it.size.width > 0.0 ? cellW / it.size.width : 1.0;
+        double sy = it.size.height > 0.0 ? cellH / it.size.height : 1.0;
+        double scale = MIN(1.0, MIN(sx, sy));
+        it.exposeScale = scale;
+        it.exposePosition = CGPointMake(cx, cy);
+        CGRect ef = bp27_rect_from_center(it.exposePosition, CGSizeMake(it.size.width * scale, it.size.height * scale));
+        expBox = CGRectIsNull(expBox) ? ef : CGRectUnion(expBox, ef);
+    }
+    space.exposeBoundingBox = CGRectIsNull(expBox) ? CGRectZero : expBox;
+}
+
+- (BP27AutoLayoutSpace *)spaceByPerformingFlexibleAutoLayoutWithSpace:(BP27AutoLayoutSpace *)space
+                                                        configuration:(BP27WindowingConfig *)config
+                                                              options:(BP27AutoLayoutOptions)options
+                                         itemsNeedingPositionSnapping:(NSSet<NSString *> *)positionSnapIDs
+                                             itemsNeedingSizeSnapping:(NSSet<NSString *> *)sizeSnapIDs {
+    BP27AutoLayoutSpace *out = [space copy];
+    out.configuration = [config copy];
+    BP27AutoLayoutItem *slideOver = [self _slideOverItemInSpace:out];
+    CGRect initialBox = [self boundingBoxForSpace:out configuration:config];
+    CGRect stage = [self stageAreaForBoundingBox:initialBox configuration:config effectiveStripWidth:config.stripWidth slideOverItem:slideOver];
+
+    BOOL allowPairing = (options & BP27AutoLayoutOptionAllowPairing) != 0;
+    for (BP27AutoLayoutItem *it in out.autoLayoutItems) {
+        if (positionSnapIDs && [positionSnapIDs containsObject:it.identifier]) {
+            BP27SnappedEdge mask = [self _snapPositionOfItem:it toRect:stage config:config adjacency:NO existing:BP27SnappedEdgeNone];
+            if (allowPairing) {
+                for (BP27AutoLayoutItem *other in out.autoLayoutItems) {
+                    if (other == it || other.isInSlideOver) continue;
+                    mask = [self _snapPositionOfItem:it toRect:other.frame config:config adjacency:YES existing:mask];
+                }
+            }
+        }
+        if (sizeSnapIDs && [sizeSnapIDs containsObject:it.identifier]) {
+            [self _snapSizeOfItem:it toRect:stage config:config existing:BP27SnappedEdgeNone];
+        }
+        // Always enforce minimum window dimensions & keep grab margin onscreen.
+        it.frame = bp27_clamp_frame(it.frame, config.containerBounds,
+                                    config.minimumWindowWidth, config.minimumWindowHeight,
+                                    MIN(config.minimumWindowWidth * 0.25, 64.0));
+    }
+
+    out.boundingBox = [self boundingBoxForSpace:out configuration:config];
+    out.stripVisible = [self isStripVisibleForBoundingBox:out.boundingBox configuration:config effectiveStripWidth:config.stripWidth slideOverItem:slideOver];
+    out.dockVisible = [self isDockVisibleForBoundingBox:out.boundingBox configuration:config slideOverItem:slideOver];
+    out.stageArea = [self stageAreaForBoundingBox:out.boundingBox configuration:config effectiveStripWidth:config.stripWidth slideOverItem:slideOver];
+
+    [self _updateGroupingsForSpace:out configuration:config];
+    [self _updateOcclusionForSpace:out];
+    [self _updateOccupiedAreaForSpace:out configuration:config];
+    [self _updateOwnedRectCornersForSpace:out configuration:config];
+    if (options & BP27AutoLayoutOptionCompactFrames) {
+        [self _updateCompactedFramesForSpace:out configuration:config];
+    }
+    if (options & BP27AutoLayoutOptionUpdateExpose) {
+        [self _updateExposeFramesForSpace:out configuration:config];
+    }
+    return out;
+}
+
+- (CGRect)frameForTilingZone:(BP27TilingZone)zone inStageArea:(CGRect)s configuration:(BP27WindowingConfig *)config {
+    double g = config.interItemSpacing;
+    double x = CGRectGetMinX(s), y = CGRectGetMinY(s), w = s.size.width, h = s.size.height;
+    double hw = (w - g) * 0.5;
+    double hh = (h - g) * 0.5;
+    double tw = (w - 2.0 * g) / 3.0;
+    switch (zone) {
+        case BP27TilingZoneFullScreen:         return s;
+        case BP27TilingZoneLeftHalf:           return CGRectMake(x, y, hw, h);
+        case BP27TilingZoneRightHalf:          return CGRectMake(x + hw + g, y, hw, h);
+        case BP27TilingZoneTopHalf:            return CGRectMake(x, y, w, hh);
+        case BP27TilingZoneBottomHalf:         return CGRectMake(x, y + hh + g, w, hh);
+        case BP27TilingZoneLeftThird:          return CGRectMake(x, y, tw, h);
+        case BP27TilingZoneCenterThird:        return CGRectMake(x + tw + g, y, tw, h);
+        case BP27TilingZoneRightThird:         return CGRectMake(x + 2.0 * (tw + g), y, tw, h);
+        case BP27TilingZoneTopLeftQuarter:     return CGRectMake(x, y, hw, hh);
+        case BP27TilingZoneTopRightQuarter:    return CGRectMake(x + hw + g, y, hw, hh);
+        case BP27TilingZoneBottomLeftQuarter:  return CGRectMake(x, y + hh + g, hw, hh);
+        case BP27TilingZoneBottomRightQuarter: return CGRectMake(x + hw + g, y + hh + g, hw, hh);
+        case BP27TilingZoneNone:
+        default:                               return CGRectZero;
+    }
+}
+
+@end

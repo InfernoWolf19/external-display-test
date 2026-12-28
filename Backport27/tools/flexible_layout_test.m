@@ -1,0 +1,99 @@
+// Host unit test for BP27FlexibleLayout (SBFlexibleWindowingAutoLayoutController 27.3.1 geometry engine).
+// Build & run on macOS:
+//   clang -fobjc-arc -Wall -Wextra -Werror -framework Foundation -framework CoreGraphics \
+//     -IBackport27 Backport27/WindowManager/BP27FlexibleLayout.m Backport27/tools/flexible_layout_test.m \
+//     -o /tmp/bp27_layout_test && /tmp/bp27_layout_test
+
+#import <Foundation/Foundation.h>
+#import "WindowManager/BP27FlexibleLayout.h"
+#include <math.h>
+#include <stdio.h>
+
+static int gFails;
+#define CHECK(cond) do { if (!(cond)) { printf("FAIL line %d: %s\n", __LINE__, #cond); gFails++; } } while (0)
+#define NEAR(a, b, tol) (fabs((double)(a) - (double)(b)) <= (tol))
+
+int main(void) {
+    @autoreleasepool {
+        // M2 iPad Pro 11" landscape logical bounds (1194 x 834)
+        CGRect bounds = CGRectMake(0, 0, 1194, 834);
+        BP27WindowingConfig *cfg = [BP27WindowingConfig defaultConfigForContainerBounds:bounds screenScale:2.0];
+        BP27FlexibleWindowingAutoLayoutController *ctl = [BP27FlexibleWindowingAutoLayoutController new];
+
+        printf("1. stage area & auto-hide strip/dock\n");
+        BP27AutoLayoutItem *a = [[BP27AutoLayoutItem alloc] initWithIdentifier:@"app.a" size:CGSizeMake(480, 520) position:CGPointMake(460, 380)];
+        BP27AutoLayoutSpace *s0 = [[BP27AutoLayoutSpace alloc] initWithItems:@[a]];
+        BP27AutoLayoutSpace *r1 = [ctl spaceByPerformingFlexibleAutoLayoutWithSpace:s0 configuration:cfg
+                                                                            options:BP27AutoLayoutOptionNone
+                                                       itemsNeedingPositionSnapping:nil
+                                                           itemsNeedingSizeSnapping:nil];
+        CHECK(r1.isStripVisible);
+        CHECK(r1.isDockVisible);
+        CHECK(r1.stageArea.origin.x > cfg.stripWidth);
+        CHECK(CGRectGetMaxY(r1.stageArea) < bounds.size.height - cfg.dockHeightWithPadding + 0.1);
+
+        printf("2. full-screen window hides strip & dock and owns all 4 corners\n");
+        BP27AutoLayoutItem *fs = [[BP27AutoLayoutItem alloc] initWithIdentifier:@"app.fs" size:bounds.size position:CGPointMake(bounds.size.width/2, bounds.size.height/2)];
+        BP27AutoLayoutSpace *sfs = [[BP27AutoLayoutSpace alloc] initWithItems:@[fs]];
+        BP27AutoLayoutSpace *rfs = [ctl spaceByPerformingFlexibleAutoLayoutWithSpace:sfs configuration:cfg
+                                                                             options:BP27AutoLayoutOptionNone
+                                                        itemsNeedingPositionSnapping:nil
+                                                            itemsNeedingSizeSnapping:nil];
+        CHECK(!rfs.isStripVisible);
+        CHECK(!rfs.isDockVisible);
+        CHECK(rfs.ownedDisplayRectCorners == BP27RectCornerAllCorners);
+        CHECK(NEAR(rfs.occupiedAreaPercentage, 1.0, 0.001));
+
+        printf("3. edge snapping + horizontal adjacency pairing -> split group\n");
+        BP27AutoLayoutItem *left = [[BP27AutoLayoutItem alloc] initWithIdentifier:@"app.left" size:CGSizeMake(580, 760) position:CGPointMake(305, 420)];
+        BP27AutoLayoutItem *right = [[BP27AutoLayoutItem alloc] initWithIdentifier:@"app.right" size:CGSizeMake(580, 760) position:CGPointMake(305 + 580 + 12 + 8, 420)];
+        BP27AutoLayoutSpace *sp = [[BP27AutoLayoutSpace alloc] initWithItems:@[left, right]];
+        BP27AutoLayoutSpace *rp = [ctl spaceByPerformingFlexibleAutoLayoutWithSpace:sp configuration:cfg
+                                                                            options:BP27AutoLayoutOptionAllowPairing
+                                                       itemsNeedingPositionSnapping:[NSSet setWithObject:@"app.right"]
+                                                           itemsNeedingSizeSnapping:nil];
+        BP27AutoLayoutItem *lOut = [rp itemWithIdentifier:@"app.left"];
+        BP27AutoLayoutItem *rOut = [rp itemWithIdentifier:@"app.right"];
+        CHECK(NEAR(CGRectGetMinX(rOut.frame) - CGRectGetMaxX(lOut.frame), cfg.interItemSpacing, 0.5));
+        CHECK(rp.groups.count == 1);
+        CHECK(rp.stageSpanningSplit != nil);
+
+        printf("4. occlusion & full-occlusion detection (front-to-back order)\n");
+        BP27AutoLayoutItem *front = [[BP27AutoLayoutItem alloc] initWithIdentifier:@"app.front" size:CGSizeMake(700, 600) position:CGPointMake(500, 400)];
+        BP27AutoLayoutItem *back = [[BP27AutoLayoutItem alloc] initWithIdentifier:@"app.back" size:CGSizeMake(400, 350) position:CGPointMake(500, 400)];
+        BP27AutoLayoutSpace *so = [[BP27AutoLayoutSpace alloc] initWithItems:@[front, back]];
+        BP27AutoLayoutSpace *ro = [ctl spaceByPerformingFlexibleAutoLayoutWithSpace:so configuration:cfg
+                                                                            options:BP27AutoLayoutOptionUpdateExpose | BP27AutoLayoutOptionCompactFrames
+                                                       itemsNeedingPositionSnapping:nil
+                                                           itemsNeedingSizeSnapping:nil];
+        CHECK(![ro itemWithIdentifier:@"app.front"].isOverlapped);
+        CHECK([ro itemWithIdentifier:@"app.back"].isOverlapped);
+        CHECK([ro itemWithIdentifier:@"app.back"].isFullyOccluded);
+        CHECK([ro itemWithIdentifier:@"app.front"].exposeScale > 0.0 && [ro itemWithIdentifier:@"app.front"].exposeScale <= 1.0);
+        CHECK(!CGRectIsEmpty(ro.exposeBoundingBox));
+
+        printf("5. tiling zones (halves, thirds, quarters)\n");
+        CGRect stage = CGRectMake(116, 36, 1066, 690);
+        CGRect lh = [ctl frameForTilingZone:BP27TilingZoneLeftHalf inStageArea:stage configuration:cfg];
+        CGRect rh = [ctl frameForTilingZone:BP27TilingZoneRightHalf inStageArea:stage configuration:cfg];
+        CHECK(NEAR(CGRectGetMaxX(rh), CGRectGetMaxX(stage), 0.5));
+        CHECK(NEAR(CGRectGetMinX(rh) - CGRectGetMaxX(lh), cfg.interItemSpacing, 0.5));
+        CGRect t1 = [ctl frameForTilingZone:BP27TilingZoneLeftThird inStageArea:stage configuration:cfg];
+        CGRect t2 = [ctl frameForTilingZone:BP27TilingZoneCenterThird inStageArea:stage configuration:cfg];
+        CGRect t3 = [ctl frameForTilingZone:BP27TilingZoneRightThird inStageArea:stage configuration:cfg];
+        CHECK(NEAR(t1.size.width, t2.size.width, 0.5) && NEAR(t2.size.width, t3.size.width, 0.5));
+        CHECK(NEAR(CGRectGetMaxX(t3), CGRectGetMaxX(stage), 0.5));
+        CGRect q4 = [ctl frameForTilingZone:BP27TilingZoneBottomRightQuarter inStageArea:stage configuration:cfg];
+        CHECK(NEAR(CGRectGetMaxX(q4), CGRectGetMaxX(stage), 0.5) && NEAR(CGRectGetMaxY(q4), CGRectGetMaxY(stage), 0.5));
+
+        printf("6. minimum window size clamping\n");
+        BP27AutoLayoutItem *tiny = [[BP27AutoLayoutItem alloc] initWithIdentifier:@"app.tiny" size:CGSizeMake(100, 100) position:CGPointMake(500, 400)];
+        BP27AutoLayoutSpace *rt = [ctl spaceByPerformingFlexibleAutoLayoutWithSpace:[[BP27AutoLayoutSpace alloc] initWithItems:@[tiny]]
+                                                                      configuration:cfg options:0 itemsNeedingPositionSnapping:nil itemsNeedingSizeSnapping:nil];
+        CHECK([rt itemWithIdentifier:@"app.tiny"].size.width >= cfg.minimumWindowWidth);
+        CHECK([rt itemWithIdentifier:@"app.tiny"].size.height >= cfg.minimumWindowHeight);
+
+        printf(gFails ? "FAILED: %d check(s)\n" : "all flexible layout checks passed\n", gFails);
+        return gFails ? 1 : 0;
+    }
+}

@@ -3,6 +3,7 @@
 
 #import "Compat/BP27Compat.h"
 #import "Display/BP27DisplaySlice.h"
+#import "WindowManager/BP27FlexibleLayout.h"
 #include <sys/sysctl.h>
 
 __attribute__((constructor)) static void bp27_core_init(void) {
@@ -20,12 +21,11 @@ __attribute__((constructor)) static void bp27_core_init(void) {
                          build[0] ? build : "?", kBP27TargetBuild);
             return;
         }
-        BP27_Log("core", @"Backport27Core 0.1.0 loaded (build %s, root=%s, slice=2 display+focus)",
+        BP27_Log("core", @"Backport27Core 0.1.0 loaded (build %s, root=%s, slice=4 window-manager)",
                  build, BP27_RootDir());
         // Vertical slices register here strictly in layer order after preflight checks pass:
         BP27_RegisterDisplaySlice();
-        //   Slice 3: UIKitClient + AVKitClient
-        //   Slice 4: WindowManager Core (SBFlexibleWindowing* + SB*WindowingModifier)
+        BP27_RegisterWindowManagerSlice();
         //   Slice 5: WindowControls, Tiling, Menu Bar
         //   Slice 6: Overlays, Alerts, In-Call, PiP, SystemUI
     }
