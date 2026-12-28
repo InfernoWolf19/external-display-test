@@ -506,6 +506,15 @@
   "subject": "Backport27: disable stand-in overlay wiring by default to stop switcher/settings breakage",
   "version": "0.1.0+11.ee05267"
  },
+ "com.infernowolf19.backport27:0.1.0+12.64d3cd7": {
+  "date": "2026-12-28T23:50:41Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+12.64d3cd7_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 12,
+  "sha": "64d3cd764e67d2c1c1ae496c3c727b19b99ec382",
+  "subject": "Backport27: add a2c27 DSC 27.3.1 decoder/stub resolver and Unicorn-proven _isDockVisible",
+  "version": "0.1.0+12.64d3cd7"
+ },
  "com.infernowolf19.backport27:0.1.0+3.500ac47": {
   "date": "2026-12-28T23:14:21Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+3.500ac47_iphoneos-arm64.deb",
