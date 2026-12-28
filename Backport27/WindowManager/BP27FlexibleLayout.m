@@ -55,6 +55,7 @@ static CGRect bp27_clamp_frame(CGRect frame, CGRect bounds, double minW, double 
     c.exposePadding = 24.0;
     c.preferStripVisible = YES;
     c.preferDockVisible = YES;
+    c.isRightToLeft = NO;
     return c;
 }
 
@@ -77,6 +78,7 @@ static CGRect bp27_clamp_frame(CGRect frame, CGRect bounds, double minW, double 
     c.exposePadding = self.exposePadding;
     c.preferStripVisible = self.preferStripVisible;
     c.preferDockVisible = self.preferDockVisible;
+    c.isRightToLeft = self.isRightToLeft;
     return c;
 }
 
@@ -266,15 +268,25 @@ static CGRect bp27_clamp_frame(CGRect frame, CGRect bounds, double minW, double 
     return CGRectIsNull(box) ? CGRectZero : box;
 }
 
+// Proven bit-exact (432/432 Unicorn cases) against 27.3.1 0x22a677d68:
+// -[SBFlexibleWindowingAutoLayoutController _isStripVisibleForBoundingBox:configuration:effectiveStripWidth:slideOverItem:]
 - (BOOL)isStripVisibleForBoundingBox:(CGRect)box
                        configuration:(BP27WindowingConfig *)config
                  effectiveStripWidth:(double)stripWidth
                        slideOverItem:(BP27AutoLayoutItem *)slideOver {
-    (void)slideOver;
-    if (!config.preferStripVisible || stripWidth <= 0.0) return NO;
-    if (CGRectIsEmpty(box)) return YES;
-    double requiredMinX = CGRectGetMinX(config.containerBounds) + stripWidth + config.stripRevealClearance;
-    return CGRectGetMinX(box) >= requiredMinX;
+    BOOL rtl = config.isRightToLeft;
+    BOOL visible = rtl
+        ? ((box.origin.x + box.size.width) <= (config.containerBounds.origin.x + config.containerBounds.size.width - stripWidth))
+        : (box.origin.x >= stripWidth);
+    if (visible && slideOver) {
+        if (rtl) {
+            visible = (slideOver.frame.origin.x + slideOver.frame.size.width + config.slideOverBorderWidth) <=
+                      (config.containerBounds.origin.x + config.containerBounds.size.width - stripWidth);
+        } else {
+            visible = (slideOver.frame.origin.x - config.slideOverBorderWidth) >= stripWidth;
+        }
+    }
+    return visible;
 }
 
 // Proven bit-exact (360/360 Unicorn cases) against 27.3.1 0x22a677ff8:

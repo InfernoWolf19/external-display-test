@@ -72,6 +72,7 @@ typedef NS_ENUM(NSInteger, BP27TilingZone) {
 @property (nonatomic) double exposePadding;
 @property (nonatomic) BOOL preferStripVisible;
 @property (nonatomic) BOOL preferDockVisible;
+@property (nonatomic) BOOL isRightToLeft;
 
 + (instancetype)defaultConfigForContainerBounds:(CGRect)bounds screenScale:(double)scale;
 @end

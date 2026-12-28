@@ -4,11 +4,13 @@
 #import "Compat/BP27Compat.h"
 #import "WindowManager/BP27FlexibleLayout.h"
 
+extern void BP27_RegisterSwitcherAnimations(void);
+
 void BP27_RegisterWindowManagerSlice(void) {
     if (!BP27_SwitchEnabled("window_manager")) {
         BP27_DebugLog("wm", @"window_manager disabled by kill switch");
         return;
     }
-    BP27_Log("wm", @"Slice 4 FlexibleWindowing layout engine ready (controller=%s)",
-             class_getName([BP27FlexibleWindowingAutoLayoutController class]));
+    BP27_RegisterSwitcherAnimations();
+    BP27_Log("wm", @"Slice 4 FlexibleWindowing layout engine + 27.3.1 switcher animations registered");
 }

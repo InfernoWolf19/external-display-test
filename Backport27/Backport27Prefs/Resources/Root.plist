@@ -36,6 +36,16 @@
 			<key>default</key>
 			<true/>
 			<key>key</key>
+			<string>switcher_animations</string>
+			<key>label</key>
+			<string>27.3.1 Switcher Animations</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>key</key>
 			<string>window_manager</string>
 			<key>label</key>
 			<string>Flexible Windowing Engine</string>
