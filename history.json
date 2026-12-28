@@ -497,6 +497,15 @@
   "subject": "Backport27: use class method +[SBSceneManagerCoordinator mainDisplaySceneManager]",
   "version": "0.1.0+10.22f4ac9"
  },
+ "com.infernowolf19.backport27:0.1.0+11.ee05267": {
+  "date": "2026-12-28T23:47:18Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+11.ee05267_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 11,
+  "sha": "ee05267e1575ff227cdea260998285bec78b76b6",
+  "subject": "Backport27: disable stand-in overlay wiring by default to stop switcher/settings breakage",
+  "version": "0.1.0+11.ee05267"
+ },
  "com.infernowolf19.backport27:0.1.0+3.500ac47": {
   "date": "2026-12-28T23:14:21Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+3.500ac47_iphoneos-arm64.deb",
