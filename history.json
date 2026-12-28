@@ -532,5 +532,14 @@
   "sha": "6b883d44adbe4e1001e90540b54a3d9fb6e1858a",
   "subject": "Backport27: Slice 5 WindowControls (traffic lights + tiling) and MenuBar",
   "version": "0.1.0+7.6b883d4"
+ },
+ "com.infernowolf19.backport27:0.1.0+8.1db5e84": {
+  "date": "2026-12-28T23:30:50Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+8.1db5e84_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 8,
+  "sha": "1db5e8433a2b567120e0d493fa0d275579e2f07b",
+  "subject": "Backport27: complete live SpringBoard wiring, Slice 6 SystemUI, and Backport27Prefs bundle",
+  "version": "0.1.0+8.1db5e84"
  }
 }
