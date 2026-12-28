@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 # Publishes the .deb(s) in $INCOMING to the gh-pages branch (flat APT repo for Sileo).  Env: GH_TOKEN GITHUB_REPOSITORY GITHUB_SHA GITHUB_RUN_ID RUN_NUMBER
-# COMMIT_SUBJECT BACKFILL(=true: also publish the previous successful builds of the branch whose artifacts still exist) PACKAGE_ID.
+# COMMIT_SUBJECT BACKFILL(=true: also publish the previous successful builds of the branch whose artifacts still exist) PACKAGE_ID BACKFILL_WORKFLOW BACKFILL_BRANCH.
 # Parallel runs race on the branch: each attempt starts from a fresh clone and `add` is idempotent, a rejected push is simply retried.
 set -euo pipefail
 INCOMING="${INCOMING:-incoming}"
 PACKAGE_ID="${PACKAGE_ID:-com.infernowolf19.backport162}"
+BACKFILL_WORKFLOW="${BACKFILL_WORKFLOW:-build-backport162.yml}"
+BACKFILL_BRANCH="${BACKFILL_BRANCH:-claude/backport162}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 REMOTE="${REMOTE_URL:-https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git}"
 SUBJECT="${COMMIT_SUBJECT:-}"
@@ -20,7 +22,7 @@ pick_deb() {   # first .deb below directory $1 whose Package is ours
 # previous builds (oldest first; a failed download of one old build does not stop the others)
 rm -rf bf; mkdir -p bf; : > bf/list.tsv
 if [ "${BACKFILL:-}" = "true" ]; then
-  gh run list --repo "$GITHUB_REPOSITORY" --workflow build-backport162.yml --branch claude/backport162 --status success --limit 60 \
+  gh run list --repo "$GITHUB_REPOSITORY" --workflow "$BACKFILL_WORKFLOW" --branch "$BACKFILL_BRANCH" --status success --limit 60 \
      --json databaseId,headSha,number,displayTitle,createdAt -q 'reverse | .[] | [.databaseId, .headSha, .number, .createdAt, .displayTitle] | @tsv' > bf/runs.tsv || true
   while IFS=$'\t' read -r id sha num created title; do
     [ -n "$id" ] || continue

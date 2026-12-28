@@ -1,0 +1,114 @@
+name: Build Backport27
+on:
+  push:
+    branches: [feat/backport27]
+    paths: ["Backport27/**", ".github/workflows/build-backport27.yml", ".github/scripts/aptrepo.py", ".github/scripts/publish-apt-repo.sh"]
+  workflow_dispatch:
+    inputs:
+      backfill:
+        description: "also publish previous successful Backport27 builds to the Sileo repo"
+        type: boolean
+        default: false
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lint dealloc and .cxx_destruct receivers
+        run: python3 Backport27/tools/lint_dealloc.sh Backport27
+      - name: Host tests (BPGuard + multi-package aptrepo)
+        run: |
+          clang -Wall -Wextra -Werror -DBPGUARD_TEST -o "$RUNNER_TEMP/bpguard27_test" Backport27/tools/bpguard_test.c
+          BPGUARD_TEST_ROOT="$RUNNER_TEMP/bpguard27-hostroot" "$RUNNER_TEMP/bpguard27_test"
+      - name: Install Theos and ldid
+        run: |
+          brew install ldid dpkg
+          git clone --recursive https://github.com/theos/theos.git "$HOME/theos"
+          echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
+      - name: Build rootless .deb
+        working-directory: Backport27
+        run: |
+          for t in Backport27 Backport27Core; do
+            rm -rf .theos
+            echo "=== $t"
+            make all FINALPACKAGE=1 ARCHS=arm64e TWEAK_NAME="$t"
+          done
+          rm -rf .theos
+          make package FINALPACKAGE=1
+      - name: Verify boot guard packaging
+        working-directory: Backport27
+        run: |
+          set -u
+          DEB=$(ls packages/*.deb)
+          X="$RUNNER_TEMP/bpguard27-deb"
+          rm -rf "$X"; mkdir -p "$X"
+          dpkg-deb -x "$DEB" "$X"
+          TI="$X/var/jb/Library/MobileSubstrate/DynamicLibraries"
+          CORE="$X/var/jb/usr/lib/Backport27/Backport27Core.dylib"
+          fail=0
+          bad() { echo "::error::boot guard: $*"; fail=1; }
+          [ -f "$TI/Backport27.dylib" ] || bad "TweakInject missing Backport27.dylib"
+          [ -f "$TI/Backport27.plist" ] || bad "TweakInject missing Backport27.plist"
+          [ -f "$TI/Backport27.plist" ] && grep -q 'com.apple.springboard' "$TI/Backport27.plist" || bad "Backport27.plist does not filter com.apple.springboard"
+          [ -f "$CORE" ] || bad "Backport27Core.dylib missing at /var/jb/usr/lib/Backport27/"
+          if ls "$TI"/Backport27Core.* >/dev/null 2>&1; then bad "Backport27Core files found in TweakInject"; fi
+          if find "$X" -name 'Backport27Core.plist' | grep -q .; then bad "Backport27Core.plist found in package"; fi
+          for arch in arm64 arm64e; do
+            lipo -archs "$TI/Backport27.dylib" | tr ' ' '\n' | grep -qx "$arch" || bad "loader missing $arch slice"
+            otool -arch "$arch" -L "$TI/Backport27.dylib" | tee "$RUNNER_TEMP/loader27-$arch.txt"
+            deps=$(tail -n +2 "$RUNNER_TEMP/loader27-$arch.txt" | sed -E 's/^[[:space:]]+//; s/ \(compatibility.*$//' | grep -v '^@rpath/Backport27.dylib$' | grep -v '^$' || true)
+            echo "$deps" | grep -q '^/usr/lib/libSystem' || bad "loader ($arch) does not link libSystem"
+            offending=$(echo "$deps" | grep -v -E '^(/usr/lib/|/System/Library/)' || true)
+            [ -z "$offending" ] || bad "loader ($arch) links non-system libs: $offending"
+            for l in libobjc CydiaSubstrate libroot libsubstrate ellekit Foundation UIKit CoreFoundation; do
+              if echo "$deps" | grep -q "$l"; then bad "loader ($arch) links $l"; fi
+            done
+          done
+          strings -a "$TI/Backport27.dylib" | grep -q 'Backport27Core.dylib' || bad "loader does not reference Backport27Core.dylib"
+          dpkg-deb -e "$DEB" "$X/DEBIAN"
+          grep -q 'Backport27.booting' "$X/DEBIAN/postinst" || bad "postinst missing Backport27.booting cleanup"
+          grep -q 'Backport27.tripped' "$X/DEBIAN/postinst" || bad "postinst missing Backport27.tripped cleanup"
+          [ "$fail" = 0 ] || exit 1
+          echo "Backport27 boot guard packaging OK"
+      - name: Identify build
+        id: info
+        working-directory: Backport27
+        run: |
+          DEB=$(ls packages/*.deb)
+          SHORT="${GITHUB_SHA::7}"
+          echo "short=$SHORT" >> "$GITHUB_OUTPUT"
+          {
+            echo "### Backport27"
+            echo "- branch: \`$GITHUB_REF_NAME\`"
+            echo "- commit: \`$GITHUB_SHA\`"
+            dpkg-deb -f "$DEB" Package Version Architecture | sed 's/^/- /'
+            echo "- file: \`$(basename "$DEB")\`"
+            echo "- sha256: \`$(shasum -a 256 "$DEB" | cut -d' ' -f1)\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Backport27-${{ steps.info.outputs.short }}
+          path: Backport27/packages/*.deb
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/feat/backport27'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: Backport27-*
+          merge-multiple: true
+          path: incoming
+      - name: Publish to shared Sileo repo (gh-pages)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_number }}
+          COMMIT_SUBJECT: ${{ github.event.head_commit.message }}
+          PACKAGE_ID: com.infernowolf19.backport27
+          BACKFILL_WORKFLOW: build-backport27.yml
+          BACKFILL_BRANCH: feat/backport27
+          BACKFILL: ${{ inputs.backfill }}
+        run: .github/scripts/publish-apt-repo.sh

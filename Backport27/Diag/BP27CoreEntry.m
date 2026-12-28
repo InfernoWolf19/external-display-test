@@ -1,0 +1,30 @@
+// BP27CoreEntry.m - Single constructor entrypoint for Backport27Core.dylib.
+// Calls BP27_InitPaths() first, checks target build (20A8372), and never touches SpringBoard singletons here.
+
+#import "Compat/BP27Compat.h"
+#include <sys/sysctl.h>
+
+__attribute__((constructor)) static void bp27_core_init(void) {
+    @autoreleasepool {
+        BP27_InitPaths();
+        if (!BP27_SwitchEnabled("all")) {
+            BP27_DebugLog("core", @"disabled by Backport27.off.all");
+            return;
+        }
+        char build[64] = {0};
+        size_t len = sizeof(build) - 1;
+        (void)sysctlbyname("kern.osversion", build, &len, NULL, 0);
+        if (!BP27_IsTargetBuild()) {
+            BP27_Anomaly("core", @"skipping: running on build %s, expected %s",
+                         build[0] ? build : "?", kBP27TargetBuild);
+            return;
+        }
+        BP27_Log("core", @"Backport27Core 0.1.0 loaded (build %s, root=%s, slice=0 scaffold)",
+                 build, BP27_RootDir());
+        // Vertical slices register here strictly in layer order after preflight checks pass:
+        //   Slice 2: Display & Focus Pipeline
+        //   Slice 4: WindowManager Core (SBFlexibleWindowing* + SB*WindowingModifier)
+        //   Slice 5: WindowControls, Tiling, Menu Bar
+        //   Slice 6: Overlays, Alerts, In-Call, PiP, SystemUI
+    }
+}
