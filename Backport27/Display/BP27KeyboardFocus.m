@@ -13,15 +13,10 @@ static IMP gOrigWindowSceneDidDisconnect;
 static IMP gOrigSetKeyboardFocusPolicy;
 
 static id bp27_main_window_scene(id focusCtrl) {
-    id sc = focusCtrl ? BP27_GetObjIvar(focusCtrl, "_sceneCoordinator") : nil;
-    if (!sc) {
-        Class cls = objc_getClass("SBSceneManagerCoordinator");
-        sc = cls && [cls respondsToSelector:@selector(sharedInstance)]
-            ? ((id (*)(id, SEL))objc_msgSend)(cls, @selector(sharedInstance))
-            : nil;
-    }
-    if (!sc || ![sc respondsToSelector:NSSelectorFromString(@"mainDisplaySceneManager")]) return nil;
-    id mainMgr = ((id (*)(id, SEL))objc_msgSend)(sc, NSSelectorFromString(@"mainDisplaySceneManager"));
+    (void)focusCtrl;
+    Class cls = objc_getClass("SBSceneManagerCoordinator");
+    if (!cls || ![cls respondsToSelector:NSSelectorFromString(@"mainDisplaySceneManager")]) return nil;
+    id mainMgr = ((id (*)(id, SEL))objc_msgSend)(cls, NSSelectorFromString(@"mainDisplaySceneManager"));
     if (!mainMgr || ![mainMgr respondsToSelector:NSSelectorFromString(@"windowScene")]) return nil;
     return ((id (*)(id, SEL))objc_msgSend)(mainMgr, NSSelectorFromString(@"windowScene"));
 }
