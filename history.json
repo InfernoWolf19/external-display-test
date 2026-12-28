@@ -496,5 +496,14 @@
   "sha": "500ac4773be91f124fc475a22847b3c2af3b5501",
   "subject": "Backport27BBD: use object_getIvar/object_setIvar in hook_updateClone for ARC",
   "version": "0.1.0+3.500ac47"
+ },
+ "com.infernowolf19.backport27:0.1.0+4.93b11c2": {
+  "date": "2026-12-28T23:19:12Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+4.93b11c2_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 4,
+  "sha": "93b11c2e54ac931122f4c7c99c9ca4b63159426c",
+  "subject": "Backport27: Slice 2 Display & Keyboard Focus pipeline (provider, controller, focus recovery)",
+  "version": "0.1.0+4.93b11c2"
  }
 }
