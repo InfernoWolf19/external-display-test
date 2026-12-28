@@ -28,7 +28,7 @@ jobs:
       - name: Build rootless .deb
         working-directory: Backport27
         run: |
-          for t in Backport27 Backport27Core; do
+          for t in Backport27 Backport27Core Backport27PTR; do
             rm -rf .theos
             echo "=== $t"
             make all FINALPACKAGE=1 ARCHS=arm64e TWEAK_NAME="$t"

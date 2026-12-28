@@ -5,7 +5,7 @@ INSTALL_TARGET_PROCESSES = SpringBoard
 
 include $(THEOS)/makefiles/common.mk
 
-TWEAK_NAME = Backport27 Backport27Core
+TWEAK_NAME = Backport27 Backport27Core Backport27PTR
 
 # Boot guard loader: pure C on libSystem only. The ONLY dylib with the SpringBoard filter plist.
 # CI fails the build if it links anything outside /usr/lib and /System/Library.
@@ -17,6 +17,12 @@ Backport27Core_FILES = Diag/BP27CoreEntry.m Compat/BP27Compat.m
 Backport27Core_CFLAGS = -fobjc-arc -Wall -Werror -Wno-deprecated-declarations -I.
 Backport27Core_FRAMEWORKS = Foundation CoreGraphics UIKit QuartzCore
 Backport27Core_INSTALL_PATH = /usr/lib/Backport27
+
+# pointeruid daemon component (filter: pointeruid executable; arm64e; build 20A8372).
+Backport27PTR_FILES = Daemons/PTR/BP27PTR.m
+Backport27PTR_ARCHS = arm64e
+Backport27PTR_CFLAGS = -fobjc-arc -Wall -Werror -Wno-deprecated-declarations
+Backport27PTR_FRAMEWORKS = Foundation UIKit QuartzCore
 
 include $(THEOS_MAKE_PATH)/tweak.mk
 
