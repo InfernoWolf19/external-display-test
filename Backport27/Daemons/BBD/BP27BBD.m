@@ -231,11 +231,10 @@ static void hook_updateClone(id c, id d) {
         return;
     }
     pthread_mutex_lock(&gHookMu);
-    id __strong *slot = (id __strong *)((uint8_t *)(__bridge void *)c + ivar_getOffset(iv));
-    id saved = *slot;
-    *slot = req;
+    id saved = object_getIvar(c, iv);
+    object_setIvar(c, iv, req);
     gOrigUpdateClone(c, d);
-    *slot = saved;
+    object_setIvar(c, iv, saved);
     pthread_mutex_unlock(&gHookMu);
 }
 
