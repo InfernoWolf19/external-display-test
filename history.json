@@ -488,6 +488,15 @@
   "subject": "Backport27: Slice 1 daemon spec and Backport27PTR (pointeruid)",
   "version": "0.1.0+1.3393f09"
  },
+ "com.infernowolf19.backport27:0.1.0+10.22f4ac9": {
+  "date": "2026-12-28T23:37:23Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+10.22f4ac9_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 10,
+  "sha": "22f4ac9ccd19fab8da177ad1d484d7c3bcc5e0bb",
+  "subject": "Backport27: use class method +[SBSceneManagerCoordinator mainDisplaySceneManager]",
+  "version": "0.1.0+10.22f4ac9"
+ },
  "com.infernowolf19.backport27:0.1.0+3.500ac47": {
   "date": "2026-12-28T23:14:21Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+3.500ac47_iphoneos-arm64.deb",
