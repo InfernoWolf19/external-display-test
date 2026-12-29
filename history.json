@@ -992,14 +992,14 @@
   "subject": "Unwire BP27BlockLift/BP27BlockHooks to eliminate stack-block UAF and enforce copy_helper audit",
   "version": "0.1.0+67.aa346e5"
  },
- "com.infernowolf19.backport27:0.1.0+7.6b883d4": {
-  "date": "2026-12-28T23:28:22Z",
-  "file": "debs/com.infernowolf19.backport27_0.1.0+7.6b883d4_iphoneos-arm64.deb",
+ "com.infernowolf19.backport27:0.1.0+68.9d2a763": {
+  "date": "2026-12-29T16:43:17Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+68.9d2a763_iphoneos-arm64.deb",
   "package": "com.infernowolf19.backport27",
-  "run": 7,
-  "sha": "6b883d44adbe4e1001e90540b54a3d9fb6e1858a",
-  "subject": "Backport27: Slice 5 WindowControls (traffic lights + tiling) and MenuBar",
-  "version": "0.1.0+7.6b883d4"
+  "run": 68,
+  "sha": "9d2a763540f7af8b00c472a7ce72174c5bfa57bb",
+  "subject": "Add persistent Backport27 device-safety rules (AGENTS.md) and SSH deploy/test wrapper",
+  "version": "0.1.0+68.9d2a763"
  },
  "com.infernowolf19.backport27:0.1.0+8.1db5e84": {
   "date": "2026-12-28T23:30:50Z",
