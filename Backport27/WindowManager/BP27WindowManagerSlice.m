@@ -8,6 +8,7 @@ extern void BP27_RegisterSwitcherAnimations(void);
 extern void BP27_RegisterWindowingAdapter(void);
 extern void BP27_RegisterSwitcherLiveFixes(void);
 extern void BP27_RegisterSwitcherPhase5(void);
+extern void BP27_RegisterMilestoneC(void);
 
 void BP27_RegisterWindowManagerSlice(void) {
     if (!BP27_SwitchEnabled("window_manager")) {
@@ -18,5 +19,6 @@ void BP27_RegisterWindowManagerSlice(void) {
     BP27_RegisterWindowingAdapter();
     BP27_RegisterSwitcherLiveFixes();
     BP27_RegisterSwitcherPhase5();
-    BP27_Log("wm", @"Slice 4 live Windowed Apps + Stage Manager engine + Phase 5 switcher lifts registered");
+    BP27_RegisterMilestoneC();
+    BP27_Log("wm", @"Slice 4 live Windowed Apps + Stage Manager engine + lifted Milestones B/C registered");
 }
