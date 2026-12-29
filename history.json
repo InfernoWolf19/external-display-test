@@ -1010,13 +1010,13 @@
   "subject": "Fix BBD Dopamine slide (idx=1), SM preview card/title, SM traffic lights, and device_test.sh reload",
   "version": "0.1.0+69.accd4a3"
  },
- "com.infernowolf19.backport27:0.1.0+9.026dea4": {
-  "date": "2026-12-28T23:36:16Z",
-  "file": "debs/com.infernowolf19.backport27_0.1.0+9.026dea4_iphoneos-arm64.deb",
+ "com.infernowolf19.backport27:0.1.0+70.d6c9e5f": {
+  "date": "2026-12-29T17:55:14Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+70.d6c9e5f_iphoneos-arm64.deb",
   "package": "com.infernowolf19.backport27",
-  "run": 9,
-  "sha": "026dea451eb6cb2a3901d203cda9904da9e463bb",
-  "subject": "Backport27: fix 4 SpringBoard boot crash bugs (DisplayProvider selectors + setDisplayMirroringEnabled NSNumber)",
-  "version": "0.1.0+9.026dea4"
+  "run": 70,
+  "sha": "d6c9e5ff5277901c20d41ac845814545bcb2c774",
+  "subject": "Backport27: live-verified Stage Manager strip, Windowed Apps, 3-dot pill, close unblur crash fix & daemon logs",
+  "version": "0.1.0+70.d6c9e5f"
  }
 }
