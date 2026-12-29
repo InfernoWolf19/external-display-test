@@ -920,15 +920,6 @@
   "subject": "Backport27: deep crash audit (scrub 31 unsafe fns/-12 hooks: post-CALLSUPER/CALLMSG raw ivars, CFG-escaped ADRP, block closures, float ABI) + add ext18-ext19 (+343m/+279 hooks, 36/36 Unicorn)",
   "version": "0.1.0+59.3d0974f"
  },
- "com.infernowolf19.backport27:0.1.0+6.b34bed4": {
-  "date": "2026-12-28T23:26:54Z",
-  "file": "debs/com.infernowolf19.backport27_0.1.0+6.b34bed4_iphoneos-arm64.deb",
-  "package": "com.infernowolf19.backport27",
-  "run": 6,
-  "sha": "b34bed44dbd5adcea917d583aa6d57924ad48042",
-  "subject": "Backport27: Slice 4 FlexibleWindowing core engine and host geometry tests",
-  "version": "0.1.0+6.b34bed4"
- },
  "com.infernowolf19.backport27:0.1.0+60.0e4aa8a": {
   "date": "2026-12-29T12:14:03Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+60.0e4aa8a_iphoneos-arm64.deb",
@@ -991,6 +982,15 @@
   "sha": "9a27c6f90ed251ef21139533e65896ae13cffdcf",
   "subject": "Option A stability architecture: NaN/ABI dataflow fixes, isfinite() guards, per-wave kill switches, non-leaf smoke harness",
   "version": "0.1.0+66.9a27c6f"
+ },
+ "com.infernowolf19.backport27:0.1.0+67.aa346e5": {
+  "date": "2026-12-29T13:26:48Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+67.aa346e5_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 67,
+  "sha": "aa346e58bcb648b41d7e5e894da36836b1e12326",
+  "subject": "Unwire BP27BlockLift/BP27BlockHooks to eliminate stack-block UAF and enforce copy_helper audit",
+  "version": "0.1.0+67.aa346e5"
  },
  "com.infernowolf19.backport27:0.1.0+7.6b883d4": {
   "date": "2026-12-28T23:28:22Z",
