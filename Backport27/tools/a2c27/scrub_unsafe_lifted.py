@@ -47,6 +47,11 @@ FORCE_QUARANTINE = {
     "bp27_ext_SBTransientOverlayScenePresenter__getContentScale_translation_fromRect_entity",
     # Passes 32-bit float (s0) to CALayer.setShadowOpacity: (liftdev27.h passes double d0).
     "bp27_ext2_SBAppPlatterDragPreview__updateShadowView",
+    # Returns raw 27.3.1 struct-field pointer self+472 (caught by Unicorn proof on ext10).
+    "bp27_ext10_SBStatusBarStateAggregator__statusBarData",
+    # Raw 27.3.1 weak-ivar offset after [super init] / inside block wrapper.
+    "bp27_blkwrap_SBFluidSwitcherViewController_beginHidingAppLayout_forReason",
+    "bp27_ext10_SBTraitsSceneParticipantDelegate_initWithSceneHandle",
 }
 
 PAIRS = [
@@ -68,7 +73,14 @@ PAIRS = [
     ("BP27Ext7Lift.gen.c",  "ext7_manifest.json"),
     ("BP27Ext8Lift.gen.c",  "ext8_manifest.json"),
     ("BP27Ext9Lift.gen.c",  "ext9_manifest.json"),
+    ("BP27Ext10Lift.gen.c", "ext10_manifest.json"),
+    ("BP27Ext11Lift.gen.c", "ext11_manifest.json"),
+    ("BP27Ext12Lift.gen.c", "ext12_manifest.json"),
 ]
+
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import deep_safety_audit as dsa
 
 
 def _extract_bad_cnames(src: str) -> set:
@@ -77,12 +89,10 @@ def _extract_bad_cnames(src: str) -> set:
         fn, body = m.group(1), m.group(0)
         if fn in FORCE_QUARANTINE or "/* const_addr" in body:
             bad.add(fn)
-        # Reject deep self-copy raw 27.3.1 ivar offsets (never valid on 16.0).
-        if not fn.startswith(("bp27_b2_", "bp27_blk_")):
-            copies = set(re.findall(r"X\[(19|2[0-8])\]\s*=\s*\(uint64_t\)\(X\[0\]\)", body)) | {"0"}
-            pat = r"(?:LD|ST)\d+\(\(?(?:X\[(?:" + "|".join(sorted(copies)) + r")\]\s*\+\s*\(\d+LL\))"
-            if re.findall(pat, body):
-                bad.add(fn)
+            continue
+        # Reject deep self-copy raw 27.3.1 ivar offsets (LD/ST AND add-addr for weak/strong helpers).
+        if not fn.startswith(("bp27_b2_", "bp27_blk_")) and dsa.find_raw_self_offset(fn, body):
+            bad.add(fn)
     for m in re.finditer(r"^static const char \*const (bp27_\w+)_gsym\[\] = \{ (.*?) \};", src, re.M):
         fn, items = m.group(1), m.group(2)
         for gn in re.findall(r'"([^"]+)"', items):

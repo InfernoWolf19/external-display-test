@@ -39,8 +39,6 @@ extern uint64_t bp27_blkwrap_SBFluidSwitcherViewController_appLayoutContainingAp
 static IMP gOrig_Blocks_6;
 extern uint64_t bp27_blkwrap_SBFluidSwitcherViewController_appLayoutsContainedWithinAppLayout(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Blocks_7;
-extern uint64_t bp27_blkwrap_SBFluidSwitcherViewController_beginHidingAppLayout_forReason(uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Blocks_8;
 extern uint64_t bp27_blkwrap_SBFluidSwitcherViewController_canSelectContainer_numberOfTaps(uint64_t, uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Blocks_9;
 extern uint64_t bp27_blkwrap_SBFluidSwitcherViewController_liveOverlayForSceneHandle(uint64_t, uint64_t, uint64_t);
@@ -67,8 +65,6 @@ extern void bp27_blkwrap_SBPIPController__setHidden_forWindowsOnWindowScene(uint
 static IMP gOrig_Blocks_20;
 extern uint64_t bp27_blkwrap_SBPIPController__shouldStashForTransitionContext_onWindowScene(uint64_t, uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Blocks_21;
-extern void bp27_blkwrap_SBPIPController__updateZStackIfNeededForDisappearingContainerViewController(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Blocks_22;
 extern void bp27_blkwrap_SBPIPController_bringTetheredContentToFrontOnWindowScene(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Blocks_23;
 extern uint64_t bp27_blkwrap_SBPIPController_containerViewControllersOnWindowScene(uint64_t, uint64_t, uint64_t);
@@ -140,12 +136,6 @@ static uint64_t bp27_Blocks_hook_7(id self, SEL _cmd, uint64_t p0) {
     return gOrig_Blocks_7 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Blocks_7)(self, _cmd, p0) : 0ULL;
 }
 
-static uint64_t bp27_Blocks_hook_8(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
-    if (bp27_Blocks_active()) {
-        return bp27_blkwrap_SBFluidSwitcherViewController_beginHidingAppLayout_forReason((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
-    }
-    return gOrig_Blocks_8 ? ((uint64_t (*)(id, SEL, uint64_t, uint64_t))gOrig_Blocks_8)(self, _cmd, p0, p1) : 0ULL;
-}
 
 static uint64_t bp27_Blocks_hook_9(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Blocks_active()) {
@@ -238,12 +228,6 @@ static uint64_t bp27_Blocks_hook_21(id self, SEL _cmd, uint64_t p0, uint64_t p1)
     return gOrig_Blocks_21 ? ((uint64_t (*)(id, SEL, uint64_t, uint64_t))gOrig_Blocks_21)(self, _cmd, p0, p1) : 0ULL;
 }
 
-static void bp27_Blocks_hook_22(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Blocks_active()) {
-        bp27_blkwrap_SBPIPController__updateZStackIfNeededForDisappearingContainerViewController((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
-    }
-    if (gOrig_Blocks_22) ((void (*)(id, SEL, uint64_t))gOrig_Blocks_22)(self, _cmd, p0);
-}
 
 static void bp27_Blocks_hook_23(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Blocks_active()) {
@@ -345,11 +329,6 @@ void BP27_RegisterBlockHooks(void) {
     }
     {
         Class c = objc_getClass("SBFluidSwitcherViewController");
-        SEL s = NSSelectorFromString(@"beginHidingAppLayout:forReason:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Blocks_hook_8, "q@:qq", &gOrig_Blocks_8); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBFluidSwitcherViewController");
         SEL s = NSSelectorFromString(@"canSelectContainer:numberOfTaps:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Blocks_hook_9, "q@:qq", &gOrig_Blocks_9); installed++; }
     }
@@ -412,11 +391,6 @@ void BP27_RegisterBlockHooks(void) {
         Class c = objc_getClass("SBPIPController");
         SEL s = NSSelectorFromString(@"_shouldStashForTransitionContext:onWindowScene:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Blocks_hook_21, "q@:qq", &gOrig_Blocks_21); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBPIPController");
-        SEL s = NSSelectorFromString(@"_updateZStackIfNeededForDisappearingContainerViewController:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Blocks_hook_22, "v@:q", &gOrig_Blocks_22); installed++; }
     }
     {
         Class c = objc_getClass("SBPIPController");

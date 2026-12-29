@@ -121,22 +121,6 @@
   },
   {
     "cls": "SBFluidSwitcherViewController",
-    "sel": "beginHidingAppLayout:forReason:",
-    "is_class": false,
-    "cname": "bp27_blkwrap_SBFluidSwitcherViewController_beginHidingAppLayout_forReason",
-    "sig": "x,x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id",
-      "id"
-    ],
-    "va": "0x22a54bd18",
-    "insns": 108,
-    "blocks": 1,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherViewController",
     "sel": "canSelectContainer:numberOfTaps:",
     "is_class": false,
     "cname": "bp27_blkwrap_SBFluidSwitcherViewController_canSelectContainer_numberOfTaps",
@@ -355,21 +339,6 @@
     ],
     "va": "0x22acf8718",
     "insns": 64,
-    "blocks": 1,
-    "exists_160": true
-  },
-  {
-    "cls": "SBPIPController",
-    "sel": "_updateZStackIfNeededForDisappearingContainerViewController:",
-    "is_class": false,
-    "cname": "bp27_blkwrap_SBPIPController__updateZStackIfNeededForDisappearingContainerViewController",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22acf95dc",
-    "insns": 83,
     "blocks": 1,
     "exists_160": true
   },

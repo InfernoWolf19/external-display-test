@@ -12,62 +12,6 @@
     "exists_160": true
   },
   {
-    "cls": "SBAppSwitcherSnapshotCacheEntry",
-    "sel": "setAppLayout:",
-    "is_class": false,
-    "cname": "bp27_ext7_SBAppSwitcherSnapshotCacheEntry_setAppLayout",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22aa92c7c",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBAppSwitcherSnapshotCacheEntry",
-    "sel": "setDisplayItem:",
-    "is_class": false,
-    "cname": "bp27_ext7_SBAppSwitcherSnapshotCacheEntry_setDisplayItem",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22aa92c90",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBAppSwitcherSnapshotCacheEntry",
-    "sel": "setSnapshot:",
-    "is_class": false,
-    "cname": "bp27_ext7_SBAppSwitcherSnapshotCacheEntry_setSnapshot",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22aa92ca4",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBAppSwitcherSnapshotCacheEntry",
-    "sel": "setSnapshotImage:",
-    "is_class": false,
-    "cname": "bp27_ext7_SBAppSwitcherSnapshotCacheEntry_setSnapshotImage",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22aa92cb8",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
     "cls": "SBSwitcherShelf",
     "sel": "copyWithZone:",
     "is_class": false,

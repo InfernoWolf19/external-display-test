@@ -27,10 +27,6 @@ extern uint64_t bp27_ext3_SBFloatingDockSuggestionsModel__displayItemForAppSugge
 static IMP gOrig_Ext3_0;
 extern void bp27_ext3_SBFloatingDockSuggestionsModel__iconModelDidLayout(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext3_1;
-extern void bp27_ext3_SBFloatingDockSuggestionsModel__performAppSuggestionChangedWithNewSuggestion(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext3_2;
-extern uint64_t bp27_ext3_SBFloatingDockSuggestionsModel_delegate(uint64_t, uint64_t);
-static IMP gOrig_Ext3_3;
 extern void bp27_ext3_SBFloatingDockSuggestionsModel_iconList_didAddIcon(uint64_t, uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext3_4;
 extern void bp27_ext3_SBFloatingDockSuggestionsModel_iconList_didReplaceIcon_withIcon(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
@@ -41,10 +37,6 @@ extern void bp27_ext3_SBFloatingDockSuggestionsModel_recentDisplayItemsControlle
 static IMP gOrig_Ext3_7;
 extern uint64_t bp27_ext3_SBFloatingDockSuggestionsModel_recentDisplayItemsControllerShouldRepresentAppClipsAsWebClips(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext3_8;
-extern uint64_t bp27_ext3_SBFloatingDockSuggestionsModel_recentsController(uint64_t, uint64_t);
-static IMP gOrig_Ext3_9;
-extern uint64_t bp27_ext3_SBFloatingDockSuggestionsModel_recentsDataStore(uint64_t, uint64_t);
-static IMP gOrig_Ext3_10;
 extern void bp27_ext3_SBFloatingDockSuggestionsModel_resetRecentsAndSuggestions(uint64_t, uint64_t);
 static IMP gOrig_Ext3_11;
 extern uint64_t bp27_ext3_SBChainableModifier__forwardEvent_toChildModifier(uint64_t, uint64_t, uint64_t, uint64_t);
@@ -57,8 +49,6 @@ extern void bp27_ext3_SBChainableModifier_addChildModifier_atLevel_key(uint64_t,
 static IMP gOrig_Ext3_15;
 extern uint64_t bp27_ext3_SBChainableModifier_completesWhenChildrenComplete(uint64_t, uint64_t);
 static IMP gOrig_Ext3_16;
-extern uint64_t bp27_ext3_SBChainableModifier_delegate(uint64_t, uint64_t);
-static IMP gOrig_Ext3_17;
 extern uint64_t bp27_ext3_SBChainableModifier_descriptionWithMultilinePrefix(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext3_18;
 extern void bp27_ext3_SBChainableModifier_didMoveToParentModifier(uint64_t, uint64_t, uint64_t);
@@ -521,8 +511,6 @@ extern uint64_t bp27_ext3_SBFloatingDockController__indexOfPointerArray_ofObject
 static IMP gOrig_Ext3_247;
 extern void bp27_ext3_SBFloatingDockController__updateFloatingDockBehaviorAssertionsInteractive_completion(uint64_t, uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext3_248;
-extern uint64_t bp27_ext3_SBFloatingDockController_activeAssertion(uint64_t, uint64_t);
-static IMP gOrig_Ext3_249;
 extern void bp27_ext3_SBFloatingDockController_configureIconView_forIcon(uint64_t, uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext3_250;
 extern uint64_t bp27_ext3_SBFloatingDockController_dequeueReusableIconViewOfClass(uint64_t, uint64_t, uint64_t);
@@ -545,12 +533,8 @@ extern void bp27_ext3_SBFloatingDockController_iconManager_willPerformTransition
 static IMP gOrig_Ext3_259;
 extern uint64_t bp27_ext3_SBFloatingDockController_isDefaultLibraryContainerViewControllerForegroundForFloatingDockRootViewController(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext3_260;
-extern uint64_t bp27_ext3_SBFloatingDockController_isGesturePossible(uint64_t, uint64_t);
-static IMP gOrig_Ext3_261;
 extern uint64_t bp27_ext3_SBFloatingDockController_isIconViewRecycled(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext3_262;
-extern uint64_t bp27_ext3_SBFloatingDockController_layoutStateTransitionCoordinator(uint64_t, uint64_t);
-static IMP gOrig_Ext3_263;
 extern double bp27_ext3_SBFloatingDockController_minimumHomeScreenScaleForFloatingDockRootViewController(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext3_264;
 extern void bp27_ext3_SBFloatingDockController_recycleIconView(uint64_t, uint64_t, uint64_t);
@@ -563,8 +547,6 @@ extern uint64_t bp27_ext3_SBFloatingDockController_shouldShowHideSuggestionForIc
 static IMP gOrig_Ext3_268;
 extern uint64_t bp27_ext3_SBFloatingDockController_viewMap_maxRecycledViewsOfClass(uint64_t, uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext3_269;
-extern uint64_t bp27_ext3_SBFloatingDockController_windowScene(uint64_t, uint64_t);
-static IMP gOrig_Ext3_270;
 extern void bp27_ext3_SBFloatingDockController_zStackParticipantDidChange(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext3_271;
 extern double bp27_ext3_SBSwitcherModifier_distanceToLeadingEdgeOfLeadingCardFromTrailingEdgeOfScreenWithVisibleIndexToStartSearch_numberOfRows_padding_layoutDirection(uint64_t, uint64_t, uint64_t, uint64_t, double, uint64_t);
@@ -737,8 +719,6 @@ extern uint64_t bp27_ext3_SBHomeGrabberView_suppressesBounce(uint64_t, uint64_t)
 static IMP gOrig_Ext3_355;
 extern double bp27_ext3_SBShelfLiveContentOverlay_currentStatusBarHeight(uint64_t, uint64_t);
 static IMP gOrig_Ext3_356;
-extern uint64_t bp27_ext3_SBShelfLiveContentOverlay_delegate(uint64_t, uint64_t);
-static IMP gOrig_Ext3_357;
 extern void bp27_ext3_SBShelfLiveContentOverlay_disableAsynchronousRenderingForNextCommit(uint64_t, uint64_t);
 static IMP gOrig_Ext3_358;
 extern uint64_t bp27_ext3_SBShelfLiveContentOverlay_isContentUpdating(uint64_t, uint64_t);
@@ -875,8 +855,6 @@ extern uint64_t bp27_ext3_SBFluidSwitcherLayoutContext_shouldAddAppLayoutToFront
 static IMP gOrig_Ext3_424;
 extern uint64_t bp27_ext3_SBFullScreenSwitcherLiveContentOverlayCoordinator__canTransitionToOverlayType_forAppLayout(uint64_t, uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext3_425;
-extern uint64_t bp27_ext3_SBFullScreenSwitcherLiveContentOverlayCoordinator__sbWindowScene(uint64_t, uint64_t);
-static IMP gOrig_Ext3_426;
 extern uint64_t bp27_ext3_SBFullScreenSwitcherLiveContentOverlayCoordinator_appLayoutForKeyboardFocusedScene(uint64_t, uint64_t);
 static IMP gOrig_Ext3_427;
 extern void bp27_ext3_SBAppSwitcherReusableSnapshotView__configureSnapshotImageView_cacheEntry(uint64_t, uint64_t, uint64_t, uint64_t);
@@ -932,19 +910,7 @@ static void bp27_Ext3_hook_1(id self, SEL _cmd, uint64_t p0) {
     if (gOrig_Ext3_1) ((void (*)(id, SEL, uint64_t))gOrig_Ext3_1)(self, _cmd, p0);
 }
 
-static void bp27_Ext3_hook_2(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Ext3_active()) {
-        bp27_ext3_SBFloatingDockSuggestionsModel__performAppSuggestionChangedWithNewSuggestion((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
-    }
-    if (gOrig_Ext3_2) ((void (*)(id, SEL, uint64_t))gOrig_Ext3_2)(self, _cmd, p0);
-}
 
-static uint64_t bp27_Ext3_hook_3(id self, SEL _cmd) {
-    if (bp27_Ext3_active()) {
-        return bp27_ext3_SBFloatingDockSuggestionsModel_delegate((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext3_3 ? ((uint64_t (*)(id, SEL))gOrig_Ext3_3)(self, _cmd) : 0ULL;
-}
 
 static void bp27_Ext3_hook_4(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Ext3_active()) {
@@ -981,19 +947,7 @@ static uint64_t bp27_Ext3_hook_8(id self, SEL _cmd, uint64_t p0) {
     return gOrig_Ext3_8 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext3_8)(self, _cmd, p0) : 0ULL;
 }
 
-static uint64_t bp27_Ext3_hook_9(id self, SEL _cmd) {
-    if (bp27_Ext3_active()) {
-        return bp27_ext3_SBFloatingDockSuggestionsModel_recentsController((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext3_9 ? ((uint64_t (*)(id, SEL))gOrig_Ext3_9)(self, _cmd) : 0ULL;
-}
 
-static uint64_t bp27_Ext3_hook_10(id self, SEL _cmd) {
-    if (bp27_Ext3_active()) {
-        return bp27_ext3_SBFloatingDockSuggestionsModel_recentsDataStore((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext3_10 ? ((uint64_t (*)(id, SEL))gOrig_Ext3_10)(self, _cmd) : 0ULL;
-}
 
 static void bp27_Ext3_hook_11(id self, SEL _cmd) {
     if (bp27_Ext3_active()) {
@@ -1037,12 +991,6 @@ static uint64_t bp27_Ext3_hook_16(id self, SEL _cmd) {
     return gOrig_Ext3_16 ? ((uint64_t (*)(id, SEL))gOrig_Ext3_16)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Ext3_hook_17(id self, SEL _cmd) {
-    if (bp27_Ext3_active()) {
-        return bp27_ext3_SBChainableModifier_delegate((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext3_17 ? ((uint64_t (*)(id, SEL))gOrig_Ext3_17)(self, _cmd) : 0ULL;
-}
 
 static uint64_t bp27_Ext3_hook_18(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext3_active()) {
@@ -2661,12 +2609,6 @@ static void bp27_Ext3_hook_248(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (gOrig_Ext3_248) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Ext3_248)(self, _cmd, p0, p1);
 }
 
-static uint64_t bp27_Ext3_hook_249(id self, SEL _cmd) {
-    if (bp27_Ext3_active()) {
-        return bp27_ext3_SBFloatingDockController_activeAssertion((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext3_249 ? ((uint64_t (*)(id, SEL))gOrig_Ext3_249)(self, _cmd) : 0ULL;
-}
 
 static void bp27_Ext3_hook_250(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Ext3_active()) {
@@ -2745,12 +2687,6 @@ static uint64_t bp27_Ext3_hook_260(id self, SEL _cmd, uint64_t p0) {
     return gOrig_Ext3_260 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext3_260)(self, _cmd, p0) : 0ULL;
 }
 
-static uint64_t bp27_Ext3_hook_261(id self, SEL _cmd) {
-    if (bp27_Ext3_active()) {
-        return bp27_ext3_SBFloatingDockController_isGesturePossible((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext3_261 ? ((uint64_t (*)(id, SEL))gOrig_Ext3_261)(self, _cmd) : 0ULL;
-}
 
 static uint64_t bp27_Ext3_hook_262(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext3_active()) {
@@ -2759,12 +2695,6 @@ static uint64_t bp27_Ext3_hook_262(id self, SEL _cmd, uint64_t p0) {
     return gOrig_Ext3_262 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext3_262)(self, _cmd, p0) : 0ULL;
 }
 
-static uint64_t bp27_Ext3_hook_263(id self, SEL _cmd) {
-    if (bp27_Ext3_active()) {
-        return bp27_ext3_SBFloatingDockController_layoutStateTransitionCoordinator((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext3_263 ? ((uint64_t (*)(id, SEL))gOrig_Ext3_263)(self, _cmd) : 0ULL;
-}
 
 static double bp27_Ext3_hook_264(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext3_active()) {
@@ -2808,12 +2738,6 @@ static uint64_t bp27_Ext3_hook_269(id self, SEL _cmd, uint64_t p0, uint64_t p1) 
     return gOrig_Ext3_269 ? ((uint64_t (*)(id, SEL, uint64_t, uint64_t))gOrig_Ext3_269)(self, _cmd, p0, p1) : 0ULL;
 }
 
-static uint64_t bp27_Ext3_hook_270(id self, SEL _cmd) {
-    if (bp27_Ext3_active()) {
-        return bp27_ext3_SBFloatingDockController_windowScene((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext3_270 ? ((uint64_t (*)(id, SEL))gOrig_Ext3_270)(self, _cmd) : 0ULL;
-}
 
 static void bp27_Ext3_hook_271(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext3_active()) {
@@ -3417,12 +3341,6 @@ static double bp27_Ext3_hook_356(id self, SEL _cmd) {
     return gOrig_Ext3_356 ? ((double (*)(id, SEL))gOrig_Ext3_356)(self, _cmd) : 0.0;
 }
 
-static uint64_t bp27_Ext3_hook_357(id self, SEL _cmd) {
-    if (bp27_Ext3_active()) {
-        return bp27_ext3_SBShelfLiveContentOverlay_delegate((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext3_357 ? ((uint64_t (*)(id, SEL))gOrig_Ext3_357)(self, _cmd) : 0ULL;
-}
 
 static void bp27_Ext3_hook_358(id self, SEL _cmd) {
     if (bp27_Ext3_active()) {
@@ -3900,12 +3818,6 @@ static uint64_t bp27_Ext3_hook_425(id self, SEL _cmd, uint64_t p0, uint64_t p1) 
     return gOrig_Ext3_425 ? ((uint64_t (*)(id, SEL, uint64_t, uint64_t))gOrig_Ext3_425)(self, _cmd, p0, p1) : 0ULL;
 }
 
-static uint64_t bp27_Ext3_hook_426(id self, SEL _cmd) {
-    if (bp27_Ext3_active()) {
-        return bp27_ext3_SBFullScreenSwitcherLiveContentOverlayCoordinator__sbWindowScene((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext3_426 ? ((uint64_t (*)(id, SEL))gOrig_Ext3_426)(self, _cmd) : 0ULL;
-}
 
 static uint64_t bp27_Ext3_hook_427(id self, SEL _cmd) {
     if (bp27_Ext3_active()) {
@@ -4068,16 +3980,6 @@ void BP27_RegisterExt3Hooks(void) {
     }
     {
         Class c = objc_getClass("SBFloatingDockSuggestionsModel");
-        SEL s = NSSelectorFromString(@"_performAppSuggestionChangedWithNewSuggestion:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext3_hook_2, "v@:q", &gOrig_Ext3_2); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBFloatingDockSuggestionsModel");
-        SEL s = NSSelectorFromString(@"delegate");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext3_hook_3, "q@:", &gOrig_Ext3_3); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBFloatingDockSuggestionsModel");
         SEL s = NSSelectorFromString(@"iconList:didAddIcon:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext3_hook_4, "v@:qq", &gOrig_Ext3_4); installed++; }
     }
@@ -4100,16 +4002,6 @@ void BP27_RegisterExt3Hooks(void) {
         Class c = objc_getClass("SBFloatingDockSuggestionsModel");
         SEL s = NSSelectorFromString(@"recentDisplayItemsControllerShouldRepresentAppClipsAsWebClips:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext3_hook_8, "q@:q", &gOrig_Ext3_8); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBFloatingDockSuggestionsModel");
-        SEL s = NSSelectorFromString(@"recentsController");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext3_hook_9, "q@:", &gOrig_Ext3_9); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBFloatingDockSuggestionsModel");
-        SEL s = NSSelectorFromString(@"recentsDataStore");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext3_hook_10, "q@:", &gOrig_Ext3_10); installed++; }
     }
     {
         Class c = objc_getClass("SBFloatingDockSuggestionsModel");
@@ -4140,11 +4032,6 @@ void BP27_RegisterExt3Hooks(void) {
         Class c = objc_getClass("SBChainableModifier");
         SEL s = NSSelectorFromString(@"completesWhenChildrenComplete");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext3_hook_16, "q@:", &gOrig_Ext3_16); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBChainableModifier");
-        SEL s = NSSelectorFromString(@"delegate");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext3_hook_17, "q@:", &gOrig_Ext3_17); installed++; }
     }
     {
         Class c = objc_getClass("SBChainableModifier");
@@ -5303,11 +5190,6 @@ void BP27_RegisterExt3Hooks(void) {
     }
     {
         Class c = objc_getClass("SBFloatingDockController");
-        SEL s = NSSelectorFromString(@"activeAssertion");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext3_hook_249, "q@:", &gOrig_Ext3_249); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBFloatingDockController");
         SEL s = NSSelectorFromString(@"configureIconView:forIcon:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext3_hook_250, "v@:qq", &gOrig_Ext3_250); installed++; }
     }
@@ -5363,18 +5245,8 @@ void BP27_RegisterExt3Hooks(void) {
     }
     {
         Class c = objc_getClass("SBFloatingDockController");
-        SEL s = NSSelectorFromString(@"isGesturePossible");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext3_hook_261, "q@:", &gOrig_Ext3_261); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBFloatingDockController");
         SEL s = NSSelectorFromString(@"isIconViewRecycled:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext3_hook_262, "q@:q", &gOrig_Ext3_262); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBFloatingDockController");
-        SEL s = NSSelectorFromString(@"layoutStateTransitionCoordinator");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext3_hook_263, "q@:", &gOrig_Ext3_263); installed++; }
     }
     {
         Class c = objc_getClass("SBFloatingDockController");
@@ -5405,11 +5277,6 @@ void BP27_RegisterExt3Hooks(void) {
         Class c = objc_getClass("SBFloatingDockController");
         SEL s = NSSelectorFromString(@"viewMap:maxRecycledViewsOfClass:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext3_hook_269, "q@:qq", &gOrig_Ext3_269); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBFloatingDockController");
-        SEL s = NSSelectorFromString(@"windowScene");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext3_hook_270, "q@:", &gOrig_Ext3_270); installed++; }
     }
     {
         Class c = objc_getClass("SBFloatingDockController");
@@ -5843,11 +5710,6 @@ void BP27_RegisterExt3Hooks(void) {
     }
     {
         Class c = objc_getClass("SBShelfLiveContentOverlay");
-        SEL s = NSSelectorFromString(@"delegate");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext3_hook_357, "q@:", &gOrig_Ext3_357); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBShelfLiveContentOverlay");
         SEL s = NSSelectorFromString(@"disableAsynchronousRenderingForNextCommit");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext3_hook_358, "v@:", &gOrig_Ext3_358); installed++; }
     }
@@ -6185,11 +6047,6 @@ void BP27_RegisterExt3Hooks(void) {
         Class c = objc_getClass("SBFullScreenSwitcherLiveContentOverlayCoordinator");
         SEL s = NSSelectorFromString(@"_canTransitionToOverlayType:forAppLayout:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext3_hook_425, "q@:qq", &gOrig_Ext3_425); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBFullScreenSwitcherLiveContentOverlayCoordinator");
-        SEL s = NSSelectorFromString(@"_sbWindowScene");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext3_hook_426, "q@:", &gOrig_Ext3_426); installed++; }
     }
     {
         Class c = objc_getClass("SBFullScreenSwitcherLiveContentOverlayCoordinator");

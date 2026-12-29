@@ -30,16 +30,12 @@ extern uint64_t bp27_ext5_SBShelfLiveContentOverlayCoordinator_appLayoutForKeybo
 static IMP gOrig_Ext5_1;
 extern void bp27_ext5_SBShelfLiveContentOverlayCoordinator_appLayoutWillBecomeVisible(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext5_2;
-extern uint64_t bp27_ext5_SBShelfLiveContentOverlayCoordinator_delegate(uint64_t, uint64_t);
-static IMP gOrig_Ext5_3;
 extern void bp27_ext5_SBShelfLiveContentOverlayCoordinator_didRotateFromInterfaceOrientation_toInterfaceOrientation(uint64_t, uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext5_4;
 extern void bp27_ext5_SBShelfLiveContentOverlayCoordinator_itemContainerForAppLayout_willBeReusedForAppLayout(uint64_t, uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext5_5;
 extern void bp27_ext5_SBShelfLiveContentOverlayCoordinator_noteKeyboardFocusDidChangeToSceneID(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext5_6;
-extern uint64_t bp27_ext5_SBShelfLiveContentOverlayCoordinator_shelfDelegate(uint64_t, uint64_t);
-static IMP gOrig_Ext5_7;
 extern uint64_t bp27_ext5_SBShelfLiveContentOverlayCoordinator_wantsEdgeProtectForHomeGestureForAppLayout(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext5_8;
 extern uint64_t bp27_ext5_SBShelfLiveContentOverlayCoordinator_wantsHomeAffordanceAutoHideForAppLayout(uint64_t, uint64_t, uint64_t);
@@ -130,8 +126,6 @@ extern void bp27_ext5_SBFluidSwitcherButton_layoutSubviews(uint64_t, uint64_t);
 static IMP gOrig_Ext5_51;
 extern uint64_t bp27_ext5_SBFluidSwitcherButton_pointInside_withEvent(uint64_t, uint64_t, double, double, uint64_t);
 static IMP gOrig_Ext5_52;
-extern uint64_t bp27_ext5_SBExternalDisplayCoverSheetController__sbWindowScene(uint64_t, uint64_t);
-static IMP gOrig_Ext5_53;
 extern uint64_t bp27_ext5_SBExternalDisplayCoverSheetController__shouldIgnoreEmbeddedBacklightChangingSource(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext5_54;
 extern uint64_t bp27_ext5_SBSwitcherAppSuggestionBannerView__borderView(uint64_t, uint64_t);
@@ -502,14 +496,10 @@ extern double bp27_ext5_SBToAppsWorkspaceTransaction_watchdogTimeout(uint64_t, u
 static IMP gOrig_Ext5_237;
 extern void bp27_ext5_SBViewMorphAnimator__handleHandoffTimeout(uint64_t, uint64_t);
 static IMP gOrig_Ext5_238;
-extern uint64_t bp27_ext5_SBViewMorphAnimator__isTargetSourcePinningFrameEquivalentToSourceViewFrame(uint64_t, uint64_t);
-static IMP gOrig_Ext5_239;
 extern double bp27_ext5_SBViewMorphAnimator__sourceFinalScaleWithContentFrame_targetFinalFrame(uint64_t, uint64_t, double, double, double, double, double, double, double, double);
 static IMP gOrig_Ext5_240;
 extern Lift27Rect bp27_ext5_SBViewMorphAnimator__targetSourcePinningFrameWithSourceContentFrame_targetFinalFrame(uint64_t, uint64_t, double, double, double, double, double, double, double, double);
 static IMP gOrig_Ext5_241;
-extern uint64_t bp27_ext5_SBViewMorphAnimator_delegate(uint64_t, uint64_t);
-static IMP gOrig_Ext5_242;
 extern double bp27_ext5_SBViewMorphAnimator_sourceClippingCornerRadius(uint64_t, uint64_t);
 static IMP gOrig_Ext5_243;
 extern Lift27Rect bp27_ext5_SBViewMorphAnimator_sourceClippingFrame(uint64_t, uint64_t);
@@ -518,20 +508,12 @@ extern Lift27Rect bp27_ext5_SBViewMorphAnimator_sourceContentFrame(uint64_t, uin
 static IMP gOrig_Ext5_245;
 extern Lift27Point bp27_ext5_SBViewMorphAnimator_sourceFinalCenter(uint64_t, uint64_t);
 static IMP gOrig_Ext5_246;
-extern uint64_t bp27_ext5_SBViewMorphAnimator_sourceView(uint64_t, uint64_t);
-static IMP gOrig_Ext5_247;
 extern Lift27Rect bp27_ext5_SBViewMorphAnimator_targetContentClippingViewInitialFrame(uint64_t, uint64_t);
 static IMP gOrig_Ext5_248;
-extern uint64_t bp27_ext5_SBViewMorphAnimator_targetContentView(uint64_t, uint64_t);
-static IMP gOrig_Ext5_249;
 extern Lift27Rect bp27_ext5_SBViewMorphAnimator_targetFinalFrame(uint64_t, uint64_t);
 static IMP gOrig_Ext5_250;
 extern Lift27Rect bp27_ext5_SBViewMorphAnimator_targetSourcePinningFrame(uint64_t, uint64_t);
 static IMP gOrig_Ext5_251;
-extern uint64_t bp27_ext5_SBViewMorphAnimator_targetView(uint64_t, uint64_t);
-static IMP gOrig_Ext5_252;
-extern uint64_t bp27_ext5_SBViewMorphAnimator_windowScene(uint64_t, uint64_t);
-static IMP gOrig_Ext5_253;
 extern uint64_t bp27_ext5_SBDeviceApplicationSceneViewController_SB_conformsToSceneLayoutStatusBarAssertionProviding(uint64_t, uint64_t);
 static IMP gOrig_Ext5_254;
 extern uint64_t bp27_ext5_SBDeviceApplicationSceneViewController__activeOverlaysWantResignActiveAssertion(uint64_t, uint64_t);
@@ -1068,18 +1050,12 @@ extern double bp27_ext5_SBHomeScreenOverlayController_contentWidth(uint64_t, uin
 static IMP gOrig_Ext5_520;
 extern uint64_t bp27_ext5_SBHomeScreenOverlayController_coverSheetIdentifier(uint64_t, uint64_t);
 static IMP gOrig_Ext5_521;
-extern uint64_t bp27_ext5_SBHomeScreenOverlayController_delegate(uint64_t, uint64_t);
-static IMP gOrig_Ext5_522;
 extern uint64_t bp27_ext5_SBHomeScreenOverlayController_descriptionWithMultilinePrefix(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext5_523;
 extern void bp27_ext5_SBHomeScreenOverlayController_dismissScrollGestureUpdated(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext5_524;
 extern void bp27_ext5_SBHomeScreenOverlayController_dismissTapGestureUpdated(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext5_525;
-extern uint64_t bp27_ext5_SBHomeScreenOverlayController_dismissalDelegate(uint64_t, uint64_t);
-static IMP gOrig_Ext5_526;
-extern uint64_t bp27_ext5_SBHomeScreenOverlayController_existingAvocadoVC(uint64_t, uint64_t);
-static IMP gOrig_Ext5_527;
 extern double bp27_ext5_SBHomeScreenOverlayController_finalPresentationProgressForTranslation_velocity_initialPresentationProgress_fromLeading(uint64_t, uint64_t, double, double, double, uint64_t);
 static IMP gOrig_Ext5_528;
 extern uint64_t bp27_ext5_SBHomeScreenOverlayController_gestureRecognizerShouldBegin(uint64_t, uint64_t, uint64_t);
@@ -1100,8 +1076,6 @@ extern uint64_t bp27_ext5_SBHomeScreenOverlayController_idleTimerMode(uint64_t, 
 static IMP gOrig_Ext5_536;
 extern uint64_t bp27_ext5_SBHomeScreenOverlayController_idleWarnMode(uint64_t, uint64_t);
 static IMP gOrig_Ext5_537;
-extern uint64_t bp27_ext5_SBHomeScreenOverlayController_interceptDismissalGestureForOverlayController(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext5_538;
 extern uint64_t bp27_ext5_SBHomeScreenOverlayController_isEditingForHomeScreenOverlayViewController(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext5_539;
 extern uint64_t bp27_ext5_SBHomeScreenOverlayController_isPresented(uint64_t, uint64_t);
@@ -1362,12 +1336,6 @@ static void bp27_Ext5_hook_2(id self, SEL _cmd, uint64_t p0) {
     if (gOrig_Ext5_2) ((void (*)(id, SEL, uint64_t))gOrig_Ext5_2)(self, _cmd, p0);
 }
 
-static uint64_t bp27_Ext5_hook_3(id self, SEL _cmd) {
-    if (bp27_Ext5_active()) {
-        return bp27_ext5_SBShelfLiveContentOverlayCoordinator_delegate((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext5_3 ? ((uint64_t (*)(id, SEL))gOrig_Ext5_3)(self, _cmd) : 0ULL;
-}
 
 static void bp27_Ext5_hook_4(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Ext5_active()) {
@@ -1390,12 +1358,6 @@ static void bp27_Ext5_hook_6(id self, SEL _cmd, uint64_t p0) {
     if (gOrig_Ext5_6) ((void (*)(id, SEL, uint64_t))gOrig_Ext5_6)(self, _cmd, p0);
 }
 
-static uint64_t bp27_Ext5_hook_7(id self, SEL _cmd) {
-    if (bp27_Ext5_active()) {
-        return bp27_ext5_SBShelfLiveContentOverlayCoordinator_shelfDelegate((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext5_7 ? ((uint64_t (*)(id, SEL))gOrig_Ext5_7)(self, _cmd) : 0ULL;
-}
 
 static uint64_t bp27_Ext5_hook_8(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext5_active()) {
@@ -1712,12 +1674,6 @@ static uint64_t bp27_Ext5_hook_52(id self, SEL _cmd, Lift27Point p0, uint64_t p1
     return gOrig_Ext5_52 ? ((uint64_t (*)(id, SEL, Lift27Point, uint64_t))gOrig_Ext5_52)(self, _cmd, p0, p1) : 0ULL;
 }
 
-static uint64_t bp27_Ext5_hook_53(id self, SEL _cmd) {
-    if (bp27_Ext5_active()) {
-        return bp27_ext5_SBExternalDisplayCoverSheetController__sbWindowScene((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext5_53 ? ((uint64_t (*)(id, SEL))gOrig_Ext5_53)(self, _cmd) : 0ULL;
-}
 
 static uint64_t bp27_Ext5_hook_54(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext5_active()) {
@@ -3014,12 +2970,6 @@ static void bp27_Ext5_hook_238(id self, SEL _cmd) {
     if (gOrig_Ext5_238) ((void (*)(id, SEL))gOrig_Ext5_238)(self, _cmd);
 }
 
-static uint64_t bp27_Ext5_hook_239(id self, SEL _cmd) {
-    if (bp27_Ext5_active()) {
-        return bp27_ext5_SBViewMorphAnimator__isTargetSourcePinningFrameEquivalentToSourceViewFrame((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext5_239 ? ((uint64_t (*)(id, SEL))gOrig_Ext5_239)(self, _cmd) : 0ULL;
-}
 
 static double bp27_Ext5_hook_240(id self, SEL _cmd, Lift27Rect p0, Lift27Rect p1) {
     if (bp27_Ext5_active()) {
@@ -3035,12 +2985,6 @@ static Lift27Rect bp27_Ext5_hook_241(id self, SEL _cmd, Lift27Rect p0, Lift27Rec
     return gOrig_Ext5_241 ? ((Lift27Rect (*)(id, SEL, Lift27Rect, Lift27Rect))gOrig_Ext5_241)(self, _cmd, p0, p1) : (Lift27Rect){0,0,0,0};
 }
 
-static uint64_t bp27_Ext5_hook_242(id self, SEL _cmd) {
-    if (bp27_Ext5_active()) {
-        return bp27_ext5_SBViewMorphAnimator_delegate((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext5_242 ? ((uint64_t (*)(id, SEL))gOrig_Ext5_242)(self, _cmd) : 0ULL;
-}
 
 static double bp27_Ext5_hook_243(id self, SEL _cmd) {
     if (bp27_Ext5_active()) {
@@ -3070,12 +3014,6 @@ static Lift27Point bp27_Ext5_hook_246(id self, SEL _cmd) {
     return gOrig_Ext5_246 ? ((Lift27Point (*)(id, SEL))gOrig_Ext5_246)(self, _cmd) : (Lift27Point){0,0};
 }
 
-static uint64_t bp27_Ext5_hook_247(id self, SEL _cmd) {
-    if (bp27_Ext5_active()) {
-        return bp27_ext5_SBViewMorphAnimator_sourceView((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext5_247 ? ((uint64_t (*)(id, SEL))gOrig_Ext5_247)(self, _cmd) : 0ULL;
-}
 
 static Lift27Rect bp27_Ext5_hook_248(id self, SEL _cmd) {
     if (bp27_Ext5_active()) {
@@ -3084,12 +3022,6 @@ static Lift27Rect bp27_Ext5_hook_248(id self, SEL _cmd) {
     return gOrig_Ext5_248 ? ((Lift27Rect (*)(id, SEL))gOrig_Ext5_248)(self, _cmd) : (Lift27Rect){0,0,0,0};
 }
 
-static uint64_t bp27_Ext5_hook_249(id self, SEL _cmd) {
-    if (bp27_Ext5_active()) {
-        return bp27_ext5_SBViewMorphAnimator_targetContentView((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext5_249 ? ((uint64_t (*)(id, SEL))gOrig_Ext5_249)(self, _cmd) : 0ULL;
-}
 
 static Lift27Rect bp27_Ext5_hook_250(id self, SEL _cmd) {
     if (bp27_Ext5_active()) {
@@ -3105,19 +3037,7 @@ static Lift27Rect bp27_Ext5_hook_251(id self, SEL _cmd) {
     return gOrig_Ext5_251 ? ((Lift27Rect (*)(id, SEL))gOrig_Ext5_251)(self, _cmd) : (Lift27Rect){0,0,0,0};
 }
 
-static uint64_t bp27_Ext5_hook_252(id self, SEL _cmd) {
-    if (bp27_Ext5_active()) {
-        return bp27_ext5_SBViewMorphAnimator_targetView((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext5_252 ? ((uint64_t (*)(id, SEL))gOrig_Ext5_252)(self, _cmd) : 0ULL;
-}
 
-static uint64_t bp27_Ext5_hook_253(id self, SEL _cmd) {
-    if (bp27_Ext5_active()) {
-        return bp27_ext5_SBViewMorphAnimator_windowScene((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext5_253 ? ((uint64_t (*)(id, SEL))gOrig_Ext5_253)(self, _cmd) : 0ULL;
-}
 
 static uint64_t bp27_Ext5_hook_254(id self, SEL _cmd) {
     if (bp27_Ext5_active()) {
@@ -4995,12 +4915,6 @@ static uint64_t bp27_Ext5_hook_521(id self, SEL _cmd) {
     return gOrig_Ext5_521 ? ((uint64_t (*)(id, SEL))gOrig_Ext5_521)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Ext5_hook_522(id self, SEL _cmd) {
-    if (bp27_Ext5_active()) {
-        return bp27_ext5_SBHomeScreenOverlayController_delegate((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext5_522 ? ((uint64_t (*)(id, SEL))gOrig_Ext5_522)(self, _cmd) : 0ULL;
-}
 
 static uint64_t bp27_Ext5_hook_523(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext5_active()) {
@@ -5023,19 +4937,7 @@ static void bp27_Ext5_hook_525(id self, SEL _cmd, uint64_t p0) {
     if (gOrig_Ext5_525) ((void (*)(id, SEL, uint64_t))gOrig_Ext5_525)(self, _cmd, p0);
 }
 
-static uint64_t bp27_Ext5_hook_526(id self, SEL _cmd) {
-    if (bp27_Ext5_active()) {
-        return bp27_ext5_SBHomeScreenOverlayController_dismissalDelegate((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext5_526 ? ((uint64_t (*)(id, SEL))gOrig_Ext5_526)(self, _cmd) : 0ULL;
-}
 
-static uint64_t bp27_Ext5_hook_527(id self, SEL _cmd) {
-    if (bp27_Ext5_active()) {
-        return bp27_ext5_SBHomeScreenOverlayController_existingAvocadoVC((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext5_527 ? ((uint64_t (*)(id, SEL))gOrig_Ext5_527)(self, _cmd) : 0ULL;
-}
 
 static double bp27_Ext5_hook_528(id self, SEL _cmd, double p0, double p1, double p2, uint64_t p3) {
     if (bp27_Ext5_active()) {
@@ -5107,12 +5009,6 @@ static uint64_t bp27_Ext5_hook_537(id self, SEL _cmd) {
     return gOrig_Ext5_537 ? ((uint64_t (*)(id, SEL))gOrig_Ext5_537)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Ext5_hook_538(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Ext5_active()) {
-        return bp27_ext5_SBHomeScreenOverlayController_interceptDismissalGestureForOverlayController((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
-    }
-    return gOrig_Ext5_538 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext5_538)(self, _cmd, p0) : 0ULL;
-}
 
 static uint64_t bp27_Ext5_hook_539(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext5_active()) {
@@ -5973,11 +5869,6 @@ void BP27_RegisterExt5Hooks(void) {
     }
     {
         Class c = objc_getClass("SBShelfLiveContentOverlayCoordinator");
-        SEL s = NSSelectorFromString(@"delegate");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext5_hook_3, "q@:", &gOrig_Ext5_3); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBShelfLiveContentOverlayCoordinator");
         SEL s = NSSelectorFromString(@"didRotateFromInterfaceOrientation:toInterfaceOrientation:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext5_hook_4, "v@:qq", &gOrig_Ext5_4); installed++; }
     }
@@ -5990,11 +5881,6 @@ void BP27_RegisterExt5Hooks(void) {
         Class c = objc_getClass("SBShelfLiveContentOverlayCoordinator");
         SEL s = NSSelectorFromString(@"noteKeyboardFocusDidChangeToSceneID:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext5_hook_6, "v@:q", &gOrig_Ext5_6); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBShelfLiveContentOverlayCoordinator");
-        SEL s = NSSelectorFromString(@"shelfDelegate");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext5_hook_7, "q@:", &gOrig_Ext5_7); installed++; }
     }
     {
         Class c = objc_getClass("SBShelfLiveContentOverlayCoordinator");
@@ -6220,11 +6106,6 @@ void BP27_RegisterExt5Hooks(void) {
         Class c = objc_getClass("SBFluidSwitcherButton");
         SEL s = NSSelectorFromString(@"pointInside:withEvent:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext5_hook_52, "q@:{CGPoint=dd}q", &gOrig_Ext5_52); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBExternalDisplayCoverSheetController");
-        SEL s = NSSelectorFromString(@"_sbWindowScene");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext5_hook_53, "q@:", &gOrig_Ext5_53); installed++; }
     }
     {
         Class c = objc_getClass("SBExternalDisplayCoverSheetController");
@@ -7153,11 +7034,6 @@ void BP27_RegisterExt5Hooks(void) {
     }
     {
         Class c = objc_getClass("SBViewMorphAnimator");
-        SEL s = NSSelectorFromString(@"_isTargetSourcePinningFrameEquivalentToSourceViewFrame");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext5_hook_239, "q@:", &gOrig_Ext5_239); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBViewMorphAnimator");
         SEL s = NSSelectorFromString(@"_sourceFinalScaleWithContentFrame:targetFinalFrame:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext5_hook_240, "d@:{CGRect={CGPoint=dd}{CGSize=dd}}{CGRect={CGPoint=dd}{CGSize=dd}}", &gOrig_Ext5_240); installed++; }
     }
@@ -7165,11 +7041,6 @@ void BP27_RegisterExt5Hooks(void) {
         Class c = objc_getClass("SBViewMorphAnimator");
         SEL s = NSSelectorFromString(@"_targetSourcePinningFrameWithSourceContentFrame:targetFinalFrame:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext5_hook_241, "{CGRect={CGPoint=dd}{CGSize=dd}}@:{CGRect={CGPoint=dd}{CGSize=dd}}{CGRect={CGPoint=dd}{CGSize=dd}}", &gOrig_Ext5_241); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBViewMorphAnimator");
-        SEL s = NSSelectorFromString(@"delegate");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext5_hook_242, "q@:", &gOrig_Ext5_242); installed++; }
     }
     {
         Class c = objc_getClass("SBViewMorphAnimator");
@@ -7193,18 +7064,8 @@ void BP27_RegisterExt5Hooks(void) {
     }
     {
         Class c = objc_getClass("SBViewMorphAnimator");
-        SEL s = NSSelectorFromString(@"sourceView");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext5_hook_247, "q@:", &gOrig_Ext5_247); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBViewMorphAnimator");
         SEL s = NSSelectorFromString(@"targetContentClippingViewInitialFrame");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext5_hook_248, "{CGRect={CGPoint=dd}{CGSize=dd}}@:", &gOrig_Ext5_248); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBViewMorphAnimator");
-        SEL s = NSSelectorFromString(@"targetContentView");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext5_hook_249, "q@:", &gOrig_Ext5_249); installed++; }
     }
     {
         Class c = objc_getClass("SBViewMorphAnimator");
@@ -7215,16 +7076,6 @@ void BP27_RegisterExt5Hooks(void) {
         Class c = objc_getClass("SBViewMorphAnimator");
         SEL s = NSSelectorFromString(@"targetSourcePinningFrame");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext5_hook_251, "{CGRect={CGPoint=dd}{CGSize=dd}}@:", &gOrig_Ext5_251); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBViewMorphAnimator");
-        SEL s = NSSelectorFromString(@"targetView");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext5_hook_252, "q@:", &gOrig_Ext5_252); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBViewMorphAnimator");
-        SEL s = NSSelectorFromString(@"windowScene");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext5_hook_253, "q@:", &gOrig_Ext5_253); installed++; }
     }
     {
         Class c = objc_getClass("SBDeviceApplicationSceneViewController");
@@ -8568,11 +8419,6 @@ void BP27_RegisterExt5Hooks(void) {
     }
     {
         Class c = objc_getClass("SBHomeScreenOverlayController");
-        SEL s = NSSelectorFromString(@"delegate");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext5_hook_522, "q@:", &gOrig_Ext5_522); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBHomeScreenOverlayController");
         SEL s = NSSelectorFromString(@"descriptionWithMultilinePrefix:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext5_hook_523, "q@:q", &gOrig_Ext5_523); installed++; }
     }
@@ -8585,16 +8431,6 @@ void BP27_RegisterExt5Hooks(void) {
         Class c = objc_getClass("SBHomeScreenOverlayController");
         SEL s = NSSelectorFromString(@"dismissTapGestureUpdated:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext5_hook_525, "v@:q", &gOrig_Ext5_525); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBHomeScreenOverlayController");
-        SEL s = NSSelectorFromString(@"dismissalDelegate");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext5_hook_526, "q@:", &gOrig_Ext5_526); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBHomeScreenOverlayController");
-        SEL s = NSSelectorFromString(@"existingAvocadoVC");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext5_hook_527, "q@:", &gOrig_Ext5_527); installed++; }
     }
     {
         Class c = objc_getClass("SBHomeScreenOverlayController");
@@ -8645,11 +8481,6 @@ void BP27_RegisterExt5Hooks(void) {
         Class c = objc_getClass("SBHomeScreenOverlayController");
         SEL s = NSSelectorFromString(@"idleWarnMode");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext5_hook_537, "q@:", &gOrig_Ext5_537); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBHomeScreenOverlayController");
-        SEL s = NSSelectorFromString(@"interceptDismissalGestureForOverlayController:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext5_hook_538, "q@:q", &gOrig_Ext5_538); installed++; }
     }
     {
         Class c = objc_getClass("SBHomeScreenOverlayController");

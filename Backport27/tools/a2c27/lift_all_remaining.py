@@ -95,10 +95,9 @@ def _worker(args):
     skipped = list(res["skipped"])
     for it in res["lifted"]:
         body = it["src"]
-        # Deep self-copy raw-27.3.1-ivar check
-        copies = set(re.findall(r'X\[(19|2[0-8])\]\s*=\s*\(uint64_t\)\(X\[0\]\)', body)) | {"0"}
-        pat = r'(?:LD|ST)\d+\(\(?(?:X\[(?:' + "|".join(sorted(copies)) + r')\]\s*\+\s*\(\d+LL\))'
-        if re.findall(pat, body):
+        # Deep self-copy raw-27.3.1-ivar check (LD/ST AND add-addr)
+        import deep_safety_audit as dsa
+        if dsa.find_raw_self_offset(it["cname"], body):
             skipped.append((cls_name, it["sel_key"], "raw 27.3.1 ivar offset"))
             continue
         it["exists_160"] = True

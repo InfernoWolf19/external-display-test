@@ -81,8 +81,6 @@ extern uint64_t bp27_wave8_SBTransientOverlayPresentationManager_canActivePresen
 static IMP gOrig_Wave8_27;
 extern uint64_t bp27_wave8_SBTransientOverlayPresentationManager_defaultDisplayConfigurationForTransientOverlayPresentation(uint64_t, uint64_t);
 static IMP gOrig_Wave8_28;
-extern uint64_t bp27_wave8_SBTransientOverlayPresentationManager_presenterDelegate(uint64_t, uint64_t);
-static IMP gOrig_Wave8_29;
 extern uint64_t bp27_wave8_SBRemoteTransientOverlayHostViewController__canShowWhileLocked(uint64_t, uint64_t);
 static IMP gOrig_Wave8_30;
 extern uint64_t bp27_wave8_SBRemoteTransientOverlayHostViewController__preferredStatusBarVisibility(uint64_t, uint64_t);
@@ -331,12 +329,6 @@ static uint64_t bp27_Wave8_hook_28(id self, SEL _cmd) {
     return gOrig_Wave8_28 ? ((uint64_t (*)(id, SEL))gOrig_Wave8_28)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Wave8_hook_29(id self, SEL _cmd) {
-    if (bp27_Wave8_active()) {
-        return bp27_wave8_SBTransientOverlayPresentationManager_presenterDelegate((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Wave8_29 ? ((uint64_t (*)(id, SEL))gOrig_Wave8_29)(self, _cmd) : 0ULL;
-}
 
 static uint64_t bp27_Wave8_hook_30(id self, SEL _cmd) {
     if (bp27_Wave8_active()) {
@@ -645,11 +637,6 @@ void BP27_RegisterWave8(void) {
         Class c = objc_getClass("SBTransientOverlayPresentationManager");
         SEL s = NSSelectorFromString(@"defaultDisplayConfigurationForTransientOverlayPresentation");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave8_hook_28, "q@:", &gOrig_Wave8_28); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBTransientOverlayPresentationManager");
-        SEL s = NSSelectorFromString(@"presenterDelegate");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave8_hook_29, "q@:", &gOrig_Wave8_29); installed++; }
     }
     {
         Class c = objc_getClass("SBRemoteTransientOverlayHostViewController");

@@ -760,17 +760,6 @@
   },
   {
     "cls": "SBFluidSwitcherGestureManager",
-    "sel": "_currentLayoutState",
-    "is_class": false,
-    "cname": "bp27_wave4_SBFluidSwitcherGestureManager__currentLayoutState",
-    "sig": "x,x",
-    "ret": "x",
-    "va": "0x22a2a6914",
-    "insns": 19,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureManager",
     "sel": "_currentUnlockedEnvironmentMode",
     "is_class": false,
     "cname": "bp27_wave4_SBFluidSwitcherGestureManager__currentUnlockedEnvironmentMode",
@@ -778,28 +767,6 @@
     "ret": "x",
     "va": "0x22a330d00",
     "insns": 14,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureManager",
-    "sel": "_edgeLocationIsOutsideFloatingApplicationGrabberFreeRegion:",
-    "is_class": false,
-    "cname": "bp27_wave4_SBFluidSwitcherGestureManager__edgeLocationIsOutsideFloatingApplicationGrabberFreeRegion",
-    "sig": "x,x,d",
-    "ret": "x",
-    "va": "0x22ac8db58",
-    "insns": 31,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureManager",
-    "sel": "_floatingApplicationBounds",
-    "is_class": false,
-    "cname": "bp27_wave4_SBFluidSwitcherGestureManager__floatingApplicationBounds",
-    "sig": "x,x",
-    "ret": "rect",
-    "va": "0x22ac8aa50",
-    "insns": 55,
     "exists_160": true
   },
   {
@@ -833,17 +800,6 @@
     "ret": "v",
     "va": "0x22ac861e8",
     "insns": 35,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureManager",
-    "sel": "_handleHoverGesture:",
-    "is_class": false,
-    "cname": "bp27_wave4_SBFluidSwitcherGestureManager__handleHoverGesture",
-    "sig": "x,x,x",
-    "ret": "v",
-    "va": "0x22ac856fc",
-    "insns": 23,
     "exists_160": true
   },
   {
@@ -1299,17 +1255,6 @@
   },
   {
     "cls": "SBSwitcherController",
-    "sel": "_isUnderUILock",
-    "is_class": false,
-    "cname": "bp27_wave4_SBSwitcherController__isUnderUILock",
-    "sig": "x,x",
-    "ret": "x",
-    "va": "0x22a2239e8",
-    "insns": 20,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherController",
     "sel": "_liveOverlayForTraitsDelegate:",
     "is_class": false,
     "cname": "bp27_wave4_SBSwitcherController__liveOverlayForTraitsDelegate",
@@ -1332,61 +1277,6 @@
   },
   {
     "cls": "SBSwitcherController",
-    "sel": "activeTransientOverlayPresentedAppLayout",
-    "is_class": false,
-    "cname": "bp27_wave4_SBSwitcherController_activeTransientOverlayPresentedAppLayout",
-    "sig": "x,x",
-    "ret": "x",
-    "va": "0x22a338030",
-    "insns": 28,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherController",
-    "sel": "addAcquiredTransientOverlayViewController:forAppLayout:",
-    "is_class": false,
-    "cname": "bp27_wave4_SBSwitcherController_addAcquiredTransientOverlayViewController_forAppLayout",
-    "sig": "x,x,x,x",
-    "ret": "v",
-    "va": "0x22a804e0c",
-    "insns": 37,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherController",
-    "sel": "addAppLayoutForDisplayItem:completion:",
-    "is_class": false,
-    "cname": "bp27_wave4_SBSwitcherController_addAppLayoutForDisplayItem_completion",
-    "sig": "x,x,x,x",
-    "ret": "v",
-    "va": "0x22a80602c",
-    "insns": 37,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherController",
-    "sel": "addAppLayoutForTransientOverlayViewController:",
-    "is_class": false,
-    "cname": "bp27_wave4_SBSwitcherController_addAppLayoutForTransientOverlayViewController",
-    "sig": "x,x,x",
-    "ret": "v",
-    "va": "0x22a804c50",
-    "insns": 30,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherController",
-    "sel": "addCenterRoleAppLayoutForDisplayItem:completion:",
-    "is_class": false,
-    "cname": "bp27_wave4_SBSwitcherController_addCenterRoleAppLayoutForDisplayItem_completion",
-    "sig": "x,x,x,x",
-    "ret": "v",
-    "va": "0x22a8060c0",
-    "insns": 37,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherController",
     "sel": "animationControllerForTransitionRequest:",
     "is_class": false,
     "cname": "bp27_wave4_SBSwitcherController_animationControllerForTransitionRequest",
@@ -1394,17 +1284,6 @@
     "ret": "x",
     "va": "0x22a805fc0",
     "insns": 27,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherController",
-    "sel": "appLayoutForWorkspaceTransientOverlay:",
-    "is_class": false,
-    "cname": "bp27_wave4_SBSwitcherController_appLayoutForWorkspaceTransientOverlay",
-    "sig": "x,x,x",
-    "ret": "x",
-    "va": "0x22a804b48",
-    "insns": 33,
     "exists_160": true
   },
   {
@@ -1442,28 +1321,6 @@
   },
   {
     "cls": "SBSwitcherController",
-    "sel": "createWorkspaceTransientOverlayForAppLayout:",
-    "is_class": false,
-    "cname": "bp27_wave4_SBSwitcherController_createWorkspaceTransientOverlayForAppLayout",
-    "sig": "x,x,x",
-    "ret": "x",
-    "va": "0x22a804bcc",
-    "insns": 33,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherController",
-    "sel": "displayIdentity",
-    "is_class": false,
-    "cname": "bp27_wave4_SBSwitcherController_displayIdentity",
-    "sig": "x,x",
-    "ret": "x",
-    "va": "0x22a270b48",
-    "insns": 19,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherController",
     "sel": "entityWithRole:",
     "is_class": false,
     "cname": "bp27_wave4_SBSwitcherController_entityWithRole",
@@ -1471,17 +1328,6 @@
     "ret": "x",
     "va": "0x22a8048b0",
     "insns": 27,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherController",
-    "sel": "enumerateTransientOverlayViewControllersUsingBlock:",
-    "is_class": false,
-    "cname": "bp27_wave4_SBSwitcherController_enumerateTransientOverlayViewControllersUsingBlock",
-    "sig": "x,x,x",
-    "ret": "v",
-    "va": "0x22a804f88",
-    "insns": 30,
     "exists_160": true
   },
   {
@@ -1537,17 +1383,6 @@
     "ret": "v",
     "va": "0x22aa94aa8",
     "insns": 1,
-    "exists_160": true
-  },
-  {
-    "cls": "SBAppSwitcherSnapshotImageCache",
-    "sel": "delegate",
-    "is_class": false,
-    "cname": "bp27_wave4_SBAppSwitcherSnapshotImageCache_delegate",
-    "sig": "x,x",
-    "ret": "x",
-    "va": "0x22aa95eec",
-    "insns": 11,
     "exists_160": true
   },
   {

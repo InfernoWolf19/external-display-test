@@ -1181,10 +1181,6 @@ extern uint64_t bp27_ext2_SBDefaultImplementationsSwitcherModifier_wantsSceneRes
 static IMP gOrig_Ext2_577;
 extern uint64_t bp27_ext2_SBDefaultImplementationsSwitcherModifier_wantsSpaceAccessoryViewPointerInteractionsForAppLayout(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext2_578;
-extern uint64_t bp27_ext2_SBWindowSceneContext__scene(uint64_t, uint64_t);
-static IMP gOrig_Ext2_579;
-extern uint64_t bp27_ext2_SBWindowSceneContext_appInteractionEventSource(uint64_t, uint64_t);
-static IMP gOrig_Ext2_580;
 extern uint64_t bp27_ext2_SBWindowSceneContext_coverSheetPresentationManager(uint64_t, uint64_t);
 static IMP gOrig_Ext2_581;
 extern uint64_t bp27_ext2_SBWindowSceneContext_coverSheetViewController(uint64_t, uint64_t);
@@ -1351,22 +1347,10 @@ extern void bp27_ext2_SBSpotlightTransientOverlayViewController_viewDidLayoutSub
 static IMP gOrig_Ext2_662;
 extern void bp27_ext2_SBSpotlightTransientOverlayViewController_viewWillDisappear(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext2_663;
-extern void bp27_ext2_SBPIPPegasusContainerAdapter_acquireInterfaceOrientationLock(uint64_t, uint64_t);
-static IMP gOrig_Ext2_664;
-extern uint64_t bp27_ext2_SBPIPPegasusContainerAdapter_handleDoubleTapGesture(uint64_t, uint64_t);
-static IMP gOrig_Ext2_665;
-extern uint64_t bp27_ext2_SBPIPPegasusContainerAdapter_handleTapWhileStashedGesture(uint64_t, uint64_t);
-static IMP gOrig_Ext2_666;
 extern void bp27_ext2_SBPIPPegasusContainerAdapter_interactionController_updateScaleInteractor_pipSize_forPanGesture(uint64_t, uint64_t, uint64_t, uint64_t, double, double, uint64_t);
 static IMP gOrig_Ext2_667;
 extern uint64_t bp27_ext2_SBPIPPegasusContainerAdapter_interactionControllerScalesDuringPanGesture(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext2_668;
-extern void bp27_ext2_SBPIPPegasusContainerAdapter_pictureInPictureClientDidRequestStashing(uint64_t, uint64_t);
-static IMP gOrig_Ext2_669;
-extern void bp27_ext2_SBPIPPegasusContainerAdapter_prepareStartAnimationWithInitialInterfaceOrientation_initialLayerFrame_completionHandler(uint64_t, uint64_t, uint64_t, double, double, double, double, uint64_t);
-static IMP gOrig_Ext2_670;
-extern void bp27_ext2_SBPIPPegasusContainerAdapter_relinquishInterfaceOrientationLock(uint64_t, uint64_t);
-static IMP gOrig_Ext2_671;
 extern void bp27_ext2_SBPIPPegasusContainerAdapter_updateMenuItems(uint64_t, uint64_t);
 static IMP gOrig_Ext2_672;
 extern uint64_t bp27_ext2_SBInCallTransientOverlayViewController__canShowWhileLocked(uint64_t, uint64_t);
@@ -5487,19 +5471,7 @@ static uint64_t bp27_Ext2_hook_578(id self, SEL _cmd, uint64_t p0) {
     return gOrig_Ext2_578 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext2_578)(self, _cmd, p0) : 0ULL;
 }
 
-static uint64_t bp27_Ext2_hook_579(id self, SEL _cmd) {
-    if (bp27_Ext2_active()) {
-        return bp27_ext2_SBWindowSceneContext__scene((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext2_579 ? ((uint64_t (*)(id, SEL))gOrig_Ext2_579)(self, _cmd) : 0ULL;
-}
 
-static uint64_t bp27_Ext2_hook_580(id self, SEL _cmd) {
-    if (bp27_Ext2_active()) {
-        return bp27_ext2_SBWindowSceneContext_appInteractionEventSource((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext2_580 ? ((uint64_t (*)(id, SEL))gOrig_Ext2_580)(self, _cmd) : 0ULL;
-}
 
 static uint64_t bp27_Ext2_hook_581(id self, SEL _cmd) {
     if (bp27_Ext2_active()) {
@@ -6082,26 +6054,8 @@ static void bp27_Ext2_hook_663(id self, SEL _cmd, uint64_t p0) {
     if (gOrig_Ext2_663) ((void (*)(id, SEL, uint64_t))gOrig_Ext2_663)(self, _cmd, p0);
 }
 
-static void bp27_Ext2_hook_664(id self, SEL _cmd) {
-    if (bp27_Ext2_active()) {
-        bp27_ext2_SBPIPPegasusContainerAdapter_acquireInterfaceOrientationLock((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
-    }
-    if (gOrig_Ext2_664) ((void (*)(id, SEL))gOrig_Ext2_664)(self, _cmd);
-}
 
-static uint64_t bp27_Ext2_hook_665(id self, SEL _cmd) {
-    if (bp27_Ext2_active()) {
-        return bp27_ext2_SBPIPPegasusContainerAdapter_handleDoubleTapGesture((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext2_665 ? ((uint64_t (*)(id, SEL))gOrig_Ext2_665)(self, _cmd) : 0ULL;
-}
 
-static uint64_t bp27_Ext2_hook_666(id self, SEL _cmd) {
-    if (bp27_Ext2_active()) {
-        return bp27_ext2_SBPIPPegasusContainerAdapter_handleTapWhileStashedGesture((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext2_666 ? ((uint64_t (*)(id, SEL))gOrig_Ext2_666)(self, _cmd) : 0ULL;
-}
 
 static void bp27_Ext2_hook_667(id self, SEL _cmd, uint64_t p0, uint64_t p1, Lift27Size p2, uint64_t p3) {
     if (bp27_Ext2_active()) {
@@ -6117,26 +6071,8 @@ static uint64_t bp27_Ext2_hook_668(id self, SEL _cmd, uint64_t p0) {
     return gOrig_Ext2_668 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext2_668)(self, _cmd, p0) : 0ULL;
 }
 
-static void bp27_Ext2_hook_669(id self, SEL _cmd) {
-    if (bp27_Ext2_active()) {
-        bp27_ext2_SBPIPPegasusContainerAdapter_pictureInPictureClientDidRequestStashing((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
-    }
-    if (gOrig_Ext2_669) ((void (*)(id, SEL))gOrig_Ext2_669)(self, _cmd);
-}
 
-static void bp27_Ext2_hook_670(id self, SEL _cmd, uint64_t p0, Lift27Rect p1, uint64_t p2) {
-    if (bp27_Ext2_active()) {
-        bp27_ext2_SBPIPPegasusContainerAdapter_prepareStartAnimationWithInitialInterfaceOrientation_initialLayerFrame_completionHandler((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1.x, p1.y, p1.w, p1.h, p2); return;
-    }
-    if (gOrig_Ext2_670) ((void (*)(id, SEL, uint64_t, Lift27Rect, uint64_t))gOrig_Ext2_670)(self, _cmd, p0, p1, p2);
-}
 
-static void bp27_Ext2_hook_671(id self, SEL _cmd) {
-    if (bp27_Ext2_active()) {
-        bp27_ext2_SBPIPPegasusContainerAdapter_relinquishInterfaceOrientationLock((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
-    }
-    if (gOrig_Ext2_671) ((void (*)(id, SEL))gOrig_Ext2_671)(self, _cmd);
-}
 
 static void bp27_Ext2_hook_672(id self, SEL _cmd) {
     if (bp27_Ext2_active()) {
@@ -9275,16 +9211,6 @@ void BP27_RegisterExt2Hooks(void) {
     }
     {
         Class c = objc_getClass("SBWindowSceneContext");
-        SEL s = NSSelectorFromString(@"_scene");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext2_hook_579, "q@:", &gOrig_Ext2_579); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBWindowSceneContext");
-        SEL s = NSSelectorFromString(@"appInteractionEventSource");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext2_hook_580, "q@:", &gOrig_Ext2_580); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBWindowSceneContext");
         SEL s = NSSelectorFromString(@"coverSheetPresentationManager");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext2_hook_581, "q@:", &gOrig_Ext2_581); installed++; }
     }
@@ -9700,21 +9626,6 @@ void BP27_RegisterExt2Hooks(void) {
     }
     {
         Class c = objc_getClass("SBPIPPegasusContainerAdapter");
-        SEL s = NSSelectorFromString(@"acquireInterfaceOrientationLock");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext2_hook_664, "v@:", &gOrig_Ext2_664); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBPIPPegasusContainerAdapter");
-        SEL s = NSSelectorFromString(@"handleDoubleTapGesture");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext2_hook_665, "q@:", &gOrig_Ext2_665); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBPIPPegasusContainerAdapter");
-        SEL s = NSSelectorFromString(@"handleTapWhileStashedGesture");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext2_hook_666, "q@:", &gOrig_Ext2_666); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBPIPPegasusContainerAdapter");
         SEL s = NSSelectorFromString(@"interactionController:updateScaleInteractor:pipSize:forPanGesture:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext2_hook_667, "v@:qq{CGSize=dd}q", &gOrig_Ext2_667); installed++; }
     }
@@ -9722,21 +9633,6 @@ void BP27_RegisterExt2Hooks(void) {
         Class c = objc_getClass("SBPIPPegasusContainerAdapter");
         SEL s = NSSelectorFromString(@"interactionControllerScalesDuringPanGesture:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext2_hook_668, "q@:q", &gOrig_Ext2_668); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBPIPPegasusContainerAdapter");
-        SEL s = NSSelectorFromString(@"pictureInPictureClientDidRequestStashing");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext2_hook_669, "v@:", &gOrig_Ext2_669); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBPIPPegasusContainerAdapter");
-        SEL s = NSSelectorFromString(@"prepareStartAnimationWithInitialInterfaceOrientation:initialLayerFrame:completionHandler:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext2_hook_670, "v@:q{CGRect={CGPoint=dd}{CGSize=dd}}q", &gOrig_Ext2_670); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBPIPPegasusContainerAdapter");
-        SEL s = NSSelectorFromString(@"relinquishInterfaceOrientationLock");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext2_hook_671, "v@:", &gOrig_Ext2_671); installed++; }
     }
     {
         Class c = objc_getClass("SBPIPPegasusContainerAdapter");

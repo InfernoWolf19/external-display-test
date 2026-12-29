@@ -217,9 +217,7 @@ def _worker(args):
         if "/* const_addr" in body or "SB((float)" in body:
             skipped.append((cls_name, it["sel_key"], "const_addr_or_float"))
             continue
-        copies = set(re.findall(r"X\[(19|2[0-8])\]\s*=\s*\(uint64_t\)\(X\[0\]\)", body)) | {"0"}
-        pat = r"(?:LD|ST)\d+\(\(?(?:X\[(?:" + "|".join(sorted(copies)) + r")\]\s*\+\s*\(\d+LL\))"
-        if re.findall(pat, body):
+        if dsa.find_raw_self_offset(it["cname"], body):
             skipped.append((cls_name, it["sel_key"], "raw 27.3.1 ivar offset"))
             continue
         if dsa.check_adrp_dangling(it["cname"], body):

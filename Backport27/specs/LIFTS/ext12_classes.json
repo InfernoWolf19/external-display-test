@@ -1,0 +1,13 @@
+[
+  "SBAppSwitcherSnapshotImageCache",
+  "SBFluidSwitcherViewController",
+  "SBFluidSwitcherGestureManager",
+  "SBFluidSwitcherItemContainer",
+  "SBSwitcherController",
+  "SBFloatingDockController",
+  "SBTopAffordanceViewController",
+  "SBContinuousExposeRootSwitcherModifier",
+  "SBContinuousExposeAppToAppModifier",
+  "SBWindowScene",
+  "SBFluidSwitcherGestureWorkspaceTransaction"
+]

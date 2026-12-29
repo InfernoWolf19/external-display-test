@@ -617,30 +617,6 @@
     "exists_160": true
   },
   {
-    "cls": "SBFloatingDockWindowLevelAssertion",
-    "sel": "floatingDockController",
-    "is_class": false,
-    "cname": "bp27_ext8_SBFloatingDockWindowLevelAssertion_floatingDockController",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22acc90cc",
-    "insns": 11,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFloatingDockWindowLevelAssertion",
-    "sel": "invalidate",
-    "is_class": false,
-    "cname": "bp27_ext8_SBFloatingDockWindowLevelAssertion_invalidate",
-    "sig": "x,x",
-    "ret": "v",
-    "arg_types": [],
-    "va": "0x22acc8e78",
-    "insns": 20,
-    "exists_160": true
-  },
-  {
     "cls": "SBAppPlatterDragPreviewDelayCleanupAssertion",
     "sel": "descriptionWithMultilinePrefix:",
     "is_class": false,
@@ -652,18 +628,6 @@
     ],
     "va": "0x22a8534dc",
     "insns": 19,
-    "exists_160": true
-  },
-  {
-    "cls": "SBAppPlatterDragPreviewDelayCleanupAssertion",
-    "sel": "dragPreview",
-    "is_class": false,
-    "cname": "bp27_ext8_SBAppPlatterDragPreviewDelayCleanupAssertion_dragPreview",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a853580",
-    "insns": 11,
     "exists_160": true
   },
   {

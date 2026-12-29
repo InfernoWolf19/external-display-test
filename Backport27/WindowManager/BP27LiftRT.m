@@ -230,6 +230,10 @@ static void *bp27_platform_memset(void *dst, int val, size_t n) {
     return memset(dst, val, n);
 }
 
+static void bp27_os_log_noop(void *dso, void *log, uint8_t type, const char *fmt, void *buf, uint32_t size) {
+    (void)dso; (void)log; (void)type; (void)fmt; (void)buf; (void)size;
+}
+
 // ------------------------------------------------------------------ CGRegion fallback (pure C/CF)
 
 @interface BP27LiftRegion : NSObject {
@@ -433,6 +437,12 @@ void *lift27_intercept(const char *bareName) {
     if (!bareName) return NULL;
     if (strcmp(bareName, "malloc_type_calloc") == 0) return (void *)bp27_malloc_type_calloc;
     if (strcmp(bareName, "_platform_memset") == 0) return (void *)bp27_platform_memset;
+    if (strcmp(bareName, "_os_log_impl") == 0 ||
+        strcmp(bareName, "_os_log_debug_impl") == 0 ||
+        strcmp(bareName, "_os_log_error_impl") == 0 ||
+        strcmp(bareName, "_os_log_fault_impl") == 0) {
+        return (void *)bp27_os_log_noop;
+    }
     if (strcmp(bareName, "SBSafeAutoreleasedRegionFromCGRect") == 0) return (void *)bp27_SBSafeAutoreleasedRegionFromCGRect;
     if (strcmp(bareName, "CGRegionCreateWithRect") == 0) return (void *)bp27_CGRegionCreateWithRect;
     if (strcmp(bareName, "CGRegionIsEmpty") == 0) return (void *)bp27_CGRegionIsEmpty;

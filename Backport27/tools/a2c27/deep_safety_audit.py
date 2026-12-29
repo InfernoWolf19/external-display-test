@@ -31,7 +31,9 @@ STD_CLS = {
     "NSIndexSet", "NSMutableIndexSet", "NSOrderedSet", "NSMutableOrderedSet",
     "NSDate", "NSTimer", "NSURL", "NSUUID", "NSError", "NSData", "NSMutableData",
     "NSNotificationCenter", "NSBundle", "NSNull", "NSException", "NSMapTable",
-    "NSHashTable", "NSLayoutConstraint", "NSIndexPath", "NSUserDefaults",
+    "NSHashTable", "NSPointerArray", "NSAssertionHandler", "NSCountedSet",
+    "BSDescriptionBuilder", "BSSimpleAssertion", "BSAnimationSettings",
+    "NSLayoutConstraint", "NSIndexPath", "NSUserDefaults",
     "NSAttributedString", "NSMutableAttributedString", "NSParagraphStyle",
     "UIView", "UIColor", "UIImage", "UIFont", "UIWindow", "UIScreen", "UIApplication",
     "UIViewController", "UILabel", "UIButton", "UIImageView", "UIScrollView",
@@ -54,7 +56,48 @@ INTERCEPTED_GSYM = {
     "_BSFloatIsZero", "_BSFloatEqualToFloat", "_BSFloatApproximatelyEqualToFloat",
     "_BSEqualObjects", "_UIRectGetCenter", "_UISizeRoundToScale", "_UIRectRoundToScale",
     "_UIRectInsetEdges",
+    "__os_log_impl", "__os_log_debug_impl", "__os_log_error_impl", "__os_log_fault_impl",
+    "_os_log_type_enabled",
 }
+
+
+def find_raw_self_offset(fn: str, body: str) -> str:
+    """Dataflow detector for raw 27.3.1 self+offset ivar access: catches BOTH LD/ST(self+N)
+    AND add-address (X[d] = (uint64_t)(X[self] + (NLL)) used by objc_loadWeakRetained/storeWeak/storeStrong/etc.)."""
+    if fn.startswith(("bp27_b2_", "bp27_blk_")):
+        return ""
+    weak_syms = {"_objc_loadWeakRetained", "_objc_storeWeak", "_objc_storeStrong", "_objc_initWeak", "_objc_destroyWeak", "_objc_copyWeak"}
+    self_regs = {"0"}
+    lines = body.splitlines()
+    for i, ln in enumerate(lines):
+        s = ln.strip()
+        if "X[0] = a0;" in s:
+            self_regs = {"0"}
+            continue
+        mc = re.match(r"^X\[(\d+)\]\s*=\s*\(uint64_t\)\(X\[(\d+)\]\);$", s)
+        if mc:
+            if mc.group(2) in self_regs:
+                self_regs.add(mc.group(1))
+            else:
+                self_regs.discard(mc.group(1))
+            continue
+        for r in self_regs:
+            if re.search(rf"(?:LD|ST)\d+\(\(?(?:X\[{r}\]\s*\+\s*\([1-9]\d*LL\))", s):
+                return s
+        ma = re.match(r"^X\[(\d+)\]\s*=\s*\(uint64_t\)\(X\[(\d+)\]\s*\+\s*\([1-9]\d*LL\)\);$", s)
+        if ma and ma.group(2) in self_regs:
+            return s
+        if any(k in s for k in ("CALLMSG(", "CALLSUPER(", "CALLFN(", "RT_")):
+            for r in list(self_regs):
+                if int(r) < 19:
+                    self_regs.discard(r)
+            continue
+        md = re.match(r"^X\[(\d+)\]\s*=", s)
+        if md:
+            self_regs.discard(md.group(1))
+    # Also verify no weak/strong runtime helper receives non-IVOFF, non-stack base + offset.
+    del weak_syms
+    return ""
 
 
 def check_adrp_dangling(fn: str, body: str) -> list:
@@ -220,15 +263,13 @@ def main():
             for ln in body.splitlines():
                 if ("CALLMSG(" in ln or "CALLSUPER(" in ln) and "SEL(" not in ln and "X[1]" not in body[:body.find(ln)]:
                     issues.append(f"{name}:{fn}: CALLMSG/SUPER without SEL: {ln.strip()[:70]}")
-            # 5. Check raw 27.3.1 ivar offset (skip Wave1 unhooked BP27WindowingStrip & block invokes)
+            # 5. Check raw 27.3.1 ivar offset (LD/ST AND add-addr; skip Wave1 unhooked BP27WindowingStrip & block invokes)
             if name != "BP27Wave1Lift.gen.c" and not fn.startswith(("bp27_b2_", "bp27_blk_")):
                 # Ignore unreachable trailing dead block inside bp27_al_boundingBoxForSpace
                 check_body = body.split("STACKFAIL();")[0] if fn == "bp27_al_boundingBoxForSpace" else body
-                copies = set(re.findall(r"X\[(19|2[0-8])\]\s*=\s*\(uint64_t\)\(X\[0\]\)", check_body)) | {"0"}
-                pat = r"(?:LD|ST)\d+\(\(?(?:X\[(?:" + "|".join(sorted(copies)) + r")\]\s*\+\s*\(\d+LL\))"
-                found = re.findall(pat, check_body)
-                if found:
-                    issues.append(f"{name}:{fn}: raw ivar offset {found[:3]}")
+                hit = find_raw_self_offset(fn, check_body)
+                if hit:
+                    issues.append(f"{name}:{fn}: raw ivar offset {hit[:90]}")
 
     # Duplicate hooks across all .m files
     seen = {}

@@ -172,12 +172,29 @@ static NSString *bp27_predicate_key_for_display(id display) {
     return hw.length ? hw : @"(.allDisplays)";
 }
 
+static NSString *bp27_similar_predicate_key(NSUInteger diagonalInches, CGSize nativePx) {
+    return [NSString stringWithFormat:@"(.matchingDisplays [%lu] [%.0f %.0f])",
+            (unsigned long)diagonalInches, nativePx.width, nativePx.height];
+}
+
 + (nullable id)displayModeSettingsForDisplay:(id)display {
     NSDictionary *raw = CFBridgingRelease(CFPreferencesCopyAppValue((__bridge CFStringRef)kBP27KeyDisplayModeSettings,
                                                                     (__bridge CFStringRef)kBP27SBDomain));
     if (![raw isKindOfClass:[NSDictionary class]]) return nil;
     NSString *key = bp27_predicate_key_for_display(display);
-    id entry = raw[key] ?: raw[@"(.allDisplays)"];
+    id entry = raw[key];
+    if (!entry && display && [display respondsToSelector:NSSelectorFromString(@"pixelSize")]) {
+        CGSize px = ((CGSize (*)(id, SEL))objc_msgSend)(display, NSSelectorFromString(@"pixelSize"));
+        for (NSString *k in raw) {
+            if ([k hasPrefix:@"(.matchingDisplays "] &&
+                [k containsString:[NSString stringWithFormat:@"[%.0f %.0f])", px.width, px.height]]) {
+                entry = raw[k];
+                break;
+            }
+        }
+        (void)bp27_similar_predicate_key;
+    }
+    if (!entry) entry = raw[@"(.allDisplays)"];
     if ([entry isKindOfClass:[NSDictionary class]]) return entry;
     return nil;
 }

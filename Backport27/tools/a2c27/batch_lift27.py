@@ -240,7 +240,10 @@ def lift_class_methods(cls_name: str, selectors: list, prefix: str,
                                                  "UIVisualEffectView", "UIBlurEffect", "UIGestureRecognizer",
                                                  "UIPanGestureRecognizer", "UITapGestureRecognizer",
                                                  "CALayer", "CAShapeLayer", "CABackdropLayer", "CABasicAnimation",
-                                                 "CAMediaTimingFunction", "NSLayoutConstraint", "UIControl"):
+                                                 "CAMediaTimingFunction", "NSLayoutConstraint", "UIControl",
+                                                 "NSPointerArray", "NSNotificationCenter", "NSAssertionHandler",
+                                                 "NSCountedSet", "BSDescriptionBuilder", "BSSimpleAssertion",
+                                                 "BSAnimationSettings"):
                     continue
                 if cn not in idx16:
                     bad_cls.append(cn)

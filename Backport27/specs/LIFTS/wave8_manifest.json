@@ -320,28 +320,6 @@
   },
   {
     "cls": "SBTransientOverlayPresentationManager",
-    "sel": "presenterDelegate",
-    "is_class": false,
-    "cname": "bp27_wave8_SBTransientOverlayPresentationManager_presenterDelegate",
-    "sig": "x,x",
-    "ret": "x",
-    "va": "0x22a7f1818",
-    "insns": 11,
-    "exists_160": true
-  },
-  {
-    "cls": "SBTransientOverlayPresentationManager",
-    "sel": "setPresenterDelegate:",
-    "is_class": false,
-    "cname": "bp27_wave8_SBTransientOverlayPresentationManager_setPresenterDelegate",
-    "sig": "x,x,x",
-    "ret": "v",
-    "va": "0x22a7f1844",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBTransientOverlayPresentationManager",
     "sel": "hasActivePresentationForWindowScene:",
     "is_class": false,
     "cname": "bp27_wave8_SBTransientOverlayPresentationManager_hasActivePresentationForWindowScene",

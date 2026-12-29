@@ -5,7 +5,10 @@
 
 #include "liftcommon27.h"
 #include <dlfcn.h>
+#include <mach-o/ldsyms.h>
 #include <stddef.h>
+
+#define LIFT27_DSO_HANDLE ((uint64_t)(uintptr_t)&_mh_dylib_header)
 
 extern void *lift27_sel_registerName(const char *) __asm__("_sel_registerName");
 extern void *lift27_objc_getClass(const char *) __asm__("_objc_getClass");

@@ -251,12 +251,6 @@ extern uint64_t bp27_ext_SBFullScreenSwitcherSceneLiveContentOverlay__sbWindowSc
 static IMP gOrig_Ext_112;
 extern void bp27_ext_SBFullScreenSwitcherSceneLiveContentOverlay__settingsDidUpdateEdgeProtectOrAutoHideOnHomeGrabberView(uint64_t, uint64_t);
 static IMP gOrig_Ext_113;
-extern void bp27_ext_SBFullScreenSwitcherSceneLiveContentOverlay_applicationSceneViewController_statusBarTapped_tapActionType(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext_114;
-extern void bp27_ext_SBFullScreenSwitcherSceneLiveContentOverlay_applicationSceneViewControllerDidUpdateHomeAffordanceSupportedOrientations(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext_115;
-extern uint64_t bp27_ext_SBFullScreenSwitcherSceneLiveContentOverlay_delegate(uint64_t, uint64_t);
-static IMP gOrig_Ext_116;
 extern uint64_t bp27_ext_SBFullScreenSwitcherSceneLiveContentOverlay_handleHeadsetButtonPress(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext_117;
 extern uint64_t bp27_ext_SBFullScreenSwitcherSceneLiveContentOverlay_handleHomeButtonDoublePress(uint64_t, uint64_t);
@@ -273,10 +267,6 @@ extern uint64_t bp27_ext_SBFullScreenSwitcherSceneLiveContentOverlay_handleVolum
 static IMP gOrig_Ext_123;
 extern uint64_t bp27_ext_SBFullScreenSwitcherSceneLiveContentOverlay_hitTestedToTopAffordance_window(uint64_t, uint64_t, double, double, uint64_t);
 static IMP gOrig_Ext_124;
-extern void bp27_ext_SBFullScreenSwitcherSceneLiveContentOverlay_medusaDecoratedDeviceApplicationSceneViewController_statusBarTapped_tapActionType(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext_125;
-extern void bp27_ext_SBFullScreenSwitcherSceneLiveContentOverlay_medusaDecoratedDeviceApplicationSceneViewControllerDidUpdateHomeAffordanceSupportedOrientations(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext_126;
 extern uint64_t bp27_ext_SBFullScreenSwitcherSceneLiveContentOverlay_newPortaledLiveContentOverlayView(uint64_t, uint64_t);
 static IMP gOrig_Ext_127;
 extern uint64_t bp27_ext_SBFullScreenSwitcherSceneLiveContentOverlay_overlayType(uint64_t, uint64_t);
@@ -397,8 +387,6 @@ extern void bp27_ext_SBMainSwitcherControllerCoordinator_windowSceneDidDisconnec
 static IMP gOrig_Ext_185;
 extern uint64_t bp27_ext_SBFluidSwitcherDragAndDropManager__requiredContextIDsForDragSessionInView(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext_186;
-extern uint64_t bp27_ext_SBFluidSwitcherDragAndDropManager_delegate(uint64_t, uint64_t);
-static IMP gOrig_Ext_187;
 extern void bp27_ext_SBFluidSwitcherDragAndDropManager_dragAndDropTransaction_didBeginGesture(uint64_t, uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext_188;
 extern void bp27_ext_SBFluidSwitcherDragAndDropManager_dragAndDropTransaction_didEndGesture(uint64_t, uint64_t, uint64_t, uint64_t);
@@ -411,34 +399,14 @@ extern void bp27_ext_SBFluidSwitcherDragAndDropManager_dragInteraction_sessionDi
 static IMP gOrig_Ext_192;
 extern uint64_t bp27_ext_SBFluidSwitcherDragAndDropManager_dragInteraction_sessionIsRestrictedToDraggingApplication(uint64_t, uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext_193;
-extern uint64_t bp27_ext_SBFluidSwitcherDragAndDropManager_mostRecentSceneIdentityExcludingLiveScenesForApplication(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext_194;
-extern uint64_t bp27_ext_SBFluidSwitcherDragAndDropManager_newSceneIdentityForApplication(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext_195;
-extern uint64_t bp27_ext_SBFluidSwitcherDragAndDropManager_preferredSceneIdentityForApplication_targetContentIdentifier_preferNewScene(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext_196;
-extern uint64_t bp27_ext_SBFluidSwitcherDragAndDropManager_sceneManager(uint64_t, uint64_t);
-static IMP gOrig_Ext_197;
 extern uint64_t bp27_ext_SBFluidSwitcherDragAndDropManager_shouldBeginWindowDragGesture(uint64_t, uint64_t);
 static IMP gOrig_Ext_198;
-extern uint64_t bp27_ext_SBFluidSwitcherDragAndDropManager_switcherContentController(uint64_t, uint64_t);
-static IMP gOrig_Ext_199;
-extern uint64_t bp27_ext_SBFluidSwitcherDragAndDropManager_switcherController(uint64_t, uint64_t);
-static IMP gOrig_Ext_200;
-extern void bp27_ext_SBTransientOverlayScenePresenter__applyProximityDetectionModeForEntity(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext_201;
-extern void bp27_ext_SBTransientOverlayScenePresenter__applyWallpaperAnimationSuspensionAssertionForEntity(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext_202;
 extern uint64_t bp27_ext_SBTransientOverlayScenePresenter__buttonEventHandlingViewController(uint64_t, uint64_t);
 static IMP gOrig_Ext_203;
-extern uint64_t bp27_ext_SBTransientOverlayScenePresenter__currentExternalStatusBarSettings(uint64_t, uint64_t);
-static IMP gOrig_Ext_204;
 extern void bp27_ext_SBTransientOverlayScenePresenter__invalidateAssertionsForEntity(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext_205;
 extern uint64_t bp27_ext_SBTransientOverlayScenePresenter__isPresentationStatusBarHiddenForVisibility_currentExternalStatusBarSettings(uint64_t, uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext_206;
-extern uint64_t bp27_ext_SBTransientOverlayScenePresenter__newSceneDeactivationAssertionWithReason(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext_207;
 extern uint64_t bp27_ext_SBTransientOverlayScenePresenter__statusBarEntity(uint64_t, uint64_t);
 static IMP gOrig_Ext_208;
 extern void bp27_ext_SBTransientOverlayScenePresenter__updateContentStatusBarPresentation(uint64_t, uint64_t);
@@ -457,14 +425,6 @@ extern uint64_t bp27_ext_SBTransientOverlayScenePresenter_coordinatorRequestedId
 static IMP gOrig_Ext_215;
 extern uint64_t bp27_ext_SBTransientOverlayScenePresenter_currentStatusBarStyleRequest(uint64_t, uint64_t);
 static IMP gOrig_Ext_216;
-extern uint64_t bp27_ext_SBTransientOverlayScenePresenter_defaultPreferredInterfaceOrientationForPresentationForTransientOverlayViewController(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext_217;
-extern uint64_t bp27_ext_SBTransientOverlayScenePresenter_defaultShouldAutorotateForTransientOverlayViewController(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext_218;
-extern uint64_t bp27_ext_SBTransientOverlayScenePresenter_defaultSupportedInterfaceOrientationsForTransientOverlayViewController(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext_219;
-extern uint64_t bp27_ext_SBTransientOverlayScenePresenter_delegate(uint64_t, uint64_t);
-static IMP gOrig_Ext_220;
 extern uint64_t bp27_ext_SBTransientOverlayScenePresenter_handleDoubleHeightStatusBarTap(uint64_t, uint64_t);
 static IMP gOrig_Ext_221;
 extern uint64_t bp27_ext_SBTransientOverlayScenePresenter_hasActivePresentation(uint64_t, uint64_t);
@@ -477,8 +437,6 @@ extern uint64_t bp27_ext_SBTransientOverlayScenePresenter_hasVisibleStatusBar(ui
 static IMP gOrig_Ext_225;
 extern void bp27_ext_SBTransientOverlayScenePresenter_homeGrabberViewDidUpdateHidden(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext_226;
-extern uint64_t bp27_ext_SBTransientOverlayScenePresenter_isKeyboardVisibleForSpringBoardForTransientOverlayViewController(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext_227;
 extern uint64_t bp27_ext_SBTransientOverlayScenePresenter_isTopmostPresentedViewController(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext_228;
 extern uint64_t bp27_ext_SBTransientOverlayScenePresenter_prefersStatusBarActivityItemVisible(uint64_t, uint64_t);
@@ -505,14 +463,10 @@ extern void bp27_ext_SBTransientOverlayScenePresenter_transientOverlayViewContro
 static IMP gOrig_Ext_239;
 extern uint64_t bp27_ext_SBTransientOverlayScenePresenter_viewControllerForGestureDismissal(uint64_t, uint64_t);
 static IMP gOrig_Ext_240;
-extern uint64_t bp27_ext_SBTransientOverlayScenePresenter_windowScene(uint64_t, uint64_t);
-static IMP gOrig_Ext_241;
 extern Lift27Point bp27_ext_SBPIPInteractionController__currentPositionForLayoutReason(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext_242;
 extern Lift27Size bp27_ext_SBPIPInteractionController__currentSizeForLayoutReason(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext_243;
-extern void bp27_ext_SBPIPInteractionController__handleGestureBeganState(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext_244;
 extern uint64_t bp27_ext_SBPIPInteractionController__isGestureRecognizerRecognizing(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext_245;
 extern uint64_t bp27_ext_SBPIPInteractionController__isGesturing(uint64_t, uint64_t);
@@ -521,8 +475,6 @@ extern uint64_t bp27_ext_SBPIPInteractionController__isPreferredContentSizeDirty
 static IMP gOrig_Ext_247;
 extern uint64_t bp27_ext_SBPIPInteractionController__isSizeAffectedByLayoutReasons(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext_248;
-extern uint64_t bp27_ext_SBPIPInteractionController__isSystemGestureRecognizer(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext_249;
 extern uint64_t bp27_ext_SBPIPInteractionController__rotationHyperregion(uint64_t, uint64_t);
 static IMP gOrig_Ext_250;
 extern Lift27Point bp27_ext_SBPIPInteractionController__roundPosition_forSize(uint64_t, uint64_t, double, double, double, double);
@@ -531,8 +483,6 @@ extern void bp27_ext_SBPIPInteractionController__setNeedsLayoutForTraits_withRea
 static IMP gOrig_Ext_252;
 extern uint64_t bp27_ext_SBPIPInteractionController_canonicalPosition(uint64_t, uint64_t);
 static IMP gOrig_Ext_253;
-extern uint64_t bp27_ext_SBPIPInteractionController_dataSource(uint64_t, uint64_t);
-static IMP gOrig_Ext_254;
 extern uint64_t bp27_ext_SBPIPInteractionController_isPinching(uint64_t, uint64_t);
 static IMP gOrig_Ext_255;
 extern uint64_t bp27_ext_SBPIPInteractionController_isRotating(uint64_t, uint64_t);
@@ -543,10 +493,6 @@ extern Lift27Size bp27_ext_SBPIPInteractionController_preferredContentSize(uint6
 static IMP gOrig_Ext_258;
 extern double bp27_ext_SBPIPInteractionController_stashProgress(uint64_t, uint64_t);
 static IMP gOrig_Ext_259;
-extern uint64_t bp27_ext_SBPIPInteractionController_targetOverlayView(uint64_t, uint64_t);
-static IMP gOrig_Ext_260;
-extern uint64_t bp27_ext_SBPIPInteractionController_targetView(uint64_t, uint64_t);
-static IMP gOrig_Ext_261;
 extern uint64_t bp27_ext_SBRemoteTransientOverlayViewController__canShowWhileLocked(uint64_t, uint64_t);
 static IMP gOrig_Ext_262;
 extern uint64_t bp27_ext_SBRemoteTransientOverlayViewController_becomeFirstResponder(uint64_t, uint64_t);
@@ -1690,26 +1636,8 @@ static void bp27_Ext_hook_113(id self, SEL _cmd) {
     if (gOrig_Ext_113) ((void (*)(id, SEL))gOrig_Ext_113)(self, _cmd);
 }
 
-static void bp27_Ext_hook_114(id self, SEL _cmd, uint64_t p0, uint64_t p1, uint64_t p2) {
-    if (bp27_Ext_active()) {
-        bp27_ext_SBFullScreenSwitcherSceneLiveContentOverlay_applicationSceneViewController_statusBarTapped_tapActionType((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1, p2); return;
-    }
-    if (gOrig_Ext_114) ((void (*)(id, SEL, uint64_t, uint64_t, uint64_t))gOrig_Ext_114)(self, _cmd, p0, p1, p2);
-}
 
-static void bp27_Ext_hook_115(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Ext_active()) {
-        bp27_ext_SBFullScreenSwitcherSceneLiveContentOverlay_applicationSceneViewControllerDidUpdateHomeAffordanceSupportedOrientations((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
-    }
-    if (gOrig_Ext_115) ((void (*)(id, SEL, uint64_t))gOrig_Ext_115)(self, _cmd, p0);
-}
 
-static uint64_t bp27_Ext_hook_116(id self, SEL _cmd) {
-    if (bp27_Ext_active()) {
-        return bp27_ext_SBFullScreenSwitcherSceneLiveContentOverlay_delegate((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext_116 ? ((uint64_t (*)(id, SEL))gOrig_Ext_116)(self, _cmd) : 0ULL;
-}
 
 static uint64_t bp27_Ext_hook_117(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext_active()) {
@@ -1767,19 +1695,7 @@ static uint64_t bp27_Ext_hook_124(id self, SEL _cmd, Lift27Point p0, uint64_t p1
     return gOrig_Ext_124 ? ((uint64_t (*)(id, SEL, Lift27Point, uint64_t))gOrig_Ext_124)(self, _cmd, p0, p1) : 0ULL;
 }
 
-static void bp27_Ext_hook_125(id self, SEL _cmd, uint64_t p0, uint64_t p1, uint64_t p2) {
-    if (bp27_Ext_active()) {
-        bp27_ext_SBFullScreenSwitcherSceneLiveContentOverlay_medusaDecoratedDeviceApplicationSceneViewController_statusBarTapped_tapActionType((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1, p2); return;
-    }
-    if (gOrig_Ext_125) ((void (*)(id, SEL, uint64_t, uint64_t, uint64_t))gOrig_Ext_125)(self, _cmd, p0, p1, p2);
-}
 
-static void bp27_Ext_hook_126(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Ext_active()) {
-        bp27_ext_SBFullScreenSwitcherSceneLiveContentOverlay_medusaDecoratedDeviceApplicationSceneViewControllerDidUpdateHomeAffordanceSupportedOrientations((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
-    }
-    if (gOrig_Ext_126) ((void (*)(id, SEL, uint64_t))gOrig_Ext_126)(self, _cmd, p0);
-}
 
 static uint64_t bp27_Ext_hook_127(id self, SEL _cmd) {
     if (bp27_Ext_active()) {
@@ -2201,12 +2117,6 @@ static uint64_t bp27_Ext_hook_186(id self, SEL _cmd, uint64_t p0) {
     return gOrig_Ext_186 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext_186)(self, _cmd, p0) : 0ULL;
 }
 
-static uint64_t bp27_Ext_hook_187(id self, SEL _cmd) {
-    if (bp27_Ext_active()) {
-        return bp27_ext_SBFluidSwitcherDragAndDropManager_delegate((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext_187 ? ((uint64_t (*)(id, SEL))gOrig_Ext_187)(self, _cmd) : 0ULL;
-}
 
 static void bp27_Ext_hook_188(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Ext_active()) {
@@ -2250,33 +2160,9 @@ static uint64_t bp27_Ext_hook_193(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     return gOrig_Ext_193 ? ((uint64_t (*)(id, SEL, uint64_t, uint64_t))gOrig_Ext_193)(self, _cmd, p0, p1) : 0ULL;
 }
 
-static uint64_t bp27_Ext_hook_194(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Ext_active()) {
-        return bp27_ext_SBFluidSwitcherDragAndDropManager_mostRecentSceneIdentityExcludingLiveScenesForApplication((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
-    }
-    return gOrig_Ext_194 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext_194)(self, _cmd, p0) : 0ULL;
-}
 
-static uint64_t bp27_Ext_hook_195(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Ext_active()) {
-        return bp27_ext_SBFluidSwitcherDragAndDropManager_newSceneIdentityForApplication((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
-    }
-    return gOrig_Ext_195 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext_195)(self, _cmd, p0) : 0ULL;
-}
 
-static uint64_t bp27_Ext_hook_196(id self, SEL _cmd, uint64_t p0, uint64_t p1, uint64_t p2) {
-    if (bp27_Ext_active()) {
-        return bp27_ext_SBFluidSwitcherDragAndDropManager_preferredSceneIdentityForApplication_targetContentIdentifier_preferNewScene((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1, p2);
-    }
-    return gOrig_Ext_196 ? ((uint64_t (*)(id, SEL, uint64_t, uint64_t, uint64_t))gOrig_Ext_196)(self, _cmd, p0, p1, p2) : 0ULL;
-}
 
-static uint64_t bp27_Ext_hook_197(id self, SEL _cmd) {
-    if (bp27_Ext_active()) {
-        return bp27_ext_SBFluidSwitcherDragAndDropManager_sceneManager((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext_197 ? ((uint64_t (*)(id, SEL))gOrig_Ext_197)(self, _cmd) : 0ULL;
-}
 
 static uint64_t bp27_Ext_hook_198(id self, SEL _cmd) {
     if (bp27_Ext_active()) {
@@ -2285,33 +2171,9 @@ static uint64_t bp27_Ext_hook_198(id self, SEL _cmd) {
     return gOrig_Ext_198 ? ((uint64_t (*)(id, SEL))gOrig_Ext_198)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Ext_hook_199(id self, SEL _cmd) {
-    if (bp27_Ext_active()) {
-        return bp27_ext_SBFluidSwitcherDragAndDropManager_switcherContentController((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext_199 ? ((uint64_t (*)(id, SEL))gOrig_Ext_199)(self, _cmd) : 0ULL;
-}
 
-static uint64_t bp27_Ext_hook_200(id self, SEL _cmd) {
-    if (bp27_Ext_active()) {
-        return bp27_ext_SBFluidSwitcherDragAndDropManager_switcherController((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext_200 ? ((uint64_t (*)(id, SEL))gOrig_Ext_200)(self, _cmd) : 0ULL;
-}
 
-static void bp27_Ext_hook_201(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Ext_active()) {
-        bp27_ext_SBTransientOverlayScenePresenter__applyProximityDetectionModeForEntity((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
-    }
-    if (gOrig_Ext_201) ((void (*)(id, SEL, uint64_t))gOrig_Ext_201)(self, _cmd, p0);
-}
 
-static void bp27_Ext_hook_202(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Ext_active()) {
-        bp27_ext_SBTransientOverlayScenePresenter__applyWallpaperAnimationSuspensionAssertionForEntity((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
-    }
-    if (gOrig_Ext_202) ((void (*)(id, SEL, uint64_t))gOrig_Ext_202)(self, _cmd, p0);
-}
 
 static uint64_t bp27_Ext_hook_203(id self, SEL _cmd) {
     if (bp27_Ext_active()) {
@@ -2320,12 +2182,6 @@ static uint64_t bp27_Ext_hook_203(id self, SEL _cmd) {
     return gOrig_Ext_203 ? ((uint64_t (*)(id, SEL))gOrig_Ext_203)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Ext_hook_204(id self, SEL _cmd) {
-    if (bp27_Ext_active()) {
-        return bp27_ext_SBTransientOverlayScenePresenter__currentExternalStatusBarSettings((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext_204 ? ((uint64_t (*)(id, SEL))gOrig_Ext_204)(self, _cmd) : 0ULL;
-}
 
 static void bp27_Ext_hook_205(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext_active()) {
@@ -2341,12 +2197,6 @@ static uint64_t bp27_Ext_hook_206(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     return gOrig_Ext_206 ? ((uint64_t (*)(id, SEL, uint64_t, uint64_t))gOrig_Ext_206)(self, _cmd, p0, p1) : 0ULL;
 }
 
-static uint64_t bp27_Ext_hook_207(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Ext_active()) {
-        return bp27_ext_SBTransientOverlayScenePresenter__newSceneDeactivationAssertionWithReason((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
-    }
-    return gOrig_Ext_207 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext_207)(self, _cmd, p0) : 0ULL;
-}
 
 static uint64_t bp27_Ext_hook_208(id self, SEL _cmd) {
     if (bp27_Ext_active()) {
@@ -2411,33 +2261,9 @@ static uint64_t bp27_Ext_hook_216(id self, SEL _cmd) {
     return gOrig_Ext_216 ? ((uint64_t (*)(id, SEL))gOrig_Ext_216)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Ext_hook_217(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Ext_active()) {
-        return bp27_ext_SBTransientOverlayScenePresenter_defaultPreferredInterfaceOrientationForPresentationForTransientOverlayViewController((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
-    }
-    return gOrig_Ext_217 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext_217)(self, _cmd, p0) : 0ULL;
-}
 
-static uint64_t bp27_Ext_hook_218(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Ext_active()) {
-        return bp27_ext_SBTransientOverlayScenePresenter_defaultShouldAutorotateForTransientOverlayViewController((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
-    }
-    return gOrig_Ext_218 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext_218)(self, _cmd, p0) : 0ULL;
-}
 
-static uint64_t bp27_Ext_hook_219(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Ext_active()) {
-        return bp27_ext_SBTransientOverlayScenePresenter_defaultSupportedInterfaceOrientationsForTransientOverlayViewController((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
-    }
-    return gOrig_Ext_219 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext_219)(self, _cmd, p0) : 0ULL;
-}
 
-static uint64_t bp27_Ext_hook_220(id self, SEL _cmd) {
-    if (bp27_Ext_active()) {
-        return bp27_ext_SBTransientOverlayScenePresenter_delegate((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext_220 ? ((uint64_t (*)(id, SEL))gOrig_Ext_220)(self, _cmd) : 0ULL;
-}
 
 static uint64_t bp27_Ext_hook_221(id self, SEL _cmd) {
     if (bp27_Ext_active()) {
@@ -2481,12 +2307,6 @@ static void bp27_Ext_hook_226(id self, SEL _cmd, uint64_t p0) {
     if (gOrig_Ext_226) ((void (*)(id, SEL, uint64_t))gOrig_Ext_226)(self, _cmd, p0);
 }
 
-static uint64_t bp27_Ext_hook_227(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Ext_active()) {
-        return bp27_ext_SBTransientOverlayScenePresenter_isKeyboardVisibleForSpringBoardForTransientOverlayViewController((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
-    }
-    return gOrig_Ext_227 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext_227)(self, _cmd, p0) : 0ULL;
-}
 
 static uint64_t bp27_Ext_hook_228(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext_active()) {
@@ -2579,12 +2399,6 @@ static uint64_t bp27_Ext_hook_240(id self, SEL _cmd) {
     return gOrig_Ext_240 ? ((uint64_t (*)(id, SEL))gOrig_Ext_240)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Ext_hook_241(id self, SEL _cmd) {
-    if (bp27_Ext_active()) {
-        return bp27_ext_SBTransientOverlayScenePresenter_windowScene((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext_241 ? ((uint64_t (*)(id, SEL))gOrig_Ext_241)(self, _cmd) : 0ULL;
-}
 
 static Lift27Point bp27_Ext_hook_242(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext_active()) {
@@ -2600,12 +2414,6 @@ static Lift27Size bp27_Ext_hook_243(id self, SEL _cmd, uint64_t p0) {
     return gOrig_Ext_243 ? ((Lift27Size (*)(id, SEL, uint64_t))gOrig_Ext_243)(self, _cmd, p0) : (Lift27Size){0,0};
 }
 
-static void bp27_Ext_hook_244(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Ext_active()) {
-        bp27_ext_SBPIPInteractionController__handleGestureBeganState((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
-    }
-    if (gOrig_Ext_244) ((void (*)(id, SEL, uint64_t))gOrig_Ext_244)(self, _cmd, p0);
-}
 
 static uint64_t bp27_Ext_hook_245(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext_active()) {
@@ -2635,12 +2443,6 @@ static uint64_t bp27_Ext_hook_248(id self, SEL _cmd, uint64_t p0) {
     return gOrig_Ext_248 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext_248)(self, _cmd, p0) : 0ULL;
 }
 
-static uint64_t bp27_Ext_hook_249(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Ext_active()) {
-        return bp27_ext_SBPIPInteractionController__isSystemGestureRecognizer((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
-    }
-    return gOrig_Ext_249 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext_249)(self, _cmd, p0) : 0ULL;
-}
 
 static uint64_t bp27_Ext_hook_250(id self, SEL _cmd) {
     if (bp27_Ext_active()) {
@@ -2670,12 +2472,6 @@ static uint64_t bp27_Ext_hook_253(id self, SEL _cmd) {
     return gOrig_Ext_253 ? ((uint64_t (*)(id, SEL))gOrig_Ext_253)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Ext_hook_254(id self, SEL _cmd) {
-    if (bp27_Ext_active()) {
-        return bp27_ext_SBPIPInteractionController_dataSource((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext_254 ? ((uint64_t (*)(id, SEL))gOrig_Ext_254)(self, _cmd) : 0ULL;
-}
 
 static uint64_t bp27_Ext_hook_255(id self, SEL _cmd) {
     if (bp27_Ext_active()) {
@@ -2712,19 +2508,7 @@ static double bp27_Ext_hook_259(id self, SEL _cmd) {
     return gOrig_Ext_259 ? ((double (*)(id, SEL))gOrig_Ext_259)(self, _cmd) : 0.0;
 }
 
-static uint64_t bp27_Ext_hook_260(id self, SEL _cmd) {
-    if (bp27_Ext_active()) {
-        return bp27_ext_SBPIPInteractionController_targetOverlayView((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext_260 ? ((uint64_t (*)(id, SEL))gOrig_Ext_260)(self, _cmd) : 0ULL;
-}
 
-static uint64_t bp27_Ext_hook_261(id self, SEL _cmd) {
-    if (bp27_Ext_active()) {
-        return bp27_ext_SBPIPInteractionController_targetView((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext_261 ? ((uint64_t (*)(id, SEL))gOrig_Ext_261)(self, _cmd) : 0ULL;
-}
 
 static uint64_t bp27_Ext_hook_262(id self, SEL _cmd) {
     if (bp27_Ext_active()) {
@@ -4511,21 +4295,6 @@ void BP27_RegisterExtHooks(void) {
     }
     {
         Class c = objc_getClass("SBFullScreenSwitcherSceneLiveContentOverlay");
-        SEL s = NSSelectorFromString(@"applicationSceneViewController:statusBarTapped:tapActionType:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_114, "v@:qqq", &gOrig_Ext_114); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBFullScreenSwitcherSceneLiveContentOverlay");
-        SEL s = NSSelectorFromString(@"applicationSceneViewControllerDidUpdateHomeAffordanceSupportedOrientations:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_115, "v@:q", &gOrig_Ext_115); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBFullScreenSwitcherSceneLiveContentOverlay");
-        SEL s = NSSelectorFromString(@"delegate");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_116, "q@:", &gOrig_Ext_116); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBFullScreenSwitcherSceneLiveContentOverlay");
         SEL s = NSSelectorFromString(@"handleHeadsetButtonPress:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_117, "q@:q", &gOrig_Ext_117); installed++; }
     }
@@ -4563,16 +4332,6 @@ void BP27_RegisterExtHooks(void) {
         Class c = objc_getClass("SBFullScreenSwitcherSceneLiveContentOverlay");
         SEL s = NSSelectorFromString(@"hitTestedToTopAffordance:window:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_124, "q@:{CGPoint=dd}q", &gOrig_Ext_124); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBFullScreenSwitcherSceneLiveContentOverlay");
-        SEL s = NSSelectorFromString(@"medusaDecoratedDeviceApplicationSceneViewController:statusBarTapped:tapActionType:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_125, "v@:qqq", &gOrig_Ext_125); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBFullScreenSwitcherSceneLiveContentOverlay");
-        SEL s = NSSelectorFromString(@"medusaDecoratedDeviceApplicationSceneViewControllerDidUpdateHomeAffordanceSupportedOrientations:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_126, "v@:q", &gOrig_Ext_126); installed++; }
     }
     {
         Class c = objc_getClass("SBFullScreenSwitcherSceneLiveContentOverlay");
@@ -4876,11 +4635,6 @@ void BP27_RegisterExtHooks(void) {
     }
     {
         Class c = objc_getClass("SBFluidSwitcherDragAndDropManager");
-        SEL s = NSSelectorFromString(@"delegate");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_187, "q@:", &gOrig_Ext_187); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBFluidSwitcherDragAndDropManager");
         SEL s = NSSelectorFromString(@"dragAndDropTransaction:didBeginGesture:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_188, "v@:qq", &gOrig_Ext_188); installed++; }
     }
@@ -4911,58 +4665,13 @@ void BP27_RegisterExtHooks(void) {
     }
     {
         Class c = objc_getClass("SBFluidSwitcherDragAndDropManager");
-        SEL s = NSSelectorFromString(@"mostRecentSceneIdentityExcludingLiveScenesForApplication:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_194, "q@:q", &gOrig_Ext_194); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBFluidSwitcherDragAndDropManager");
-        SEL s = NSSelectorFromString(@"newSceneIdentityForApplication:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_195, "q@:q", &gOrig_Ext_195); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBFluidSwitcherDragAndDropManager");
-        SEL s = NSSelectorFromString(@"preferredSceneIdentityForApplication:targetContentIdentifier:preferNewScene:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_196, "q@:qqq", &gOrig_Ext_196); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBFluidSwitcherDragAndDropManager");
-        SEL s = NSSelectorFromString(@"sceneManager");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_197, "q@:", &gOrig_Ext_197); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBFluidSwitcherDragAndDropManager");
         SEL s = NSSelectorFromString(@"shouldBeginWindowDragGesture");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_198, "q@:", &gOrig_Ext_198); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBFluidSwitcherDragAndDropManager");
-        SEL s = NSSelectorFromString(@"switcherContentController");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_199, "q@:", &gOrig_Ext_199); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBFluidSwitcherDragAndDropManager");
-        SEL s = NSSelectorFromString(@"switcherController");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_200, "q@:", &gOrig_Ext_200); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBTransientOverlayScenePresenter");
-        SEL s = NSSelectorFromString(@"_applyProximityDetectionModeForEntity:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_201, "v@:q", &gOrig_Ext_201); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBTransientOverlayScenePresenter");
-        SEL s = NSSelectorFromString(@"_applyWallpaperAnimationSuspensionAssertionForEntity:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_202, "v@:q", &gOrig_Ext_202); installed++; }
     }
     {
         Class c = objc_getClass("SBTransientOverlayScenePresenter");
         SEL s = NSSelectorFromString(@"_buttonEventHandlingViewController");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_203, "q@:", &gOrig_Ext_203); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBTransientOverlayScenePresenter");
-        SEL s = NSSelectorFromString(@"_currentExternalStatusBarSettings");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_204, "q@:", &gOrig_Ext_204); installed++; }
     }
     {
         Class c = objc_getClass("SBTransientOverlayScenePresenter");
@@ -4973,11 +4682,6 @@ void BP27_RegisterExtHooks(void) {
         Class c = objc_getClass("SBTransientOverlayScenePresenter");
         SEL s = NSSelectorFromString(@"_isPresentationStatusBarHiddenForVisibility:currentExternalStatusBarSettings:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_206, "q@:qq", &gOrig_Ext_206); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBTransientOverlayScenePresenter");
-        SEL s = NSSelectorFromString(@"_newSceneDeactivationAssertionWithReason:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_207, "q@:q", &gOrig_Ext_207); installed++; }
     }
     {
         Class c = objc_getClass("SBTransientOverlayScenePresenter");
@@ -5026,26 +4730,6 @@ void BP27_RegisterExtHooks(void) {
     }
     {
         Class c = objc_getClass("SBTransientOverlayScenePresenter");
-        SEL s = NSSelectorFromString(@"defaultPreferredInterfaceOrientationForPresentationForTransientOverlayViewController:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_217, "q@:q", &gOrig_Ext_217); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBTransientOverlayScenePresenter");
-        SEL s = NSSelectorFromString(@"defaultShouldAutorotateForTransientOverlayViewController:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_218, "q@:q", &gOrig_Ext_218); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBTransientOverlayScenePresenter");
-        SEL s = NSSelectorFromString(@"defaultSupportedInterfaceOrientationsForTransientOverlayViewController:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_219, "q@:q", &gOrig_Ext_219); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBTransientOverlayScenePresenter");
-        SEL s = NSSelectorFromString(@"delegate");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_220, "q@:", &gOrig_Ext_220); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBTransientOverlayScenePresenter");
         SEL s = NSSelectorFromString(@"handleDoubleHeightStatusBarTap");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_221, "q@:", &gOrig_Ext_221); installed++; }
     }
@@ -5073,11 +4757,6 @@ void BP27_RegisterExtHooks(void) {
         Class c = objc_getClass("SBTransientOverlayScenePresenter");
         SEL s = NSSelectorFromString(@"homeGrabberViewDidUpdateHidden:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_226, "v@:q", &gOrig_Ext_226); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBTransientOverlayScenePresenter");
-        SEL s = NSSelectorFromString(@"isKeyboardVisibleForSpringBoardForTransientOverlayViewController:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_227, "q@:q", &gOrig_Ext_227); installed++; }
     }
     {
         Class c = objc_getClass("SBTransientOverlayScenePresenter");
@@ -5145,11 +4824,6 @@ void BP27_RegisterExtHooks(void) {
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_240, "q@:", &gOrig_Ext_240); installed++; }
     }
     {
-        Class c = objc_getClass("SBTransientOverlayScenePresenter");
-        SEL s = NSSelectorFromString(@"windowScene");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_241, "q@:", &gOrig_Ext_241); installed++; }
-    }
-    {
         Class c = objc_getClass("SBPIPInteractionController");
         SEL s = NSSelectorFromString(@"_currentPositionForLayoutReason:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_242, "{CGPoint=dd}@:q", &gOrig_Ext_242); installed++; }
@@ -5158,11 +4832,6 @@ void BP27_RegisterExtHooks(void) {
         Class c = objc_getClass("SBPIPInteractionController");
         SEL s = NSSelectorFromString(@"_currentSizeForLayoutReason:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_243, "{CGSize=dd}@:q", &gOrig_Ext_243); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBPIPInteractionController");
-        SEL s = NSSelectorFromString(@"_handleGestureBeganState:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_244, "v@:q", &gOrig_Ext_244); installed++; }
     }
     {
         Class c = objc_getClass("SBPIPInteractionController");
@@ -5186,11 +4855,6 @@ void BP27_RegisterExtHooks(void) {
     }
     {
         Class c = objc_getClass("SBPIPInteractionController");
-        SEL s = NSSelectorFromString(@"_isSystemGestureRecognizer:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_249, "q@:q", &gOrig_Ext_249); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBPIPInteractionController");
         SEL s = NSSelectorFromString(@"_rotationHyperregion");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_250, "q@:", &gOrig_Ext_250); installed++; }
     }
@@ -5208,11 +4872,6 @@ void BP27_RegisterExtHooks(void) {
         Class c = objc_getClass("SBPIPInteractionController");
         SEL s = NSSelectorFromString(@"canonicalPosition");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_253, "q@:", &gOrig_Ext_253); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBPIPInteractionController");
-        SEL s = NSSelectorFromString(@"dataSource");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_254, "q@:", &gOrig_Ext_254); installed++; }
     }
     {
         Class c = objc_getClass("SBPIPInteractionController");
@@ -5238,16 +4897,6 @@ void BP27_RegisterExtHooks(void) {
         Class c = objc_getClass("SBPIPInteractionController");
         SEL s = NSSelectorFromString(@"stashProgress");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_259, "d@:", &gOrig_Ext_259); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBPIPInteractionController");
-        SEL s = NSSelectorFromString(@"targetOverlayView");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_260, "q@:", &gOrig_Ext_260); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBPIPInteractionController");
-        SEL s = NSSelectorFromString(@"targetView");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_261, "q@:", &gOrig_Ext_261); installed++; }
     }
     {
         Class c = objc_getClass("SBRemoteTransientOverlayViewController");

@@ -102,14 +102,8 @@ extern uint64_t bp27_ext8_SBCycleContinuousExposeGroupAppLayoutsSwitcherModifier
 static IMP gOrig_Ext8_37;
 extern uint64_t bp27_ext8_SBFloatingDockWindowLevelAssertion_descriptionWithMultilinePrefix(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext8_38;
-extern uint64_t bp27_ext8_SBFloatingDockWindowLevelAssertion_floatingDockController(uint64_t, uint64_t);
-static IMP gOrig_Ext8_39;
-extern void bp27_ext8_SBFloatingDockWindowLevelAssertion_invalidate(uint64_t, uint64_t);
-static IMP gOrig_Ext8_40;
 extern uint64_t bp27_ext8_SBAppPlatterDragPreviewDelayCleanupAssertion_descriptionWithMultilinePrefix(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext8_41;
-extern uint64_t bp27_ext8_SBAppPlatterDragPreviewDelayCleanupAssertion_dragPreview(uint64_t, uint64_t);
-static IMP gOrig_Ext8_42;
 extern void bp27_ext8_SBAppPlatterDragPreviewDelayCleanupAssertion_invalidate(uint64_t, uint64_t);
 static IMP gOrig_Ext8_43;
 extern void bp27_ext8_SBFluidSwitcherSpaceTitleItemController_sceneHandle_didChangeSceneTitle(uint64_t, uint64_t, uint64_t, uint64_t);
@@ -502,19 +496,7 @@ static uint64_t bp27_Ext8_hook_38(id self, SEL _cmd, uint64_t p0) {
     return gOrig_Ext8_38 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext8_38)(self, _cmd, p0) : 0ULL;
 }
 
-static uint64_t bp27_Ext8_hook_39(id self, SEL _cmd) {
-    if (bp27_Ext8_active()) {
-        return bp27_ext8_SBFloatingDockWindowLevelAssertion_floatingDockController((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext8_39 ? ((uint64_t (*)(id, SEL))gOrig_Ext8_39)(self, _cmd) : 0ULL;
-}
 
-static void bp27_Ext8_hook_40(id self, SEL _cmd) {
-    if (bp27_Ext8_active()) {
-        bp27_ext8_SBFloatingDockWindowLevelAssertion_invalidate((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
-    }
-    if (gOrig_Ext8_40) ((void (*)(id, SEL))gOrig_Ext8_40)(self, _cmd);
-}
 
 static uint64_t bp27_Ext8_hook_41(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext8_active()) {
@@ -523,12 +505,6 @@ static uint64_t bp27_Ext8_hook_41(id self, SEL _cmd, uint64_t p0) {
     return gOrig_Ext8_41 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext8_41)(self, _cmd, p0) : 0ULL;
 }
 
-static uint64_t bp27_Ext8_hook_42(id self, SEL _cmd) {
-    if (bp27_Ext8_active()) {
-        return bp27_ext8_SBAppPlatterDragPreviewDelayCleanupAssertion_dragPreview((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext8_42 ? ((uint64_t (*)(id, SEL))gOrig_Ext8_42)(self, _cmd) : 0ULL;
-}
 
 static void bp27_Ext8_hook_43(id self, SEL _cmd) {
     if (bp27_Ext8_active()) {
@@ -1148,24 +1124,9 @@ void BP27_RegisterExt8Hooks(void) {
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext8_hook_38, "q@:q", &gOrig_Ext8_38); installed++; }
     }
     {
-        Class c = objc_getClass("SBFloatingDockWindowLevelAssertion");
-        SEL s = NSSelectorFromString(@"floatingDockController");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext8_hook_39, "q@:", &gOrig_Ext8_39); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBFloatingDockWindowLevelAssertion");
-        SEL s = NSSelectorFromString(@"invalidate");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext8_hook_40, "v@:", &gOrig_Ext8_40); installed++; }
-    }
-    {
         Class c = objc_getClass("SBAppPlatterDragPreviewDelayCleanupAssertion");
         SEL s = NSSelectorFromString(@"descriptionWithMultilinePrefix:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext8_hook_41, "q@:q", &gOrig_Ext8_41); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBAppPlatterDragPreviewDelayCleanupAssertion");
-        SEL s = NSSelectorFromString(@"dragPreview");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext8_hook_42, "q@:", &gOrig_Ext8_42); installed++; }
     }
     {
         Class c = objc_getClass("SBAppPlatterDragPreviewDelayCleanupAssertion");

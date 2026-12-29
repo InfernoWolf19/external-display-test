@@ -1288,20 +1288,6 @@
     "exists_160": true
   },
   {
-    "cls": "SBFluidSwitcherGestureExclusionCompositeShape",
-    "sel": "setRects:",
-    "is_class": false,
-    "cname": "bp27_ext9_SBFluidSwitcherGestureExclusionCompositeShape_setRects",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22abab7c8",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
     "cls": "SBEntityRemovalSlideOffscreenSwitcherModifier",
     "sel": "_layoutSettings",
     "is_class": false,

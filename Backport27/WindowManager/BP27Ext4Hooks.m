@@ -28,16 +28,10 @@ extern uint64_t bp27_ext4_SBWindowSceneStatusBarSettingsAssertion__initWithWindo
 static IMP gOrig_Ext4_0;
 extern void bp27_ext4_SBWindowSceneStatusBarSettingsAssertion_acquire(uint64_t, uint64_t);
 static IMP gOrig_Ext4_1;
-extern void bp27_ext4_SBWindowSceneStatusBarSettingsAssertion_acquireWithAnimationParameters(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext4_2;
-extern uint64_t bp27_ext4_SBWindowSceneStatusBarSettingsAssertion_assertionManager(uint64_t, uint64_t);
-static IMP gOrig_Ext4_3;
 extern uint64_t bp27_ext4_SBWindowSceneStatusBarSettingsAssertion_descriptionWithMultilinePrefix(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext4_4;
 extern void bp27_ext4_SBWindowSceneStatusBarSettingsAssertion_invalidate(uint64_t, uint64_t);
 static IMP gOrig_Ext4_5;
-extern void bp27_ext4_SBWindowSceneStatusBarSettingsAssertion_invalidateWithAnimationParameters(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext4_6;
 extern void bp27_ext4_SBWindowSceneStatusBarSettingsAssertion_modifySettingsWithBlock(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext4_7;
 extern Lift27Rect bp27_ext4_SBWindowSceneStatusBarManager__globalAvoidanceFrame(uint64_t, uint64_t);
@@ -198,14 +192,10 @@ extern uint64_t bp27_ext4_SBAbstractWindowSceneDelegate_wallpaperController(uint
 static IMP gOrig_Ext4_85;
 extern uint64_t bp27_ext4_SBAbstractWindowSceneDelegate_windowHidingManager(uint64_t, uint64_t);
 static IMP gOrig_Ext4_86;
-extern uint64_t bp27_ext4_SBAbstractWindowSceneDelegate_windowScene(uint64_t, uint64_t);
-static IMP gOrig_Ext4_87;
 extern uint64_t bp27_ext4_SBAbstractWindowSceneDelegate_zStackResolver(uint64_t, uint64_t);
 static IMP gOrig_Ext4_88;
 extern void bp27_ext4_SBWindowSceneStatusBarAssertionManager__addStatusBarSettingsAssertion(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext4_89;
-extern void bp27_ext4_SBWindowSceneStatusBarAssertionManager__cleanUpAllStatusBarSettingsAssertions(uint64_t, uint64_t);
-static IMP gOrig_Ext4_90;
 extern void bp27_ext4_SBWindowSceneStatusBarAssertionManager__modifiedStatusBarSettingsAssertion(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext4_91;
 extern void bp27_ext4_SBWindowSceneStatusBarAssertionManager__modifiedStatusBarSettingsAssertion_withAnimationParameters(uint64_t, uint64_t, uint64_t, uint64_t);
@@ -218,8 +208,6 @@ extern uint64_t bp27_ext4_SBWindowSceneStatusBarAssertionManager_acquireDisableU
 static IMP gOrig_Ext4_95;
 extern uint64_t bp27_ext4_SBWindowSceneStatusBarAssertionManager_descriptionWithMultilinePrefix(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext4_96;
-extern uint64_t bp27_ext4_SBWindowSceneStatusBarAssertionManager_effectiveStatusBarStyleForRequestedStyle_styleOverridesToSuppress(uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext4_97;
 extern uint64_t bp27_ext4_SBWindowSceneStatusBarAssertionManager_effectiveStatusBarStyleRequestForLevel(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext4_98;
 extern uint64_t bp27_ext4_SBWindowSceneStatusBarAssertionManager_isFrontmostStatusBarHidden(uint64_t, uint64_t);
@@ -268,18 +256,8 @@ extern uint64_t bp27_ext4_SBGestureSwitcherModifierEvent_type(uint64_t, uint64_t
 static IMP gOrig_Ext4_120;
 extern Lift27Point bp27_ext4_SBGestureSwitcherModifierEvent_velocityInContainerView(uint64_t, uint64_t);
 static IMP gOrig_Ext4_121;
-extern void bp27_ext4_SBWindowScenePIPManager__floatingDockHeightWillChange(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext4_122;
-extern uint64_t bp27_ext4_SBWindowScenePIPManager_windowScene(uint64_t, uint64_t);
-static IMP gOrig_Ext4_123;
 extern void bp27_ext4_SBWindowScenePIPManager_zStackParticipantDidChange(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext4_124;
-extern uint64_t bp27_ext4_SBFluidSwitcherAppClipLiveContentOverlay__sbWindowScene(uint64_t, uint64_t);
-static IMP gOrig_Ext4_125;
-extern uint64_t bp27_ext4_SBFluidSwitcherAppClipLiveContentOverlay__statusBarReusePool(uint64_t, uint64_t);
-static IMP gOrig_Ext4_126;
-extern uint64_t bp27_ext4_SBFluidSwitcherAppClipLiveContentOverlay_delegate(uint64_t, uint64_t);
-static IMP gOrig_Ext4_127;
 extern void bp27_ext4_SBFluidSwitcherAppClipLiveContentOverlay_disableAsynchronousRenderingForNextCommit(uint64_t, uint64_t);
 static IMP gOrig_Ext4_128;
 extern uint64_t bp27_ext4_SBFluidSwitcherAppClipLiveContentOverlay_isContentUpdating(uint64_t, uint64_t);
@@ -370,10 +348,6 @@ extern uint64_t bp27_ext4_SBSwitcherLayoutTransitionNotes_descriptionBuilderWith
 static IMP gOrig_Ext4_171;
 extern uint64_t bp27_ext4_SBSwitcherLayoutTransitionNotes_descriptionWithMultilinePrefix(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext4_172;
-extern uint64_t bp27_ext4_SBSwitcherLayoutTransitionNotes_fromAppLayout(uint64_t, uint64_t);
-static IMP gOrig_Ext4_173;
-extern uint64_t bp27_ext4_SBSwitcherLayoutTransitionNotes_inAppLayout(uint64_t, uint64_t);
-static IMP gOrig_Ext4_174;
 extern void bp27_ext4_SBTransitionSwitcherModifier__setTransitionPhase(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext4_175;
 extern uint64_t bp27_ext4_SBTransitionSwitcherModifier_animationAttributesForLayoutElement(uint64_t, uint64_t, uint64_t);
@@ -891,19 +865,7 @@ static void bp27_Ext4_hook_1(id self, SEL _cmd) {
     if (gOrig_Ext4_1) ((void (*)(id, SEL))gOrig_Ext4_1)(self, _cmd);
 }
 
-static void bp27_Ext4_hook_2(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Ext4_active()) {
-        bp27_ext4_SBWindowSceneStatusBarSettingsAssertion_acquireWithAnimationParameters((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
-    }
-    if (gOrig_Ext4_2) ((void (*)(id, SEL, uint64_t))gOrig_Ext4_2)(self, _cmd, p0);
-}
 
-static uint64_t bp27_Ext4_hook_3(id self, SEL _cmd) {
-    if (bp27_Ext4_active()) {
-        return bp27_ext4_SBWindowSceneStatusBarSettingsAssertion_assertionManager((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext4_3 ? ((uint64_t (*)(id, SEL))gOrig_Ext4_3)(self, _cmd) : 0ULL;
-}
 
 static uint64_t bp27_Ext4_hook_4(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext4_active()) {
@@ -919,12 +881,6 @@ static void bp27_Ext4_hook_5(id self, SEL _cmd) {
     if (gOrig_Ext4_5) ((void (*)(id, SEL))gOrig_Ext4_5)(self, _cmd);
 }
 
-static void bp27_Ext4_hook_6(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Ext4_active()) {
-        bp27_ext4_SBWindowSceneStatusBarSettingsAssertion_invalidateWithAnimationParameters((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
-    }
-    if (gOrig_Ext4_6) ((void (*)(id, SEL, uint64_t))gOrig_Ext4_6)(self, _cmd, p0);
-}
 
 static void bp27_Ext4_hook_7(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext4_active()) {
@@ -1486,12 +1442,6 @@ static uint64_t bp27_Ext4_hook_86(id self, SEL _cmd) {
     return gOrig_Ext4_86 ? ((uint64_t (*)(id, SEL))gOrig_Ext4_86)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Ext4_hook_87(id self, SEL _cmd) {
-    if (bp27_Ext4_active()) {
-        return bp27_ext4_SBAbstractWindowSceneDelegate_windowScene((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext4_87 ? ((uint64_t (*)(id, SEL))gOrig_Ext4_87)(self, _cmd) : 0ULL;
-}
 
 static uint64_t bp27_Ext4_hook_88(id self, SEL _cmd) {
     if (bp27_Ext4_active()) {
@@ -1507,12 +1457,6 @@ static void bp27_Ext4_hook_89(id self, SEL _cmd, uint64_t p0) {
     if (gOrig_Ext4_89) ((void (*)(id, SEL, uint64_t))gOrig_Ext4_89)(self, _cmd, p0);
 }
 
-static void bp27_Ext4_hook_90(id self, SEL _cmd) {
-    if (bp27_Ext4_active()) {
-        bp27_ext4_SBWindowSceneStatusBarAssertionManager__cleanUpAllStatusBarSettingsAssertions((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
-    }
-    if (gOrig_Ext4_90) ((void (*)(id, SEL))gOrig_Ext4_90)(self, _cmd);
-}
 
 static void bp27_Ext4_hook_91(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext4_active()) {
@@ -1556,12 +1500,6 @@ static uint64_t bp27_Ext4_hook_96(id self, SEL _cmd, uint64_t p0) {
     return gOrig_Ext4_96 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext4_96)(self, _cmd, p0) : 0ULL;
 }
 
-static uint64_t bp27_Ext4_hook_97(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
-    if (bp27_Ext4_active()) {
-        return bp27_ext4_SBWindowSceneStatusBarAssertionManager_effectiveStatusBarStyleForRequestedStyle_styleOverridesToSuppress((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
-    }
-    return gOrig_Ext4_97 ? ((uint64_t (*)(id, SEL, uint64_t, uint64_t))gOrig_Ext4_97)(self, _cmd, p0, p1) : 0ULL;
-}
 
 static uint64_t bp27_Ext4_hook_98(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext4_active()) {
@@ -1731,19 +1669,7 @@ static Lift27Point bp27_Ext4_hook_121(id self, SEL _cmd) {
     return gOrig_Ext4_121 ? ((Lift27Point (*)(id, SEL))gOrig_Ext4_121)(self, _cmd) : (Lift27Point){0,0};
 }
 
-static void bp27_Ext4_hook_122(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Ext4_active()) {
-        bp27_ext4_SBWindowScenePIPManager__floatingDockHeightWillChange((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
-    }
-    if (gOrig_Ext4_122) ((void (*)(id, SEL, uint64_t))gOrig_Ext4_122)(self, _cmd, p0);
-}
 
-static uint64_t bp27_Ext4_hook_123(id self, SEL _cmd) {
-    if (bp27_Ext4_active()) {
-        return bp27_ext4_SBWindowScenePIPManager_windowScene((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext4_123 ? ((uint64_t (*)(id, SEL))gOrig_Ext4_123)(self, _cmd) : 0ULL;
-}
 
 static void bp27_Ext4_hook_124(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext4_active()) {
@@ -1752,26 +1678,8 @@ static void bp27_Ext4_hook_124(id self, SEL _cmd, uint64_t p0) {
     if (gOrig_Ext4_124) ((void (*)(id, SEL, uint64_t))gOrig_Ext4_124)(self, _cmd, p0);
 }
 
-static uint64_t bp27_Ext4_hook_125(id self, SEL _cmd) {
-    if (bp27_Ext4_active()) {
-        return bp27_ext4_SBFluidSwitcherAppClipLiveContentOverlay__sbWindowScene((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext4_125 ? ((uint64_t (*)(id, SEL))gOrig_Ext4_125)(self, _cmd) : 0ULL;
-}
 
-static uint64_t bp27_Ext4_hook_126(id self, SEL _cmd) {
-    if (bp27_Ext4_active()) {
-        return bp27_ext4_SBFluidSwitcherAppClipLiveContentOverlay__statusBarReusePool((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext4_126 ? ((uint64_t (*)(id, SEL))gOrig_Ext4_126)(self, _cmd) : 0ULL;
-}
 
-static uint64_t bp27_Ext4_hook_127(id self, SEL _cmd) {
-    if (bp27_Ext4_active()) {
-        return bp27_ext4_SBFluidSwitcherAppClipLiveContentOverlay_delegate((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext4_127 ? ((uint64_t (*)(id, SEL))gOrig_Ext4_127)(self, _cmd) : 0ULL;
-}
 
 static void bp27_Ext4_hook_128(id self, SEL _cmd) {
     if (bp27_Ext4_active()) {
@@ -2088,19 +1996,7 @@ static uint64_t bp27_Ext4_hook_172(id self, SEL _cmd, uint64_t p0) {
     return gOrig_Ext4_172 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext4_172)(self, _cmd, p0) : 0ULL;
 }
 
-static uint64_t bp27_Ext4_hook_173(id self, SEL _cmd) {
-    if (bp27_Ext4_active()) {
-        return bp27_ext4_SBSwitcherLayoutTransitionNotes_fromAppLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext4_173 ? ((uint64_t (*)(id, SEL))gOrig_Ext4_173)(self, _cmd) : 0ULL;
-}
 
-static uint64_t bp27_Ext4_hook_174(id self, SEL _cmd) {
-    if (bp27_Ext4_active()) {
-        return bp27_ext4_SBSwitcherLayoutTransitionNotes_inAppLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext4_174 ? ((uint64_t (*)(id, SEL))gOrig_Ext4_174)(self, _cmd) : 0ULL;
-}
 
 static void bp27_Ext4_hook_175(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext4_active()) {
@@ -3880,16 +3776,6 @@ void BP27_RegisterExt4Hooks(void) {
     }
     {
         Class c = objc_getClass("SBWindowSceneStatusBarSettingsAssertion");
-        SEL s = NSSelectorFromString(@"acquireWithAnimationParameters:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext4_hook_2, "v@:q", &gOrig_Ext4_2); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBWindowSceneStatusBarSettingsAssertion");
-        SEL s = NSSelectorFromString(@"assertionManager");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext4_hook_3, "q@:", &gOrig_Ext4_3); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBWindowSceneStatusBarSettingsAssertion");
         SEL s = NSSelectorFromString(@"descriptionWithMultilinePrefix:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext4_hook_4, "q@:q", &gOrig_Ext4_4); installed++; }
     }
@@ -3897,11 +3783,6 @@ void BP27_RegisterExt4Hooks(void) {
         Class c = objc_getClass("SBWindowSceneStatusBarSettingsAssertion");
         SEL s = NSSelectorFromString(@"invalidate");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext4_hook_5, "v@:", &gOrig_Ext4_5); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBWindowSceneStatusBarSettingsAssertion");
-        SEL s = NSSelectorFromString(@"invalidateWithAnimationParameters:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext4_hook_6, "v@:q", &gOrig_Ext4_6); installed++; }
     }
     {
         Class c = objc_getClass("SBWindowSceneStatusBarSettingsAssertion");
@@ -4305,11 +4186,6 @@ void BP27_RegisterExt4Hooks(void) {
     }
     {
         Class c = objc_getClass("SBAbstractWindowSceneDelegate");
-        SEL s = NSSelectorFromString(@"windowScene");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext4_hook_87, "q@:", &gOrig_Ext4_87); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBAbstractWindowSceneDelegate");
         SEL s = NSSelectorFromString(@"zStackResolver");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext4_hook_88, "q@:", &gOrig_Ext4_88); installed++; }
     }
@@ -4317,11 +4193,6 @@ void BP27_RegisterExt4Hooks(void) {
         Class c = objc_getClass("SBWindowSceneStatusBarAssertionManager");
         SEL s = NSSelectorFromString(@"_addStatusBarSettingsAssertion:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext4_hook_89, "v@:q", &gOrig_Ext4_89); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBWindowSceneStatusBarAssertionManager");
-        SEL s = NSSelectorFromString(@"_cleanUpAllStatusBarSettingsAssertions");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext4_hook_90, "v@:", &gOrig_Ext4_90); installed++; }
     }
     {
         Class c = objc_getClass("SBWindowSceneStatusBarAssertionManager");
@@ -4352,11 +4223,6 @@ void BP27_RegisterExt4Hooks(void) {
         Class c = objc_getClass("SBWindowSceneStatusBarAssertionManager");
         SEL s = NSSelectorFromString(@"descriptionWithMultilinePrefix:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext4_hook_96, "q@:q", &gOrig_Ext4_96); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBWindowSceneStatusBarAssertionManager");
-        SEL s = NSSelectorFromString(@"effectiveStatusBarStyleForRequestedStyle:styleOverridesToSuppress:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext4_hook_97, "q@:qq", &gOrig_Ext4_97); installed++; }
     }
     {
         Class c = objc_getClass("SBWindowSceneStatusBarAssertionManager");
@@ -4480,33 +4346,8 @@ void BP27_RegisterExt4Hooks(void) {
     }
     {
         Class c = objc_getClass("SBWindowScenePIPManager");
-        SEL s = NSSelectorFromString(@"_floatingDockHeightWillChange:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext4_hook_122, "v@:q", &gOrig_Ext4_122); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBWindowScenePIPManager");
-        SEL s = NSSelectorFromString(@"windowScene");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext4_hook_123, "q@:", &gOrig_Ext4_123); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBWindowScenePIPManager");
         SEL s = NSSelectorFromString(@"zStackParticipantDidChange:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext4_hook_124, "v@:q", &gOrig_Ext4_124); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBFluidSwitcherAppClipLiveContentOverlay");
-        SEL s = NSSelectorFromString(@"_sbWindowScene");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext4_hook_125, "q@:", &gOrig_Ext4_125); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBFluidSwitcherAppClipLiveContentOverlay");
-        SEL s = NSSelectorFromString(@"_statusBarReusePool");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext4_hook_126, "q@:", &gOrig_Ext4_126); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBFluidSwitcherAppClipLiveContentOverlay");
-        SEL s = NSSelectorFromString(@"delegate");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext4_hook_127, "q@:", &gOrig_Ext4_127); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherAppClipLiveContentOverlay");
@@ -4732,16 +4573,6 @@ void BP27_RegisterExt4Hooks(void) {
         Class c = objc_getClass("SBSwitcherLayoutTransitionNotes");
         SEL s = NSSelectorFromString(@"descriptionWithMultilinePrefix:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext4_hook_172, "q@:q", &gOrig_Ext4_172); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBSwitcherLayoutTransitionNotes");
-        SEL s = NSSelectorFromString(@"fromAppLayout");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext4_hook_173, "q@:", &gOrig_Ext4_173); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBSwitcherLayoutTransitionNotes");
-        SEL s = NSSelectorFromString(@"inAppLayout");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext4_hook_174, "q@:", &gOrig_Ext4_174); installed++; }
     }
     {
         Class c = objc_getClass("SBTransitionSwitcherModifier");

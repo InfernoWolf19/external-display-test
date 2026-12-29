@@ -29,6 +29,7 @@ static IMP gOrigDisplayAttached;
 static IMP gOrigCreatePortal;
 static IMP gOrigMovePointerToDisplay;
 static IMP gOrigDidReceivePointerEvent;
+static IMP gOrigSettingsSetDefaults;
 static _Thread_local int gSuppressSystemPortalDepth;
 
 // Exact decoded iPadOS 27.3.1 PUIDPointerSettings shakeToFind defaults (0x100015cb0..0x100015d00).
@@ -228,6 +229,42 @@ static void bp27ptr_didReceivePointerEvent(id self, SEL _cmd, id provider, void 
     gShakeLastDY = dy;
 }
 
+// 5. Verified iPadOS 27.3.1 PUIDPointerSettings setDefaultValues (0x100015500..0x100015770).
+static void bp27ptr_settings_setDefaults(id self, SEL _cmd) {
+    ((void (*)(id, SEL))gOrigSettingsSetDefaults)(self, _cmd);
+    if (!bp27ptr_switch_enabled("ptr_settings")) return;
+    if ([self respondsToSelector:@selector(setTapToClickButtonDownTime:)])
+        ((void (*)(id, SEL, double))objc_msgSend)(self, @selector(setTapToClickButtonDownTime:), 0.073);
+    if ([self respondsToSelector:@selector(setDelayBeforeUnhidingOnTrackpadTouchDown:)])
+        ((void (*)(id, SEL, double))objc_msgSend)(self, @selector(setDelayBeforeUnhidingOnTrackpadTouchDown:), 0.125);
+    if ([self respondsToSelector:@selector(setAutohideDurationForSystemPointer:)])
+        ((void (*)(id, SEL, double))objc_msgSend)(self, @selector(setAutohideDurationForSystemPointer:), 3.25);
+    if ([self respondsToSelector:@selector(setAutohideDurationForFocusedPointer:)])
+        ((void (*)(id, SEL, double))objc_msgSend)(self, @selector(setAutohideDurationForFocusedPointer:), 3.25);
+    if ([self respondsToSelector:@selector(setAutohideDurationForSystemPointerMouse:)])
+        ((void (*)(id, SEL, double))objc_msgSend)(self, @selector(setAutohideDurationForSystemPointerMouse:), 8.0);
+    if ([self respondsToSelector:@selector(setAutohideDurationForFocusedPointerMouse:)])
+        ((void (*)(id, SEL, double))objc_msgSend)(self, @selector(setAutohideDurationForFocusedPointerMouse:), 8.0);
+    if ([self respondsToSelector:@selector(setCustomMorphInitialVelocityProgressMultiplier:)])
+        ((void (*)(id, SEL, double))objc_msgSend)(self, @selector(setCustomMorphInitialVelocityProgressMultiplier:), 20.0);
+    SEL pressedSel = NSSelectorFromString(@"pressedScaleAnimationSettings");
+    if ([self respondsToSelector:pressedSel]) {
+        id ps = ((id (*)(id, SEL))objc_msgSend)(self, pressedSel);
+        if (ps && [ps respondsToSelector:@selector(setDampingRatio:)])
+            ((void (*)(id, SEL, double))objc_msgSend)(ps, @selector(setDampingRatio:), 1.0);
+        if (ps && [ps respondsToSelector:@selector(setResponse:)])
+            ((void (*)(id, SEL, double))objc_msgSend)(ps, @selector(setResponse:), 0.11);
+    }
+    SEL morphSel = NSSelectorFromString(@"customShapeMorphAnimationSettings");
+    if ([self respondsToSelector:morphSel]) {
+        id ms = ((id (*)(id, SEL))objc_msgSend)(self, morphSel);
+        if (ms && [ms respondsToSelector:@selector(setDampingRatio:)])
+            ((void (*)(id, SEL, double))objc_msgSend)(ms, @selector(setDampingRatio:), 1.0);
+        if (ms && [ms respondsToSelector:@selector(setResponse:)])
+            ((void (*)(id, SEL, double))objc_msgSend)(ms, @selector(setResponse:), 0.24);
+    }
+}
+
 static void bp27ptr_movePointerToDisplay(id self, SEL _cmd, id displayContext) {
     id prev = bp27ptr_get_ivar_obj(self, "_activeDisplayContext");
     ((void (*)(id, SEL, id))gOrigMovePointerToDisplay)(self, _cmd, displayContext);
@@ -304,6 +341,12 @@ __attribute__((constructor)) static void bp27ptr_init(void) {
                 if (bp27ptr_replace_instance(ctrlCls, selEvt, (IMP)bp27ptr_didReceivePointerEvent, &gOrigDidReceivePointerEvent)) {
                     installed++;
                 }
+            }
+        }
+        if (bp27ptr_switch_enabled("ptr_settings")) {
+            Class setsCls = objc_getClass("PUIDPointerSettings");
+            if (setsCls && bp27ptr_replace_instance(setsCls, @selector(setDefaultValues), (IMP)bp27ptr_settings_setDefaults, &gOrigSettingsSetDefaults)) {
+                installed++;
             }
         }
         os_log_info(gPTRLog, "Backport27PTR loaded (20A8372): %d hook(s) installed", installed);

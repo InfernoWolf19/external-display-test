@@ -58,6 +58,8 @@ static inline void *lift27_cfs(const char *s) {
 }
 #define CFSTR_(t, i) lift27_cfs((t)[i])
 #define LIFT27_CSTR(s) (s)
+static const uint32_t lift27_dummy_dso[4] = { 0xfeedfacfu, 0, 0, 0 };
+#define LIFT27_DSO_HANDLE ((uint64_t)(uintptr_t)lift27_dummy_dso)
 #define LIFT27_DSO() ((void *)(uintptr_t)0xd50d50ULL)
 #define LIFT27_EV(w, a, b) ((void)(lift27_evcb ? (lift27_evcb((w), (uint64_t)(a), (uint64_t)(b)), 0) : 0))
 #define LIFT27_PAC(key, p, m) ((uint64_t)(p))

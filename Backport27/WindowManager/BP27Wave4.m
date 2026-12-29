@@ -123,22 +123,14 @@ extern uint64_t bp27_wave4_SBFluidSwitcherItemContainerFooterView_wantsIconPoint
 static IMP gOrig_Wave4_48;
 extern uint64_t bp27_wave4_SBFluidSwitcherGestureManager__currentFloatingAppLayout(uint64_t, uint64_t);
 static IMP gOrig_Wave4_49;
-extern uint64_t bp27_wave4_SBFluidSwitcherGestureManager__currentLayoutState(uint64_t, uint64_t);
-static IMP gOrig_Wave4_50;
 extern uint64_t bp27_wave4_SBFluidSwitcherGestureManager__currentUnlockedEnvironmentMode(uint64_t, uint64_t);
 static IMP gOrig_Wave4_51;
-extern uint64_t bp27_wave4_SBFluidSwitcherGestureManager__edgeLocationIsOutsideFloatingApplicationGrabberFreeRegion(uint64_t, uint64_t, double);
-static IMP gOrig_Wave4_52;
-extern Lift27Rect bp27_wave4_SBFluidSwitcherGestureManager__floatingApplicationBounds(uint64_t, uint64_t);
-static IMP gOrig_Wave4_53;
 extern void bp27_wave4_SBFluidSwitcherGestureManager__handleClickAndDragHomeGesture(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Wave4_54;
 extern void bp27_wave4_SBFluidSwitcherGestureManager__handleDeckSwitcherPanGesture(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Wave4_55;
 extern void bp27_wave4_SBFluidSwitcherGestureManager__handleFluidGesture(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Wave4_56;
-extern void bp27_wave4_SBFluidSwitcherGestureManager__handleHoverGesture(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave4_57;
 extern void bp27_wave4_SBFluidSwitcherGestureManager__handleSwitcherGestureBegan(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Wave4_58;
 extern uint64_t bp27_wave4_SBFluidSwitcherGestureManager__indirectPresentFloatingAppGestureRecognizerForEdge(uint64_t, uint64_t, uint64_t);
@@ -221,40 +213,20 @@ extern uint64_t bp27_wave4_SBSwitcherController__currentMainAppLayout(uint64_t, 
 static IMP gOrig_Wave4_97;
 extern uint64_t bp27_wave4_SBSwitcherController__interfaceOrientationForLayoutElementIdentifier(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Wave4_98;
-extern uint64_t bp27_wave4_SBSwitcherController__isUnderUILock(uint64_t, uint64_t);
-static IMP gOrig_Wave4_99;
 extern uint64_t bp27_wave4_SBSwitcherController__liveOverlayForTraitsDelegate(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Wave4_100;
 extern uint64_t bp27_wave4_SBSwitcherController__sceneHandleForLayoutElement(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Wave4_101;
-extern uint64_t bp27_wave4_SBSwitcherController_activeTransientOverlayPresentedAppLayout(uint64_t, uint64_t);
-static IMP gOrig_Wave4_102;
-extern void bp27_wave4_SBSwitcherController_addAcquiredTransientOverlayViewController_forAppLayout(uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave4_103;
-extern void bp27_wave4_SBSwitcherController_addAppLayoutForDisplayItem_completion(uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave4_104;
-extern void bp27_wave4_SBSwitcherController_addAppLayoutForTransientOverlayViewController(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave4_105;
-extern void bp27_wave4_SBSwitcherController_addCenterRoleAppLayoutForDisplayItem_completion(uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave4_106;
 extern uint64_t bp27_wave4_SBSwitcherController_animationControllerForTransitionRequest(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Wave4_107;
-extern uint64_t bp27_wave4_SBSwitcherController_appLayoutForWorkspaceTransientOverlay(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave4_108;
 extern void bp27_wave4_SBSwitcherController_configureRequest_forSwitcherTransitionRequest_withEventLabel(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Wave4_109;
 extern uint64_t bp27_wave4_SBSwitcherController_coordinateSpaceForInterfaceOrientation(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Wave4_110;
 extern uint64_t bp27_wave4_SBSwitcherController_coordinateSpaceForLayoutState(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Wave4_111;
-extern uint64_t bp27_wave4_SBSwitcherController_createWorkspaceTransientOverlayForAppLayout(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave4_112;
-extern uint64_t bp27_wave4_SBSwitcherController_displayIdentity(uint64_t, uint64_t);
-static IMP gOrig_Wave4_113;
 extern uint64_t bp27_wave4_SBSwitcherController_entityWithRole(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Wave4_114;
-extern void bp27_wave4_SBSwitcherController_enumerateTransientOverlayViewControllersUsingBlock(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave4_115;
 extern uint64_t bp27_wave4_SBSwitcherController_floatingConfiguration(uint64_t, uint64_t);
 static IMP gOrig_Wave4_116;
 extern uint64_t bp27_wave4_SBAppSwitcherSnapshotImageCache__appLayoutsInPriorityOrder(uint64_t, uint64_t);
@@ -265,8 +237,6 @@ extern uint64_t bp27_wave4_SBAppSwitcherSnapshotImageCache__orientationForAppLay
 static IMP gOrig_Wave4_119;
 extern void bp27_wave4_SBAppSwitcherSnapshotImageCache_activeInterfaceOrientationWillChangeToOrientation(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Wave4_120;
-extern uint64_t bp27_wave4_SBAppSwitcherSnapshotImageCache_delegate(uint64_t, uint64_t);
-static IMP gOrig_Wave4_121;
 extern void bp27_wave4_SBAppSwitcherSnapshotImageCache_reloadSnapshotForDisplayItem(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Wave4_122;
 
@@ -620,12 +590,6 @@ static uint64_t bp27_Wave4_hook_49(id self, SEL _cmd) {
     return gOrig_Wave4_49 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_49)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Wave4_hook_50(id self, SEL _cmd) {
-    if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherGestureManager__currentLayoutState((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Wave4_50 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_50)(self, _cmd) : 0ULL;
-}
 
 static uint64_t bp27_Wave4_hook_51(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
@@ -634,19 +598,7 @@ static uint64_t bp27_Wave4_hook_51(id self, SEL _cmd) {
     return gOrig_Wave4_51 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_51)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Wave4_hook_52(id self, SEL _cmd, double p0) {
-    if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherGestureManager__edgeLocationIsOutsideFloatingApplicationGrabberFreeRegion((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
-    }
-    return gOrig_Wave4_52 ? ((uint64_t (*)(id, SEL, double))gOrig_Wave4_52)(self, _cmd, p0) : 0ULL;
-}
 
-static Lift27Rect bp27_Wave4_hook_53(id self, SEL _cmd) {
-    if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherGestureManager__floatingApplicationBounds((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Wave4_53 ? ((Lift27Rect (*)(id, SEL))gOrig_Wave4_53)(self, _cmd) : (Lift27Rect){0,0,0,0};
-}
 
 static void bp27_Wave4_hook_54(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave4_active()) {
@@ -669,12 +621,6 @@ static void bp27_Wave4_hook_56(id self, SEL _cmd, uint64_t p0) {
     if (gOrig_Wave4_56) ((void (*)(id, SEL, uint64_t))gOrig_Wave4_56)(self, _cmd, p0);
 }
 
-static void bp27_Wave4_hook_57(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Wave4_active()) {
-        bp27_wave4_SBFluidSwitcherGestureManager__handleHoverGesture((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
-    }
-    if (gOrig_Wave4_57) ((void (*)(id, SEL, uint64_t))gOrig_Wave4_57)(self, _cmd, p0);
-}
 
 static void bp27_Wave4_hook_58(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave4_active()) {
@@ -963,12 +909,6 @@ static uint64_t bp27_Wave4_hook_98(id self, SEL _cmd, uint64_t p0) {
     return gOrig_Wave4_98 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave4_98)(self, _cmd, p0) : 0ULL;
 }
 
-static uint64_t bp27_Wave4_hook_99(id self, SEL _cmd) {
-    if (bp27_Wave4_active()) {
-        return bp27_wave4_SBSwitcherController__isUnderUILock((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Wave4_99 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_99)(self, _cmd) : 0ULL;
-}
 
 static uint64_t bp27_Wave4_hook_100(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave4_active()) {
@@ -984,40 +924,10 @@ static uint64_t bp27_Wave4_hook_101(id self, SEL _cmd, uint64_t p0) {
     return gOrig_Wave4_101 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave4_101)(self, _cmd, p0) : 0ULL;
 }
 
-static uint64_t bp27_Wave4_hook_102(id self, SEL _cmd) {
-    if (bp27_Wave4_active()) {
-        return bp27_wave4_SBSwitcherController_activeTransientOverlayPresentedAppLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Wave4_102 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_102)(self, _cmd) : 0ULL;
-}
 
-static void bp27_Wave4_hook_103(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
-    if (bp27_Wave4_active()) {
-        bp27_wave4_SBSwitcherController_addAcquiredTransientOverlayViewController_forAppLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
-    }
-    if (gOrig_Wave4_103) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Wave4_103)(self, _cmd, p0, p1);
-}
 
-static void bp27_Wave4_hook_104(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
-    if (bp27_Wave4_active()) {
-        bp27_wave4_SBSwitcherController_addAppLayoutForDisplayItem_completion((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
-    }
-    if (gOrig_Wave4_104) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Wave4_104)(self, _cmd, p0, p1);
-}
 
-static void bp27_Wave4_hook_105(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Wave4_active()) {
-        bp27_wave4_SBSwitcherController_addAppLayoutForTransientOverlayViewController((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
-    }
-    if (gOrig_Wave4_105) ((void (*)(id, SEL, uint64_t))gOrig_Wave4_105)(self, _cmd, p0);
-}
 
-static void bp27_Wave4_hook_106(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
-    if (bp27_Wave4_active()) {
-        bp27_wave4_SBSwitcherController_addCenterRoleAppLayoutForDisplayItem_completion((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
-    }
-    if (gOrig_Wave4_106) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Wave4_106)(self, _cmd, p0, p1);
-}
 
 static uint64_t bp27_Wave4_hook_107(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave4_active()) {
@@ -1026,12 +936,6 @@ static uint64_t bp27_Wave4_hook_107(id self, SEL _cmd, uint64_t p0) {
     return gOrig_Wave4_107 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave4_107)(self, _cmd, p0) : 0ULL;
 }
 
-static uint64_t bp27_Wave4_hook_108(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Wave4_active()) {
-        return bp27_wave4_SBSwitcherController_appLayoutForWorkspaceTransientOverlay((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
-    }
-    return gOrig_Wave4_108 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave4_108)(self, _cmd, p0) : 0ULL;
-}
 
 static void bp27_Wave4_hook_109(id self, SEL _cmd, uint64_t p0, uint64_t p1, uint64_t p2) {
     if (bp27_Wave4_active()) {
@@ -1054,19 +958,7 @@ static uint64_t bp27_Wave4_hook_111(id self, SEL _cmd, uint64_t p0) {
     return gOrig_Wave4_111 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave4_111)(self, _cmd, p0) : 0ULL;
 }
 
-static uint64_t bp27_Wave4_hook_112(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Wave4_active()) {
-        return bp27_wave4_SBSwitcherController_createWorkspaceTransientOverlayForAppLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
-    }
-    return gOrig_Wave4_112 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave4_112)(self, _cmd, p0) : 0ULL;
-}
 
-static uint64_t bp27_Wave4_hook_113(id self, SEL _cmd) {
-    if (bp27_Wave4_active()) {
-        return bp27_wave4_SBSwitcherController_displayIdentity((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Wave4_113 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_113)(self, _cmd) : 0ULL;
-}
 
 static uint64_t bp27_Wave4_hook_114(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave4_active()) {
@@ -1075,12 +967,6 @@ static uint64_t bp27_Wave4_hook_114(id self, SEL _cmd, uint64_t p0) {
     return gOrig_Wave4_114 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave4_114)(self, _cmd, p0) : 0ULL;
 }
 
-static void bp27_Wave4_hook_115(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Wave4_active()) {
-        bp27_wave4_SBSwitcherController_enumerateTransientOverlayViewControllersUsingBlock((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
-    }
-    if (gOrig_Wave4_115) ((void (*)(id, SEL, uint64_t))gOrig_Wave4_115)(self, _cmd, p0);
-}
 
 static uint64_t bp27_Wave4_hook_116(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
@@ -1117,12 +1003,6 @@ static void bp27_Wave4_hook_120(id self, SEL _cmd, uint64_t p0) {
     if (gOrig_Wave4_120) ((void (*)(id, SEL, uint64_t))gOrig_Wave4_120)(self, _cmd, p0);
 }
 
-static uint64_t bp27_Wave4_hook_121(id self, SEL _cmd) {
-    if (bp27_Wave4_active()) {
-        return bp27_wave4_SBAppSwitcherSnapshotImageCache_delegate((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Wave4_121 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_121)(self, _cmd) : 0ULL;
-}
 
 static void bp27_Wave4_hook_122(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave4_active()) {
@@ -1392,23 +1272,8 @@ void BP27_RegisterWave4(void) {
     }
     {
         Class c = objc_getClass("SBFluidSwitcherGestureManager");
-        SEL s = NSSelectorFromString(@"_currentLayoutState");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_50, "q@:", &gOrig_Wave4_50); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBFluidSwitcherGestureManager");
         SEL s = NSSelectorFromString(@"_currentUnlockedEnvironmentMode");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_51, "q@:", &gOrig_Wave4_51); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBFluidSwitcherGestureManager");
-        SEL s = NSSelectorFromString(@"_edgeLocationIsOutsideFloatingApplicationGrabberFreeRegion:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_52, "q@:d", &gOrig_Wave4_52); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBFluidSwitcherGestureManager");
-        SEL s = NSSelectorFromString(@"_floatingApplicationBounds");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_53, "{CGRect={CGPoint=dd}{CGSize=dd}}@:", &gOrig_Wave4_53); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherGestureManager");
@@ -1424,11 +1289,6 @@ void BP27_RegisterWave4(void) {
         Class c = objc_getClass("SBFluidSwitcherGestureManager");
         SEL s = NSSelectorFromString(@"_handleFluidGesture:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_56, "v@:q", &gOrig_Wave4_56); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBFluidSwitcherGestureManager");
-        SEL s = NSSelectorFromString(@"_handleHoverGesture:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_57, "v@:q", &gOrig_Wave4_57); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherGestureManager");
@@ -1637,11 +1497,6 @@ void BP27_RegisterWave4(void) {
     }
     {
         Class c = objc_getClass("SBSwitcherController");
-        SEL s = NSSelectorFromString(@"_isUnderUILock");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_99, "q@:", &gOrig_Wave4_99); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBSwitcherController");
         SEL s = NSSelectorFromString(@"_liveOverlayForTraitsDelegate:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_100, "q@:q", &gOrig_Wave4_100); installed++; }
     }
@@ -1652,38 +1507,8 @@ void BP27_RegisterWave4(void) {
     }
     {
         Class c = objc_getClass("SBSwitcherController");
-        SEL s = NSSelectorFromString(@"activeTransientOverlayPresentedAppLayout");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_102, "q@:", &gOrig_Wave4_102); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBSwitcherController");
-        SEL s = NSSelectorFromString(@"addAcquiredTransientOverlayViewController:forAppLayout:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_103, "v@:qq", &gOrig_Wave4_103); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBSwitcherController");
-        SEL s = NSSelectorFromString(@"addAppLayoutForDisplayItem:completion:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_104, "v@:qq", &gOrig_Wave4_104); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBSwitcherController");
-        SEL s = NSSelectorFromString(@"addAppLayoutForTransientOverlayViewController:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_105, "v@:q", &gOrig_Wave4_105); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBSwitcherController");
-        SEL s = NSSelectorFromString(@"addCenterRoleAppLayoutForDisplayItem:completion:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_106, "v@:qq", &gOrig_Wave4_106); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBSwitcherController");
         SEL s = NSSelectorFromString(@"animationControllerForTransitionRequest:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_107, "q@:q", &gOrig_Wave4_107); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBSwitcherController");
-        SEL s = NSSelectorFromString(@"appLayoutForWorkspaceTransientOverlay:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_108, "q@:q", &gOrig_Wave4_108); installed++; }
     }
     {
         Class c = objc_getClass("SBSwitcherController");
@@ -1702,23 +1527,8 @@ void BP27_RegisterWave4(void) {
     }
     {
         Class c = objc_getClass("SBSwitcherController");
-        SEL s = NSSelectorFromString(@"createWorkspaceTransientOverlayForAppLayout:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_112, "q@:q", &gOrig_Wave4_112); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBSwitcherController");
-        SEL s = NSSelectorFromString(@"displayIdentity");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_113, "q@:", &gOrig_Wave4_113); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBSwitcherController");
         SEL s = NSSelectorFromString(@"entityWithRole:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_114, "q@:q", &gOrig_Wave4_114); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBSwitcherController");
-        SEL s = NSSelectorFromString(@"enumerateTransientOverlayViewControllersUsingBlock:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_115, "v@:q", &gOrig_Wave4_115); installed++; }
     }
     {
         Class c = objc_getClass("SBSwitcherController");
@@ -1744,11 +1554,6 @@ void BP27_RegisterWave4(void) {
         Class c = objc_getClass("SBAppSwitcherSnapshotImageCache");
         SEL s = NSSelectorFromString(@"activeInterfaceOrientationWillChangeToOrientation:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_120, "v@:q", &gOrig_Wave4_120); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBAppSwitcherSnapshotImageCache");
-        SEL s = NSSelectorFromString(@"delegate");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_121, "q@:", &gOrig_Wave4_121); installed++; }
     }
     {
         Class c = objc_getClass("SBAppSwitcherSnapshotImageCache");

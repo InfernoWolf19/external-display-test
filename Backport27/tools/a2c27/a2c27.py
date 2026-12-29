@@ -407,12 +407,17 @@ def emit_func(ver: str, start: int, end: int, cname: str, sig: list, ret_kind: s
                     body.append(f"    {wx(rd, f'(uint64_t)CFSTR_(LIFT27_CFS, {idx(cfstrs, cfs_i, s)})')} /* cfstr */")
                     adrp_base.pop(rd, None)
                     continue
-                if "cstring" in sec:
+                if "cstring" in sec or "oslogstring" in sec:
                     s = read_cstr(ver, addr)
                     cstr_e = c_esc(s)
                     body.append(f'    {wx(rd, "(uint64_t)LIFT27_CSTR(" + chr(34) + cstr_e + chr(34) + ")")}')
                     adrp_base.pop(rd, None)
                     continue
+                if ops[2].imm == 0 and (addr & 0xfff) == 0 and 0x180000000 <= addr < 0x380000000:
+                    if struct.unpack("<I", read_bytes_safe(ver, addr, 4))[0] == 0xfeedfacf:
+                        body.append(f"    {wx(rd, 'LIFT27_DSO_HANDLE')} /* dso_handle */")
+                        adrp_base.pop(rd, None)
+                        continue
                 if "methname" in sec or (ver == "2731" and not sec and 0x1f0000000 <= addr < 0x1fc000000):
                     s = read_cstr(ver, addr)
                     if s and all(32 <= ord(ch) < 127 for ch in s):

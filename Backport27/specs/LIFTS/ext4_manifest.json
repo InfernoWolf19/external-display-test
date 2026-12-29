@@ -30,32 +30,6 @@
   },
   {
     "cls": "SBWindowSceneStatusBarSettingsAssertion",
-    "sel": "acquireWithAnimationParameters:",
-    "is_class": false,
-    "cname": "bp27_ext4_SBWindowSceneStatusBarSettingsAssertion_acquireWithAnimationParameters",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a274784",
-    "insns": 24,
-    "exists_160": true
-  },
-  {
-    "cls": "SBWindowSceneStatusBarSettingsAssertion",
-    "sel": "assertionManager",
-    "is_class": false,
-    "cname": "bp27_ext4_SBWindowSceneStatusBarSettingsAssertion_assertionManager",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a8c3840",
-    "insns": 11,
-    "exists_160": true
-  },
-  {
-    "cls": "SBWindowSceneStatusBarSettingsAssertion",
     "sel": "descriptionWithMultilinePrefix:",
     "is_class": false,
     "cname": "bp27_ext4_SBWindowSceneStatusBarSettingsAssertion_descriptionWithMultilinePrefix",
@@ -78,20 +52,6 @@
     "arg_types": [],
     "va": "0x22a8c377c",
     "insns": 2,
-    "exists_160": true
-  },
-  {
-    "cls": "SBWindowSceneStatusBarSettingsAssertion",
-    "sel": "invalidateWithAnimationParameters:",
-    "is_class": false,
-    "cname": "bp27_ext4_SBWindowSceneStatusBarSettingsAssertion_invalidateWithAnimationParameters",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a8c3784",
-    "insns": 24,
     "exists_160": true
   },
   {
@@ -978,20 +938,6 @@
   },
   {
     "cls": "SBAbstractWindowSceneDelegate",
-    "sel": "setWindowScene:",
-    "is_class": false,
-    "cname": "bp27_ext4_SBAbstractWindowSceneDelegate_setWindowScene",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a59c408",
-    "insns": 27,
-    "exists_160": true
-  },
-  {
-    "cls": "SBAbstractWindowSceneDelegate",
     "sel": "switcherController",
     "is_class": false,
     "cname": "bp27_ext4_SBAbstractWindowSceneDelegate_switcherController",
@@ -1112,18 +1058,6 @@
   },
   {
     "cls": "SBAbstractWindowSceneDelegate",
-    "sel": "windowScene",
-    "is_class": false,
-    "cname": "bp27_ext4_SBAbstractWindowSceneDelegate_windowScene",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a23ffd0",
-    "insns": 11,
-    "exists_160": true
-  },
-  {
-    "cls": "SBAbstractWindowSceneDelegate",
     "sel": "zStackResolver",
     "is_class": false,
     "cname": "bp27_ext4_SBAbstractWindowSceneDelegate_zStackResolver",
@@ -1146,18 +1080,6 @@
     ],
     "va": "0x22abf7aa4",
     "insns": 2,
-    "exists_160": true
-  },
-  {
-    "cls": "SBWindowSceneStatusBarAssertionManager",
-    "sel": "_cleanUpAllStatusBarSettingsAssertions",
-    "is_class": false,
-    "cname": "bp27_ext4_SBWindowSceneStatusBarAssertionManager__cleanUpAllStatusBarSettingsAssertions",
-    "sig": "x,x",
-    "ret": "v",
-    "arg_types": [],
-    "va": "0x22abf8148",
-    "insns": 18,
     "exists_160": true
   },
   {
@@ -1243,21 +1165,6 @@
     ],
     "va": "0x22abf828c",
     "insns": 19,
-    "exists_160": true
-  },
-  {
-    "cls": "SBWindowSceneStatusBarAssertionManager",
-    "sel": "effectiveStatusBarStyleForRequestedStyle:styleOverridesToSuppress:",
-    "is_class": false,
-    "cname": "bp27_ext4_SBWindowSceneStatusBarAssertionManager_effectiveStatusBarStyleForRequestedStyle_styleOverridesToSuppress",
-    "sig": "x,x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "long long",
-      "unsigned long long"
-    ],
-    "va": "0x22a351858",
-    "insns": 35,
     "exists_160": true
   },
   {
@@ -1735,20 +1642,6 @@
   },
   {
     "cls": "SBWindowScenePIPManager",
-    "sel": "_floatingDockHeightWillChange:",
-    "is_class": false,
-    "cname": "bp27_ext4_SBWindowScenePIPManager__floatingDockHeightWillChange",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a42a8d4",
-    "insns": 37,
-    "exists_160": true
-  },
-  {
-    "cls": "SBWindowScenePIPManager",
     "sel": "setSourceToEdgeInsets:",
     "is_class": false,
     "cname": "bp27_ext4_SBWindowScenePIPManager_setSourceToEdgeInsets",
@@ -1763,18 +1656,6 @@
   },
   {
     "cls": "SBWindowScenePIPManager",
-    "sel": "windowScene",
-    "is_class": false,
-    "cname": "bp27_ext4_SBWindowScenePIPManager_windowScene",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a42b7ec",
-    "insns": 11,
-    "exists_160": true
-  },
-  {
-    "cls": "SBWindowScenePIPManager",
     "sel": "zStackParticipantDidChange:",
     "is_class": false,
     "cname": "bp27_ext4_SBWindowScenePIPManager_zStackParticipantDidChange",
@@ -1785,42 +1666,6 @@
     ],
     "va": "0x22a42b3cc",
     "insns": 1,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherAppClipLiveContentOverlay",
-    "sel": "_sbWindowScene",
-    "is_class": false,
-    "cname": "bp27_ext4_SBFluidSwitcherAppClipLiveContentOverlay__sbWindowScene",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a6caae8",
-    "insns": 11,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherAppClipLiveContentOverlay",
-    "sel": "_statusBarReusePool",
-    "is_class": false,
-    "cname": "bp27_ext4_SBFluidSwitcherAppClipLiveContentOverlay__statusBarReusePool",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a6ca708",
-    "insns": 25,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherAppClipLiveContentOverlay",
-    "sel": "delegate",
-    "is_class": false,
-    "cname": "bp27_ext4_SBFluidSwitcherAppClipLiveContentOverlay_delegate",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a6caa78",
-    "insns": 11,
     "exists_160": true
   },
   {
@@ -1948,20 +1793,6 @@
     ],
     "va": "0x22a6c9940",
     "insns": 1,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherAppClipLiveContentOverlay",
-    "sel": "setDelegate:",
-    "is_class": false,
-    "cname": "bp27_ext4_SBFluidSwitcherAppClipLiveContentOverlay_setDelegate",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a6caaa4",
-    "insns": 3,
     "exists_160": true
   },
   {
@@ -2550,30 +2381,6 @@
     ],
     "va": "0x22a95420c",
     "insns": 19,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherLayoutTransitionNotes",
-    "sel": "fromAppLayout",
-    "is_class": false,
-    "cname": "bp27_ext4_SBSwitcherLayoutTransitionNotes_fromAppLayout",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a95425c",
-    "insns": 11,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherLayoutTransitionNotes",
-    "sel": "inAppLayout",
-    "is_class": false,
-    "cname": "bp27_ext4_SBSwitcherLayoutTransitionNotes_inAppLayout",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a9542a0",
-    "insns": 11,
     "exists_160": true
   },
   {

@@ -1,12 +1,13 @@
 # Phase 8 — Full Daemon Audit & Parity (`PTR`, `BBD`, `AUD` / `MediaExperience`)
 
 ## 1. `Backport27PTR` (`pointeruid`, `arm64e`, build `20A8372`)
-Implemented in `Daemons/PTR/BP27PTR.m` (zero hardcoded addresses, kill switches `ptr`, `ptr_layerclass`, `ptr_hidden`, `ptr_scene`, `ptr_hover`):
+Implemented in `Daemons/PTR/BP27PTR.m` (zero hardcoded addresses, kill switches `ptr`, `ptr_layerclass`, `ptr_hidden`, `ptr_scene`, `ptr_hover`, `ptr_shake`, `ptr_settings`):
 - `PUIDPointerShapeView +layerClass` → `CALayer` (drops `CABackdropLayer`).
 - `PUIDDisplayContext setSystemPointerRenderingController:` → `hiddenForPerformanceReasons` hides duplicate rendering root view when `systemPointerWindow` exists.
 - `PUIDPointerController displayAttached:pointerRenderingScene:systemPointerScene:` → nil `systemPointerScene` portal suppression guard.
 - `PUIDPointerController _movePointerToDisplay:` → clears stale non-system active hover regions and exit timers on display switch.
-- **Shake-to-find (`_detectShakeToFindGesture` / `_performShakeToFindScalingAnimation`):** Audited against `2731/ptr_objc.txt` (not present as ObjC selectors in the stripped dump; likely moved to Swift/internal C helpers or newer pointer framework). Marked `OPEN / UNVERIFIED_IN_DUMP` rather than fabricating unverified hooks.
+- `PUIDPointerController pointerEventStreamProvider:didReceivePointerEvent:` → exact `27.3.1` `shakeToFind` detector decoded from `0x100015cb0..0x100015d00` (`wiggleCount=8`, `gestureInterval=0.1`, `decayInterval=0.1`, `scaleFactor=0.5`, `maxScaleUpFactor=5.0`, `slopeVariance=0.2`, `updateInterval=1/120`), runtime `dlsym` for `IOHIDEventGetType`/`IOHIDEventGetFloatValue`.
+- `PUIDPointerSettings setDefaultValues` → exact `27.3.1` defaults decoded from `0x100015500..0x100015770` (`tapToClickButtonDownTime=0.073`, `delayBeforeUnhidingOnTrackpadTouchDown=0.125`, `autohideDurationForSystemPointer/Focused=3.25`, `Mouse=8.0`, `customMorphInitialVelocityProgressMultiplier=20.0`, `pressedScale` `1.0/0.11`, `customShapeMorph` `1.0/0.24`).
 
 ## 2. `Backport27BBD` (`backboardd`, `arm64e`, build `20A8372`)
 Implemented in `Daemons/BBD/BP27BBD.m`:

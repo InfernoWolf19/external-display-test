@@ -41,18 +41,6 @@
   },
   {
     "cls": "SBShelfLiveContentOverlayCoordinator",
-    "sel": "delegate",
-    "is_class": false,
-    "cname": "bp27_ext5_SBShelfLiveContentOverlayCoordinator_delegate",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22ad76000",
-    "insns": 11,
-    "exists_160": true
-  },
-  {
-    "cls": "SBShelfLiveContentOverlayCoordinator",
     "sel": "didRotateFromInterfaceOrientation:toInterfaceOrientation:",
     "is_class": false,
     "cname": "bp27_ext5_SBShelfLiveContentOverlayCoordinator_didRotateFromInterfaceOrientation_toInterfaceOrientation",
@@ -93,32 +81,6 @@
     ],
     "va": "0x22ad75e98",
     "insns": 1,
-    "exists_160": true
-  },
-  {
-    "cls": "SBShelfLiveContentOverlayCoordinator",
-    "sel": "setDelegate:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBShelfLiveContentOverlayCoordinator_setDelegate",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22ad7602c",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBShelfLiveContentOverlayCoordinator",
-    "sel": "shelfDelegate",
-    "is_class": false,
-    "cname": "bp27_ext5_SBShelfLiveContentOverlayCoordinator_shelfDelegate",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22ad76048",
-    "insns": 11,
     "exists_160": true
   },
   {
@@ -899,18 +861,6 @@
   },
   {
     "cls": "SBExternalDisplayCoverSheetController",
-    "sel": "_sbWindowScene",
-    "is_class": false,
-    "cname": "bp27_ext5_SBExternalDisplayCoverSheetController__sbWindowScene",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22aa737c0",
-    "insns": 11,
-    "exists_160": true
-  },
-  {
-    "cls": "SBExternalDisplayCoverSheetController",
     "sel": "_shouldIgnoreEmbeddedBacklightChangingSource:",
     "is_class": false,
     "cname": "bp27_ext5_SBExternalDisplayCoverSheetController__shouldIgnoreEmbeddedBacklightChangingSource",
@@ -921,90 +871,6 @@
     ],
     "va": "0x22aa728b8",
     "insns": 7,
-    "exists_160": true
-  },
-  {
-    "cls": "SBExternalDisplayCoverSheetController",
-    "sel": "setCoversheetWindow:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBExternalDisplayCoverSheetController_setCoversheetWindow",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22aa73734",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBExternalDisplayCoverSheetController",
-    "sel": "setDisplayLayoutElement:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBExternalDisplayCoverSheetController_setDisplayLayoutElement",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22aa7375c",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBExternalDisplayCoverSheetController",
-    "sel": "setDisplayLayoutElementAssertion:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBExternalDisplayCoverSheetController_setDisplayLayoutElementAssertion",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22aa73770",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBExternalDisplayCoverSheetController",
-    "sel": "setObservers:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBExternalDisplayCoverSheetController_setObservers",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22aa73784",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBExternalDisplayCoverSheetController",
-    "sel": "setRootViewController:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBExternalDisplayCoverSheetController_setRootViewController",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22aa73748",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBExternalDisplayCoverSheetController",
-    "sel": "setSbWindowScene:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBExternalDisplayCoverSheetController_setSbWindowScene",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22aa737ec",
-    "insns": 3,
     "exists_160": true
   },
   {
@@ -3597,18 +3463,6 @@
   },
   {
     "cls": "SBViewMorphAnimator",
-    "sel": "_isTargetSourcePinningFrameEquivalentToSourceViewFrame",
-    "is_class": false,
-    "cname": "bp27_ext5_SBViewMorphAnimator__isTargetSourcePinningFrameEquivalentToSourceViewFrame",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a8c9a84",
-    "insns": 22,
-    "exists_160": true
-  },
-  {
-    "cls": "SBViewMorphAnimator",
     "sel": "_sourceFinalScaleWithContentFrame:targetFinalFrame:",
     "is_class": false,
     "cname": "bp27_ext5_SBViewMorphAnimator__sourceFinalScaleWithContentFrame_targetFinalFrame",
@@ -3655,116 +3509,6 @@
   },
   {
     "cls": "SBViewMorphAnimator",
-    "sel": "delegate",
-    "is_class": false,
-    "cname": "bp27_ext5_SBViewMorphAnimator_delegate",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a8cca0c",
-    "insns": 11,
-    "exists_160": true
-  },
-  {
-    "cls": "SBViewMorphAnimator",
-    "sel": "setAllAnimationsTimeoutTimer:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBViewMorphAnimator_setAllAnimationsTimeoutTimer",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a8ccb74",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBViewMorphAnimator",
-    "sel": "setDelegate:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBViewMorphAnimator_setDelegate",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a8cca38",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBViewMorphAnimator",
-    "sel": "setMorphAnimationTimeout:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBViewMorphAnimator_setMorphAnimationTimeout",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a8ccb88",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBViewMorphAnimator",
-    "sel": "setObservers:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBViewMorphAnimator_setObservers",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a8ccb18",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBViewMorphAnimator",
-    "sel": "setSourceAnimationsCompletionContinueBlockTimeoutTimer:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBViewMorphAnimator_setSourceAnimationsCompletionContinueBlockTimeoutTimer",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a8ccb9c",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBViewMorphAnimator",
-    "sel": "setSourceBlackCurtainView:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBViewMorphAnimator_setSourceBlackCurtainView",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a8ccbb0",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBViewMorphAnimator",
-    "sel": "setSourceClipAnimationSettings:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBViewMorphAnimator_setSourceClipAnimationSettings",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a8cc9ec",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBViewMorphAnimator",
     "sel": "setSourceContentFrame:",
     "is_class": false,
     "cname": "bp27_ext5_SBViewMorphAnimator_setSourceContentFrame",
@@ -3774,34 +3518,6 @@
       "struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; }"
     ],
     "va": "0x22a8ccc0c",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBViewMorphAnimator",
-    "sel": "setTargetClipAnimationSettings:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBViewMorphAnimator_setTargetClipAnimationSettings",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a8cca00",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBViewMorphAnimator",
-    "sel": "setTargetContentClippingView:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBViewMorphAnimator_setTargetContentClippingView",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a8ccbc4",
     "insns": 3,
     "exists_160": true
   },
@@ -3869,18 +3585,6 @@
   },
   {
     "cls": "SBViewMorphAnimator",
-    "sel": "sourceView",
-    "is_class": false,
-    "cname": "bp27_ext5_SBViewMorphAnimator_sourceView",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a8cc914",
-    "insns": 11,
-    "exists_160": true
-  },
-  {
-    "cls": "SBViewMorphAnimator",
     "sel": "targetContentClippingViewInitialFrame",
     "is_class": false,
     "cname": "bp27_ext5_SBViewMorphAnimator_targetContentClippingViewInitialFrame",
@@ -3889,18 +3593,6 @@
     "arg_types": [],
     "va": "0x22a8ccbd0",
     "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBViewMorphAnimator",
-    "sel": "targetContentView",
-    "is_class": false,
-    "cname": "bp27_ext5_SBViewMorphAnimator_targetContentView",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a8cc96c",
-    "insns": 11,
     "exists_160": true
   },
   {
@@ -3925,30 +3617,6 @@
     "arg_types": [],
     "va": "0x22a8ccaf0",
     "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBViewMorphAnimator",
-    "sel": "targetView",
-    "is_class": false,
-    "cname": "bp27_ext5_SBViewMorphAnimator_targetView",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a8cc940",
-    "insns": 11,
-    "exists_160": true
-  },
-  {
-    "cls": "SBViewMorphAnimator",
-    "sel": "windowScene",
-    "is_class": false,
-    "cname": "bp27_ext5_SBViewMorphAnimator_windowScene",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a8cc998",
-    "insns": 11,
     "exists_160": true
   },
   {
@@ -8308,18 +7976,6 @@
   },
   {
     "cls": "SBHomeScreenOverlayController",
-    "sel": "delegate",
-    "is_class": false,
-    "cname": "bp27_ext5_SBHomeScreenOverlayController_delegate",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22ad5d0b8",
-    "insns": 11,
-    "exists_160": true
-  },
-  {
-    "cls": "SBHomeScreenOverlayController",
     "sel": "descriptionWithMultilinePrefix:",
     "is_class": false,
     "cname": "bp27_ext5_SBHomeScreenOverlayController_descriptionWithMultilinePrefix",
@@ -8358,30 +8014,6 @@
     ],
     "va": "0x22ad5c324",
     "insns": 48,
-    "exists_160": true
-  },
-  {
-    "cls": "SBHomeScreenOverlayController",
-    "sel": "dismissalDelegate",
-    "is_class": false,
-    "cname": "bp27_ext5_SBHomeScreenOverlayController_dismissalDelegate",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22ad5d080",
-    "insns": 11,
-    "exists_160": true
-  },
-  {
-    "cls": "SBHomeScreenOverlayController",
-    "sel": "existingAvocadoVC",
-    "is_class": false,
-    "cname": "bp27_ext5_SBHomeScreenOverlayController_existingAvocadoVC",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22ad5d190",
-    "insns": 11,
     "exists_160": true
   },
   {
@@ -8522,20 +8154,6 @@
     "arg_types": [],
     "va": "0x22ad5ca24",
     "insns": 2,
-    "exists_160": true
-  },
-  {
-    "cls": "SBHomeScreenOverlayController",
-    "sel": "interceptDismissalGestureForOverlayController:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBHomeScreenOverlayController_interceptDismissalGestureForOverlayController",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22ad5c7d4",
-    "insns": 25,
     "exists_160": true
   },
   {
@@ -8739,76 +8357,6 @@
     "arg_types": [],
     "va": "0x22ad5ca34",
     "insns": 2,
-    "exists_160": true
-  },
-  {
-    "cls": "SBHomeScreenOverlayController",
-    "sel": "setDelegate:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBHomeScreenOverlayController_setDelegate",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22ad5d0e4",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBHomeScreenOverlayController",
-    "sel": "setDismissPanGestureRecognizer:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBHomeScreenOverlayController_setDismissPanGestureRecognizer",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22ad5d144",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBHomeScreenOverlayController",
-    "sel": "setDismissalDelegate:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBHomeScreenOverlayController_setDismissalDelegate",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22ad5d0ac",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBHomeScreenOverlayController",
-    "sel": "setDisplayLayoutAssertion:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBHomeScreenOverlayController_setDisplayLayoutAssertion",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22ad5d118",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBHomeScreenOverlayController",
-    "sel": "setExistingAvocadoVC:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBHomeScreenOverlayController_setExistingAvocadoVC",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22ad5d1bc",
-    "insns": 3,
     "exists_160": true
   },
   {

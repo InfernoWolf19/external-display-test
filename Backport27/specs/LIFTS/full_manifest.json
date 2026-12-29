@@ -464,32 +464,6 @@
   },
   {
     "cls": "SBSwitcherController",
-    "sel": "hasAppLayoutForTransientOverlayViewController:",
-    "is_class": false,
-    "cname": "bp27_full_SBSwitcherController_hasAppLayoutForTransientOverlayViewController",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a804cc8",
-    "insns": 28,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherController",
-    "sel": "hasTransientOverlayAppLayouts",
-    "is_class": false,
-    "cname": "bp27_full_SBSwitcherController_hasTransientOverlayAppLayouts",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a804db0",
-    "insns": 23,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherController",
     "sel": "interfaceOrientationForLayoutElement:",
     "is_class": false,
     "cname": "bp27_full_SBSwitcherController_interfaceOrientationForLayoutElement",
@@ -514,20 +488,6 @@
     ],
     "va": "0x22a275270",
     "insns": 18,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherController",
-    "sel": "isAcquiredTransientOverlayViewController:",
-    "is_class": false,
-    "cname": "bp27_full_SBSwitcherController_isAcquiredTransientOverlayViewController",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a804ea0",
-    "insns": 28,
     "exists_160": true
   },
   {
@@ -594,18 +554,6 @@
   },
   {
     "cls": "SBSwitcherController",
-    "sel": "layoutState",
-    "is_class": false,
-    "cname": "bp27_full_SBSwitcherController_layoutState",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a23f4a8",
-    "insns": 25,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherController",
     "sel": "participantAssociatedSceneIdentityTokens:",
     "is_class": false,
     "cname": "bp27_full_SBSwitcherController_participantAssociatedSceneIdentityTokens",
@@ -650,34 +598,6 @@
   },
   {
     "cls": "SBSwitcherController",
-    "sel": "removeAcquiredTransientOverlayViewController:",
-    "is_class": false,
-    "cname": "bp27_full_SBSwitcherController_removeAcquiredTransientOverlayViewController",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a804f10",
-    "insns": 30,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherController",
-    "sel": "removeAppLayoutTransientOverlayViewController:",
-    "is_class": false,
-    "cname": "bp27_full_SBSwitcherController_removeAppLayoutTransientOverlayViewController",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a804d38",
-    "insns": 30,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherController",
     "sel": "requestInAppStatusBarHiddenAssertionForReason:animated:",
     "is_class": false,
     "cname": "bp27_full_SBSwitcherController_requestInAppStatusBarHiddenAssertionForReason_animated",
@@ -703,62 +623,6 @@
     ],
     "va": "0x22a342d98",
     "insns": 24,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherController",
-    "sel": "setContentViewController:",
-    "is_class": false,
-    "cname": "bp27_full_SBSwitcherController_setContentViewController",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a80fa58",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherController",
-    "sel": "setGestureManager:",
-    "is_class": false,
-    "cname": "bp27_full_SBSwitcherController_setGestureManager",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a80fa64",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherController",
-    "sel": "setSwitcherViewController:",
-    "is_class": false,
-    "cname": "bp27_full_SBSwitcherController_setSwitcherViewController",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a80fa4c",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherController",
-    "sel": "setSwitcherWindow:",
-    "is_class": false,
-    "cname": "bp27_full_SBSwitcherController_setSwitcherWindow",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a80fa40",
-    "insns": 3,
     "exists_160": true
   },
   {
@@ -839,18 +703,6 @@
     "arg_types": [],
     "va": "0x22a2a2e08",
     "insns": 14,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherController",
-    "sel": "windowScene",
-    "is_class": false,
-    "cname": "bp27_full_SBSwitcherController_windowScene",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a23eea0",
-    "insns": 11,
     "exists_160": true
   },
   {
@@ -2367,20 +2219,6 @@
   },
   {
     "cls": "SBPIPController",
-    "sel": "setWindowSceneManager:",
-    "is_class": false,
-    "cname": "bp27_full_SBPIPController_setWindowSceneManager",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22acfe984",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBPIPController",
     "sel": "windowLevelForWindowScene:",
     "is_class": false,
     "cname": "bp27_full_SBPIPController_windowLevelForWindowScene",
@@ -2391,18 +2229,6 @@
     ],
     "va": "0x22acfb8ec",
     "insns": 16,
-    "exists_160": true
-  },
-  {
-    "cls": "SBPIPController",
-    "sel": "windowSceneManager",
-    "is_class": false,
-    "cname": "bp27_full_SBPIPController_windowSceneManager",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a34d43c",
-    "insns": 11,
     "exists_160": true
   },
   {
@@ -2418,18 +2244,6 @@
     ],
     "va": "0x22ac88ea8",
     "insns": 1,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureManager",
-    "sel": "delegate",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherGestureManager_delegate",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22ac91d1c",
-    "insns": 11,
     "exists_160": true
   },
   {
@@ -2523,21 +2337,6 @@
   },
   {
     "cls": "SBFluidSwitcherGestureManager",
-    "sel": "dragAndDropManager:sourceViewProviderForDraggingWindowWithGestureRecognizer:",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherGestureManager_dragAndDropManager_sourceViewProviderForDraggingWindowWithGestureRecognizer",
-    "sig": "x,x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id",
-      "id"
-    ],
-    "va": "0x22ac85ec8",
-    "insns": 50,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureManager",
     "sel": "dragAndDropManager:willEndDraggingWindowWithSceneIdentifier:",
     "is_class": false,
     "cname": "bp27_full_SBFluidSwitcherGestureManager_dragAndDropManager_willEndDraggingWindowWithSceneIdentifier",
@@ -2549,453 +2348,6 @@
     ],
     "va": "0x22ac86058",
     "insns": 25,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureManager",
-    "sel": "fluidSwitcherGestureTransaction:didBeginGesture:",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherGestureManager_fluidSwitcherGestureTransaction_didBeginGesture",
-    "sig": "x,x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id",
-      "id"
-    ],
-    "va": "0x22ac86508",
-    "insns": 24,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureManager",
-    "sel": "fluidSwitcherGestureTransaction:didEndGesture:",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherGestureManager_fluidSwitcherGestureTransaction_didEndGesture",
-    "sig": "x,x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id",
-      "id"
-    ],
-    "va": "0x22ac865c8",
-    "insns": 24,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureManager",
-    "sel": "fluidSwitcherGestureTransaction:didUpdateGesture:",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherGestureManager_fluidSwitcherGestureTransaction_didUpdateGesture",
-    "sig": "x,x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id",
-      "id"
-    ],
-    "va": "0x22ac86568",
-    "insns": 24,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureManager",
-    "sel": "setAppSwitcherDefaults:",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherGestureManager_setAppSwitcherDefaults",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22ac91dfc",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureManager",
-    "sel": "setAppSwitcherSettings:",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherGestureManager_setAppSwitcherSettings",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22ac91e10",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureManager",
-    "sel": "setClickAndDragHomeGestureRecognizer:",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherGestureManager_setClickAndDragHomeGestureRecognizer",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22ac91fb0",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureManager",
-    "sel": "setDeckGrabberTongue:",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherGestureManager_setDeckGrabberTongue",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22ac91eec",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureManager",
-    "sel": "setDeckInSwitcherPanGestureRecognizer:",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherGestureManager_setDeckInSwitcherPanGestureRecognizer",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22ac91ec4",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureManager",
-    "sel": "setDelayedHomeGrabberUpdateTimer:",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherGestureManager_setDelayedHomeGrabberUpdateTimer",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22ac91f3c",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureManager",
-    "sel": "setDisplayItemLayoutAttributesCalculator:",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherGestureManager_setDisplayItemLayoutAttributesCalculator",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22ac920fc",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureManager",
-    "sel": "setEdgeProtectFeedbackGenerator:",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherGestureManager_setEdgeProtectFeedbackGenerator",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22ac91f28",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureManager",
-    "sel": "setExclusionTrapezoidDebugView:",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherGestureManager_setExclusionTrapezoidDebugView",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22ac91f50",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureManager",
-    "sel": "setFluidDragAndDropManager:",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherGestureManager_setFluidDragAndDropManager",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22ac920d4",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureManager",
-    "sel": "setFluidScrunchGestureRecognizer:",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherGestureManager_setFluidScrunchGestureRecognizer",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22ac91f9c",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureManager",
-    "sel": "setHomeGestureSettings:",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherGestureManager_setHomeGestureSettings",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22ac91e24",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureManager",
-    "sel": "setHomeGrabberSettings:",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherGestureManager_setHomeGrabberSettings",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22ac91e4c",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureManager",
-    "sel": "setHoverGestureRecognizer:",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherGestureManager_setHoverGestureRecognizer",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22ac92110",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureManager",
-    "sel": "setIndirectBottomEdgePanGestureRecognizer:",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherGestureManager_setIndirectBottomEdgePanGestureRecognizer",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22ac91ed8",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureManager",
-    "sel": "setIndirectDismissFloatingApplicationGestureRecognizer:",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherGestureManager_setIndirectDismissFloatingApplicationGestureRecognizer",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22ac92084",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureManager",
-    "sel": "setLayoutStateTransitionCoordinator:",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherGestureManager_setLayoutStateTransitionCoordinator",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22ac91de8",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureManager",
-    "sel": "setLeftEdgeFloatingAppGrabberTongue:",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherGestureManager_setLeftEdgeFloatingAppGrabberTongue",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22ac92070",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureManager",
-    "sel": "setLiveWindowResizeGestureRecognizer:",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherGestureManager_setLiveWindowResizeGestureRecognizer",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22ac920e8",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureManager",
-    "sel": "setRightEdgeFloatingAppGrabberTongue:",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherGestureManager_setRightEdgeFloatingAppGrabberTongue",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22ac9205c",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureManager",
-    "sel": "setSceneResizePanGestureRecognizer:",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherGestureManager_setSceneResizePanGestureRecognizer",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22ac920c0",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureManager",
-    "sel": "setSuppressionAssertions:",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherGestureManager_setSuppressionAssertions",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22ac91eb0",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureManager",
-    "sel": "setSwitcherContentController:",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherGestureManager_setSwitcherContentController",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22ac91d74",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureManager",
-    "sel": "setTapToBringItemContainerForwardGestureRecognizer:",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherGestureManager_setTapToBringItemContainerForwardGestureRecognizer",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22ac91fc4",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureManager",
-    "sel": "setUnpinSplitViewApplicationGestureRecognizer:",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherGestureManager_setUnpinSplitViewApplicationGestureRecognizer",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22ac92098",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureManager",
-    "sel": "setZStackParticipant:",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherGestureManager_setZStackParticipant",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22ac91e60",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureManager",
-    "sel": "setZStackSystemAperturePolicyAssistant:",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherGestureManager_setZStackSystemAperturePolicyAssistant",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22ac91e88",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureManager",
-    "sel": "switcherContentController",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherGestureManager_switcherContentController",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22ac91d48",
-    "insns": 11,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureManager",
-    "sel": "switcherController",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherGestureManager_switcherController",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22ac91cf0",
-    "insns": 11,
     "exists_160": true
   },
   {

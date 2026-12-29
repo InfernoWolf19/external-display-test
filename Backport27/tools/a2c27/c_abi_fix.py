@@ -79,6 +79,11 @@ EXACT_FN_RET = {
     "_objc_opt_respondsToSelector": "x",
     "_objc_retainBlock": "x",
     "_objc_storeWeak": "x",
+    "_os_log_type_enabled": "x",
+    "__os_log_impl": "v",
+    "__os_log_debug_impl": "v",
+    "__os_log_error_impl": "v",
+    "__os_log_fault_impl": "v",
     # double (d0)
     "_BSDegreesToRadians": "d",
     "_BSFloatByLinearlyInterpolatingFloats": "d",
@@ -191,6 +196,27 @@ EXACT_FN_RET = {
     "_SBLayoutRoleIsValidForSplitView": "x",
     "_SBStringFromGesturePhase": "x",
     "__SBUpdateTouchHistoryWithCoalescedTouches": "v",
+    # ext10-ext11 verified AAPCS64 return kinds
+    "_BSIntervalMap": "d",
+    "_FBSystemAppBundleID": "x",
+    "_NSStringFromSelector": "x",
+    "_SBBacklightStateIsActive": "x",
+    "_SBDisplayItemTypeFromLegacyType": "x",
+    "_SBEqualObjects": "x",
+    "_SBInterfaceOrientationOfTouchedEdgeForHomeGestureRecognizer": "x",
+    "_SBLegacyDisplayItemTypeFromType": "x",
+    "_SBLogSystemGesture": "x",
+    "_SBLogSystemGestureScrunch": "x",
+    "_SBMainWorkspaceTransitionSourceDescription": "x",
+    "_SBScreenOrientedEdgeForHomeGestureRecognizer": "x",
+    "_SBSystemGestureRecognizerStateDescription": "x",
+    "_UIKeyboardAutomaticIsOnScreen": "x",
+    "__SBLogCoalescedTouchesForGestureAndView": "v",
+    "__UISystemGestureTranslationInView": "point",
+    "__UIWindowConvertPointFromOrientationToOrientation": "point",
+    # ext12 verified AAPCS64 return kinds
+    "_NSStringFromPoint": "x",
+    "_SBLogSystemGestureAppSwitcher": "x",
 }
 
 

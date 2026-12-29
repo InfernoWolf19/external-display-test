@@ -22,28 +22,6 @@
     "exists_160": false
   },
   {
-    "cls": "SBExtendedDisplayController",
-    "sel": "setWindowScene:",
-    "is_class": false,
-    "cname": "bp27_wave7_SBExtendedDisplayController_setWindowScene",
-    "sig": "x,x,x",
-    "ret": "v",
-    "va": "0x22a4fcfe8",
-    "insns": 3,
-    "exists_160": false
-  },
-  {
-    "cls": "SBExtendedDisplayController",
-    "sel": "windowScene",
-    "is_class": false,
-    "cname": "bp27_wave7_SBExtendedDisplayController_windowScene",
-    "sig": "x,x",
-    "ret": "x",
-    "va": "0x22a4fcfbc",
-    "insns": 11,
-    "exists_160": false
-  },
-  {
     "cls": "SBExternalDisplayService",
     "sel": "didUpdateParticipant:",
     "is_class": false,
@@ -74,17 +52,6 @@
     "ret": "x",
     "va": "0x22adb97e0",
     "insns": 2,
-    "exists_160": false
-  },
-  {
-    "cls": "SBKeyboardFocusCoordinator",
-    "sel": "_pendingActiveWindowScene",
-    "is_class": false,
-    "cname": "bp27_wave7_SBKeyboardFocusCoordinator__pendingActiveWindowScene",
-    "sig": "x,x",
-    "ret": "x",
-    "va": "0x22adba544",
-    "insns": 11,
     "exists_160": false
   },
   {

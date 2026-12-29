@@ -698,44 +698,6 @@
   },
   {
     "cls": "SBFluidSwitcherPageContentViewProvider",
-    "sel": "_containerViewController",
-    "is_class": false,
-    "cname": "bp27_ext6_SBFluidSwitcherPageContentViewProvider__containerViewController",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22abb8b20",
-    "insns": 21,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherPageContentViewProvider",
-    "sel": "_interfaceOrientation",
-    "is_class": false,
-    "cname": "bp27_ext6_SBFluidSwitcherPageContentViewProvider__interfaceOrientation",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22abb8a78",
-    "insns": 16,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherPageContentViewProvider",
-    "sel": "_pageViewSizeForAppLayout:",
-    "is_class": false,
-    "cname": "bp27_ext6_SBFluidSwitcherPageContentViewProvider__pageViewSizeForAppLayout",
-    "sig": "x,x,x",
-    "ret": "size",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22abb8ab8",
-    "insns": 26,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherPageContentViewProvider",
     "sel": "_preferredContentInterfaceOrientationForViewController:preferredInterfaceOrientation:",
     "is_class": false,
     "cname": "bp27_ext6_SBFluidSwitcherPageContentViewProvider__preferredContentInterfaceOrientationForViewController_preferredInterfaceOrientation",
@@ -751,30 +713,6 @@
   },
   {
     "cls": "SBFluidSwitcherPageContentViewProvider",
-    "sel": "_snapshotViewDelegate",
-    "is_class": false,
-    "cname": "bp27_ext6_SBFluidSwitcherPageContentViewProvider__snapshotViewDelegate",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22abb8b74",
-    "insns": 21,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherPageContentViewProvider",
-    "sel": "delegate",
-    "is_class": false,
-    "cname": "bp27_ext6_SBFluidSwitcherPageContentViewProvider_delegate",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22abb9288",
-    "insns": 11,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherPageContentViewProvider",
     "sel": "isSuitableForRecycledItemContainer:",
     "is_class": false,
     "cname": "bp27_ext6_SBFluidSwitcherPageContentViewProvider_isSuitableForRecycledItemContainer",
@@ -785,20 +723,6 @@
     ],
     "va": "0x22a279690",
     "insns": 9,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherPageContentViewProvider",
-    "sel": "setDelegate:",
-    "is_class": false,
-    "cname": "bp27_ext6_SBFluidSwitcherPageContentViewProvider_setDelegate",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22abb92b4",
-    "insns": 3,
     "exists_160": true
   },
   {
@@ -2267,18 +2191,6 @@
   },
   {
     "cls": "SBFloatingDockBehaviorAssertion",
-    "sel": "floatingDockController",
-    "is_class": false,
-    "cname": "bp27_ext6_SBFloatingDockBehaviorAssertion_floatingDockController",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22ad18c60",
-    "insns": 11,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFloatingDockBehaviorAssertion",
     "sel": "invalidate",
     "is_class": false,
     "cname": "bp27_ext6_SBFloatingDockBehaviorAssertion_invalidate",
@@ -2486,66 +2398,6 @@
     "arg_types": [],
     "va": "0x22a7d84d8",
     "insns": 2,
-    "exists_160": true
-  },
-  {
-    "cls": "SBAppSwitcherModel",
-    "sel": "delegate",
-    "is_class": false,
-    "cname": "bp27_ext6_SBAppSwitcherModel_delegate",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a818f1c",
-    "insns": 11,
-    "exists_160": true
-  },
-  {
-    "cls": "SBAppSwitcherModel",
-    "sel": "recentAppLayouts:didRemoveAppLayoutForFallingOffList:",
-    "is_class": false,
-    "cname": "bp27_ext6_SBAppSwitcherModel_recentAppLayouts_didRemoveAppLayoutForFallingOffList",
-    "sig": "x,x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id",
-      "id"
-    ],
-    "va": "0x22a818ae0",
-    "insns": 24,
-    "exists_160": true
-  },
-  {
-    "cls": "SBAppSwitcherModel",
-    "sel": "recentAppLayouts:willAddAppLayout:replacingAppLayouts:removingAppLayouts:",
-    "is_class": false,
-    "cname": "bp27_ext6_SBAppSwitcherModel_recentAppLayouts_willAddAppLayout_replacingAppLayouts_removingAppLayouts",
-    "sig": "x,x,x,x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id",
-      "id",
-      "id",
-      "id"
-    ],
-    "va": "0x22a818c30",
-    "insns": 43,
-    "exists_160": true
-  },
-  {
-    "cls": "SBAppSwitcherModel",
-    "sel": "recentAppLayouts:willReplaceAppLayout:proposedReplacementAppLayout:",
-    "is_class": false,
-    "cname": "bp27_ext6_SBAppSwitcherModel_recentAppLayouts_willReplaceAppLayout_proposedReplacementAppLayout",
-    "sig": "x,x,x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id",
-      "id",
-      "id"
-    ],
-    "va": "0x22a818ba0",
-    "insns": 36,
     "exists_160": true
   },
   {
@@ -2799,20 +2651,6 @@
   },
   {
     "cls": "SBFluidSwitcherSpaceTitleItem",
-    "sel": "setImage:",
-    "is_class": false,
-    "cname": "bp27_ext6_SBFluidSwitcherSpaceTitleItem_setImage",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a641a24",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherSpaceTitleItem",
     "sel": "setSubtitleText:",
     "is_class": false,
     "cname": "bp27_ext6_SBFluidSwitcherSpaceTitleItem_setSubtitleText",
@@ -2837,48 +2675,6 @@
     ],
     "va": "0x22a27d380",
     "insns": 2,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherSpaceTitleItem",
-    "sel": "setTitleTextColor:",
-    "is_class": false,
-    "cname": "bp27_ext6_SBFluidSwitcherSpaceTitleItem_setTitleTextColor",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a641a48",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGesture",
-    "sel": "_setGestureRecognizerForStudyLog:",
-    "is_class": false,
-    "cname": "bp27_ext6_SBFluidSwitcherGesture__setGestureRecognizerForStudyLog",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a329b54",
-    "insns": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGesture",
-    "sel": "_setSelectedAppLayout:",
-    "is_class": false,
-    "cname": "bp27_ext6_SBFluidSwitcherGesture__setSelectedAppLayout",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a32de30",
-    "insns": 3,
     "exists_160": true
   },
   {
