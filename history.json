@@ -623,6 +623,15 @@
   "subject": "Backport27: raise Windowed Apps maximumNumberOfAppsOnStage to verified 16.0 role limit (7)",
   "version": "0.1.0+24.3522921"
  },
+ "com.infernowolf19.backport27:0.1.0+25.dc2d732": {
+  "date": "2026-12-29T00:34:58Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+25.dc2d732_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 25,
+  "sha": "dc2d7322f49362c765637f4e03a0fd2edd3ac133",
+  "subject": "Backport27: hide Stage Manager layout card outside Stage Manager, exact snapguard provider check, and empty-switcher dismiss fix",
+  "version": "0.1.0+25.dc2d732"
+ },
  "com.infernowolf19.backport27:0.1.0+3.500ac47": {
   "date": "2026-12-28T23:14:21Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+3.500ac47_iphoneos-arm64.deb",

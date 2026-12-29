@@ -6,16 +6,16 @@ Codename: ios
 Architectures: iphoneos-arm64
 Components: main
 Description: CI builds of Backport162 (iPadOS 16.2) and Backport27 (iPadOS 27.3.1) backports for iPadOS 16.0
-Date: Tue, 29 Dec 2026 00:33:53 GMT
+Date: Tue, 29 Dec 2026 00:34:59 GMT
 MD5Sum:
- 872b146610e5e468aeb8c46d1eceda84 152322 Packages
- 583087c69af2d57fe4e5f2b47f2c11c8 19584 Packages.gz
- cac7404b4afca57291d0bbcc1acc9a9f 17686 Packages.bz2
+ 99d48e1085e640f828effef2fdf7b200 153784 Packages
+ 0c4511f1c37a8e161d22232ea3010a55 19757 Packages.gz
+ 5c1d8cf2ea0102161e771e454cb76180 17865 Packages.bz2
 SHA1:
- d7cfaecd186661ad5502f4a7b161c4e41e5074a1 152322 Packages
- b42ae375382aef1e75de1f8466ba0da07983f9e5 19584 Packages.gz
- 8c4cf6bcb815584e20e5c9583b42e186b6ca312c 17686 Packages.bz2
+ eee73fb359d59f17a30c67c48229d7332428a3cb 153784 Packages
+ 33912103ee5522f1eb8ade0b268d3e144e7c4af5 19757 Packages.gz
+ 5eee1aa4059f36c6cc09397dd3ff571ddd70c096 17865 Packages.bz2
 SHA256:
- dfb3d1baa9408e639825d173dc3c0b1fac614d76475866e420d0b342ffadc5c7 152322 Packages
- 88b9ffe982e97680417eb5fcfa9427e0685aa5db387d0e76acee1ce773c872c3 19584 Packages.gz
- 60a71c66343017f329d500e5ddd73ed407f268eb40c9416b56c3fd829b938639 17686 Packages.bz2
+ 4ffadfcad679a5972006d24f6d17ab643cf9441646e58d6270da73fd536f052c 153784 Packages
+ 0a35663bddc2c7d19b904cb6f10114f94e0eb41a170ecdcc34b25e7dd008d5b5 19757 Packages.gz
+ 420cec707feb8afef246aca32718e831453f7b759751196798f460ea8dd9a059 17865 Packages.bz2
