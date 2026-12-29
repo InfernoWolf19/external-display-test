@@ -763,7 +763,8 @@ styleForMenuWithConfiguration:(UIContextMenuConfiguration *)configuration {
         }
     }
     if (style) {
-        UIView *host = self.superview.superview ?: self.superview;
+        // Anchor menu to the full window so short windows (e.g. Top Half) never clip Move & Resize rows.
+        UIView *host = self.window ?: self.superview.superview ?: self.superview;
         SEL setCont = NSSelectorFromString(@"setContainerView:");
         SEL setEdge = NSSelectorFromString(@"setPreferredAttachmentEdge:");
         SEL setStack = NSSelectorFromString(@"setPrefersStackedHierarchy:");
