@@ -704,6 +704,15 @@
   "subject": "chore(Backport27): untrack local .theos and packages build outputs",
   "version": "0.1.0+33.606c369"
  },
+ "com.infernowolf19.backport27:0.1.0+34.5de0cfb": {
+  "date": "2026-12-29T01:20:11Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+34.5de0cfb_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 34,
+  "sha": "5de0cfb10d89f79f557e42eeb3845a9452a3778d",
+  "subject": "Backport27 Phases 6-10: top-level Multitasking & Gestures pane, animated cards, CC ext, bug/daemon/focus/display parity",
+  "version": "0.1.0+34.5de0cfb"
+ },
  "com.infernowolf19.backport27:0.1.0+4.93b11c2": {
   "date": "2026-12-28T23:19:12Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+4.93b11c2_iphoneos-arm64.deb",
