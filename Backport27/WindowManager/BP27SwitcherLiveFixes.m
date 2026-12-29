@@ -34,6 +34,8 @@ static IMP gOrigRejectDrops;
 static IMP gOrigLayoutAttrs;
 static IMP gOrigModelForPreferred;
 static IMP gOrigChamoisEverEnabled;
+static IMP gOrigSetupLiveOverlay;
+static IMP gOrigSnapSceneEntity;
 
 // Reads the authoritative live mode written by BP27Settings.m / BP27SystemUI.m (0=Off, 1=Windowed, 2=StageManager).
 BP27WindowingMode BP27_CurrentLiveMode(void) {
@@ -135,6 +137,35 @@ static BOOL bp27_chamoisEverEnabled(id self, SEL _cmd) {
     return gOrigChamoisEverEnabled ? ((BOOL (*)(id, SEL))gOrigChamoisEverEnabled)(self, _cmd) : NO;
 }
 
+// Fixes 16.0 bug (device-confirmed in Backport162 G2C.x): recycled SBFluidSwitcherItemContainer
+// keeps the previous app's auto-hide flag, causing corner resize grabbers to vanish after 2.0 s
+// even on apps that didn't request home-indicator auto-hide.
+static void bp27_setupLiveOverlay(id self, SEL _cmd, id appLayout, id container, id overlay) {
+    ((void (*)(id, SEL, id, id, id))gOrigSetupLiveOverlay)(self, _cmd, appLayout, container, overlay);
+    if (!BP27_SwitchEnabled("window_manager") || !appLayout || !container) return;
+    id coord = BP27_GetObjIvar(self, "_liveContentOverlayCoordinator");
+    SEL wantsSel = NSSelectorFromString(@"wantsHomeAffordanceAutoHideForAppLayout:");
+    SEL presenceSel = NSSelectorFromString(@"affordancePresenceController");
+    SEL setAutoSel = NSSelectorFromString(@"setAutoHideAffordance:");
+    if (!coord || ![coord respondsToSelector:wantsSel] || ![container respondsToSelector:presenceSel]) return;
+    id presence = ((id (*)(id, SEL))objc_msgSend)(container, presenceSel);
+    if (!presence || ![presence respondsToSelector:setAutoSel]) return;
+    BOOL wants = ((BOOL (*)(id, SEL, id))objc_msgSend)(coord, wantsSel, appLayout);
+    ((void (*)(id, SEL, BOOL))objc_msgSend)(presence, setAutoSel, wants);
+}
+
+// Fixes 16.0 disconnect crash (Backport162 G1D.x g1d_snapguard): guard nil/missing scene entity
+// during snapshot cache lookup when migrating or disconnecting an external display.
+static id bp27_snapSceneEntity(id self, SEL _cmd, id displayItem) {
+    if (!displayItem) return nil;
+    @try {
+        return ((id (*)(id, SEL, id))gOrigSnapSceneEntity)(self, _cmd, displayItem);
+    } @catch (NSException *ex) {
+        BP27_Anomaly("livewm", @"guarded snapshot cache lookup exception: %@", ex.reason ?: ex.name);
+        return nil;
+    }
+}
+
 // Notifies SpringBoard's live BSDefaultObserver (SBSwitcherController._chamoisDefaultsObserver) so mode
 // changes apply IMMEDIATELY with zero respring.
 static void bp27_poke_switcher_defaults(void) {
@@ -207,6 +238,24 @@ void BP27_RegisterSwitcherLiveFixes(void) {
         SEL sEver = NSSelectorFromString(@"chamoisEverEnabled");
         if (class_getInstanceMethod(swDefs, sEver)) {
             BP27_ReplaceMethod(swDefs, sEver, (IMP)bp27_chamoisEverEnabled, "B@:", &gOrigChamoisEverEnabled);
+        }
+    }
+
+    Class fsvc = objc_getClass("SBFluidSwitcherViewController");
+    if (fsvc) {
+        SEL sSetup = NSSelectorFromString(@"_setupLiveContentOverlayForAppLayout:itemContainer:overlay:");
+        if (class_getInstanceMethod(fsvc, sSetup)) {
+            BP27_ReplaceMethod(fsvc, sSetup, (IMP)bp27_setupLiveOverlay, "v@:@@@", &gOrigSetupLiveOverlay);
+            BP27_Log("livewm", @"hooked SBFluidSwitcherViewController _setupLiveContentOverlayForAppLayout: (resize-grabber auto-hide fix)");
+        }
+    }
+
+    Class snapCache = objc_getClass("SBAppSwitcherSnapshotImageCache");
+    if (snapCache) {
+        SEL sEnt = NSSelectorFromString(@"_representedApplicationSceneEntityForDisplayItem:");
+        if (class_getInstanceMethod(snapCache, sEnt)) {
+            BP27_ReplaceMethod(snapCache, sEnt, (IMP)bp27_snapSceneEntity, "@@:@", &gOrigSnapSceneEntity);
+            BP27_Log("livewm", @"hooked SBAppSwitcherSnapshotImageCache (disconnect crash guard)");
         }
     }
 

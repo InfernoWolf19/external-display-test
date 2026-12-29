@@ -125,11 +125,33 @@ static void bp27_ta_viewDidLoad(UIViewController *self, SEL _cmd) {
 static void bp27_ta_updateContextMenu(UIViewController *self, SEL _cmd,
                                       long long role, long long spaceCfg,
                                       long long floatingCfg, long long orientation, BOOL isZoomed) {
+    // Fix 16.0 bug where Zoom/Unzoom title never updates or lags one menu open behind:
+    // set _maximizationAction title BEFORE stock builds the UIMenu (matching 16.2/27.3.1 order).
+    NSString *wantTitle = isZoomed ? @"Unzoom" : @"Zoom";
+    if (BP27_SwitchEnabled("top_affordance")) {
+        UIAction *maxAction = BP27_GetObjIvar(self, "_maximizationAction");
+        if (maxAction && [maxAction respondsToSelector:@selector(setTitle:)]) {
+            maxAction.title = wantTitle;
+        }
+    }
     if (gOrigUpdateMenu) {
         ((void (*)(id, SEL, long long, long long, long long, long long, BOOL))gOrigUpdateMenu)(
             self, _cmd, role, spaceCfg, floatingCfg, orientation, isZoomed);
     }
     if (!BP27_SwitchEnabled("top_affordance")) return;
+
+    // On first menu build (_maximizationAction didn't exist before orig), update & rebuild once.
+    UIAction *builtAction = BP27_GetObjIvar(self, "_maximizationAction");
+    if (builtAction && [builtAction respondsToSelector:@selector(title)] &&
+        [builtAction respondsToSelector:@selector(setTitle:)] &&
+        ![builtAction.title isEqualToString:wantTitle]) {
+        builtAction.title = wantTitle;
+        if (gOrigUpdateMenu) {
+            ((void (*)(id, SEL, long long, long long, long long, long long, BOOL))gOrigUpdateMenu)(
+                self, _cmd, role, spaceCfg, floatingCfg, orientation, isZoomed);
+        }
+    }
+
     NSArray *args = @[@(role), @(spaceCfg), @(floatingCfg), @(orientation), @(isZoomed)];
     objc_setAssociatedObject(self, kBP27LastMenuArgsKey, args, OBJC_ASSOCIATION_COPY_NONATOMIC);
     bp27_sync_traffic_lights(self);
