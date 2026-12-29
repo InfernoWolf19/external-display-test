@@ -7421,7 +7421,7 @@ uint64_t bp27_ext20_SBCenterWindowToFullScreenSwitcherModifier_handleSceneReadyE
     X[8] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     { uint64_t a_ = X[31]; ST64(a_, X[0]); ST64(a_ + 8, X[8]); }
     X[8] = (uint64_t)(0x1f87da000ULL); /* adrp x8 */
-    X[19] = (uint64_t)((uint64_t)LIFT27_CSTR("handleSceneReadyEvent:")); /* rostr */
+    X[19] = (uint64_t)((uint64_t)lift27_sel_registerName("handleSceneReadyEvent:")); /* rostr */
     X[0] = (uint64_t)RT_RETAIN(((void *)X[2]));
     X[21] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[31]);

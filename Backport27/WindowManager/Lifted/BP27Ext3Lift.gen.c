@@ -16496,7 +16496,7 @@ uint64_t bp27_ext3_SBSceneResizeGestureSwitcherModifier_handleTimerEvent(uint64_
     X[8] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     { uint64_t a_ = X[31]; ST64(a_, X[0]); ST64(a_ + 8, X[8]); }
     X[8] = (uint64_t)(0x1f62f5000ULL); /* adrp x8 */
-    X[20] = (uint64_t)((uint64_t)LIFT27_CSTR("handleTimerEvent:")); /* rostr */
+    X[20] = (uint64_t)((uint64_t)lift27_sel_registerName("handleTimerEvent:")); /* rostr */
     X[0] = (uint64_t)RT_RETAIN(((void *)X[2]));
     X[21] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[31]);
@@ -16594,7 +16594,7 @@ uint64_t bp27_ext3_SBSceneResizeGestureSwitcherModifier_handleTransitionEvent(ui
     X[8] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     { uint64_t a_ = X[31]; ST64(a_, X[0]); ST64(a_ + 8, X[8]); }
     X[8] = (uint64_t)(0x1f6424000ULL); /* adrp x8 */
-    X[20] = (uint64_t)((uint64_t)LIFT27_CSTR("handleTransitionEvent:")); /* rostr */
+    X[20] = (uint64_t)((uint64_t)lift27_sel_registerName("handleTransitionEvent:")); /* rostr */
     X[0] = (uint64_t)RT_RETAIN(((void *)X[2]));
     X[21] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[31]);
@@ -16770,7 +16770,7 @@ uint64_t bp27_ext3_SBSceneResizeGestureSwitcherModifier_isLayoutRoleMatchMovedTo
     X[8] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     { uint64_t a_ = X[31]; ST64(a_, X[0]); ST64(a_ + 8, X[8]); }
     X[8] = (uint64_t)(0x1f6828000ULL); /* adrp x8 */
-    X[21] = (uint64_t)((uint64_t)LIFT27_CSTR("isLayoutRoleMatchMovedToScene:inAppLayout:")); /* rostr */
+    X[21] = (uint64_t)((uint64_t)lift27_sel_registerName("isLayoutRoleMatchMovedToScene:inAppLayout:")); /* rostr */
     X[0] = (uint64_t)RT_RETAIN(((void *)X[3]));
     X[22] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[31]);
@@ -17540,7 +17540,7 @@ void bp27_ext3_SBHomeGrabberView__notifyObserversOfDidUpdateHidden(uint64_t a0, 
     X[25] = (uint64_t)(0x1f7159000ULL); /* adrp x25 */
 L_22a2a212c:
     X[26] = (uint64_t)(0x0ULL);
-    X[22] = (uint64_t)((uint64_t)LIFT27_CSTR("homeGrabberViewDidUpdateHidden:")); /* rostr */
+    X[22] = (uint64_t)((uint64_t)lift27_sel_registerName("homeGrabberViewDidUpdateHidden:")); /* rostr */
 L_22a2a2134:
     X[8] = (uint64_t)(LD64((X[31] + (16LL))));
     X[8] = (uint64_t)(LD64(X[8]));
@@ -19043,7 +19043,7 @@ uint64_t bp27_ext3_SBFluidSwitcherRootSwitcherModifier__handleEvent(uint64_t a0,
     X[8] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     { uint64_t a_ = X[31]; ST64(a_, X[0]); ST64(a_ + 8, X[8]); }
     X[8] = (uint64_t)(0x1f6391000ULL); /* adrp x8 */
-    X[20] = (uint64_t)((uint64_t)LIFT27_CSTR("_handleEvent:")); /* rostr */
+    X[20] = (uint64_t)((uint64_t)lift27_sel_registerName("_handleEvent:")); /* rostr */
     X[0] = (uint64_t)RT_RETAIN(((void *)X[2]));
     X[21] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[31]);
@@ -19592,7 +19592,7 @@ uint64_t bp27_ext3_SBFluidSwitcherRootSwitcherModifier_handleReduceMotionChanged
     X[8] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     { uint64_t a_ = X[31]; ST64(a_, X[0]); ST64(a_ + 8, X[8]); }
     X[8] = (uint64_t)(0x1f8783000ULL); /* adrp x8 */
-    X[20] = (uint64_t)((uint64_t)LIFT27_CSTR("handleReduceMotionChangedEvent:")); /* rostr */
+    X[20] = (uint64_t)((uint64_t)lift27_sel_registerName("handleReduceMotionChangedEvent:")); /* rostr */
     X[0] = (uint64_t)RT_RETAIN(((void *)X[2]));
     X[21] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[31]);
@@ -22945,7 +22945,7 @@ uint64_t bp27_ext3_SBRevealContinuousExposeStripOverflowGestureModifier_handleTr
     X[8] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     { uint64_t a_ = X[31]; ST64(a_, X[0]); ST64(a_ + 8, X[8]); }
     X[8] = (uint64_t)(0x1f6424000ULL); /* adrp x8 */
-    X[20] = (uint64_t)((uint64_t)LIFT27_CSTR("handleTransitionEvent:")); /* rostr */
+    X[20] = (uint64_t)((uint64_t)lift27_sel_registerName("handleTransitionEvent:")); /* rostr */
     X[0] = (uint64_t)RT_RETAIN(((void *)X[2]));
     X[21] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[31]);

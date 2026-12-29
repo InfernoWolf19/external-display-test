@@ -12,6 +12,7 @@
 #import <CoreGraphics/CoreGraphics.h>
 #import <Foundation/Foundation.h>
 #import <UIKit/UIKit.h>
+#import <objc/message.h>
 #import <objc/runtime.h>
 #include <dlfcn.h>
 #include <math.h>
@@ -499,4 +500,67 @@ void *lift27_builtin(const char *bareName) {
     if (strcmp(bareName, "UIRectRoundToScale") == 0) return (void *)bp27_UIRectRoundToScale;
     if (strcmp(bareName, "UIRectInsetEdges") == 0) return (void *)bp27_UIRectInsetEdges;
     return NULL;
+}
+
+// ------------------------------------------------------------------ Live 16.0 compatibility shims
+// Real 16.0 method implementations for 27.3.1 helper selectors called by lifted methods.
+
+static const void *kBP27ScrollAttrFrameKey = &kBP27ScrollAttrFrameKey;
+
+static BOOL bp27_shim_supportsMultiwindow(id self, SEL _cmd) {
+    (void)self; (void)_cmd;
+    return YES;
+}
+
+static CGRect bp27_shim_scrollAttrFrame(id self, SEL _cmd) {
+    (void)_cmd;
+    NSValue *v = objc_getAssociatedObject(self, kBP27ScrollAttrFrameKey);
+    return v ? [v CGRectValue] : CGRectZero;
+}
+
+static void bp27_shim_scrollAttrSetFrame(id self, SEL _cmd, CGRect f) {
+    (void)_cmd;
+    objc_setAssociatedObject(self, kBP27ScrollAttrFrameKey, [NSValue valueWithCGRect:f], OBJC_ASSOCIATION_COPY_NONATOMIC);
+}
+
+static id bp27_shim_windowSceneBacklightController(id self, SEL _cmd) {
+    (void)self; (void)_cmd;
+    Class cls = objc_getClass("SBBacklightController");
+    if (cls && [cls respondsToSelector:@selector(sharedInstanceIfExists)]) {
+        return ((id (*)(id, SEL))objc_msgSend)(cls, @selector(sharedInstanceIfExists));
+    }
+    if (cls && [cls respondsToSelector:@selector(sharedInstance)]) {
+        return ((id (*)(id, SEL))objc_msgSend)(cls, @selector(sharedInstance));
+    }
+    return nil;
+}
+
+static id bp27_shim_initWithDebugName(id self, SEL _cmd, id debugName) {
+    (void)_cmd; (void)debugName;
+    return ((id (*)(id, SEL))objc_msgSend)(self, @selector(init));
+}
+
+void BP27_InstallLiftCompatShims(void) {
+    Class plat = objc_getClass("SBPlatformController");
+    if (plat && !class_getInstanceMethod(plat, sel_registerName("supportsMultiwindow"))) {
+        class_addMethod(plat, sel_registerName("supportsMultiwindow"), (IMP)bp27_shim_supportsMultiwindow, "B@:");
+    }
+    Class attr = objc_getClass("SBSwitcherScrollViewAttributes");
+    if (attr) {
+        if (!class_getInstanceMethod(attr, sel_registerName("frame"))) {
+            class_addMethod(attr, sel_registerName("frame"), (IMP)bp27_shim_scrollAttrFrame, "{CGRect={CGPoint=dd}{CGSize=dd}}@:");
+        }
+        if (!class_getInstanceMethod(attr, sel_registerName("setFrame:"))) {
+            class_addMethod(attr, sel_registerName("setFrame:"), (IMP)bp27_shim_scrollAttrSetFrame, "v@:{CGRect={CGPoint=dd}{CGSize=dd}}");
+        }
+    }
+    Class ws = objc_getClass("SBWindowScene");
+    if (ws && !class_getInstanceMethod(ws, sel_registerName("backlightController"))) {
+        class_addMethod(ws, sel_registerName("backlightController"), (IMP)bp27_shim_windowSceneBacklightController, "@@:");
+    }
+    Class tpv = objc_getClass("SBFTouchPassThroughView");
+    if (tpv && !class_getInstanceMethod(tpv, sel_registerName("initWithDebugName:"))) {
+        class_addMethod(tpv, sel_registerName("initWithDebugName:"), (IMP)bp27_shim_initWithDebugName, "@@:@");
+    }
+    BP27_Log("lift", @"installed 16.0 compatibility shims (supportsMultiwindow, scrollAttr.frame, backlightController, initWithDebugName:)");
 }

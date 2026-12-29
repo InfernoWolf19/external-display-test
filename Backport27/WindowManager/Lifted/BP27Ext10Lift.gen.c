@@ -7360,7 +7360,7 @@ void bp27_ext10_SBFluidScrunchGestureRecognizer_touchesMoved_withEvent(uint64_t 
     X[8] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     { uint64_t a_ = X[31]; ST64(a_, X[0]); ST64(a_ + 8, X[8]); }
     X[8] = (uint64_t)(0x1f6eb5000ULL); /* adrp x8 */
-    X[21] = (uint64_t)((uint64_t)LIFT27_CSTR("touchesMoved:withEvent:")); /* rostr */
+    X[21] = (uint64_t)((uint64_t)lift27_sel_registerName("touchesMoved:withEvent:")); /* rostr */
     X[0] = (uint64_t)RT_RETAIN(((void *)X[2]));
     X[22] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[31]);
@@ -21360,7 +21360,7 @@ L_22ab2b28c:
     X[0] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     CALLFN(LIFT27_GSYM, 0, x);
     X[8] = (uint64_t)(0x1f8041000ULL); /* adrp x8 */
-    X[3] = (uint64_t)((uint64_t)LIFT27_CSTR("_handleTapWhileStashedGestureRecognizer:")); /* rostr */
+    X[3] = (uint64_t)((uint64_t)lift27_sel_registerName("_handleTapWhileStashedGestureRecognizer:")); /* rostr */
     X[2] = (uint64_t)(X[20]);
     X[1] = (uint64_t)SEL(LIFT27_SELS, 2); CALLMSG(x);
     X[8] = (uint64_t)(0x2724ec000ULL); /* adrp x8 */

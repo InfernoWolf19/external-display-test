@@ -431,10 +431,26 @@ def main():
             # 3. Check CALLPTR_IA/IB modifier reg != 0
             if re.search(r"LIFT27_CALLPTR_I[AB]\([^,]+,\s*0\s*\)", body):
                 issues.append(f"{name}:{fn}: zero PAC modifier!")
-            # 4. Check CALLMSG / CALLSUPER without SEL()
+            # 4. Check CALLMSG / CALLSUPER without SEL() or with unregistered LIFT27_CSTR
             for ln in body.splitlines():
                 if ("CALLMSG(" in ln or "CALLSUPER(" in ln) and "SEL(" not in ln and "X[1]" not in body[:body.find(ln)]:
                     issues.append(f"{name}:{fn}: CALLMSG/SUPER without SEL: {ln.strip()[:70]}")
+            if "LIFT27_CSTR(" in body and ("CALLSUPER(" in body or "CALLMSG(" in body):
+                cstr_regs = set()
+                for ln in body.splitlines():
+                    s = ln.strip()
+                    mc = re.match(r'^X\[(\d+)\]\s*=\s*\(uint64_t\)\(\(uint64_t\)LIFT27_CSTR\(', s)
+                    if mc: cstr_regs.add(mc.group(1)); continue
+                    mm = re.match(r'^X\[(\d+)\]\s*=\s*\(uint64_t\)\(X\[(\d+)\]\);$', s)
+                    if mm:
+                        if mm.group(2) in cstr_regs: cstr_regs.add(mm.group(1))
+                        else: cstr_regs.discard(mm.group(1))
+                        continue
+                    if ("CALLSUPER(" in s or "CALLMSG(" in s) and "SEL(" not in s and "1" in cstr_regs:
+                        issues.append(f"{name}:{fn}: unregistered LIFT27_CSTR passed as SEL in X[1]")
+                        break
+                    mw = re.match(r'^X\[(\d+)\]\s*=', s)
+                    if mw: cstr_regs.discard(mw.group(1))
             # 5. Check raw 27.3.1 ivar offset (LD/ST AND add-addr, incl. post-CALLSUPER, post-CALLMSG obj, and block closures; skip Wave1 unhooked BP27WindowingStrip & AutoLayout bp27_blk_).
             if name != "BP27Wave1Lift.gen.c" and not fn.startswith("bp27_blk_"):
                 # Ignore unreachable trailing dead block inside bp27_al_boundingBoxForSpace

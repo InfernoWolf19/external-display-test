@@ -4697,7 +4697,7 @@ uint64_t bp27_ext16_SBRecentAppLayoutsPersister__scheduledPersistTimer(uint64_t 
     X[8] = (uint64_t)(0x2680ff000ULL); /* adrp x8 */
     X[0] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     X[8] = (uint64_t)(0x1f87a7000ULL); /* adrp x8 */
-    X[3] = (uint64_t)((uint64_t)LIFT27_CSTR("_persistTimerExpired:")); /* rostr */
+    X[3] = (uint64_t)((uint64_t)lift27_sel_registerName("_persistTimerExpired:")); /* rostr */
     VR[0][0] = DB((double)(10.0)); VR[0][1] = 0ULL;
     X[4] = (uint64_t)(0x0ULL);
     X[5] = (uint64_t)(uint32_t)(0x0ULL);

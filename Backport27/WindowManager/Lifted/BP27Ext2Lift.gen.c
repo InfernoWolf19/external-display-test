@@ -16645,7 +16645,7 @@ uint64_t bp27_ext2_SBDeckSwitcherModifier_handleTapOutsideToDismissEvent(uint64_
     X[8] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     { uint64_t a_ = X[31]; ST64(a_, X[0]); ST64(a_ + 8, X[8]); }
     X[8] = (uint64_t)(0x1f6432000ULL); /* adrp x8 */
-    X[19] = (uint64_t)((uint64_t)LIFT27_CSTR("handleTapOutsideToDismissEvent:")); /* rostr */
+    X[19] = (uint64_t)((uint64_t)lift27_sel_registerName("handleTapOutsideToDismissEvent:")); /* rostr */
     X[0] = (uint64_t)RT_RETAIN(((void *)X[2]));
     X[20] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[31]);
@@ -20972,7 +20972,7 @@ void bp27_ext2_SBDragAndDropWorkspaceTransaction__willInterruptForTransitionRequ
     X[8] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     { uint64_t a_ = X[31]; ST64(a_, X[0]); ST64(a_ + 8, X[8]); }
     X[8] = (uint64_t)(0x1f87c2000ULL); /* adrp x8 */
-    X[20] = (uint64_t)((uint64_t)LIFT27_CSTR("_willInterruptForTransitionRequest:")); /* rostr */
+    X[20] = (uint64_t)((uint64_t)lift27_sel_registerName("_willInterruptForTransitionRequest:")); /* rostr */
     X[0] = (uint64_t)RT_RETAIN(((void *)X[2]));
     X[21] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[31]);
@@ -32753,7 +32753,7 @@ void bp27_ext2_SBInCallTransientOverlayViewController_setIdleTimerCoordinator(ui
     X[8] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     { uint64_t a_ = X[31]; ST64(a_, X[0]); ST64(a_ + 8, X[8]); }
     X[8] = (uint64_t)(0x1f6507000ULL); /* adrp x8 */
-    X[20] = (uint64_t)((uint64_t)LIFT27_CSTR("setIdleTimerCoordinator:")); /* rostr */
+    X[20] = (uint64_t)((uint64_t)lift27_sel_registerName("setIdleTimerCoordinator:")); /* rostr */
     X[0] = (uint64_t)RT_RETAIN(((void *)X[2]));
     X[21] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[31]);

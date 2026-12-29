@@ -2505,7 +2505,7 @@ Lift27Rect bp27_ext7_SBSceneResizeTransitionSwitcherModifier_frameForLayoutRole_
     X[8] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     { uint64_t a_ = X[31]; ST64(a_, X[0]); ST64(a_ + 8, X[8]); }
     X[8] = (uint64_t)(0x1f65d0000ULL); /* adrp x8 */
-    X[21] = (uint64_t)((uint64_t)LIFT27_CSTR("frameForLayoutRole:inAppLayout:withBounds:")); /* rostr */
+    X[21] = (uint64_t)((uint64_t)lift27_sel_registerName("frameForLayoutRole:inAppLayout:withBounds:")); /* rostr */
     X[0] = (uint64_t)RT_RETAIN(((void *)X[3]));
     X[22] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[31]);
@@ -2742,7 +2742,7 @@ double bp27_ext7_SBSceneResizeTransitionSwitcherModifier_opacityForLayoutRole_in
     X[8] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     { uint64_t a_ = X[31]; ST64(a_, X[0]); ST64(a_ + 8, X[8]); }
     X[8] = (uint64_t)(0x1f652c000ULL); /* adrp x8 */
-    X[22] = (uint64_t)((uint64_t)LIFT27_CSTR("opacityForLayoutRole:inAppLayout:atIndex:")); /* rostr */
+    X[22] = (uint64_t)((uint64_t)lift27_sel_registerName("opacityForLayoutRole:inAppLayout:atIndex:")); /* rostr */
     X[0] = (uint64_t)RT_RETAIN(((void *)X[3]));
     X[23] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[31]);
@@ -6937,7 +6937,7 @@ uint64_t bp27_ext7_SBGridSwitcherModifier_handleScrollEvent(uint64_t a0, uint64_
     X[8] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     { uint64_t a_ = (X[31] + (16LL)); ST64(a_, X[0]); ST64(a_ + 8, X[8]); }
     X[8] = (uint64_t)(0x1f6fe3000ULL); /* adrp x8 */
-    X[19] = (uint64_t)((uint64_t)LIFT27_CSTR("handleScrollEvent:")); /* rostr */
+    X[19] = (uint64_t)((uint64_t)lift27_sel_registerName("handleScrollEvent:")); /* rostr */
     X[0] = (uint64_t)RT_RETAIN(((void *)X[2]));
     X[22] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[31] + (16LL));
@@ -7122,7 +7122,7 @@ uint64_t bp27_ext7_SBGridSwitcherModifier_handleTapOutsideToDismissEvent(uint64_
     X[8] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     { uint64_t a_ = X[31]; ST64(a_, X[0]); ST64(a_ + 8, X[8]); }
     X[8] = (uint64_t)(0x1f6432000ULL); /* adrp x8 */
-    X[19] = (uint64_t)((uint64_t)LIFT27_CSTR("handleTapOutsideToDismissEvent:")); /* rostr */
+    X[19] = (uint64_t)((uint64_t)lift27_sel_registerName("handleTapOutsideToDismissEvent:")); /* rostr */
     X[0] = (uint64_t)RT_RETAIN(((void *)X[2]));
     X[20] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[31]);
@@ -7403,7 +7403,7 @@ uint64_t bp27_ext7_SBGestureRootSwitcherModifier_handleRemovalEvent(uint64_t a0,
     X[8] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     { uint64_t a_ = X[31]; ST64(a_, X[0]); ST64(a_ + 8, X[8]); }
     X[8] = (uint64_t)(0x1f63c5000ULL); /* adrp x8 */
-    X[20] = (uint64_t)((uint64_t)LIFT27_CSTR("handleRemovalEvent:")); /* rostr */
+    X[20] = (uint64_t)((uint64_t)lift27_sel_registerName("handleRemovalEvent:")); /* rostr */
     X[0] = (uint64_t)RT_RETAIN(((void *)X[2]));
     X[22] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[31]);

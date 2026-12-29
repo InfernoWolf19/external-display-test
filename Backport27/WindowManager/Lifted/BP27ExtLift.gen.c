@@ -2910,7 +2910,7 @@ void bp27_ext_SBAppSwitcherPageView_traitCollectionDidChange(uint64_t a0, uint64
     X[8] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     { uint64_t a_ = X[31]; ST64(a_, X[0]); ST64(a_ + 8, X[8]); }
     X[8] = (uint64_t)(0x1f67e9000ULL); /* adrp x8 */
-    X[20] = (uint64_t)((uint64_t)LIFT27_CSTR("traitCollectionDidChange:")); /* rostr */
+    X[20] = (uint64_t)((uint64_t)lift27_sel_registerName("traitCollectionDidChange:")); /* rostr */
     X[0] = (uint64_t)RT_RETAIN(((void *)X[2]));
     X[21] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[31]);
@@ -6348,7 +6348,7 @@ void bp27_ext_SBMedusaDecoratedDeviceApplicationSceneViewController_viewWillTran
     X[8] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     { uint64_t a_ = X[31]; ST64(a_, X[0]); ST64(a_ + 8, X[8]); }
     X[8] = (uint64_t)(0x1f679c000ULL); /* adrp x8 */
-    X[20] = (uint64_t)((uint64_t)LIFT27_CSTR("viewWillTransitionToSize:withTransitionCoordinator:")); /* rostr */
+    X[20] = (uint64_t)((uint64_t)lift27_sel_registerName("viewWillTransitionToSize:withTransitionCoordinator:")); /* rostr */
     X[0] = (uint64_t)RT_RETAIN(((void *)X[2]));
     X[21] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[31]);
@@ -27541,7 +27541,7 @@ void bp27_ext_SBRemoteTransientOverlayViewController_setIdleTimerCoordinator(uin
     X[8] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     { uint64_t a_ = X[31]; ST64(a_, X[0]); ST64(a_ + 8, X[8]); }
     X[8] = (uint64_t)(0x1f6507000ULL); /* adrp x8 */
-    X[20] = (uint64_t)((uint64_t)LIFT27_CSTR("setIdleTimerCoordinator:")); /* rostr */
+    X[20] = (uint64_t)((uint64_t)lift27_sel_registerName("setIdleTimerCoordinator:")); /* rostr */
     X[0] = (uint64_t)RT_RETAIN(((void *)X[2]));
     X[21] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[31]);

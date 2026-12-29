@@ -26,6 +26,7 @@ void lift27_set_ev(lift27_ev_t ev) { lift27_evcb = ev; }
 #define LIFT27_ENTRY() (lift27_sp0 = X[31])
 #define LIFT27_STKINIT(p) memset((p), 0, sizeof(p))
 #define SEL(t, i) ((void *)(t)[i])
+#define lift27_sel_registerName(s) ((void *)(s))
 #define CLS(t, i) ((void *)(t)[i])
 #define IVOFF(t, i) (lift27_iv ? lift27_iv((t)[i]) : 0)
 

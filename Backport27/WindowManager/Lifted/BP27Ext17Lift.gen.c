@@ -1041,7 +1041,7 @@ uint64_t bp27_ext17_SBWindowedAccessoryView_initWithFrame(uint64_t a0, uint64_t 
     RT_RELEASE(((void *)X[8]));
     X[0] = (uint64_t)(LD64(X[23]));
     X[8] = (uint64_t)(0x1f8796000ULL); /* adrp x8 */
-    X[3] = (uint64_t)((uint64_t)LIFT27_CSTR("_forceDetachWindowedAcessoryButtonTapped:")); /* rostr */
+    X[3] = (uint64_t)((uint64_t)lift27_sel_registerName("_forceDetachWindowedAcessoryButtonTapped:")); /* rostr */
     X[2] = (uint64_t)(X[19]);
     X[4] = (uint64_t)(uint32_t)(0x5ULL);
     X[1] = (uint64_t)SEL(LIFT27_SELS, 4); CALLMSG(x);
@@ -2306,7 +2306,7 @@ uint64_t bp27_ext17_SBRemovalDodgingModifier_handleRemovalEvent(uint64_t a0, uin
     X[8] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     { uint64_t a_ = X[31]; ST64(a_, X[0]); ST64(a_ + 8, X[8]); }
     X[8] = (uint64_t)(0x1f63c5000ULL); /* adrp x8 */
-    X[19] = (uint64_t)((uint64_t)LIFT27_CSTR("handleRemovalEvent:")); /* rostr */
+    X[19] = (uint64_t)((uint64_t)lift27_sel_registerName("handleRemovalEvent:")); /* rostr */
     X[0] = (uint64_t)RT_RETAIN(((void *)X[2]));
     X[22] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[31]);
@@ -2850,7 +2850,7 @@ uint64_t bp27_ext17_SBRootDodgingLayerModifier_handleInsertionEvent(uint64_t a0,
     X[8] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     { uint64_t a_ = X[31]; ST64(a_, X[0]); ST64(a_ + 8, X[8]); }
     X[8] = (uint64_t)(0x1f87da000ULL); /* adrp x8 */
-    X[20] = (uint64_t)((uint64_t)LIFT27_CSTR("handleInsertionEvent:")); /* rostr */
+    X[20] = (uint64_t)((uint64_t)lift27_sel_registerName("handleInsertionEvent:")); /* rostr */
     X[0] = (uint64_t)RT_RETAIN(((void *)X[2]));
     X[21] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[31]);
@@ -3056,7 +3056,7 @@ uint64_t bp27_ext17_SBRootDodgingLayerModifier_handleRemovalEvent(uint64_t a0, u
     X[8] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     { uint64_t a_ = X[31]; ST64(a_, X[0]); ST64(a_ + 8, X[8]); }
     X[8] = (uint64_t)(0x1f63c5000ULL); /* adrp x8 */
-    X[20] = (uint64_t)((uint64_t)LIFT27_CSTR("handleRemovalEvent:")); /* rostr */
+    X[20] = (uint64_t)((uint64_t)lift27_sel_registerName("handleRemovalEvent:")); /* rostr */
     X[0] = (uint64_t)RT_RETAIN(((void *)X[2]));
     X[21] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[31]);
@@ -3630,7 +3630,7 @@ uint64_t bp27_ext17_SBPreferenceChangeDodgingModifier_handleAnimationCompletionE
     X[8] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     { uint64_t a_ = X[31]; ST64(a_, X[0]); ST64(a_ + 8, X[8]); }
     X[8] = (uint64_t)(0x1f8780000ULL); /* adrp x8 */
-    X[20] = (uint64_t)((uint64_t)LIFT27_CSTR("handleAnimationCompletionEvent:")); /* rostr */
+    X[20] = (uint64_t)((uint64_t)lift27_sel_registerName("handleAnimationCompletionEvent:")); /* rostr */
     X[0] = (uint64_t)RT_RETAIN(((void *)X[2]));
     X[22] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[31]);

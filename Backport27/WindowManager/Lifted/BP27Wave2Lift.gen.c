@@ -1647,7 +1647,7 @@ uint64_t bp27_w2_SBHomeGestureSwitcherModifier_handleTransitionEvent(uint64_t a0
     X[8] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     { uint64_t a_ = X[31]; ST64(a_, X[0]); ST64(a_ + 8, X[8]); }
     X[8] = (uint64_t)(0x1f6424000ULL); /* adrp x8 */
-    X[20] = (uint64_t)((uint64_t)LIFT27_CSTR("handleTransitionEvent:")); /* rostr */
+    X[20] = (uint64_t)((uint64_t)lift27_sel_registerName("handleTransitionEvent:")); /* rostr */
     X[0] = (uint64_t)RT_RETAIN(((void *)X[2]));
     X[21] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[31]);
@@ -1806,7 +1806,7 @@ L_22a31b798:
     X[8] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     { uint64_t a_ = (X[31] + (16LL)); ST64(a_, X[19]); ST64(a_ + 8, X[8]); }
     X[8] = (uint64_t)(0x1f63ac000ULL); /* adrp x8 */
-    X[20] = (uint64_t)((uint64_t)LIFT27_CSTR("homeScreenAlpha")); /* rostr */
+    X[20] = (uint64_t)((uint64_t)lift27_sel_registerName("homeScreenAlpha")); /* rostr */
     X[0] = (uint64_t)(X[31] + (16LL));
     X[1] = (uint64_t)(X[20]);
     CALLSUPER(d);
@@ -1970,7 +1970,7 @@ L_22a31b8c0:
     X[8] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     { uint64_t a_ = (X[31] + (32LL)); ST64(a_, X[19]); ST64(a_ + 8, X[8]); }
     X[8] = (uint64_t)(0x1f6407000ULL); /* adrp x8 */
-    X[20] = (uint64_t)((uint64_t)LIFT27_CSTR("homeScreenDimmingAlpha")); /* rostr */
+    X[20] = (uint64_t)((uint64_t)lift27_sel_registerName("homeScreenDimmingAlpha")); /* rostr */
     X[0] = (uint64_t)(X[31] + (32LL));
     X[1] = (uint64_t)(X[20]);
     CALLSUPER(d);

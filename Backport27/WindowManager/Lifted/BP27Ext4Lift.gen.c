@@ -6836,7 +6836,7 @@ uint64_t bp27_ext4_SBReduceMotionHomeGestureSwitcherModifier_handleTransitionEve
     X[8] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     { uint64_t a_ = X[31]; ST64(a_, X[0]); ST64(a_ + 8, X[8]); }
     X[8] = (uint64_t)(0x1f6424000ULL); /* adrp x8 */
-    X[20] = (uint64_t)((uint64_t)LIFT27_CSTR("handleTransitionEvent:")); /* rostr */
+    X[20] = (uint64_t)((uint64_t)lift27_sel_registerName("handleTransitionEvent:")); /* rostr */
     X[0] = (uint64_t)RT_RETAIN(((void *)X[2]));
     X[21] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[31]);
@@ -8168,7 +8168,7 @@ uint64_t bp27_ext4_SBTransitionSwitcherModifier_handleTimerEvent(uint64_t a0, ui
     X[8] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     { uint64_t a_ = X[31]; ST64(a_, X[0]); ST64(a_ + 8, X[8]); }
     X[8] = (uint64_t)(0x1f62f5000ULL); /* adrp x8 */
-    X[20] = (uint64_t)((uint64_t)LIFT27_CSTR("handleTimerEvent:")); /* rostr */
+    X[20] = (uint64_t)((uint64_t)lift27_sel_registerName("handleTimerEvent:")); /* rostr */
     X[0] = (uint64_t)RT_RETAIN(((void *)X[2]));
     X[21] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[31]);
@@ -14809,7 +14809,7 @@ uint64_t bp27_ext4_SBAppExposeGridSwitcherModifier_handleInsertionEvent(uint64_t
     X[8] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     { uint64_t a_ = X[31]; ST64(a_, X[0]); ST64(a_ + 8, X[8]); }
     X[8] = (uint64_t)(0x1f87da000ULL); /* adrp x8 */
-    X[20] = (uint64_t)((uint64_t)LIFT27_CSTR("handleInsertionEvent:")); /* rostr */
+    X[20] = (uint64_t)((uint64_t)lift27_sel_registerName("handleInsertionEvent:")); /* rostr */
     X[0] = (uint64_t)RT_RETAIN(((void *)X[2]));
     X[21] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[31]);
@@ -14891,7 +14891,7 @@ uint64_t bp27_ext4_SBAppExposeGridSwitcherModifier_handleRemovalEvent(uint64_t a
     X[8] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     { uint64_t a_ = X[31]; ST64(a_, X[0]); ST64(a_ + 8, X[8]); }
     X[8] = (uint64_t)(0x1f63c5000ULL); /* adrp x8 */
-    X[19] = (uint64_t)((uint64_t)LIFT27_CSTR("handleRemovalEvent:")); /* rostr */
+    X[19] = (uint64_t)((uint64_t)lift27_sel_registerName("handleRemovalEvent:")); /* rostr */
     X[0] = (uint64_t)RT_RETAIN(((void *)X[2]));
     X[21] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[31]);
@@ -14985,7 +14985,7 @@ uint64_t bp27_ext4_SBAppExposeGridSwitcherModifier_handleTimerEvent(uint64_t a0,
     X[8] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     { uint64_t a_ = X[31]; ST64(a_, X[0]); ST64(a_ + 8, X[8]); }
     X[8] = (uint64_t)(0x1f62f5000ULL); /* adrp x8 */
-    X[19] = (uint64_t)((uint64_t)LIFT27_CSTR("handleTimerEvent:")); /* rostr */
+    X[19] = (uint64_t)((uint64_t)lift27_sel_registerName("handleTimerEvent:")); /* rostr */
     X[0] = (uint64_t)RT_RETAIN(((void *)X[2]));
     X[21] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[31]);
@@ -15618,7 +15618,7 @@ double bp27_ext4_SBFullScreenToHomeSlideOverSwitcherModifier_blurDelayForLayoutR
     X[8] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     { uint64_t a_ = X[31]; ST64(a_, X[0]); ST64(a_ + 8, X[8]); }
     X[8] = (uint64_t)(0x1f6f36000ULL); /* adrp x8 */
-    X[21] = (uint64_t)((uint64_t)LIFT27_CSTR("blurDelayForLayoutRole:inAppLayout:")); /* rostr */
+    X[21] = (uint64_t)((uint64_t)lift27_sel_registerName("blurDelayForLayoutRole:inAppLayout:")); /* rostr */
     X[0] = (uint64_t)RT_RETAIN(((void *)X[3]));
     X[22] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[31]);
@@ -19477,7 +19477,7 @@ Lift27Rect bp27_ext4_SBSwipeToKillSwitcherModifier_frameForIndex(uint64_t a0, ui
     X[8] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     { uint64_t a_ = (X[31] + (32LL)); ST64(a_, X[0]); ST64(a_ + 8, X[8]); }
     X[8] = (uint64_t)(0x1f659e000ULL); /* adrp x8 */
-    X[20] = (uint64_t)((uint64_t)LIFT27_CSTR("frameForIndex:")); /* rostr */
+    X[20] = (uint64_t)((uint64_t)lift27_sel_registerName("frameForIndex:")); /* rostr */
     X[0] = (uint64_t)(X[31] + (32LL));
     X[1] = (uint64_t)(X[20]);
     CALLSUPER(rect);
@@ -19567,7 +19567,7 @@ uint64_t bp27_ext4_SBSwipeToKillSwitcherModifier_handleRemovalEvent(uint64_t a0,
     X[8] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     { uint64_t a_ = X[31]; ST64(a_, X[0]); ST64(a_ + 8, X[8]); }
     X[8] = (uint64_t)(0x1f63c5000ULL); /* adrp x8 */
-    X[20] = (uint64_t)((uint64_t)LIFT27_CSTR("handleRemovalEvent:")); /* rostr */
+    X[20] = (uint64_t)((uint64_t)lift27_sel_registerName("handleRemovalEvent:")); /* rostr */
     X[0] = (uint64_t)RT_RETAIN(((void *)X[2]));
     X[22] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[31]);
@@ -19866,7 +19866,7 @@ double bp27_ext4_SBSwipeToKillSwitcherModifier_lighteningAlphaForIndex(uint64_t 
     X[8] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     { uint64_t a_ = (X[31] + (16LL)); ST64(a_, X[0]); ST64(a_ + 8, X[8]); }
     X[8] = (uint64_t)(0x1f62bd000ULL); /* adrp x8 */
-    X[20] = (uint64_t)((uint64_t)LIFT27_CSTR("lighteningAlphaForIndex:")); /* rostr */
+    X[20] = (uint64_t)((uint64_t)lift27_sel_registerName("lighteningAlphaForIndex:")); /* rostr */
     X[0] = (uint64_t)(X[31] + (16LL));
     X[1] = (uint64_t)(X[20]);
     CALLSUPER(d);
@@ -19945,7 +19945,7 @@ double bp27_ext4_SBSwipeToKillSwitcherModifier_opacityForLayoutRole_inAppLayout_
     X[8] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     { uint64_t a_ = (X[31] + (16LL)); ST64(a_, X[20]); ST64(a_ + 8, X[8]); }
     X[8] = (uint64_t)(0x1f652c000ULL); /* adrp x8 */
-    X[23] = (uint64_t)((uint64_t)LIFT27_CSTR("opacityForLayoutRole:inAppLayout:atIndex:")); /* rostr */
+    X[23] = (uint64_t)((uint64_t)lift27_sel_registerName("opacityForLayoutRole:inAppLayout:atIndex:")); /* rostr */
     X[0] = (uint64_t)(X[31] + (16LL));
     X[1] = (uint64_t)(X[23]);
     X[2] = (uint64_t)(X[21]);
@@ -20051,7 +20051,7 @@ double bp27_ext4_SBSwipeToKillSwitcherModifier_scaleForIndex(uint64_t a0, uint64
     X[8] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     { uint64_t a_ = (X[31] + (16LL)); ST64(a_, X[0]); ST64(a_ + 8, X[8]); }
     X[8] = (uint64_t)(0x1f644e000ULL); /* adrp x8 */
-    X[20] = (uint64_t)((uint64_t)LIFT27_CSTR("scaleForIndex:")); /* rostr */
+    X[20] = (uint64_t)((uint64_t)lift27_sel_registerName("scaleForIndex:")); /* rostr */
     X[0] = (uint64_t)(X[31] + (16LL));
     X[1] = (uint64_t)(X[20]);
     CALLSUPER(d);
@@ -20126,7 +20126,7 @@ double bp27_ext4_SBSwipeToKillSwitcherModifier_shadowOffsetForIndex(uint64_t a0,
     X[8] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     { uint64_t a_ = (X[31] + (16LL)); ST64(a_, X[0]); ST64(a_ + 8, X[8]); }
     X[8] = (uint64_t)(0x1f6e2b000ULL); /* adrp x8 */
-    X[20] = (uint64_t)((uint64_t)LIFT27_CSTR("shadowOffsetForIndex:")); /* rostr */
+    X[20] = (uint64_t)((uint64_t)lift27_sel_registerName("shadowOffsetForIndex:")); /* rostr */
     X[0] = (uint64_t)(X[31] + (16LL));
     X[1] = (uint64_t)(X[20]);
     CALLSUPER(d);
@@ -20203,7 +20203,7 @@ double bp27_ext4_SBSwipeToKillSwitcherModifier_shadowOpacityForLayoutRole_atInde
     X[8] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     { uint64_t a_ = (X[31] + (16LL)); ST64(a_, X[0]); ST64(a_ + 8, X[8]); }
     X[8] = (uint64_t)(0x1f6714000ULL); /* adrp x8 */
-    X[22] = (uint64_t)((uint64_t)LIFT27_CSTR("shadowOpacityForLayoutRole:atIndex:")); /* rostr */
+    X[22] = (uint64_t)((uint64_t)lift27_sel_registerName("shadowOpacityForLayoutRole:atIndex:")); /* rostr */
     X[0] = (uint64_t)(X[31] + (16LL));
     X[1] = (uint64_t)(X[22]);
     CALLSUPER(d);
@@ -20286,7 +20286,7 @@ double bp27_ext4_SBSwipeToKillSwitcherModifier_titleOpacityForIndex(uint64_t a0,
     X[8] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     { uint64_t a_ = (X[31] + (16LL)); ST64(a_, X[0]); ST64(a_ + 8, X[8]); }
     X[8] = (uint64_t)(0x1f6642000ULL); /* adrp x8 */
-    X[20] = (uint64_t)((uint64_t)LIFT27_CSTR("titleOpacityForIndex:")); /* rostr */
+    X[20] = (uint64_t)((uint64_t)lift27_sel_registerName("titleOpacityForIndex:")); /* rostr */
     X[0] = (uint64_t)(X[31] + (16LL));
     X[1] = (uint64_t)(X[20]);
     CALLSUPER(d);
@@ -20361,7 +20361,7 @@ double bp27_ext4_SBSwipeToKillSwitcherModifier_wallpaperOverlayAlphaForIndex(uin
     X[8] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     { uint64_t a_ = (X[31] + (16LL)); ST64(a_, X[0]); ST64(a_ + 8, X[8]); }
     X[8] = (uint64_t)(0x1f62d6000ULL); /* adrp x8 */
-    X[20] = (uint64_t)((uint64_t)LIFT27_CSTR("wallpaperOverlayAlphaForIndex:")); /* rostr */
+    X[20] = (uint64_t)((uint64_t)lift27_sel_registerName("wallpaperOverlayAlphaForIndex:")); /* rostr */
     X[0] = (uint64_t)(X[31] + (16LL));
     X[1] = (uint64_t)(X[20]);
     CALLSUPER(d);

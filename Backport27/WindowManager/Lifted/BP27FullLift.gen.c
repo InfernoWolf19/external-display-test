@@ -696,7 +696,7 @@ void bp27_full_SBFluidSwitcherGestureWorkspaceTransaction__childTransactionDidCo
     X[8] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     { uint64_t a_ = X[31]; ST64(a_, X[0]); ST64(a_ + 8, X[8]); }
     X[8] = (uint64_t)(0x1f6299000ULL); /* adrp x8 */
-    X[20] = (uint64_t)((uint64_t)LIFT27_CSTR("_childTransactionDidComplete:")); /* rostr */
+    X[20] = (uint64_t)((uint64_t)lift27_sel_registerName("_childTransactionDidComplete:")); /* rostr */
     X[0] = (uint64_t)RT_RETAIN(((void *)X[2]));
     X[21] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[31]);
@@ -9542,7 +9542,7 @@ void bp27_full_SBPIPContainerViewController_setPrefersHiddenFromClonedDisplay(ui
     X[25] = (uint64_t)(0x1f7276000ULL); /* adrp x25 */
 L_22a900028:
     X[26] = (uint64_t)(0x0ULL);
-    X[22] = (uint64_t)((uint64_t)LIFT27_CSTR("containerViewControllerDidUpdatePrefersHiddenFromClonedDisplays:")); /* rostr */
+    X[22] = (uint64_t)((uint64_t)lift27_sel_registerName("containerViewControllerDidUpdatePrefersHiddenFromClonedDisplays:")); /* rostr */
 L_22a900030:
     X[8] = (uint64_t)(LD64((X[31] + (16LL))));
     X[8] = (uint64_t)(LD64(X[8]));
@@ -9767,7 +9767,7 @@ void bp27_full_SBPIPContainerViewController_startAnimationDidCompleteWithInitial
     X[26] = (uint64_t)(0x1f7180000ULL); /* adrp x26 */
 L_22a8f9804:
     X[27] = (uint64_t)(0x0ULL);
-    X[23] = (uint64_t)((uint64_t)LIFT27_CSTR("containerViewController:didFinishStartAnimationWithInitialInterfaceOrientation:")); /* rostr */
+    X[23] = (uint64_t)((uint64_t)lift27_sel_registerName("containerViewController:didFinishStartAnimationWithInitialInterfaceOrientation:")); /* rostr */
 L_22a8f980c:
     X[8] = (uint64_t)(LD64((X[31] + (16LL))));
     X[8] = (uint64_t)(LD64(X[8]));
@@ -10303,7 +10303,7 @@ uint64_t bp27_full_SBFluidSwitcherViewController__bestSupportedHomeAffordanceOri
     X[28] = (uint64_t)(0x2724e1000ULL); /* adrp x28 */
 L_22a288ee4:
     X[27] = (uint64_t)(0x0ULL);
-    X[23] = (uint64_t)((uint64_t)LIFT27_CSTR("bestHomeAffordanceOrientationForOrientation:")); /* rostr */
+    X[23] = (uint64_t)((uint64_t)lift27_sel_registerName("bestHomeAffordanceOrientationForOrientation:")); /* rostr */
 L_22a288eec:
     X[8] = (uint64_t)(LD64((X[31] + (16LL))));
     X[8] = (uint64_t)(LD64(X[8]));

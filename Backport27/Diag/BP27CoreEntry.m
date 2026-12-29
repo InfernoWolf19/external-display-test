@@ -8,6 +8,7 @@
 #include <sys/sysctl.h>
 
 extern void BP27_RegisterTopAffordanceSlice(void);
+extern void BP27_InstallLiftCompatShims(void);
 
 __attribute__((constructor)) static void bp27_core_init(void) {
     @autoreleasepool {
@@ -27,6 +28,7 @@ __attribute__((constructor)) static void bp27_core_init(void) {
         BP27_Log("core", @"Backport27Core 0.1.0 loaded (build %s, root=%s, all slices 0-6)",
                  build, BP27_RootDir());
         // Vertical slices register here strictly in layer order after preflight checks pass:
+        BP27_InstallLiftCompatShims();
         BP27_RegisterDisplaySlice();
         BP27_RegisterWindowManagerSlice();
         BP27_RegisterWindowControlsAndMenuBarSlice();
