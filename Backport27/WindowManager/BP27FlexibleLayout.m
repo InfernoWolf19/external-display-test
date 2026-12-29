@@ -177,7 +177,15 @@ static CGRect bp27_clamp_frame(CGRect frame, CGRect bounds, double minW, double 
     c.interItemSpacing = 12.0;
     c.minimumWindowWidth = 320.0;
     c.minimumWindowHeight = 300.0;
-    c.snapDistance = 16.0;
+    // Verified from 27.3.1 SBSwitcherWindowingSettings (0x22ac2f0dc) & SBSwitcherFlexibleWindowingSnapPaddingSettings (0x22ac2d958)
+    c.minimumWindowWidthDuringPairResize = 300.0;
+    c.switcherCornerRadius = 10.0;
+    c.edgePadding = 0.0;
+    c.fullScreenSnapPadding = 5.0;
+    c.interItemPadding = 10.0;
+    c.multiAppCenterPadding = 10.0;
+    c.singleAppCenterPadding = 20.0;
+    c.snapDistance = 10.0;
     c.cornerSnapTolerance = 20.0;
     c.stripRevealClearance = 8.0;
     c.dockRevealClearance = 8.0;
@@ -200,6 +208,13 @@ static CGRect bp27_clamp_frame(CGRect frame, CGRect bounds, double minW, double 
     c.interItemSpacing = self.interItemSpacing;
     c.minimumWindowWidth = self.minimumWindowWidth;
     c.minimumWindowHeight = self.minimumWindowHeight;
+    c.minimumWindowWidthDuringPairResize = self.minimumWindowWidthDuringPairResize;
+    c.switcherCornerRadius = self.switcherCornerRadius;
+    c.edgePadding = self.edgePadding;
+    c.fullScreenSnapPadding = self.fullScreenSnapPadding;
+    c.interItemPadding = self.interItemPadding;
+    c.multiAppCenterPadding = self.multiAppCenterPadding;
+    c.singleAppCenterPadding = self.singleAppCenterPadding;
     c.snapDistance = self.snapDistance;
     c.cornerSnapTolerance = self.cornerSnapTolerance;
     c.stripRevealClearance = self.stripRevealClearance;
@@ -510,13 +525,16 @@ static CGRect bp27_clamp_frame(CGRect frame, CGRect bounds, double minW, double 
                             config:(BP27WindowingConfig *)config
                           existing:(BP27SnappedEdge)mask {
     CGRect f = item.frame;
-    double d = config.snapDistance;
-    if (!(mask & BP27SnappedEdgeRight) && bp27_close(CGRectGetMaxX(f), CGRectGetMaxX(target), d)) {
-        f.size.width = MAX(config.minimumWindowWidth, CGRectGetMaxX(target) - CGRectGetMinX(f));
+    double d = config.edgePadding > 0.0 ? config.edgePadding : config.snapDistance;
+    double border = item.isInSlideOver ? config.slideOverBorderWidth : 0.0;
+    double fMaxX = CGRectGetMaxX(f) + border;
+    double fMaxY = CGRectGetMaxY(f) + border;
+    if (!(mask & BP27SnappedEdgeRight) && bp27_close(fMaxX, CGRectGetMaxX(target), d)) {
+        f.size.width = MAX(config.minimumWindowWidth, (CGRectGetMaxX(target) - border) - CGRectGetMinX(f));
         mask |= BP27SnappedEdgeRight;
     }
-    if (!(mask & BP27SnappedEdgeBottom) && bp27_close(CGRectGetMaxY(f), CGRectGetMaxY(target), d)) {
-        f.size.height = MAX(config.minimumWindowHeight, CGRectGetMaxY(target) - CGRectGetMinY(f));
+    if (!(mask & BP27SnappedEdgeBottom) && bp27_close(fMaxY, CGRectGetMaxY(target), d)) {
+        f.size.height = MAX(config.minimumWindowHeight, (CGRectGetMaxY(target) - border) - CGRectGetMinY(f));
         mask |= BP27SnappedEdgeBottom;
     }
     item.frame = f;

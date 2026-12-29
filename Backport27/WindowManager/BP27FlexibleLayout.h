@@ -65,6 +65,13 @@ typedef NS_ENUM(NSInteger, BP27TilingZone) {
 @property (nonatomic) double interItemSpacing;
 @property (nonatomic) double minimumWindowWidth;
 @property (nonatomic) double minimumWindowHeight;
+@property (nonatomic) double minimumWindowWidthDuringPairResize;
+@property (nonatomic) double switcherCornerRadius;
+@property (nonatomic) double edgePadding;
+@property (nonatomic) double fullScreenSnapPadding;
+@property (nonatomic) double interItemPadding;
+@property (nonatomic) double multiAppCenterPadding;
+@property (nonatomic) double singleAppCenterPadding;
 @property (nonatomic) double snapDistance;
 @property (nonatomic) double cornerSnapTolerance;
 @property (nonatomic) double stripRevealClearance;
