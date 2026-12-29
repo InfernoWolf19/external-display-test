@@ -830,15 +830,6 @@
   "subject": "Fix e467516 BootGuard crash: ban const_addr raw ptrs, scrub 32 raw-ivar + 4 missing-gsym fns, fix CALLSUPER objc_super",
   "version": "0.1.0+49.fbe4253"
  },
- "com.infernowolf19.backport27:0.1.0+5.ba9f4be": {
-  "date": "2026-12-28T23:21:49Z",
-  "file": "debs/com.infernowolf19.backport27_0.1.0+5.ba9f4be_iphoneos-arm64.deb",
-  "package": "com.infernowolf19.backport27",
-  "run": 5,
-  "sha": "ba9f4be1808190d5c3413d85fab1fc295616b24f",
-  "subject": "Backport27: Slice 3 add Backport27AV and Backport27UIK (UIKit/AVKit clients)",
-  "version": "0.1.0+5.ba9f4be"
- },
  "com.infernowolf19.backport27:0.1.0+50.a7aa4f9": {
   "date": "2026-12-29T04:51:00Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+50.a7aa4f9_iphoneos-arm64.deb",
@@ -991,6 +982,15 @@
   "sha": "2047e822a091621ae0082f5384c691213c22f9f4",
   "subject": "Fix coordinator<->controller ping-pong recursion, disable 9 27.3.1 forwarding hooks, shrink stk_ to 2048",
   "version": "0.1.0+65.2047e82"
+ },
+ "com.infernowolf19.backport27:0.1.0+66.9a27c6f": {
+  "date": "2026-12-29T13:14:33Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+66.9a27c6f_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 66,
+  "sha": "9a27c6f90ed251ef21139533e65896ae13cffdcf",
+  "subject": "Option A stability architecture: NaN/ABI dataflow fixes, isfinite() guards, per-wave kill switches, non-leaf smoke harness",
+  "version": "0.1.0+66.9a27c6f"
  },
  "com.infernowolf19.backport27:0.1.0+7.6b883d4": {
   "date": "2026-12-28T23:28:22Z",
