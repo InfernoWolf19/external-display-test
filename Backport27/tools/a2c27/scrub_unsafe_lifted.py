@@ -23,11 +23,28 @@ MISSING_160_GSYMS = {
     "_STUIBackgroundActivityIdentifiersForStyleOverrides",
     "_CAFrameRateRangeMake",
     "_NSIntersectionRange",
+    "_OUTLINED_FUNCTION_2",
+    "_SBSwitcherShelfPresentationAttributesMake",
 }
 
 FORCE_QUARANTINE = {
     # Left dangling adrp page 0x26bba9000ULL in X[2] due to old got_cls matching __objc_doubleobj.
     "bp27_blkwrap_SBFluidSwitcherViewController__blurItemContainer_blurParameters_withAnimationUpdateMode",
+    # Nested-struct ABI mismatch (old substring check matched inner CGRect/CGSize/CGPoint).
+    "bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_presentationAttributesForShelf",
+    "bp27_full_SBFluidSwitcherItemContainer_initialDiffuseShadowParameters",
+    "bp27_full_SBFluidSwitcherItemContainer_initialRimShadowParameters",
+    "bp27_wave5_SBTopAffordanceViewController_updateWindowControlsLayout",
+    "bp27_ext2_SBAppPlatterDragPreview_diffuseShadowParameters",
+    "bp27_ext2_SBAppPlatterDragPreview_rimShadowParameters",
+    "bp27_ext2_SBAppPlatterDragPreview_setDiffuseShadowParameters",
+    "bp27_ext2_SBAppPlatterDragPreview_setRimShadowParameters",
+    "bp27_ext2_SBDefaultImplementationsSwitcherModifier_presentationAttributesForShelf",
+    # Pointer-to-struct args previously mis-parsed as by-value HFA structs.
+    "bp27_full_SBFluidSwitcherItemContainer_scrollViewWillEndDragging_withVelocity_targetContentOffset",
+    "bp27_ext_SBTransientOverlayScenePresenter__getContentScale_translation_fromRect_entity",
+    # Passes 32-bit float (s0) to CALayer.setShadowOpacity: (liftdev27.h passes double d0).
+    "bp27_ext2_SBAppPlatterDragPreview__updateShadowView",
 }
 
 PAIRS = [
@@ -40,6 +57,8 @@ PAIRS = [
     ("BP27FullLift.gen.c",  "full_manifest.json"),
     ("BP27BigLift.gen.c",   "big_manifest.json"),
     ("BP27BlockLift.gen.c", "blocks_manifest.json"),
+    ("BP27ExtLift.gen.c",   "ext_manifest.json"),
+    ("BP27Ext2Lift.gen.c",  "ext2_manifest.json"),
 ]
 
 

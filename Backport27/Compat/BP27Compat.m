@@ -78,18 +78,72 @@ bool BP27_IsTargetBuild(void) {
     return gIsTargetBuild;
 }
 
+static pthread_mutex_t gSwitchMu = PTHREAD_MUTEX_INITIALIZER;
+static uint64_t gOffAllNextNs;
+static bool gOffAllCached;
+typedef struct { char copy[48]; uint64_t nextNs; bool enabled; } BP27SwitchCacheEntry;
+static BP27SwitchCacheEntry gSwitchCache[32];
+
+static uint64_t bp27_uptime_ns(void) {
+    return clock_gettime_nsec_np(CLOCK_UPTIME_RAW);
+}
+
 bool BP27_DebugEnabled(void) {
+    static uint64_t sNext;
+    static bool sVal;
+    uint64_t now = bp27_uptime_ns();
+    if (now < sNext) return sVal;
     BP27_InitPaths();
-    return bp27_file_exists(gDebugPath);
+    sVal = bp27_file_exists(gDebugPath);
+    sNext = now + 1000000000ull;
+    return sVal;
 }
 
 bool BP27_SwitchEnabled(const char *name) {
     BP27_InitPaths();
-    if (bp27_file_exists(gOffAllPath)) return false;
-    if (!name || !name[0]) return true;
+    uint64_t now = bp27_uptime_ns();
+    pthread_mutex_lock(&gSwitchMu);
+    if (now >= gOffAllNextNs) {
+        gOffAllCached = bp27_file_exists(gOffAllPath);
+        gOffAllNextNs = now + 1000000000ull;
+    }
+    if (gOffAllCached) {
+        pthread_mutex_unlock(&gSwitchMu);
+        return false;
+    }
+    if (!name || !name[0]) {
+        pthread_mutex_unlock(&gSwitchMu);
+        return true;
+    }
+    for (size_t i = 0; i < 32; i++) {
+        if (gSwitchCache[i].copy[0] && strcmp(gSwitchCache[i].copy, name) == 0) {
+            if (now < gSwitchCache[i].nextNs) {
+                bool r = gSwitchCache[i].enabled;
+                pthread_mutex_unlock(&gSwitchMu);
+                return r;
+            }
+            char p[680];
+            snprintf(p, sizeof(p), "%s/Backport27.off.%s", gTmp, name);
+            bool r = !bp27_file_exists(p);
+            gSwitchCache[i].enabled = r;
+            gSwitchCache[i].nextNs = now + 1000000000ull;
+            pthread_mutex_unlock(&gSwitchMu);
+            return r;
+        }
+    }
     char p[680];
     snprintf(p, sizeof(p), "%s/Backport27.off.%s", gTmp, name);
-    return !bp27_file_exists(p);
+    bool r = !bp27_file_exists(p);
+    for (size_t i = 0; i < 32; i++) {
+        if (!gSwitchCache[i].copy[0]) {
+            snprintf(gSwitchCache[i].copy, sizeof(gSwitchCache[i].copy), "%s", name);
+            gSwitchCache[i].enabled = r;
+            gSwitchCache[i].nextNs = now + 1000000000ull;
+            break;
+        }
+    }
+    pthread_mutex_unlock(&gSwitchMu);
+    return r;
 }
 
 static void bp27_write_line(const char *tag, const char *level, NSString *msg) {

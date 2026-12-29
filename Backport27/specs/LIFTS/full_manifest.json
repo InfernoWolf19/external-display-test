@@ -1110,18 +1110,6 @@
   },
   {
     "cls": "SBFluidSwitcherItemContainer",
-    "sel": "initialDiffuseShadowParameters",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherItemContainer_initialDiffuseShadowParameters",
-    "sig": "x,x",
-    "ret": "size",
-    "arg_types": [],
-    "va": "0x22a7cb934",
-    "insns": 49,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherItemContainer",
     "sel": "initialRimShadowFilters",
     "is_class": false,
     "cname": "bp27_full_SBFluidSwitcherItemContainer_initialRimShadowFilters",
@@ -1130,18 +1118,6 @@
     "arg_types": [],
     "va": "0x22a7cbb40",
     "insns": 33,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherItemContainer",
-    "sel": "initialRimShadowParameters",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherItemContainer_initialRimShadowParameters",
-    "sig": "x,x",
-    "ret": "size",
-    "arg_types": [],
-    "va": "0x22a7cb9f8",
-    "insns": 49,
     "exists_160": true
   },
   {
@@ -1523,22 +1499,6 @@
     ],
     "va": "0x22a7cb324",
     "insns": 30,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherItemContainer",
-    "sel": "scrollViewWillEndDragging:withVelocity:targetContentOffset:",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherItemContainer_scrollViewWillEndDragging_withVelocity_targetContentOffset",
-    "sig": "x,x,x,d,d,d,d",
-    "ret": "v",
-    "arg_types": [
-      "id",
-      "struct CGPoint { double x0; double x1; }",
-      "inout struct CGPoint { double x0; double x1; } *"
-    ],
-    "va": "0x22a7cb39c",
-    "insns": 54,
     "exists_160": true
   },
   {

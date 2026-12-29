@@ -115,8 +115,30 @@ EXACT_FN_RET = {
     "_objc_setProperty_nonatomic_copy": "v",
     # Indirect struct returns (x8)
     "_CGAffineTransformMakeScale": "sret48",
+    "_CGAffineTransformMakeRotation": "sret48",
     "_NSIntersectionRange": "size",  # 2x uint64_t (x0,x1) - handled specially below if present
     "_CAFrameRateRangeMake": "x",  # checked below
+    # ext2 verified AAPCS64 return kinds
+    "_BSFloatIsOne": "x",
+    "_BSSizeEqualToSize": "x",
+    "_CGRectContainsPoint": "x",
+    "_CGRectContainsRect": "x",
+    "_SBAppendSwitcherModifierResponse": "x",
+    "_SBApplicationDropSessionGetDragItem": "x",
+    "_SBDragPreviewShadowParametersEqualToShadowParameters": "x",
+    "_SBGestureModifierPhaseForGestureState": "x",
+    "_SBReduceTransparency": "x",
+    "__SBStatusBarLegacyStyleFromStyle": "x",
+    "_sin": "d",
+    "_BSPointRoundForScale": "point",
+    "_BSSizeRoundForScale": "size",
+    "_CGRectApplyAffineTransform": "rect",
+    "_SBTransformedRectWithScale": "rect",
+    "_SBUnintegralizedRectCenteredAboutPoint": "rect",
+    "_UIRectCenteredAboutPoint": "rect",
+    "_UIRectCenteredAboutPointScale": "rect",
+    "_UIRectCenteredRect": "rect",
+    "_UIRectCenteredXInRect": "rect",
 }
 
 

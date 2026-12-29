@@ -969,17 +969,6 @@
   },
   {
     "cls": "SBFullScreenToHomeIconZoomSwitcherModifier",
-    "sel": "presentationAttributesForShelf:",
-    "is_class": false,
-    "cname": "bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_presentationAttributesForShelf",
-    "sig": "x,x,x",
-    "ret": "rect",
-    "va": "0x22a7192b4",
-    "insns": 23,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFullScreenToHomeIconZoomSwitcherModifier",
     "sel": "setShouldMatchMoveToIconView:",
     "is_class": false,
     "cname": "bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_setShouldMatchMoveToIconView",

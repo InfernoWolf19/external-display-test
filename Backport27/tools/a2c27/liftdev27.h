@@ -46,12 +46,9 @@ extern void lift27_super_fix(uint64_t *X);
 #define IVOFF(t, i) lift27_ivoff_lookup((t)[i])
 #define CFSTR_(t, i) lift27_cfstr((t)[i])
 
+extern void *lift27_gsym_cached(const char *n);
 static inline void *lift27_gsym(const char *n) {
-    if (*n == '_') n++;
-    void *p = lift27_intercept(n);
-    if (p) return p;
-    p = dlsym(RTLD_DEFAULT, n);
-    return p ? p : lift27_builtin(n);
+    return lift27_gsym_cached(n);
 }
 #define GSYM(t, i) lift27_gsym((t)[i])
 

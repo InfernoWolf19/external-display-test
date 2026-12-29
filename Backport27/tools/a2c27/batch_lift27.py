@@ -87,15 +87,17 @@ def _type_to_ret_kind(rtype: str) -> str:
     r = rtype.strip()
     if r == "void":
         return "v"
+    if r.endswith("*"):
+        return "x"
     if r in ("double", "float", "CGFloat"):
         return "d"
-    if "struct CGRect" in r or r == "CGRect":
+    if re.match(r"^struct CGRect\b", r) or r == "CGRect":
         return "rect"
-    if "struct CGSize" in r or r == "CGSize":
+    if re.match(r"^struct CGSize\b", r) or r == "CGSize":
         return "size"
-    if "struct CGPoint" in r or r == "CGPoint":
+    if re.match(r"^struct CGPoint\b", r) or r == "CGPoint":
         return "point"
-    if "struct UIEdgeInsets" in r or r == "UIEdgeInsets":
+    if re.match(r"^struct (?:UIEdgeInsets|NSDirectionalEdgeInsets)\b", r) or r in ("UIEdgeInsets", "NSDirectionalEdgeInsets"):
         return "insets"
     if r.startswith("struct "):
         return ""  # unsupported/custom struct — skip unless caller overrides
@@ -104,13 +106,15 @@ def _type_to_ret_kind(rtype: str) -> str:
 
 def _type_to_arg_kind(atype: str) -> str:
     a = atype.strip()
+    if a.endswith("*"):
+        return "x"
     if a in ("double", "float", "CGFloat"):
         return "d"
-    if "struct CGRect" in a:
+    if re.match(r"^struct CGRect\b", a) or a == "CGRect":
         return "d,d,d,d"
-    if "struct CGSize" in a or "struct CGPoint" in a:
+    if re.match(r"^struct (?:CGSize|CGPoint)\b", a) or a in ("CGSize", "CGPoint"):
         return "d,d"
-    if "struct UIEdgeInsets" in a:
+    if re.match(r"^struct (?:UIEdgeInsets|NSDirectionalEdgeInsets)\b", a) or a in ("UIEdgeInsets", "NSDirectionalEdgeInsets"):
         return "d,d,d,d"
     if a.startswith("struct "):
         return ""

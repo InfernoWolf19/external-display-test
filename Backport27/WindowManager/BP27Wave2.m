@@ -173,32 +173,30 @@ extern uint64_t bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_isSwitcherWin
 static IMP gOrig_Wave2_74;
 extern uint64_t bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_isWallpaperRequiredForSwitcher(uint64_t, uint64_t);
 static IMP gOrig_Wave2_75;
-extern Lift27Rect bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_presentationAttributesForShelf(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave2_76;
 extern uint64_t bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_shouldAcceleratedHomeButtonPressBegin(uint64_t, uint64_t);
-static IMP gOrig_Wave2_77;
+static IMP gOrig_Wave2_76;
 extern uint64_t bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_shouldFireTransitionCompletionInDefaultRunLoopMode(uint64_t, uint64_t);
-static IMP gOrig_Wave2_78;
+static IMP gOrig_Wave2_77;
 extern uint64_t bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_shouldMatchMoveToIconView(uint64_t, uint64_t);
-static IMP gOrig_Wave2_79;
+static IMP gOrig_Wave2_78;
 extern uint64_t bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_shouldScaleOverlayToFillBoundsAtIndex(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave2_80;
+static IMP gOrig_Wave2_79;
 extern uint64_t bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_shouldUpdateIconViewVisibility(uint64_t, uint64_t);
-static IMP gOrig_Wave2_81;
+static IMP gOrig_Wave2_80;
 extern uint64_t bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_topMostLayoutElements(uint64_t, uint64_t);
-static IMP gOrig_Wave2_82;
+static IMP gOrig_Wave2_81;
 extern uint64_t bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_visibleAppLayouts(uint64_t, uint64_t);
-static IMP gOrig_Wave2_83;
+static IMP gOrig_Wave2_82;
 extern uint64_t bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_wallpaperStyle(uint64_t, uint64_t);
-static IMP gOrig_Wave2_84;
+static IMP gOrig_Wave2_83;
 extern uint64_t bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_wantsDockBehaviorAssertion(uint64_t, uint64_t);
-static IMP gOrig_Wave2_85;
+static IMP gOrig_Wave2_84;
 extern uint64_t bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_wantsDockWindowLevelAssertion(uint64_t, uint64_t);
-static IMP gOrig_Wave2_86;
+static IMP gOrig_Wave2_85;
 extern Lift27Rect bp27_w2_SBFullScreenAppLayoutSwitcherModifier_fullScreenFrameForAppLayout(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave2_87;
+static IMP gOrig_Wave2_86;
 extern uint64_t bp27_w2_SBFullScreenAppLayoutSwitcherModifier_homeAffordanceReuseIdentifier(uint64_t, uint64_t);
-static IMP gOrig_Wave2_88;
+static IMP gOrig_Wave2_87;
 
 static double bp27_Wave2_hook_0(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
@@ -732,95 +730,88 @@ static uint64_t bp27_Wave2_hook_75(id self, SEL _cmd) {
     return gOrig_Wave2_75 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_75)(self, _cmd) : 0ULL;
 }
 
-static Lift27Rect bp27_Wave2_hook_76(id self, SEL _cmd, uint64_t p0) {
+static uint64_t bp27_Wave2_hook_76(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_presentationAttributesForShelf((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_shouldAcceleratedHomeButtonPressBegin((uint64_t)(uintptr_t)self, 0ULL);
     }
-    return gOrig_Wave2_76 ? ((Lift27Rect (*)(id, SEL, uint64_t))gOrig_Wave2_76)(self, _cmd, p0) : (Lift27Rect){0,0,0,0};
+    return gOrig_Wave2_76 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_76)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_77(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_shouldAcceleratedHomeButtonPressBegin((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_shouldFireTransitionCompletionInDefaultRunLoopMode((uint64_t)(uintptr_t)self, 0ULL);
     }
     return gOrig_Wave2_77 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_77)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_78(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_shouldFireTransitionCompletionInDefaultRunLoopMode((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_shouldMatchMoveToIconView((uint64_t)(uintptr_t)self, 0ULL);
     }
     return gOrig_Wave2_78 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_78)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Wave2_hook_79(id self, SEL _cmd) {
-    if (bp27_Wave2_active()) {
-        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_shouldMatchMoveToIconView((uint64_t)(uintptr_t)self, 0ULL);
-    }
-    return gOrig_Wave2_79 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_79)(self, _cmd) : 0ULL;
-}
-
-static uint64_t bp27_Wave2_hook_80(id self, SEL _cmd, uint64_t p0) {
+static uint64_t bp27_Wave2_hook_79(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave2_active()) {
         return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_shouldScaleOverlayToFillBoundsAtIndex((uint64_t)(uintptr_t)self, 0ULL, p0);
     }
-    return gOrig_Wave2_80 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave2_80)(self, _cmd, p0) : 0ULL;
+    return gOrig_Wave2_79 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave2_79)(self, _cmd, p0) : 0ULL;
+}
+
+static uint64_t bp27_Wave2_hook_80(id self, SEL _cmd) {
+    if (bp27_Wave2_active()) {
+        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_shouldUpdateIconViewVisibility((uint64_t)(uintptr_t)self, 0ULL);
+    }
+    return gOrig_Wave2_80 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_80)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_81(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_shouldUpdateIconViewVisibility((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_topMostLayoutElements((uint64_t)(uintptr_t)self, 0ULL);
     }
     return gOrig_Wave2_81 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_81)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_82(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_topMostLayoutElements((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_visibleAppLayouts((uint64_t)(uintptr_t)self, 0ULL);
     }
     return gOrig_Wave2_82 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_82)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_83(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_visibleAppLayouts((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_wallpaperStyle((uint64_t)(uintptr_t)self, 0ULL);
     }
     return gOrig_Wave2_83 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_83)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_84(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_wallpaperStyle((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_wantsDockBehaviorAssertion((uint64_t)(uintptr_t)self, 0ULL);
     }
     return gOrig_Wave2_84 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_84)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_85(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_wantsDockBehaviorAssertion((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_wantsDockWindowLevelAssertion((uint64_t)(uintptr_t)self, 0ULL);
     }
     return gOrig_Wave2_85 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_85)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Wave2_hook_86(id self, SEL _cmd) {
-    if (bp27_Wave2_active()) {
-        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_wantsDockWindowLevelAssertion((uint64_t)(uintptr_t)self, 0ULL);
-    }
-    return gOrig_Wave2_86 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_86)(self, _cmd) : 0ULL;
-}
-
-static Lift27Rect bp27_Wave2_hook_87(id self, SEL _cmd, uint64_t p0) {
+static Lift27Rect bp27_Wave2_hook_86(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave2_active()) {
         return bp27_w2_SBFullScreenAppLayoutSwitcherModifier_fullScreenFrameForAppLayout((uint64_t)(uintptr_t)self, 0ULL, p0);
     }
-    return gOrig_Wave2_87 ? ((Lift27Rect (*)(id, SEL, uint64_t))gOrig_Wave2_87)(self, _cmd, p0) : (Lift27Rect){0,0,0,0};
+    return gOrig_Wave2_86 ? ((Lift27Rect (*)(id, SEL, uint64_t))gOrig_Wave2_86)(self, _cmd, p0) : (Lift27Rect){0,0,0,0};
 }
 
-static uint64_t bp27_Wave2_hook_88(id self, SEL _cmd) {
+static uint64_t bp27_Wave2_hook_87(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
         return bp27_w2_SBFullScreenAppLayoutSwitcherModifier_homeAffordanceReuseIdentifier((uint64_t)(uintptr_t)self, 0ULL);
     }
-    return gOrig_Wave2_88 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_88)(self, _cmd) : 0ULL;
+    return gOrig_Wave2_87 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_87)(self, _cmd) : 0ULL;
 }
 
 void BP27_RegisterWave2(void) {
@@ -1214,68 +1205,63 @@ void BP27_RegisterWave2(void) {
     }
     {
         Class c = objc_getClass("SBFullScreenToHomeIconZoomSwitcherModifier");
-        SEL s = NSSelectorFromString(@"presentationAttributesForShelf:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave2_hook_76, "{CGRect={CGPoint=dd}{CGSize=dd}}@:q", &gOrig_Wave2_76); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBFullScreenToHomeIconZoomSwitcherModifier");
         SEL s = NSSelectorFromString(@"shouldAcceleratedHomeButtonPressBegin");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave2_hook_77, "q@:", &gOrig_Wave2_77); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave2_hook_76, "q@:", &gOrig_Wave2_76); installed++; }
     }
     {
         Class c = objc_getClass("SBFullScreenToHomeIconZoomSwitcherModifier");
         SEL s = NSSelectorFromString(@"shouldFireTransitionCompletionInDefaultRunLoopMode");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave2_hook_78, "q@:", &gOrig_Wave2_78); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave2_hook_77, "q@:", &gOrig_Wave2_77); installed++; }
     }
     {
         Class c = objc_getClass("SBFullScreenToHomeIconZoomSwitcherModifier");
         SEL s = NSSelectorFromString(@"shouldMatchMoveToIconView");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave2_hook_79, "q@:", &gOrig_Wave2_79); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave2_hook_78, "q@:", &gOrig_Wave2_78); installed++; }
     }
     {
         Class c = objc_getClass("SBFullScreenToHomeIconZoomSwitcherModifier");
         SEL s = NSSelectorFromString(@"shouldScaleOverlayToFillBoundsAtIndex:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave2_hook_80, "q@:q", &gOrig_Wave2_80); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave2_hook_79, "q@:q", &gOrig_Wave2_79); installed++; }
     }
     {
         Class c = objc_getClass("SBFullScreenToHomeIconZoomSwitcherModifier");
         SEL s = NSSelectorFromString(@"shouldUpdateIconViewVisibility");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave2_hook_81, "q@:", &gOrig_Wave2_81); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave2_hook_80, "q@:", &gOrig_Wave2_80); installed++; }
     }
     {
         Class c = objc_getClass("SBFullScreenToHomeIconZoomSwitcherModifier");
         SEL s = NSSelectorFromString(@"topMostLayoutElements");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave2_hook_82, "q@:", &gOrig_Wave2_82); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave2_hook_81, "q@:", &gOrig_Wave2_81); installed++; }
     }
     {
         Class c = objc_getClass("SBFullScreenToHomeIconZoomSwitcherModifier");
         SEL s = NSSelectorFromString(@"visibleAppLayouts");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave2_hook_83, "q@:", &gOrig_Wave2_83); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave2_hook_82, "q@:", &gOrig_Wave2_82); installed++; }
     }
     {
         Class c = objc_getClass("SBFullScreenToHomeIconZoomSwitcherModifier");
         SEL s = NSSelectorFromString(@"wallpaperStyle");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave2_hook_84, "q@:", &gOrig_Wave2_84); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave2_hook_83, "q@:", &gOrig_Wave2_83); installed++; }
     }
     {
         Class c = objc_getClass("SBFullScreenToHomeIconZoomSwitcherModifier");
         SEL s = NSSelectorFromString(@"wantsDockBehaviorAssertion");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave2_hook_85, "q@:", &gOrig_Wave2_85); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave2_hook_84, "q@:", &gOrig_Wave2_84); installed++; }
     }
     {
         Class c = objc_getClass("SBFullScreenToHomeIconZoomSwitcherModifier");
         SEL s = NSSelectorFromString(@"wantsDockWindowLevelAssertion");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave2_hook_86, "q@:", &gOrig_Wave2_86); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave2_hook_85, "q@:", &gOrig_Wave2_85); installed++; }
     }
     {
         Class c = objc_getClass("SBFullScreenAppLayoutSwitcherModifier");
         SEL s = NSSelectorFromString(@"fullScreenFrameForAppLayout:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave2_hook_87, "{CGRect={CGPoint=dd}{CGSize=dd}}@:q", &gOrig_Wave2_87); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave2_hook_86, "{CGRect={CGPoint=dd}{CGSize=dd}}@:q", &gOrig_Wave2_86); installed++; }
     }
     {
         Class c = objc_getClass("SBFullScreenAppLayoutSwitcherModifier");
         SEL s = NSSelectorFromString(@"homeAffordanceReuseIdentifier");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave2_hook_88, "q@:", &gOrig_Wave2_88); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave2_hook_87, "q@:", &gOrig_Wave2_87); installed++; }
     }
-    BP27_Log("wave2", @"Wave2 preflight OK (161 lifted, %d live 16.0 hook(s) installed)", installed);
+    BP27_Log("wave2", @"Wave2 preflight OK (160 lifted, %d live 16.0 hook(s) installed)", installed);
 }

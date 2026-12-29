@@ -8543,23 +8543,6 @@
   },
   {
     "cls": "SBTransientOverlayScenePresenter",
-    "sel": "_getContentScale:translation:fromRect:entity:",
-    "is_class": false,
-    "cname": "bp27_ext_SBTransientOverlayScenePresenter__getContentScale_translation_fromRect_entity",
-    "sig": "x,x,x,d,d,d,d,d,d,x",
-    "ret": "v",
-    "arg_types": [
-      "double *",
-      "struct CGPoint { double x0; double x1; } *",
-      "struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; }",
-      "id"
-    ],
-    "va": "0x22ad27c78",
-    "insns": 94,
-    "exists_160": true
-  },
-  {
-    "cls": "SBTransientOverlayScenePresenter",
     "sel": "_invalidateAssertionsForEntity:",
     "is_class": false,
     "cname": "bp27_ext_SBTransientOverlayScenePresenter__invalidateAssertionsForEntity",

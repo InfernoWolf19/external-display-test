@@ -188,17 +188,6 @@
   },
   {
     "cls": "SBTopAffordanceViewController",
-    "sel": "updateWindowControlsLayout:",
-    "is_class": false,
-    "cname": "bp27_wave5_SBTopAffordanceViewController_updateWindowControlsLayout",
-    "sig": "x,x,d,d",
-    "ret": "v",
-    "va": "0x22acca624",
-    "insns": 11,
-    "exists_160": false
-  },
-  {
-    "cls": "SBTopAffordanceViewController",
     "sel": "windowControlsViewController:didRequestSlideOverAction:",
     "is_class": false,
     "cname": "bp27_wave5_SBTopAffordanceViewController_windowControlsViewController_didRequestSlideOverAction",

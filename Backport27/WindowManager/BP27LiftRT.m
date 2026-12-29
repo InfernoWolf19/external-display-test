@@ -15,74 +15,144 @@
 #import <objc/runtime.h>
 #include <dlfcn.h>
 #include <math.h>
+#include <os/lock.h>
 #include <stdlib.h>
 #include <string.h>
 
+static os_unfair_lock gMemoLock = OS_UNFAIR_LOCK_INIT;
+static CFMutableDictionaryRef gClsMemo;
+static CFMutableDictionaryRef gIvMemo;
+static CFMutableDictionaryRef gSymMemo;
 static NSMutableDictionary<NSString *, Class> *gClassAliases;
 static NSMutableDictionary<NSString *, NSString *> *gCFStrCache;
+static CFMutableDictionaryRef gCFStrPtrMemo;
+
+void *lift27_intercept(const char *bareName);
+void *lift27_builtin(const char *bareName);
+
+static void *bp27_memo_ptr_get(CFMutableDictionaryRef dict, const char *keyPtr) {
+    if (!dict || !keyPtr) return NULL;
+    return (void *)CFDictionaryGetValue(dict, keyPtr);
+}
 
 void BP27_LiftRegisterClassAlias(NSString *name27, Class targetCls) {
     if (!name27 || !targetCls) return;
-    @synchronized ([NSObject class]) {
-        if (!gClassAliases) gClassAliases = [NSMutableDictionary new];
-        gClassAliases[name27] = targetCls;
+    os_unfair_lock_lock(&gMemoLock);
+    if (!gClassAliases) gClassAliases = [NSMutableDictionary new];
+    gClassAliases[name27] = targetCls;
+    if (gClsMemo) CFDictionaryRemoveAllValues(gClsMemo);
+    os_unfair_lock_unlock(&gMemoLock);
+}
+
+static void *bp27_class_lookup_uncached(const char *name) {
+    if (!name || !name[0]) return NULL;
+    void *found = (__bridge void *)objc_getClass(name);
+    if (!found) {
+        NSString *key = [NSString stringWithUTF8String:name];
+        os_unfair_lock_lock(&gMemoLock);
+        if (gClassAliases) found = (__bridge void *)gClassAliases[key];
+        os_unfair_lock_unlock(&gMemoLock);
     }
+    if (!found) {
+        if (strcmp(name, "SBFlexibleWindowingAutoLayoutGroup") == 0) found = (__bridge void *)[BP27AutoLayoutGroup class];
+        else if (strcmp(name, "SBFlexibleWindowingAutoLayoutSpace") == 0) found = (__bridge void *)[BP27AutoLayoutSpace class];
+        else if (strcmp(name, "SBFlexibleWindowingAutoLayoutItem") == 0) found = (__bridge void *)[BP27AutoLayoutItem class];
+        else if (strcmp(name, "SBWindowingStrip") == 0) found = (__bridge void *)[BP27WindowingStrip class];
+    }
+    return found;
 }
 
 void *lift27_class_lookup(const char *name) {
     if (!name || !name[0]) return NULL;
-    Class cls = objc_getClass(name);
-    if (cls) return (__bridge void *)cls;
-    NSString *key = [NSString stringWithUTF8String:name];
-    @synchronized ([NSObject class]) {
-        if (gClassAliases) {
-            cls = gClassAliases[key];
-            if (cls) return (__bridge void *)cls;
-        }
+    os_unfair_lock_lock(&gMemoLock);
+    if (!gClsMemo) gClsMemo = CFDictionaryCreateMutable(NULL, 0, NULL, NULL);
+    if (CFDictionaryContainsKey(gClsMemo, name)) {
+        void *cached = bp27_memo_ptr_get(gClsMemo, name);
+        os_unfair_lock_unlock(&gMemoLock);
+        return cached;
     }
-    if (strcmp(name, "SBFlexibleWindowingAutoLayoutGroup") == 0) {
-        return (__bridge void *)[BP27AutoLayoutGroup class];
-    }
-    if (strcmp(name, "SBFlexibleWindowingAutoLayoutSpace") == 0) {
-        return (__bridge void *)[BP27AutoLayoutSpace class];
-    }
-    if (strcmp(name, "SBFlexibleWindowingAutoLayoutItem") == 0) {
-        return (__bridge void *)[BP27AutoLayoutItem class];
-    }
-    if (strcmp(name, "SBWindowingStrip") == 0) {
-        return (__bridge void *)[BP27WindowingStrip class];
-    }
-    return NULL;
+    os_unfair_lock_unlock(&gMemoLock);
+
+    void *found = bp27_class_lookup_uncached(name);
+    os_unfair_lock_lock(&gMemoLock);
+    if (gClsMemo && found) CFDictionarySetValue(gClsMemo, name, found);
+    os_unfair_lock_unlock(&gMemoLock);
+    return found;
 }
 
 long lift27_ivoff_lookup(const char *spec) {
     if (!spec || !spec[0]) return -1;
+    os_unfair_lock_lock(&gMemoLock);
+    if (!gIvMemo) gIvMemo = CFDictionaryCreateMutable(NULL, 0, NULL, NULL);
+    if (CFDictionaryContainsKey(gIvMemo, spec)) {
+        long cached = (long)(intptr_t)CFDictionaryGetValue(gIvMemo, spec);
+        os_unfair_lock_unlock(&gMemoLock);
+        return cached;
+    }
+    os_unfair_lock_unlock(&gMemoLock);
+
+    long off = -1;
     const char *dot = strchr(spec, '.');
-    if (!dot) return -1;
-    size_t clen = (size_t)(dot - spec);
-    if (clen == 0 || clen >= 256) return -1;
-    char cname[256];
-    memcpy(cname, spec, clen);
-    cname[clen] = '\0';
-    Class cls = (__bridge Class)lift27_class_lookup(cname);
-    if (!cls) return -1;
-    Ivar iv = class_getInstanceVariable(cls, dot + 1);
-    if (!iv) return -1;
-    return (long)ivar_getOffset(iv);
+    if (dot) {
+        size_t clen = (size_t)(dot - spec);
+        if (clen > 0 && clen < 256) {
+            char cname[256];
+            memcpy(cname, spec, clen);
+            cname[clen] = '\0';
+            Class cls = (__bridge Class)bp27_class_lookup_uncached(cname);
+            Ivar iv = cls ? class_getInstanceVariable(cls, dot + 1) : NULL;
+            if (iv) off = (long)ivar_getOffset(iv);
+        }
+    }
+    os_unfair_lock_lock(&gMemoLock);
+    if (gIvMemo) CFDictionarySetValue(gIvMemo, spec, (const void *)(intptr_t)off);
+    os_unfair_lock_unlock(&gMemoLock);
+    return off;
 }
 
 void *lift27_cfstr(const char *utf8) {
     if (!utf8) utf8 = "";
-    NSString *key = [NSString stringWithUTF8String:utf8] ?: @"";
-    @synchronized ([NSObject class]) {
-        if (!gCFStrCache) gCFStrCache = [NSMutableDictionary new];
-        NSString *cached = gCFStrCache[key];
-        if (!cached) {
-            cached = [key copy];
-            gCFStrCache[key] = cached;
-        }
-        return (__bridge void *)cached;
+    os_unfair_lock_lock(&gMemoLock);
+    if (!gCFStrPtrMemo) gCFStrPtrMemo = CFDictionaryCreateMutable(NULL, 0, NULL, NULL);
+    void *fast = bp27_memo_ptr_get(gCFStrPtrMemo, utf8);
+    if (fast) {
+        os_unfair_lock_unlock(&gMemoLock);
+        return fast;
     }
+    if (!gCFStrCache) gCFStrCache = [NSMutableDictionary new];
+    NSString *key = [NSString stringWithUTF8String:utf8] ?: @"";
+    NSString *cached = gCFStrCache[key];
+    if (!cached) {
+        cached = [key copy];
+        gCFStrCache[key] = cached;
+    }
+    void *res = (__bridge void *)cached;
+    if (res) CFDictionarySetValue(gCFStrPtrMemo, utf8, res);
+    os_unfair_lock_unlock(&gMemoLock);
+    return res;
+}
+
+void *lift27_gsym_cached(const char *n) {
+    if (!n) return NULL;
+    const char *orig = n;
+    os_unfair_lock_lock(&gMemoLock);
+    if (!gSymMemo) gSymMemo = CFDictionaryCreateMutable(NULL, 0, NULL, NULL);
+    if (CFDictionaryContainsKey(gSymMemo, orig)) {
+        void *cached = (void *)CFDictionaryGetValue(gSymMemo, orig);
+        os_unfair_lock_unlock(&gMemoLock);
+        return cached;
+    }
+    os_unfair_lock_unlock(&gMemoLock);
+
+    if (*n == '_') n++;
+    void *p = lift27_intercept(n);
+    if (!p) p = dlsym(RTLD_DEFAULT, n);
+    if (!p) p = lift27_builtin(n);
+
+    os_unfair_lock_lock(&gMemoLock);
+    if (gSymMemo) CFDictionarySetValue(gSymMemo, orig, p);
+    os_unfair_lock_unlock(&gMemoLock);
+    return p;
 }
 
 // Explicit 27.3.1 -> 16.0 selector shim table executed before every CALLMSG / CALLSUPER.

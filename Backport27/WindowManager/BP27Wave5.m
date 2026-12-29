@@ -157,5 +157,5 @@ void BP27_RegisterWave5(void) {
         SEL s = NSSelectorFromString(@"transientUIHandledTouch:withSystemGestureRecognizer:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave5_hook_8, "q@:qq", &gOrig_Wave5_8); installed++; }
     }
-    BP27_Log("wave5", @"Wave5 preflight OK (28 lifted, %d live 16.0 hook(s) installed)", installed);
+    BP27_Log("wave5", @"Wave5 preflight OK (27 lifted, %d live 16.0 hook(s) installed)", installed);
 }

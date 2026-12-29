@@ -7,6 +7,7 @@ passes preflight_all() at SpringBoard launch."""
 import argparse
 import json
 import os
+import re
 
 
 def enc_type(k: str) -> str:
@@ -25,17 +26,19 @@ def parse_arg_types(arg_types: list):
     idx = 0
     for a in arg_types:
         a = a.strip()
-        if "struct CGRect" in a or a == "CGRect":
+        if a.endswith("*"):
+            out.append(("uint64_t", "q", "x", [f"p{idx}"], ["uint64_t"]))
+        elif re.match(r"^struct CGRect\b", a) or a == "CGRect":
             out.append(("Lift27Rect", "{CGRect={CGPoint=dd}{CGSize=dd}}", "rect",
                         [f"p{idx}.x", f"p{idx}.y", f"p{idx}.w", f"p{idx}.h"],
                         ["double", "double", "double", "double"]))
-        elif "struct CGSize" in a or a == "CGSize":
+        elif re.match(r"^struct CGSize\b", a) or a == "CGSize":
             out.append(("Lift27Size", "{CGSize=dd}", "size",
                         [f"p{idx}.w", f"p{idx}.h"], ["double", "double"]))
-        elif "struct CGPoint" in a or a == "CGPoint":
+        elif re.match(r"^struct CGPoint\b", a) or a == "CGPoint":
             out.append(("Lift27Point", "{CGPoint=dd}", "point",
                         [f"p{idx}.x", f"p{idx}.y"], ["double", "double"]))
-        elif "struct UIEdgeInsets" in a or a == "UIEdgeInsets":
+        elif re.match(r"^struct (?:UIEdgeInsets|NSDirectionalEdgeInsets)\b", a) or a in ("UIEdgeInsets", "NSDirectionalEdgeInsets"):
             out.append(("Lift27Insets", "{UIEdgeInsets=dddd}", "insets",
                         [f"p{idx}.top", f"p{idx}.left", f"p{idx}.bottom", f"p{idx}.right"],
                         ["double", "double", "double", "double"]))

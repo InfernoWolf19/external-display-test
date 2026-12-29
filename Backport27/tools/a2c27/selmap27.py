@@ -41,15 +41,17 @@ def classify_ret_type(t: str) -> str:
     t = t.strip()
     if t == "void":
         return "v"
+    if t.endswith("*"):
+        return "x"
     if t in ("double", "float", "CGFloat"):
         return "d"
-    if "struct CGRect" in t or t == "CGRect":
+    if re.match(r"^struct CGRect\b", t) or t == "CGRect":
         return "rect"
-    if "struct CGSize" in t or t == "CGSize":
+    if re.match(r"^struct CGSize\b", t) or t == "CGSize":
         return "size"
-    if "struct CGPoint" in t or t == "CGPoint":
+    if re.match(r"^struct CGPoint\b", t) or t == "CGPoint":
         return "point"
-    if "struct UIEdgeInsets" in t or t == "UIEdgeInsets":
+    if re.match(r"^struct (?:UIEdgeInsets|NSDirectionalEdgeInsets)\b", t) or t in ("UIEdgeInsets", "NSDirectionalEdgeInsets"):
         return "insets"
     if t.startswith("struct "):
         return "struct"
