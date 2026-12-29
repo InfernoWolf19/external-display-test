@@ -201,6 +201,10 @@ def lift_class_methods(cls_name: str, selectors: list, prefix: str,
         if '"__NSConcreteStackBlock"' in src and "/* block invoke */" not in src:
             skipped.append((cls_name, sel_key, "stack block closure not yet lifted"))
             continue
+        # Never hook/emit methods that tail-call super dealloc
+        if '"dealloc"' in src and "CALLSUPER(" in src:
+            skipped.append((cls_name, sel_key, "calls super dealloc"))
+            continue
         # Reject direct ObjC-method symbol stubs (+[...]/-[...]) & unresolvable sub_ VAs
         m_gs = re.search(rf"static const char \*const {re.escape(cname)}_gsym\[\] = \{{ (.*?) \}};", src)
         bad_gs = []

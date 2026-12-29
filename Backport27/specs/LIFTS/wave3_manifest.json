@@ -496,17 +496,6 @@
   },
   {
     "cls": "SBExposeWindowingModifier",
-    "sel": "appLayoutsToResignActive",
-    "is_class": false,
-    "cname": "bp27_wave3_SBExposeWindowingModifier_appLayoutsToResignActive",
-    "sig": "x,x",
-    "ret": "x",
-    "va": "0x22a778cf8",
-    "insns": 35,
-    "exists_160": false
-  },
-  {
-    "cls": "SBExposeWindowingModifier",
     "sel": "backgroundOpacityForIndex:",
     "is_class": false,
     "cname": "bp27_wave3_SBExposeWindowingModifier_backgroundOpacityForIndex",

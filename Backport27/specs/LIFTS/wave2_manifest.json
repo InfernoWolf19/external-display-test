@@ -34,17 +34,6 @@
   },
   {
     "cls": "SBHomeGestureSwitcherModifier",
-    "sel": "_displayLinkFired:",
-    "is_class": false,
-    "cname": "bp27_w2_SBHomeGestureSwitcherModifier__displayLinkFired",
-    "sig": "x,x,x",
-    "ret": "v",
-    "va": "0x22a324324",
-    "insns": 72,
-    "exists_160": true
-  },
-  {
-    "cls": "SBHomeGestureSwitcherModifier",
     "sel": "_distanceYToInSwitcherCardScale",
     "is_class": false,
     "cname": "bp27_w2_SBHomeGestureSwitcherModifier__distanceYToInSwitcherCardScale",
@@ -74,28 +63,6 @@
     "ret": "d",
     "va": "0x22a32d14c",
     "insns": 30,
-    "exists_160": true
-  },
-  {
-    "cls": "SBHomeGestureSwitcherModifier",
-    "sel": "_hasPausedEnoughForFlyIn",
-    "is_class": false,
-    "cname": "bp27_w2_SBHomeGestureSwitcherModifier__hasPausedEnoughForFlyIn",
-    "sig": "x,x",
-    "ret": "x",
-    "va": "0x22a32fe58",
-    "insns": 31,
-    "exists_160": true
-  },
-  {
-    "cls": "SBHomeGestureSwitcherModifier",
-    "sel": "_hasTraveledSufficientDistanceForHomeOrAppSwitcher",
-    "is_class": false,
-    "cname": "bp27_w2_SBHomeGestureSwitcherModifier__hasTraveledSufficientDistanceForHomeOrAppSwitcher",
-    "sig": "x,x",
-    "ret": "x",
-    "va": "0x22a32fee8",
-    "insns": 18,
     "exists_160": true
   },
   {
@@ -327,17 +294,6 @@
     "ret": "x",
     "va": "0x22a5c4e44",
     "insns": 5,
-    "exists_160": true
-  },
-  {
-    "cls": "SBHomeGestureSwitcherModifier",
-    "sel": "dealloc",
-    "is_class": false,
-    "cname": "bp27_w2_SBHomeGestureSwitcherModifier_dealloc",
-    "sig": "x,x",
-    "ret": "v",
-    "va": "0x22a31d2dc",
-    "insns": 22,
     "exists_160": true
   },
   {
@@ -701,17 +657,6 @@
     "ret": "d",
     "va": "0x22a30b360",
     "insns": 2,
-    "exists_160": true
-  },
-  {
-    "cls": "SBHomeGestureSwitcherModifier",
-    "sel": "unconditionalDistanceThresholdForHome",
-    "is_class": false,
-    "cname": "bp27_w2_SBHomeGestureSwitcherModifier_unconditionalDistanceThresholdForHome",
-    "sig": "x,x",
-    "ret": "d",
-    "va": "0x22a32bff8",
-    "insns": 66,
     "exists_160": true
   },
   {

@@ -253,5 +253,5 @@ void BP27_RegisterWave3(void) {
         SEL s = NSSelectorFromString(@"toInterfaceOrientation");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave3_hook_15, "q@:", &gOrig_Wave3_15); installed++; }
     }
-    BP27_Log("wave3", @"Wave3 preflight OK (85 lifted, %d live 16.0 hook(s) installed)", installed);
+    BP27_Log("wave3", @"Wave3 preflight OK (84 lifted, %d live 16.0 hook(s) installed)", installed);
 }

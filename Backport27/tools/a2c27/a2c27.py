@@ -264,6 +264,7 @@ def emit_func(ver: str, start: int, end: int, cname: str, sig: list, ret_kind: s
 
     # Track registers carrying a resolved constant pointer (CFString/CLS/SEL/IVOFF/GSYM)
     # Only invalidated on write to dst register.
+    const_addr = {}
     body = []
     warnings = []
 
@@ -402,6 +403,22 @@ def emit_func(ver: str, start: int, end: int, cname: str, sig: list, ret_kind: s
                     cstr_e = c_esc(s)
                     body.append(f'    {wx(rd, "(uint64_t)LIFT27_CSTR(" + chr(34) + cstr_e + chr(34) + ")")}')
                     adrp_base.pop(rd, None)
+                    continue
+                if "methname" in sec or (ver == "2731" and not sec and 0x1f0000000 <= addr < 0x1fc000000):
+                    s = read_cstr(ver, addr)
+                    if s and all(32 <= ord(ch) < 127 for ch in s):
+                        if rd == "x1":
+                            body.append(f"    {wx(rd, f'(uint64_t)SEL(LIFT27_SELS, {idx(sels, sel_i, s)})')} /* methname */")
+                        else:
+                            cstr_e = c_esc(s)
+                            body.append(f'    {wx(rd, "(uint64_t)LIFT27_CSTR(" + chr(34) + cstr_e + chr(34) + ")")} /* rostr */')
+                        adrp_base.pop(rd, None)
+                        const_addr.pop(rd, None)
+                        continue
+                if "const" in sec or "literal" in sec:
+                    const_addr[rd] = addr
+                    adrp_base.pop(rd, None)
+                    body.append(f"    {wx(rd, f'0x{addr:x}ULL')} /* const_addr {rd} */")
                     continue
                 if sym and sym != "?":
                     if sym.startswith("OBJC_CLASS_$_"):
@@ -690,7 +707,22 @@ def emit_func(ver: str, start: int, end: int, cname: str, sig: list, ret_kind: s
         if m in ("ldr", "ldur", "ldar", "ldarb", "ldrb", "ldrh", "ldrsb", "ldrsh", "ldrsw"):
             rd = ins.reg_name(ops[0].reg)
             mem = ops[1]
-            # Symbolic fold for adrp+ldr/ldrsw (const double, CFString ptr, CLS, SEL, IVOFF, GSYM, stack guard)
+            # Symbolic fold for adrp+ldr/ldrsw OR adrp+add+ldr const float/double
+            if m in ("ldr", "ldrsw") and mem.type == A.ARM64_OP_MEM and mem.mem.index == 0 and mem.mem.disp == 0 and ins.reg_name(mem.mem.base) in const_addr:
+                vi = vreg_idx(rd)
+                caddr = const_addr[ins.reg_name(mem.mem.base)]
+                if vi is not None:
+                    raw = read_bytes_safe(ver, caddr, 16 if rd.startswith("q") else (8 if rd.startswith("d") else 4))
+                    if rd.startswith("q"):
+                        lo, hi = struct.unpack("<QQ", raw)
+                        body.append(f"    VR[{vi}][0] = 0x{lo:x}ULL; VR[{vi}][1] = 0x{hi:x}ULL;")
+                    elif rd.startswith("d"):
+                        lo = struct.unpack("<Q", raw[:8])[0]
+                        body.append(f"    VR[{vi}][0] = 0x{lo:x}ULL; VR[{vi}][1] = 0ULL; /* {struct.unpack('<d', raw[:8])[0]!r} */")
+                    else:
+                        lo = struct.unpack("<I", raw[:4])[0]
+                        body.append(f"    VR[{vi}][0] = 0x{lo:x}ULL; VR[{vi}][1] = 0ULL;")
+                    continue
             if m in ("ldr", "ldrsw") and mem.type == A.ARM64_OP_MEM and mem.mem.index == 0 and ins.reg_name(mem.mem.base) in adrp_base:
                 addr = adrp_base[ins.reg_name(mem.mem.base)] + mem.mem.disp
                 sym, sec = a2s_info(ver, addr)
@@ -1068,14 +1100,22 @@ def emit_func(ver: str, start: int, end: int, cname: str, sig: list, ret_kind: s
             else:
                 k = infer_call_kind(pos, f"sub_{t:x}")
                 body.append(f"    CALLFN(LIFT27_GSYM, {idx(gsyms, gsym_i, f'_sub_{t:x}')}, {k}); /* 0x{t:x} */")
-            adrp_base.clear()
+            # Clear ONLY caller-saved registers (x0..x18, x30); preserve callee-saved x19..x28 across bl!
+            for r in list(adrp_base):
+                if r in ("x30", "lr") or (r.startswith("x") and int(r[1:]) < 19):
+                    adrp_base.pop(r, None)
+            for r in list(const_addr):
+                if r in ("x30", "lr") or (r.startswith("x") and int(r[1:]) < 19):
+                    const_addr.pop(r, None)
             continue
 
         if m == "blr":
             rn = ins.reg_name(ops[0].reg)
             k = infer_call_kind(pos, "indirect")
             body.append(f"    CALLPTR(LIFT27_CALLRAW({rx(rn)}), {k});")
-            adrp_base.clear()
+            for r in list(adrp_base):
+                if r in ("x30", "lr") or (r.startswith("x") and int(r[1:]) < 19):
+                    adrp_base.pop(r, None)
             continue
 
         if m in ("blraa", "blrab"):
@@ -1084,7 +1124,9 @@ def emit_func(ver: str, start: int, end: int, cname: str, sig: list, ret_kind: s
             k = infer_call_kind(pos, "indirect")
             mac = "LIFT27_CALLPTR_IA" if m == "blraa" else "LIFT27_CALLPTR_IB"
             body.append(f"    CALLPTR({mac}({rx(rn)}, {rx(rm)}), {k});")
-            adrp_base.clear()
+            for r in list(adrp_base):
+                if r in ("x30", "lr") or (r.startswith("x") and int(r[1:]) < 19):
+                    adrp_base.pop(r, None)
             continue
 
         if m in ("blraaz", "blrabz"):
@@ -1092,7 +1134,9 @@ def emit_func(ver: str, start: int, end: int, cname: str, sig: list, ret_kind: s
             k = infer_call_kind(pos, "indirect")
             mac = "LIFT27_CALLPTR_IA" if m == "blraaz" else "LIFT27_CALLPTR_IB"
             body.append(f"    CALLPTR({mac}({rx(rn)}, 0ULL), {k});")
-            adrp_base.clear()
+            for r in list(adrp_base):
+                if r in ("x30", "lr") or (r.startswith("x") and int(r[1:]) < 19):
+                    adrp_base.pop(r, None)
             continue
 
         if m in ("br", "braa", "brab", "braaz", "brabz"):
@@ -1212,13 +1256,32 @@ def emit_func(ver: str, start: int, end: int, cname: str, sig: list, ret_kind: s
 
 def verify_lifted_c(src: str, name: str = "") -> list:
     """Static hygiene gate run by generators: rejects UNLIFTED, raw 27.3.1 pointers,
-    legacy LIFT27_CALLPTR(x, 0, 0) bugs, and double-offset pre-index writes."""
+    unfolded adrp+add/ldr dereferences, legacy LIFT27_CALLPTR(x, 0, 0) bugs, and double-offset pre-index writes."""
     errs = []
+    adrp_regs = set()
     for ln_no, ln in enumerate(src.splitlines(), 1):
         if "UNLIFTED" in ln:
             errs.append(f"{name}:{ln_no}: {ln.strip()}")
-        if re.search(r'\b0x2[2367][0-9a-f]{7,}ULL\b', ln) and "/* adrp" not in ln:
+        if re.search(r'\b0x[12][0-9a-f]{8}ULL\b', ln) and "/* adrp" not in ln and "/* const_addr" not in ln:
             errs.append(f"{name}:{ln_no}: raw 27.3.1 pointer: {ln.strip()}")
+        m_adrp = re.search(r'/\* adrp ([xw]\d+) \*/', ln)
+        if m_adrp:
+            adrp_regs.add(m_adrp.group(1).replace("w", "x"))
+            continue
+        # Detect unfolded adrp+add or adrp+ldr consuming an adrp register
+        if adrp_regs:
+            for r in list(adrp_regs):
+                ri = r[1:]
+                if re.search(rf'\bX\[{ri}\]\s*=\s*\(uint64_t\)\(X\[{ri}\]\s*\+\s*\(\d+LL\)\)', ln):
+                    errs.append(f"{name}:{ln_no}: unfolded adrp+add on {r}: {ln.strip()}")
+                    adrp_regs.discard(r)
+                elif re.search(rf'(?:LD|ST)\d+\(\(?X\[{ri}\]', ln):
+                    errs.append(f"{name}:{ln_no}: unfolded adrp+mem on {r}: {ln.strip()}")
+                    adrp_regs.discard(r)
+                elif re.search(rf'\bX\[{ri}\]\s*=', ln):
+                    adrp_regs.discard(r)
+        if ln.strip() == "}":
+            adrp_regs.clear()
         if "LIFT27_CALLPTR(" in ln:
             errs.append(f"{name}:{ln_no}: legacy LIFT27_CALLPTR(p,0,0) PAC bug: {ln.strip()}")
         if re.search(r'X\[31\]\s*=\s*.*-\s*\(\d+LL\).*ST\d+\(\(X\[31\]\s*\+\s*\(-\d+LL\)', ln):
