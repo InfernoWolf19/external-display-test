@@ -72,6 +72,8 @@ typedef NS_ENUM(NSInteger, BP27TilingZone) {
 @property (nonatomic) double interItemPadding;
 @property (nonatomic) double multiAppCenterPadding;
 @property (nonatomic) double singleAppCenterPadding;
+@property (nonatomic) double pileCompactingFactor;
+@property (nonatomic) double paddingAboveDockToDisallowDropBoundsHeightPercentage;
 @property (nonatomic) double snapDistance;
 @property (nonatomic) double cornerSnapTolerance;
 @property (nonatomic) double stripRevealClearance;

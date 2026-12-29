@@ -185,6 +185,9 @@ static CGRect bp27_clamp_frame(CGRect frame, CGRect bounds, double minW, double 
     c.interItemPadding = 10.0;
     c.multiAppCenterPadding = 10.0;
     c.singleAppCenterPadding = 20.0;
+    // Verified from 27.3.1 SBSwitcherWindowingSettings & SBMedusaSettings (0x22aa15d20)
+    c.pileCompactingFactor = 0.6;
+    c.paddingAboveDockToDisallowDropBoundsHeightPercentage = 0.04;
     c.snapDistance = 10.0;
     c.cornerSnapTolerance = 20.0;
     c.stripRevealClearance = 8.0;
@@ -215,6 +218,8 @@ static CGRect bp27_clamp_frame(CGRect frame, CGRect bounds, double minW, double 
     c.interItemPadding = self.interItemPadding;
     c.multiAppCenterPadding = self.multiAppCenterPadding;
     c.singleAppCenterPadding = self.singleAppCenterPadding;
+    c.pileCompactingFactor = self.pileCompactingFactor;
+    c.paddingAboveDockToDisallowDropBoundsHeightPercentage = self.paddingAboveDockToDisallowDropBoundsHeightPercentage;
     c.snapDistance = self.snapDistance;
     c.cornerSnapTolerance = self.cornerSnapTolerance;
     c.stripRevealClearance = self.stripRevealClearance;
@@ -703,16 +708,42 @@ static CGRect bp27_clamp_frame(CGRect frame, CGRect bounds, double minW, double 
     space.stageSpanningSplit = spanningSplit;
 }
 
+// Matches 27.3.1 0x22a677adc: -[SBFlexibleWindowingAutoLayoutController _updateCompactedFramesForSpace:configuration:]
+// Clamps each item center inside containerBounds, pulls toward container midpoint by switcherPileCompactingFactor (0.6),
+// computes union compactedBoundingBox, and pixel-aligns using screenScale.
 - (void)_updateCompactedFramesForSpace:(BP27AutoLayoutSpace *)space configuration:(BP27WindowingConfig *)config {
-    CGRect stage = space.stageArea;
-    CGRect compBox = CGRectNull;
-    for (BP27AutoLayoutItem *it in space.autoLayoutItems) {
-        CGRect f = bp27_clamp_frame(it.frame, stage, config.minimumWindowWidth, config.minimumWindowHeight,
-                                    MIN(config.minimumWindowWidth, stage.size.width));
-        it.compactedPosition = bp27_rect_center(f);
-        compBox = CGRectIsNull(compBox) ? f : CGRectUnion(compBox, f);
+    CGRect bounds = config.containerBounds;
+    double cw = bounds.size.width, ch = bounds.size.height;
+    double midX = CGRectGetMidX(bounds), midY = CGRectGetMidY(bounds);
+    double factor = config.pileCompactingFactor > 0.0 ? config.pileCompactingFactor : 0.6;
+    double scale = config.screenScale > 0.0 ? config.screenScale : 1.0;
+
+    if (space.autoLayoutItems.count == 0) {
+        space.compactedBoundingBox = CGRectZero;
+        return;
     }
-    space.compactedBoundingBox = CGRectIsNull(compBox) ? CGRectZero : compBox;
+
+    double minX = DBL_MAX, minY = DBL_MAX, maxX = DBL_MIN, maxY = DBL_MIN;
+    for (BP27AutoLayoutItem *it in space.autoLayoutItems) {
+        double hw = it.size.width * 0.5;
+        double hh = it.size.height * 0.5;
+        double clampedX = MIN(cw - hw, MAX(hw, it.position.x));
+        double clampedY = MIN(ch - hh, MAX(hh, it.position.y));
+        double cx = midX + factor * (clampedX - midX);
+        double cy = midY + factor * (clampedY - midY);
+        it.compactedPosition = CGPointMake(cx, cy);
+
+        double l = cx - hw, r = cx + hw, t = cy - hh, b = cy + hh;
+        if (l < minX) minX = l;
+        if (r > maxX) maxX = r;
+        if (t < minY) minY = t;
+        if (b > maxY) maxY = b;
+    }
+    double rx = round(minX * scale) / scale;
+    double ry = round(minY * scale) / scale;
+    double rw = round((maxX - minX) * scale) / scale;
+    double rh = round((maxY - minY) * scale) / scale;
+    space.compactedBoundingBox = CGRectMake(rx, ry, rw, rh);
 }
 
 - (void)_updateExposeFramesForSpace:(BP27AutoLayoutSpace *)space configuration:(BP27WindowingConfig *)config {

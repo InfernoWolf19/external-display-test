@@ -147,6 +147,18 @@ int main(void) {
         CHECK(([rc itemWithIdentifier:@"cBack"].intersectedDisplayRectCorners & BP27RectCornerTopLeft) != 0);
         CHECK(rc.groups.count == 0);
 
+        printf("9. compacted frames pull toward container center by switcherPileCompactingFactor (0.6)\n");
+        BP27AutoLayoutItem *pItem = [[BP27AutoLayoutItem alloc] initWithIdentifier:@"pItem" size:CGSizeMake(400, 300) position:CGPointMake(200, 150)];
+        BP27AutoLayoutSpace *rp2 = [ctl spaceByPerformingFlexibleAutoLayoutWithSpace:[[BP27AutoLayoutSpace alloc] initWithItems:@[pItem]]
+                                                                       configuration:cfg options:BP27AutoLayoutOptionCompactFrames
+                                                        itemsNeedingPositionSnapping:nil itemsNeedingSizeSnapping:nil];
+        double expCX = CGRectGetMidX(bounds) + 0.6 * (200.0 - CGRectGetMidX(bounds));
+        double expCY = CGRectGetMidY(bounds) + 0.6 * (150.0 - CGRectGetMidY(bounds));
+        CHECK(NEAR([rp2 itemWithIdentifier:@"pItem"].compactedPosition.x, expCX, 0.01));
+        CHECK(NEAR([rp2 itemWithIdentifier:@"pItem"].compactedPosition.y, expCY, 0.01));
+        CHECK(NEAR(rp2.compactedBoundingBox.size.width, 400.0, 0.5));
+        CHECK(NEAR(rp2.compactedBoundingBox.size.height, 300.0, 0.5));
+
         printf(gFails ? "FAILED: %d check(s)\n" : "all flexible layout checks passed\n", gFails);
         return gFails ? 1 : 0;
     }

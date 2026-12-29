@@ -16,31 +16,31 @@ Status legend:
 | `SBChamoisWindowingEverEnabled` gate | Present in `DBSMultitaskingContinuousExposeController` (`0x200e667c4`) | Removed from `SBAppSwitcherDefaults` | `VERIFIED` / `NEEDS DEVICE TEST` (`Settings/BP27Settings.m`, switch `smtoggle`) |
 | Exact `27.3.1` `SBAppSwitcherDefaults` keys | Missing `medusaMultitaskingEnabled` & 4 `flexibleWindowing*` keys | 24 properties verified at `0x1bc8d7314` / `0x1bc98d440` | `VERIFIED` / `NEEDS DEVICE TEST` (`Settings/BP27Settings.m`, switch `native_settings`) |
 | Windowing Mode picker (`Off` / `Windowed Apps` / `Stage Manager`) | Stage Manager On/Off only | 3-way mode selector | `PARTIAL` (inside `Home Screen & Dock → Multitasking`; writes exact 27.3.1 keys; needs device test + standalone pane polish) |
-| Strip / Dock / External Display sub-toggles | Inside `DBSContinuousExposeLayoutTableViewCell` | Exposed via `SBChamoisHideStrips*` / `SBChamoisHideDock*` | `MISSING` (add explicit external/embedded sync options in `BP27Settings.m`) |
+| Strip / Dock / External Display sub-toggles | Inside `DBSContinuousExposeLayoutTableViewCell` | Exposed via `SBChamoisHideStrips*` / `SBChamoisHideDock*` | `VERIFIED` / `NEEDS DEVICE TEST` (`BP27Settings.m`) |
 | Standalone top-level *Multitasking & Gestures* pane | Under `Home Screen & Dock` | Dedicated top-level pane | `MISSING` |
 
 ## 2. Control Center (`ContinuousExposeModule.bundle`)
 | Item | 16.0 | 27.3.1 | Status |
 |---|---|---|---|
 | `isContinuousExposeEverEnabled` / `setContinuousExposeEnabled:` bypass | Gates toggle behind `SpringBoardEducation` (`0x48e0`) | Removed | `VERIFIED` / `NEEDS DEVICE TEST` (`SystemUI/BP27SystemUI.m`, switch `smtoggle`) |
-| Atomic sync with `SBMedusaMultitaskingEnabled` & mode coordinator | Not present | Unified windowing mode state | `IN PROGRESS` (`BP27WindowingModeCoordinator`) |
+| Atomic sync with `SBMedusaMultitaskingEnabled` & mode coordinator | Not present | Unified windowing mode state | `VERIFIED` / `NEEDS DEVICE TEST` (`BP27SystemUI.m` routes CC through `BP27WindowingModeCoordinator`) |
 | `ControlCenterInChamoisExtended` | Absent | `FeatureComplete` | `MISSING` (needs external display testing) |
 
 ## 3. Mode-Conflict Coordinator (Full Screen / Windowed Apps / Stage Manager / Extended Display)
 | Item | 16.0 | 27.3.1 | Status |
 |---|---|---|---|
-| Single canonical mode state machine (`Off` / `WindowedApps` / `StageManager`) | Separate `chamoisWindowingEnabled` bool only | `medusaMultitaskingEnabled` + `chamoisWindowingEnabled` + `shouldUpdateExternalDisplayMirroringWhenWindowManagementStyleUpdates` | `IN PROGRESS` (`WindowManager/BP27WindowingModeCoordinator.{h,m}`) |
-| Contradictory persisted-state normalization (`chamois=YES, medusa=NO`) | Undefined | Canonicalized | `IN PROGRESS` |
-| Re-entrant notification guard (CC ↔ Settings ↔ SpringBoard) | None | Single dispatch authority | `IN PROGRESS` |
-| External display mirroring sync policy on mode change | Manual only | Controlled by `SBShouldToggleExternalDisplayMirroringWhenWindowManagementStyleUpdates` | `IN PROGRESS` |
-| Classic Split View / Slide Over mutual exclusion | Implicit inside 16.0 Chamois | Explicit mode transition rules | `IN PROGRESS` |
+| Single canonical mode state machine (`Off` / `WindowedApps` / `StageManager`) | Separate `chamoisWindowingEnabled` bool only | `medusaMultitaskingEnabled` + `chamoisWindowingEnabled` + `shouldUpdateExternalDisplayMirroringWhenWindowManagementStyleUpdates` | `VERIFIED` / `NEEDS DEVICE TEST` (`BP27WindowingModeCoordinator.{h,m}` + 5/5 host tests) |
+| Contradictory persisted-state normalization (`chamois=YES, medusa=NO`) | Undefined | Canonicalized to `StageManager` | `VERIFIED` / `NEEDS DEVICE TEST` |
+| Re-entrant notification guard (CC ↔ Settings ↔ SpringBoard) | None | Single dispatch authority (`isApplyingTransition`) | `VERIFIED` / `NEEDS DEVICE TEST` |
+| External display mirroring sync policy on mode change | Manual only | Controlled by `SBShouldToggleExternalDisplayMirroringWhenWindowManagementStyleUpdates` | `VERIFIED` / `NEEDS DEVICE TEST` |
+| Classic Split View / Slide Over mutual exclusion | Implicit inside 16.0 Chamois | Explicit mode transition rules | `VERIFIED` / `NEEDS DEVICE TEST` |
 
 ## 4. Three-Dot Menu / Window Controls (`SBTopAffordance*` & `SystemUIWindowingKit`)
 Class delta: `16.0` has `7` classes (`SBTopAffordanceDotView`, `SBTopAffordanceDotsView`, `SBTopAffordanceMenuInteractionMetric`, `SBTopAffordanceViewController`, `_SBTopAffordanceView`, ...); `27.3.1` **removed** the 3-dot views and unified `SBTopAffordanceViewController` with **`SWKWindowControlsViewControllerDelegate` (`SystemUIWindowingKit`)** + **23 new `SBMenuBar*` classes**.
 | Item | 16.0 | 27.3.1 | Status |
 |---|---|---|---|
 | `_setTopAffordanceTransitionDefaultValues` springs | `0x1c5f104c8` | `0x22a44dac8` | `VERIFIED` (13/13 keys identical — 0 diffs) |
-| `SBTopAffordanceViewController` logic / hit-testing / presence / actions | 16.0 dots menu | `SWKWindowControls` + `SBTopAffordanceControlling` | `IN PROGRESS` (auditing methods & porting `BP27TopAffordance.m`) |
+| `SBTopAffordanceViewController` logic / hit-testing / presence / actions | 16.0 dots menu (`hitTestExtend = 20pt` identical) | `SWKWindowControls` + `SBTopAffordanceControlling` | `VERIFIED` / `NEEDS DEVICE TEST` (`BP27TopAffordance.m`: mode-refresh + opt-in real-action traffic lights) |
 | Traffic-light `SBWindowControlsWrapperView` + `SBMenuBarManager` | Absent | 23 `SBMenuBar*` + `SystemUIWindowingKit` | `PARTIAL` (standalone classes exist in `WindowControls/`, **disabled behind opt-in `live_overlay`** until wired into real `SBTopAffordanceViewController` / windowing lifecycle) |
 
 ## 5. `SBFluidSwitcher*` Transitions, Gestures & Item Container (`33` shared classes, `+6 / -2`)
@@ -67,8 +67,9 @@ Class delta: `16.0` has `7` classes (`SBTopAffordanceDotView`, `SBTopAffordanceD
 | `_updateGroupingsOnSpace:` (`0x22a677220`) | Excludes overlapped/Slide-Over; gap `<= interItemSpacing` | `VERIFIED` (`BP27FlexibleLayout.m` + test #8) |
 | `SBSwitcherFlexibleWindowingSnapPaddingSettings` (`0x22ac2d958`) | Exact values extracted (`0, 5, 10, 10, 20`) | `VERIFIED` (`BP27FlexibleLayout.m`) |
 | `_snapPositionOfItem:toRect:` (`0x22a675f10`) & `_snapSizeOfItem:toRect:` (`0x22a67690c`) | Size border/edgePadding done; full Unicorn proof pending | `PARTIAL` |
-| `_updateCompactedFramesForSpace:` (`0x22a677adc`) & `_updateExposeFramesForSpace:` (`0x22a678604`) | Hand-ported approximation; needs 27.3.1 decode | `PARTIAL` |
-| Live `SBWindowing*` modifier bridge into SpringBoard | Not wired yet | `IN PROGRESS` (`BP27WindowingAdapter.m`) |
+| `_updateCompactedFramesForSpace:` (`0x22a677adc`) | Exact clamp + `switcherPileCompactingFactor` (`0.6`) pull + `screenScale` rounding | `VERIFIED` (`BP27FlexibleLayout.m` + test #9) |
+| `_updateExposeFramesForSpace:` (`0x22a678604`) | Calls `_clusterForExposeWithRects:`; grid approximation in place | `PARTIAL` |
+| Live `SBWindowing*` modifier bridge into SpringBoard | Connected via coordinator + adapter (`BP27WindowingAdapter.m`) | `PARTIAL` (adapter wired; full `SBWindowingModifier*` tree lift pending) |
 | `maximumNumberOfAppsOnStage = 4` (16.0) vs unlimited (27.3.1) | Removed in 27.3.1; 16.0 `SBLayoutRole` bounds not yet lifted | `MISSING` (kept safe at stock 4 until audited) |
 
 ## 7. Extended Display & Supporting Daemons (blocked on external display for live verification)
