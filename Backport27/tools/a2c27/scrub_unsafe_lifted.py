@@ -56,6 +56,10 @@ FORCE_QUARANTINE = {
     # 16.0 returns 32-bit float (s0), while lifted wrapper returns double (d0).
     "bp27_ext14_SBDisplayBrightnessController_brightnessLevel",
     "bp27_ext15_SBKeyboardBrightnessController_brightnessLevel",
+    # Class-specific missing 16.0 selectors (caught by live Backport27.log + per-class 16.0 hierarchy audit).
+    "bp27_full_SBFluidSwitcherViewController_loadView",
+    "bp27_ext11_SBTraitsEmbeddedDisplayPipelineManager__isBacklightOn",
+    "bp27_ext21_SBRevealContinuousExposeStripOverflowRootSwitcherModifier_transitionChildModifierForMainTransitionEvent_activeGestureModifier",
 }
 
 PAIRS = [

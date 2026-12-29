@@ -405,21 +405,6 @@
     "exists_160": true
   },
   {
-    "cls": "SBRevealContinuousExposeStripOverflowRootSwitcherModifier",
-    "sel": "transitionChildModifierForMainTransitionEvent:activeGestureModifier:",
-    "is_class": false,
-    "cname": "bp27_ext21_SBRevealContinuousExposeStripOverflowRootSwitcherModifier_transitionChildModifierForMainTransitionEvent_activeGestureModifier",
-    "sig": "x,x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id",
-      "id"
-    ],
-    "va": "0x22ac25768",
-    "insns": 38,
-    "exists_160": true
-  },
-  {
     "cls": "SBPIPShadowSettings",
     "sel": "bodyShadowSettings",
     "is_class": false,

@@ -3976,18 +3976,6 @@
   },
   {
     "cls": "SBFluidSwitcherViewController",
-    "sel": "loadView",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherViewController_loadView",
-    "sig": "x,x",
-    "ret": "v",
-    "arg_types": [],
-    "va": "0x22a5368b4",
-    "insns": 27,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherViewController",
     "sel": "medusaSettings",
     "is_class": false,
     "cname": "bp27_full_SBFluidSwitcherViewController_medusaSettings",

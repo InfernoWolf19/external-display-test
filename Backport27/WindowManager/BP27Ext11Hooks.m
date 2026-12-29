@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <string.h>
 
+static inline uint64_t bp27_sel_u64(SEL s) __attribute__((unused));
 static inline uint64_t bp27_sel_u64(SEL s) { uint64_t v = 0; memcpy(&v, &s, sizeof(s)); return v; }
 
 typedef struct { double x, y; } Lift27Point;
@@ -340,22 +341,20 @@ extern uint64_t bp27_ext11_SBHomeHardwareButtonGestureRecognizerConfiguration_sh
 static IMP gOrig_Ext11_156;
 extern void bp27_ext11_SBTraitsEmbeddedDisplayPipelineManager__evaluateNonFlatOverrideNecessityForCurrentDeviceOrientation(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext11_157;
-extern uint64_t bp27_ext11_SBTraitsEmbeddedDisplayPipelineManager__isBacklightOn(uint64_t, uint64_t);
-static IMP gOrig_Ext11_158;
 extern void bp27_ext11_SBTraitsEmbeddedDisplayPipelineManager_arbiter_didCompleteUpdateWithContext(uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext11_159;
+static IMP gOrig_Ext11_158;
 extern void bp27_ext11_SBTraitsEmbeddedDisplayPipelineManager_arbiter_willBeginUpdateWithContext(uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext11_160;
+static IMP gOrig_Ext11_159;
 extern uint64_t bp27_ext11_SBTraitsEmbeddedDisplayPipelineManager_inputs(uint64_t, uint64_t);
-static IMP gOrig_Ext11_161;
+static IMP gOrig_Ext11_160;
 extern uint64_t bp27_ext11_SBTraitsEmbeddedDisplayPipelineManager_orientationStageRoles(uint64_t, uint64_t);
-static IMP gOrig_Ext11_162;
+static IMP gOrig_Ext11_161;
 extern void bp27_ext11_SBTraitsEmbeddedDisplayPipelineManager_startObservingLayoutStateTransitions(uint64_t, uint64_t);
-static IMP gOrig_Ext11_163;
+static IMP gOrig_Ext11_162;
 extern uint64_t bp27_ext11_SBTraitsEmbeddedDisplayPipelineManager_zOrderStageRoles(uint64_t, uint64_t);
-static IMP gOrig_Ext11_164;
+static IMP gOrig_Ext11_163;
 extern uint64_t bp27_ext11_SBDeviceApplicationScenePlaceholderContentContext_canShowUserContent(uint64_t, uint64_t);
-static IMP gOrig_Ext11_165;
+static IMP gOrig_Ext11_164;
 
 static uint64_t bp27_Ext11_hook_0(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext11_active()) {
@@ -1463,60 +1462,53 @@ static void bp27_Ext11_hook_157(id self, SEL _cmd, uint64_t p0) {
     if (gOrig_Ext11_157) ((void (*)(id, SEL, uint64_t))gOrig_Ext11_157)(self, _cmd, p0);
 }
 
-static uint64_t bp27_Ext11_hook_158(id self, SEL _cmd) {
+static void bp27_Ext11_hook_158(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Ext11_active()) {
-        return bp27_ext11_SBTraitsEmbeddedDisplayPipelineManager__isBacklightOn((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        bp27_ext11_SBTraitsEmbeddedDisplayPipelineManager_arbiter_didCompleteUpdateWithContext((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
     }
-    return gOrig_Ext11_158 ? ((uint64_t (*)(id, SEL))gOrig_Ext11_158)(self, _cmd) : 0ULL;
+    if (gOrig_Ext11_158) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Ext11_158)(self, _cmd, p0, p1);
 }
 
 static void bp27_Ext11_hook_159(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Ext11_active()) {
-        bp27_ext11_SBTraitsEmbeddedDisplayPipelineManager_arbiter_didCompleteUpdateWithContext((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
+        bp27_ext11_SBTraitsEmbeddedDisplayPipelineManager_arbiter_willBeginUpdateWithContext((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
     }
     if (gOrig_Ext11_159) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Ext11_159)(self, _cmd, p0, p1);
 }
 
-static void bp27_Ext11_hook_160(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
+static uint64_t bp27_Ext11_hook_160(id self, SEL _cmd) {
     if (bp27_Ext11_active()) {
-        bp27_ext11_SBTraitsEmbeddedDisplayPipelineManager_arbiter_willBeginUpdateWithContext((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
+        return bp27_ext11_SBTraitsEmbeddedDisplayPipelineManager_inputs((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
-    if (gOrig_Ext11_160) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Ext11_160)(self, _cmd, p0, p1);
+    return gOrig_Ext11_160 ? ((uint64_t (*)(id, SEL))gOrig_Ext11_160)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Ext11_hook_161(id self, SEL _cmd) {
     if (bp27_Ext11_active()) {
-        return bp27_ext11_SBTraitsEmbeddedDisplayPipelineManager_inputs((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext11_SBTraitsEmbeddedDisplayPipelineManager_orientationStageRoles((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Ext11_161 ? ((uint64_t (*)(id, SEL))gOrig_Ext11_161)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Ext11_hook_162(id self, SEL _cmd) {
-    if (bp27_Ext11_active()) {
-        return bp27_ext11_SBTraitsEmbeddedDisplayPipelineManager_orientationStageRoles((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext11_162 ? ((uint64_t (*)(id, SEL))gOrig_Ext11_162)(self, _cmd) : 0ULL;
-}
-
-static void bp27_Ext11_hook_163(id self, SEL _cmd) {
+static void bp27_Ext11_hook_162(id self, SEL _cmd) {
     if (bp27_Ext11_active()) {
         bp27_ext11_SBTraitsEmbeddedDisplayPipelineManager_startObservingLayoutStateTransitions((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
     }
-    if (gOrig_Ext11_163) ((void (*)(id, SEL))gOrig_Ext11_163)(self, _cmd);
+    if (gOrig_Ext11_162) ((void (*)(id, SEL))gOrig_Ext11_162)(self, _cmd);
+}
+
+static uint64_t bp27_Ext11_hook_163(id self, SEL _cmd) {
+    if (bp27_Ext11_active()) {
+        return bp27_ext11_SBTraitsEmbeddedDisplayPipelineManager_zOrderStageRoles((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+    }
+    return gOrig_Ext11_163 ? ((uint64_t (*)(id, SEL))gOrig_Ext11_163)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Ext11_hook_164(id self, SEL _cmd) {
     if (bp27_Ext11_active()) {
-        return bp27_ext11_SBTraitsEmbeddedDisplayPipelineManager_zOrderStageRoles((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext11_164 ? ((uint64_t (*)(id, SEL))gOrig_Ext11_164)(self, _cmd) : 0ULL;
-}
-
-static uint64_t bp27_Ext11_hook_165(id self, SEL _cmd) {
-    if (bp27_Ext11_active()) {
         return bp27_ext11_SBDeviceApplicationScenePlaceholderContentContext_canShowUserContent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
-    return gOrig_Ext11_165 ? ((uint64_t (*)(id, SEL))gOrig_Ext11_165)(self, _cmd) : 0ULL;
+    return gOrig_Ext11_164 ? ((uint64_t (*)(id, SEL))gOrig_Ext11_164)(self, _cmd) : 0ULL;
 }
 
 void BP27_RegisterExt11Hooks(void) {
@@ -2320,43 +2312,38 @@ void BP27_RegisterExt11Hooks(void) {
     }
     {
         Class c = objc_getClass("SBTraitsEmbeddedDisplayPipelineManager");
-        SEL s = NSSelectorFromString(@"_isBacklightOn");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext11_hook_158, "q@:", &gOrig_Ext11_158); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBTraitsEmbeddedDisplayPipelineManager");
         SEL s = NSSelectorFromString(@"arbiter:didCompleteUpdateWithContext:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext11_hook_159, "v@:qq", &gOrig_Ext11_159); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext11_hook_158, "v@:qq", &gOrig_Ext11_158); installed++; }
     }
     {
         Class c = objc_getClass("SBTraitsEmbeddedDisplayPipelineManager");
         SEL s = NSSelectorFromString(@"arbiter:willBeginUpdateWithContext:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext11_hook_160, "v@:qq", &gOrig_Ext11_160); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext11_hook_159, "v@:qq", &gOrig_Ext11_159); installed++; }
     }
     {
         Class c = objc_getClass("SBTraitsEmbeddedDisplayPipelineManager");
         SEL s = NSSelectorFromString(@"inputs");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext11_hook_161, "q@:", &gOrig_Ext11_161); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext11_hook_160, "q@:", &gOrig_Ext11_160); installed++; }
     }
     {
         Class c = objc_getClass("SBTraitsEmbeddedDisplayPipelineManager");
         SEL s = NSSelectorFromString(@"orientationStageRoles");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext11_hook_162, "q@:", &gOrig_Ext11_162); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext11_hook_161, "q@:", &gOrig_Ext11_161); installed++; }
     }
     {
         Class c = objc_getClass("SBTraitsEmbeddedDisplayPipelineManager");
         SEL s = NSSelectorFromString(@"startObservingLayoutStateTransitions");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext11_hook_163, "v@:", &gOrig_Ext11_163); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext11_hook_162, "v@:", &gOrig_Ext11_162); installed++; }
     }
     {
         Class c = objc_getClass("SBTraitsEmbeddedDisplayPipelineManager");
         SEL s = NSSelectorFromString(@"zOrderStageRoles");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext11_hook_164, "q@:", &gOrig_Ext11_164); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext11_hook_163, "q@:", &gOrig_Ext11_163); installed++; }
     }
     {
         Class c = objc_getClass("SBDeviceApplicationScenePlaceholderContentContext");
         SEL s = NSSelectorFromString(@"canShowUserContent");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext11_hook_165, "q@:", &gOrig_Ext11_165); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext11_hook_164, "q@:", &gOrig_Ext11_164); installed++; }
     }
-    BP27_Log("ext11", @"Ext11 preflight OK (217 lifted, %d live 16.0 hook(s) installed)", installed);
+    BP27_Log("ext11", @"Ext11 preflight OK (216 lifted, %d live 16.0 hook(s) installed)", installed);
 }

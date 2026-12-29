@@ -2666,18 +2666,6 @@
   },
   {
     "cls": "SBTraitsEmbeddedDisplayPipelineManager",
-    "sel": "_isBacklightOn",
-    "is_class": false,
-    "cname": "bp27_ext11_SBTraitsEmbeddedDisplayPipelineManager__isBacklightOn",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a2751c8",
-    "insns": 28,
-    "exists_160": true
-  },
-  {
-    "cls": "SBTraitsEmbeddedDisplayPipelineManager",
     "sel": "_layoutCoordinator",
     "is_class": false,
     "cname": "bp27_ext11_SBTraitsEmbeddedDisplayPipelineManager__layoutCoordinator",
