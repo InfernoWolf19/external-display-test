@@ -281,7 +281,7 @@ L_22a679d14:
     X[8] = (uint64_t)(X[0]);
     X[8] = (uint64_t)(X[8] + (16LL));
     X[9] = (uint64_t)(LD64(X[8]));
-    CALLPTR(LIFT27_CALLPTR(X[9], 0, 0), x);
+    CALLPTR(LIFT27_CALLPTR_IA(X[9], X[8]), x);
     X[0] = (uint64_t)(uint32_t)(0x2ULL);
     { uint64_t a_ = X[31]; X[29] = (uint64_t)(LD64(a_)); X[30] = (uint64_t)(LD64(a_ + 8)); }
     X[31] = (uint64_t)(X[31] + (16LL));
@@ -617,7 +617,7 @@ L_22a67a078:
     X[8] = (uint64_t)(X[0]);
     X[8] = (uint64_t)(X[8] + (16LL));
     X[9] = (uint64_t)(LD64(X[8]));
-    CALLPTR(LIFT27_CALLPTR(X[9], 0, 0), x);
+    CALLPTR(LIFT27_CALLPTR_IA(X[9], X[8]), x);
     X[8] = (uint64_t)(LD64((X[19] + (72LL))));
     if (X[8] == 0ULL) goto L_22a67a0bc;
     X[9] = (uint64_t)(0x0ULL);
@@ -5361,7 +5361,7 @@ L_22a679124:
     X[8] = (uint64_t)(X[0]);
     X[8] = (uint64_t)(X[8] + (16LL));
     X[9] = (uint64_t)(LD64(X[8]));
-    CALLPTR(LIFT27_CALLPTR(X[9], 0, 0), x);
+    CALLPTR(LIFT27_CALLPTR_IA(X[9], X[8]), x);
     X[0] = (uint64_t)(LD64((X[31] + (112LL))));
     X[1] = (uint64_t)(uint32_t)(0x1ULL);
     X[2] = (uint64_t)(X[25]);
@@ -5592,7 +5592,7 @@ L_22a679524:
 L_22a679550:
     X[10] = (uint64_t)(LD64((X[8] + (16LL))));
     X[0] = (uint64_t)(X[8]);
-    CALLPTR(LIFT27_CALLPTR(X[10], 0, 0), x);
+    CALLPTR(LIFT27_CALLPTR_IA(X[10], X[9]), x);
 L_22a67955c:
     { uint64_t a_ = X[20], b_ = X[25], r_ = a_ - b_; lift27_set_nzcv_sub64(a_, b_, r_, &N, &Z, &C, &V); }
     if ((N == V)) goto L_22a679570;

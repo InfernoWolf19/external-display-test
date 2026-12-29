@@ -346,6 +346,8 @@ def emit_func(ver: str, start: int, end: int, cname: str, sig: list, ret_kind: s
                 body.append("    return (Lift27Rect){ FD(VR[0][0]), FD(VR[1][0]), FD(VR[2][0]), FD(VR[3][0]) };")
             elif ret_kind == "insets":
                 body.append("    return (Lift27Insets){ FD(VR[0][0]), FD(VR[1][0]), FD(VR[2][0]), FD(VR[3][0]) };")
+            elif ret_kind.startswith("sret"):
+                body.append(f"    return *(Lift27SRet{ret_kind[4:]} *)(uintptr_t)X[8];")
             else:
                 body.append("    return X[0];")
             continue
@@ -560,6 +562,42 @@ def emit_func(ver: str, start: int, end: int, cname: str, sig: list, ret_kind: s
             lsb, width = ops[2].imm, ops[3].imm
             mask = ((1 << width) - 1)
             body.append(f"    {wx(rd, f'({rx(rd)} & ~0x{mask << lsb:x}ULL) | ((({a}) & 0x{mask:x}ULL) << {lsb})')}")
+            adrp_base.pop(rd, None)
+            continue
+        if m == "bfxil":
+            rd = ins.reg_name(ops[0].reg)
+            a = rx(ins.reg_name(ops[1].reg))
+            lsb, width = ops[2].imm, ops[3].imm
+            mask = ((1 << width) - 1)
+            body.append(f"    {wx(rd, f'({rx(rd)} & ~0x{mask:x}ULL) | ((({a}) >> {lsb}) & 0x{mask:x}ULL)')}")
+            adrp_base.pop(rd, None)
+            continue
+        if m in ("rev", "rev64"):
+            rd = ins.reg_name(ops[0].reg)
+            a = rx(ins.reg_name(ops[1].reg))
+            body.append(f"    {wx(rd, f'__builtin_bswap32((uint32_t){a})' if reg_is_w(rd) else f'__builtin_bswap64({a})')}")
+            adrp_base.pop(rd, None)
+            continue
+        if m == "rev32":
+            rd = ins.reg_name(ops[0].reg)
+            a = rx(ins.reg_name(ops[1].reg))
+            body.append(f"    {wx(rd, f'((uint64_t)__builtin_bswap32((uint32_t)({a} >> 32)) << 32) | __builtin_bswap32((uint32_t){a})')}")
+            adrp_base.pop(rd, None)
+            continue
+        if m == "rev16":
+            rd = ins.reg_name(ops[0].reg)
+            a = rx(ins.reg_name(ops[1].reg))
+            body.append(f"    {wx(rd, f'((({a}) & 0xff00ff00ff00ff00ULL) >> 8) | ((({a}) & 0x00ff00ff00ff00ffULL) << 8)')}")
+            adrp_base.pop(rd, None)
+            continue
+        if m in ("umulh", "smulh"):
+            rd = ins.reg_name(ops[0].reg)
+            a = rx(ins.reg_name(ops[1].reg))
+            b = rx(ins.reg_name(ops[2].reg))
+            if m == "umulh":
+                body.append(f"    {wx(rd, f'(uint64_t)(((__uint128_t){a} * (__uint128_t){b}) >> 64)')}")
+            else:
+                body.append(f"    {wx(rd, f'(uint64_t)(((__int128_t)(int64_t){a} * (__int128_t)(int64_t){b}) >> 64)')}")
             adrp_base.pop(rd, None)
             continue
         if m in ("mul", "madd", "msub", "mneg", "umull", "smull", "udiv", "sdiv"):
@@ -949,6 +987,9 @@ def emit_func(ver: str, start: int, end: int, cname: str, sig: list, ret_kind: s
                     sel = tn[8:]
                     k = infer_call_kind(pos, tn)
                     body.append(f"    X[1] = (uint64_t)SEL(LIFT27_SELS, {idx(sels, sel_i, sel)}); CALLMSG({k});")
+                elif tn == "_objc_msgSendSuper2":
+                    k = infer_call_kind(pos, "msgSendSuper2")
+                    body.append(f"    CALLSUPER({k});")
                 elif arc:
                     mac, arg, has_ret = arc
                     body.append(f"    {'X[0] = (uint64_t)' if has_ret else ''}{mac}({arg});")
@@ -957,11 +998,22 @@ def emit_func(ver: str, start: int, end: int, cname: str, sig: list, ret_kind: s
                     body.append(f"    CALLFN(LIFT27_GSYM, {idx(gsyms, gsym_i, tn)}, {k});")
                 else:
                     body.append(f"    /* tail-call 0x{t:x} */")
-                body.append("    return;" if ret_kind == "v" else (
-                    "    return FD(VR[0][0]);" if ret_kind == "d" else (
-                        "    return (Lift27Rect){ FD(VR[0][0]), FD(VR[1][0]), FD(VR[2][0]), FD(VR[3][0]) };" if ret_kind == "rect" else (
-                            "    return (Lift27Size){ FD(VR[0][0]), FD(VR[1][0]) };" if ret_kind == "size" else (
-                                "    return (Lift27Point){ FD(VR[0][0]), FD(VR[1][0]) };" if ret_kind == "point" else "    return X[0];")))))
+                if ret_kind == "v":
+                    body.append("    return;")
+                elif ret_kind == "d":
+                    body.append("    return FD(VR[0][0]);")
+                elif ret_kind == "rect":
+                    body.append("    return (Lift27Rect){ FD(VR[0][0]), FD(VR[1][0]), FD(VR[2][0]), FD(VR[3][0]) };")
+                elif ret_kind == "size":
+                    body.append("    return (Lift27Size){ FD(VR[0][0]), FD(VR[1][0]) };")
+                elif ret_kind == "point":
+                    body.append("    return (Lift27Point){ FD(VR[0][0]), FD(VR[1][0]) };")
+                elif ret_kind == "insets":
+                    body.append("    return (Lift27Insets){ FD(VR[0][0]), FD(VR[1][0]), FD(VR[2][0]), FD(VR[3][0]) };")
+                elif ret_kind.startswith("sret"):
+                    body.append(f"    return *(Lift27SRet{ret_kind[4:]} *)(uintptr_t)X[8];")
+                else:
+                    body.append("    return X[0];")
             continue
 
         if m.startswith("b."):
@@ -1003,6 +1055,9 @@ def emit_func(ver: str, start: int, end: int, cname: str, sig: list, ret_kind: s
                 body.append("    RT_ENUMMUT((void *)(uintptr_t)X[0]);")
             elif tn == "___stack_chk_fail":
                 body.append("    STACKFAIL();")
+            elif tn == "_objc_msgSendSuper2":
+                k = infer_call_kind(pos, "msgSendSuper2")
+                body.append(f"    CALLSUPER({k});")
             elif tn.startswith("msgSend:"):
                 sel = tn[8:]
                 k = infer_call_kind(pos, tn)
@@ -1016,11 +1071,59 @@ def emit_func(ver: str, start: int, end: int, cname: str, sig: list, ret_kind: s
             adrp_base.clear()
             continue
 
-        if m in ("blr", "blraa", "blrab"):
+        if m == "blr":
             rn = ins.reg_name(ops[0].reg)
             k = infer_call_kind(pos, "indirect")
-            body.append(f"    CALLPTR(LIFT27_CALLPTR({rx(rn)}, 0, 0), {k});")
+            body.append(f"    CALLPTR(LIFT27_CALLRAW({rx(rn)}), {k});")
             adrp_base.clear()
+            continue
+
+        if m in ("blraa", "blrab"):
+            rn = ins.reg_name(ops[0].reg)
+            rm = ins.reg_name(ops[1].reg)
+            k = infer_call_kind(pos, "indirect")
+            mac = "LIFT27_CALLPTR_IA" if m == "blraa" else "LIFT27_CALLPTR_IB"
+            body.append(f"    CALLPTR({mac}({rx(rn)}, {rx(rm)}), {k});")
+            adrp_base.clear()
+            continue
+
+        if m in ("blraaz", "blrabz"):
+            rn = ins.reg_name(ops[0].reg)
+            k = infer_call_kind(pos, "indirect")
+            mac = "LIFT27_CALLPTR_IA" if m == "blraaz" else "LIFT27_CALLPTR_IB"
+            body.append(f"    CALLPTR({mac}({rx(rn)}, 0ULL), {k});")
+            adrp_base.clear()
+            continue
+
+        if m in ("br", "braa", "brab", "braaz", "brabz"):
+            # Indirect switch jump table emitted as a direct C switch over resolved target labels.
+            rn = ins.reg_name(ops[0].reg)
+            jt_targets = []
+            for back in range(1, min(pos + 1, 10)):
+                pi = insns[pos - back]
+                if pi.mnemonic in ("adr", "adrp") and len(pi.operands) == 2:
+                    tbase = int(pi.operands[1].imm)
+                    # Scan up to 64 consecutive jump entries pointing within [start, end)
+                    for k in range(64):
+                        raw = read_bytes_safe(ver, tbase + k * 4, 4)
+                        if not raw or len(raw) < 4:
+                            break
+                        off = struct.unpack("<i", raw)[0]
+                        cand = (tbase + off) & 0xffffffffffffffff
+                        if start <= cand < end:
+                            jt_targets.append((cand, k))
+                        else:
+                            break
+                    break
+            if jt_targets:
+                body.append(f"    switch ({rx(rn)}) {{")
+                for cand, _ in jt_targets:
+                    labels.add(cand)
+                    body.append(f"    case 0x{cand:x}ULL: goto L_{cand:x};")
+                body.append("    default: break; }")
+                continue
+            warnings.append(f"0x{ins.address:x}: {m} {op_s} (unresolved jump table)")
+            body.append(f"    /* UNLIFTED 0x{ins.address:x}: {m} {op_s} */")
             continue
 
         warnings.append(f"0x{ins.address:x}: {m} {op_s}")
@@ -1030,6 +1133,8 @@ def emit_func(ver: str, start: int, end: int, cname: str, sig: list, ret_kind: s
     c_ret = {
         "v": "void", "x": "uint64_t", "d": "double",
         "point": "Lift27Point", "size": "Lift27Size", "rect": "Lift27Rect", "insets": "Lift27Insets",
+        "sret24": "Lift27SRet24", "sret32": "Lift27SRet32", "sret48": "Lift27SRet48",
+        "sret64": "Lift27SRet64", "sret80": "Lift27SRet80",
     }[ret_kind]
     c_params = []
     xi = di = 0
@@ -1089,6 +1194,8 @@ def emit_func(ver: str, start: int, end: int, cname: str, sig: list, ret_kind: s
         out.append("    return (Lift27Rect){ FD(VR[0][0]), FD(VR[1][0]), FD(VR[2][0]), FD(VR[3][0]) };")
     elif ret_kind == "insets":
         out.append("    return (Lift27Insets){ FD(VR[0][0]), FD(VR[1][0]), FD(VR[2][0]), FD(VR[3][0]) };")
+    elif ret_kind.startswith("sret"):
+        out.append(f"    return *(Lift27SRet{ret_kind[4:]} *)(uintptr_t)X[8];")
     else:
         out.append("    return X[0];")
     out.extend([
@@ -1103,6 +1210,45 @@ def emit_func(ver: str, start: int, end: int, cname: str, sig: list, ret_kind: s
     return "\n".join(out)
 
 
+def verify_lifted_c(src: str, name: str = "") -> list:
+    """Static hygiene gate run by generators: rejects UNLIFTED, raw 27.3.1 pointers,
+    legacy LIFT27_CALLPTR(x, 0, 0) bugs, and double-offset pre-index writes."""
+    errs = []
+    for ln_no, ln in enumerate(src.splitlines(), 1):
+        if "UNLIFTED" in ln:
+            errs.append(f"{name}:{ln_no}: {ln.strip()}")
+        if re.search(r'\b0x2[2367][0-9a-f]{7,}ULL\b', ln) and "/* adrp" not in ln:
+            errs.append(f"{name}:{ln_no}: raw 27.3.1 pointer: {ln.strip()}")
+        if "LIFT27_CALLPTR(" in ln:
+            errs.append(f"{name}:{ln_no}: legacy LIFT27_CALLPTR(p,0,0) PAC bug: {ln.strip()}")
+        if re.search(r'X\[31\]\s*=\s*.*-\s*\(\d+LL\).*ST\d+\(\(X\[31\]\s*\+\s*\(-\d+LL\)', ln):
+            errs.append(f"{name}:{ln_no}: pre-index double offset: {ln.strip()}")
+    return errs
+
+
+def discover_blocks(ver: str, start: int, end: int) -> list:
+    """Auto-discover __NSConcreteStackBlock invoke target VAs referenced from [start, end)."""
+    code = read_bytes_safe(ver, start, end - start)
+    insns = list(MD.disasm(code, start))
+    adrp_map = {}
+    found = []
+    for ins in insns:
+        m = ins.mnemonic
+        if m == "adrp":
+            adrp_map[ins.reg_name(ins.operands[0].reg)] = decode_adrp_val(ins)
+        elif m == "add" and len(ins.operands) == 3 and ins.operands[2].type == A.ARM64_OP_IMM:
+            rn = ins.reg_name(ins.operands[1].reg)
+            if rn in adrp_map:
+                addr = adrp_map[rn] + ins.operands[2].imm
+                if abs(addr - start) < 0x10000 and not (start <= addr < end):
+                    sym, sec = a2s_info(ver, addr)
+                    if not sec and addr % 4 == 0:
+                        if addr not in found:
+                            found.append(addr)
+                adrp_map.pop(ins.reg_name(ins.operands[0].reg), None)
+    return found
+
+
 def main():
     ap = argparse.ArgumentParser(description="a2c27 ARM64(e) -> C static recompiler")
     ap.add_argument("ver", choices=["160", "162", "2731"])
@@ -1110,7 +1256,10 @@ def main():
     ap.add_argument("end", help="end hex VA (exclusive)")
     ap.add_argument("cname", help="output C function name")
     ap.add_argument("sig", help="comma-separated arg kinds: x,d")
-    ap.add_argument("--ret", default="x", choices=["v", "x", "d", "point", "size", "rect", "insets"])
+    ap.add_argument("--ret", default="x", choices=[
+        "v", "x", "d", "point", "size", "rect", "insets",
+        "sret24", "sret32", "sret48", "sret64", "sret80",
+    ])
     ap.add_argument("--kinds", default="", help="override sel=kind,...")
     ap.add_argument("--host", action="store_true", help="emit with liftest27.h for host Unicorn testing")
     args = ap.parse_args()

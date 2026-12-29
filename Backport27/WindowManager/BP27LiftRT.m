@@ -85,8 +85,41 @@ void *lift27_cfstr(const char *utf8) {
     }
 }
 
+// Explicit 27.3.1 -> 16.0 selector shim table executed before every CALLMSG / CALLSUPER.
+// Only rewrites selectors proven renamed or incompatible on 16.0 (20A8372).
+typedef struct {
+    const char *from27;
+    const char *to16;
+} BP27SelShim;
+
+static const BP27SelShim kBP27SelShims[] = {
+    { "isOccludedInContinuousExposeStage", "isOccludedInCenterStage" },
+};
+static SEL gBP27ShimFrom[sizeof(kBP27SelShims) / sizeof(kBP27SelShims[0])];
+static SEL gBP27ShimTo[sizeof(kBP27SelShims) / sizeof(kBP27SelShims[0])];
+static BOOL gBP27ShimsReady;
+
 void lift27_msg_fix(uint64_t *X) {
-    (void)X;
+    if (!X || !X[1]) return;
+    if (!gBP27ShimsReady) {
+        for (size_t i = 0; i < sizeof(kBP27SelShims) / sizeof(kBP27SelShims[0]); i++) {
+            gBP27ShimFrom[i] = sel_registerName(kBP27SelShims[i].from27);
+            gBP27ShimTo[i] = sel_registerName(kBP27SelShims[i].to16);
+        }
+        gBP27ShimsReady = YES;
+    }
+    SEL s = NULL;
+    memcpy(&s, &X[1], sizeof(s));
+    id recv = (__bridge id)(void *)(uintptr_t)X[0];
+    if (!recv || !s) return;
+    for (size_t i = 0; i < sizeof(kBP27SelShims) / sizeof(kBP27SelShims[0]); i++) {
+        if (sel_isEqual(s, gBP27ShimFrom[i]) && ![recv respondsToSelector:s] && [recv respondsToSelector:gBP27ShimTo[i]]) {
+            uint64_t next = 0;
+            memcpy(&next, &gBP27ShimTo[i], sizeof(gBP27ShimTo[i]));
+            X[1] = next;
+            return;
+        }
+    }
 }
 
 // ------------------------------------------------------------------ 27.3.1 symbol intercepts

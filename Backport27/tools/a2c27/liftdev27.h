@@ -12,6 +12,7 @@ extern void *lift27_objc_getClass(const char *) __asm__("_objc_getClass");
 extern void *lift27_class_getInstanceVariable(void *, const char *) __asm__("_class_getInstanceVariable");
 extern ptrdiff_t lift27_ivar_getOffset(void *) __asm__("_ivar_getOffset");
 extern void lift27_objc_msgSend(void) __asm__("_objc_msgSend");
+extern void lift27_objc_msgSendSuper2(void) __asm__("_objc_msgSendSuper2");
 extern void *lift27_objc_retain(void *) __asm__("_objc_retain");
 extern void lift27_objc_release(void *) __asm__("_objc_release");
 extern void *lift27_objc_retainAutoreleasedReturnValue(void *) __asm__("_objc_retainAutoreleasedReturnValue");
@@ -22,6 +23,11 @@ extern void *lift27_objc_autoreleaseReturnValue(void *) __asm__("_objc_autorelea
 extern void *lift27_objc_retainAutoreleaseReturnValue(void *) __asm__("_objc_retainAutoreleaseReturnValue");
 extern void lift27_objc_storeStrong(void **, void *) __asm__("_objc_storeStrong");
 extern void lift27_objc_enumerationMutation(void *) __asm__("_objc_enumerationMutation");
+extern void *lift27_objc_loadWeakRetained(void **) __asm__("_objc_loadWeakRetained");
+extern void *lift27_objc_initWeak(void **, void *) __asm__("_objc_initWeak");
+extern void *lift27_objc_storeWeak(void **, void *) __asm__("_objc_storeWeak");
+extern void lift27_objc_copyWeak(void **, void **) __asm__("_objc_copyWeak");
+extern void lift27_objc_destroyWeak(void **) __asm__("_objc_destroyWeak");
 extern void lift27_stack_chk_fail(void) __asm__("___stack_chk_fail");
 
 #define LIFT27_ENTRY() ((void)0)
@@ -86,10 +92,16 @@ static inline const char *lift27_preflight(const char *const *fns, int nf,
 #define LIFT27_CALL_size(fn)   do { Lift27Size r_ = ((Lift27Size (*)(LIFT27_PARAMS))(fn))(LIFT27_ARGS); VR[0][0] = DB(r_.w); VR[1][0] = DB(r_.h); VR[0][1] = VR[1][1] = 0; } while (0)
 #define LIFT27_CALL_rect(fn)   do { Lift27Rect r_ = ((Lift27Rect (*)(LIFT27_PARAMS))(fn))(LIFT27_ARGS); VR[0][0] = DB(r_.x); VR[1][0] = DB(r_.y); VR[2][0] = DB(r_.w); VR[3][0] = DB(r_.h); VR[0][1] = VR[1][1] = VR[2][1] = VR[3][1] = 0; } while (0)
 #define LIFT27_CALL_insets(fn) do { Lift27Insets r_ = ((Lift27Insets (*)(LIFT27_PARAMS))(fn))(LIFT27_ARGS); VR[0][0] = DB(r_.top); VR[1][0] = DB(r_.left); VR[2][0] = DB(r_.bottom); VR[3][0] = DB(r_.right); VR[0][1] = VR[1][1] = VR[2][1] = VR[3][1] = 0; } while (0)
+#define LIFT27_CALL_sret24(fn) do { Lift27SRet24 *dst_ = (Lift27SRet24 *)(uintptr_t)X[8]; *dst_ = ((Lift27SRet24 (*)(LIFT27_PARAMS))(fn))(LIFT27_ARGS); } while (0)
+#define LIFT27_CALL_sret32(fn) do { Lift27SRet32 *dst_ = (Lift27SRet32 *)(uintptr_t)X[8]; *dst_ = ((Lift27SRet32 (*)(LIFT27_PARAMS))(fn))(LIFT27_ARGS); } while (0)
+#define LIFT27_CALL_sret48(fn) do { Lift27SRet48 *dst_ = (Lift27SRet48 *)(uintptr_t)X[8]; *dst_ = ((Lift27SRet48 (*)(LIFT27_PARAMS))(fn))(LIFT27_ARGS); } while (0)
+#define LIFT27_CALL_sret64(fn) do { Lift27SRet64 *dst_ = (Lift27SRet64 *)(uintptr_t)X[8]; *dst_ = ((Lift27SRet64 (*)(LIFT27_PARAMS))(fn))(LIFT27_ARGS); } while (0)
+#define LIFT27_CALL_sret80(fn) do { Lift27SRet80 *dst_ = (Lift27SRet80 *)(uintptr_t)X[8]; *dst_ = ((Lift27SRet80 (*)(LIFT27_PARAMS))(fn))(LIFT27_ARGS); } while (0)
 
 #define CALLPTR(fn, kind) LIFT27_CALL_##kind(fn)
 #define CALLLOCAL(fn, kind) LIFT27_CALL_##kind((void *)(fn))
 #define CALLMSG(kind) do { lift27_msg_fix(X); LIFT27_CALL_##kind((void *)lift27_objc_msgSend); } while (0)
+#define CALLSUPER(kind) do { lift27_msg_fix(X); LIFT27_CALL_##kind((void *)lift27_objc_msgSendSuper2); } while (0)
 #define CALLFN(t, i, kind) do { void *f_ = lift27_gsym((t)[i]); if (f_) LIFT27_CALL_##kind(f_); } while (0)
 
 extern void *__dso_handle;

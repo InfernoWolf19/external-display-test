@@ -91,15 +91,20 @@ def emu_effective_stage_area(stubs, base, code, container, stage_area, prefers_s
             for r, v in zip((UC_ARM64_REG_D0, UC_ARM64_REG_D1, UC_ARM64_REG_D2, UC_ARM64_REG_D3), stage_area):
                 uc.reg_write(r, f64_u64(v))
         elif nm == "msgSend:prefersStripHidden":
-            uc.reg_write(UC_ARM64_REG_X0, 0 if prefers_strip else 1)
+            uc.reg_write(UC_ARM64_REG_X0, 1 if prefers_strip else 0)
         elif nm == "msgSend:prefersDockHidden":
-            uc.reg_write(UC_ARM64_REG_X0, 0 if prefers_dock else 1)
+            uc.reg_write(UC_ARM64_REG_X0, 1 if prefers_dock else 0)
         elif nm == "msgSend:stripWidth":
             uc.reg_write(UC_ARM64_REG_D0, f64_u64(strip_w))
         elif nm == "msgSend:statusBarHeight":
             uc.reg_write(UC_ARM64_REG_D0, f64_u64(status_h))
-        elif nm == "msgSend:floatingDockHeightWithTopAndBottomPadding":
+        elif nm == "msgSend:floatingDockHeightWithTopAndBottomPadding" or nm == "msgSend:dockHeightWithBottomEdgePadding":
             uc.reg_write(UC_ARM64_REG_D0, f64_u64(dock_h))
+        elif nm == "msgSend:boundingBox":
+            for r, v in zip((UC_ARM64_REG_D0, UC_ARM64_REG_D1, UC_ARM64_REG_D2, UC_ARM64_REG_D3), (100.0, 40.0, 800.0, 600.0)):
+                uc.reg_write(r, f64_u64(v))
+        elif nm == "_objc_claimAutoreleasedReturnValue":
+            uc.reg_write(UC_ARM64_REG_X0, uc.reg_read(UC_ARM64_REG_X0))
         elif nm == "msgSend:leftStatusBarPartIntersectionRegion" or nm == "msgSend:rightStatusBarPartIntersectionRegion":
             uc.reg_write(UC_ARM64_REG_X0, 0)
         elif nm == "msgSend:dockTopMargin":

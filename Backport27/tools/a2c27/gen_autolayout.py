@@ -166,9 +166,12 @@ def main():
     with open(args.out, "w") as f:
         f.write("\n".join(parts))
 
-    print(f"wrote {args.out}: {len(METHODS)} methods + {len(BLOCKS)} blocks, {total_ins} insns, {total_unl} unlifted")
+    verr = a2c27.verify_lifted_c("\n".join(parts), args.out)
+    print(f"wrote {args.out}: {len(METHODS)} methods + {len(BLOCKS)} blocks, {total_ins} insns, {total_unl} unlifted, verify_errs={len(verr)}")
     print(f"unique deps: gsym={len(all_gsym)} cls={len(all_cls)} ivs={len(all_ivs)} sels={len(all_sels)}")
-    if total_unl:
+    for ve in verr[:10]:
+        print("  VERIFY FAIL:", ve)
+    if total_unl or verr:
         sys.exit(1)
 
 

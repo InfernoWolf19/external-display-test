@@ -21,6 +21,11 @@ typedef struct { double x, y; } Lift27Point;
 typedef struct { double w, h; } Lift27Size;
 typedef struct { double x, y, w, h; } Lift27Rect;
 typedef struct { double top, left, bottom, right; } Lift27Insets;
+typedef struct { uint64_t w[3]; } Lift27SRet24;
+typedef struct { uint64_t w[4]; } Lift27SRet32;
+typedef struct { uint64_t w[6]; } Lift27SRet48;
+typedef struct { uint64_t w[8]; } Lift27SRet64;
+typedef struct { uint64_t w[10]; } Lift27SRet80;
 
 static inline uint64_t lift27_ld(uint64_t a, int n) { uint64_t v = 0; memcpy(&v, (const void *)(uintptr_t)a, (size_t)n); return v; }
 static inline void lift27_st(uint64_t a, uint64_t v, int n) { memcpy((void *)(uintptr_t)a, &v, (size_t)n); }
@@ -148,12 +153,18 @@ static inline uint64_t lift27_rbit64(uint64_t v) {
 #define LIFT27_AUT(key, p, m) ((uint64_t)__builtin_ptrauth_auth((void *)(uintptr_t)(p), (key), (uint64_t)(m)))
 #define LIFT27_STRIP(p) ((uint64_t)__builtin_ptrauth_strip((void *)(uintptr_t)(p), 0))
 #define LIFT27_FNADDR(fn) ((uint64_t)__builtin_ptrauth_strip((void *)(fn), 0))
+#define LIFT27_CALLRAW(p) ((void *)(uintptr_t)(p))
+#define LIFT27_CALLPTR_IA(p, m) ((void *)__builtin_ptrauth_auth_and_resign((void *)(uintptr_t)(p), 0, (uint64_t)(m), 0, 0))
+#define LIFT27_CALLPTR_IB(p, m) ((void *)__builtin_ptrauth_auth_and_resign((void *)(uintptr_t)(p), 1, (uint64_t)(m), 0, 0))
 #define LIFT27_CALLPTR(p, key, m) ((void *)__builtin_ptrauth_auth_and_resign((void *)(uintptr_t)(p), (key), (uint64_t)(m), 0, 0))
 #else
 #define LIFT27_PAC(key, p, m) ((uint64_t)(p))
 #define LIFT27_AUT(key, p, m) ((uint64_t)(p))
 #define LIFT27_STRIP(p) ((uint64_t)(p))
 #define LIFT27_FNADDR(fn) ((uint64_t)(uintptr_t)(fn))
+#define LIFT27_CALLRAW(p) ((void *)(uintptr_t)(p))
+#define LIFT27_CALLPTR_IA(p, m) ((void *)(uintptr_t)(p))
+#define LIFT27_CALLPTR_IB(p, m) ((void *)(uintptr_t)(p))
 #define LIFT27_CALLPTR(p, key, m) ((void *)(uintptr_t)(p))
 #endif
 #endif // LIFT27_TEST_HOOKS

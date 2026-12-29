@@ -85,4 +85,8 @@ Class delta: `16.0` has `7` classes (`SBTopAffordanceDotView`, `SBTopAffordanceD
 | `BP27AV.m` (`AVKit`) + `BP27UIK.m` (`UIKitCore`) | `PARTIAL` / `NEEDS DEVICE TEST` (`UIMainMenuSystem` entry registered; full cross-process XPC & live-resize diff actions open) |
 | `Backport162` `16.0` bug audit (`Phase 7`) | `VERIFIED` (`specs/LIFTS/PHASE7-160-BUG-AUDIT.md`; `g1d_snapguard`, `g1d_emptydismiss`, `g2c_autohide`, `g2f_closepivot` ported; `G1D_RemovalOwner` & `g2c_scenemgr` open pending ext display) |
 | `Guard/BPGuard.c` (boot guard) | `VERIFIED` (9/9 host tests) |
-| `tools/a2c27/` (`a2c27.py`, `emu_lib27.py`, `selmap27.py`, `ivarmap27.py`, `bodydiff27.py`, `lift{common,dev,test}27.h`) | `VERIFIED` (Phase 0: Slide v5 CFString/ARC fix, **0 unlifted**, **120/120 bit-exact** self-test vs Unicorn; see `specs/LIFTS/PHASE0-TOOLCHAIN.md`) |
+| `BP27AutoLayoutLift.gen.c` (17/17 methods + 8/8 blocks) | `976/976` Unicorn bit-exact (`isDockVisible`, `isStripVisible`, `stageAreaForBoundingBox`, `effectiveStageArea`) + `6/6` smoke + `0` `blraa` PAC errors (`proof_autolayout_all17.py`) | `LIFTED / DEVICE-UNVERIFIED` (Wave 0 fixed `blraa` PAC traps; Wave 1 replaces remaining fallback math) |
+| `SBFlexibleWindowingWindowDragSwitcherModifier` (59m) + `ItemResize` (37m) + `HomeGesture` (113m) + `ArcSwipe` (30m) | Not yet lifted | `OPEN (Wave 2)` |
+| `SBStrip*` (4 cls/51m) + `SBContinuousExpose*` (26 cls/517m) + `SBAppExpose*` (7 cls/119m) | Not yet lifted | `OPEN (Wave 3)` |
+| `SBFluidSwitcher*` core (Container/GestureManager/Tx/VC/Controller) | 5 tiny container methods + interim hooks | `OPEN (Wave 4)` |
+| `SBTopAffordanceViewController` (50m) + `SystemUIWindowingKit` + `SBMenuBar*` (21 cls/468m) | Interim hooks/UI only | `PARTIAL (Wave 5)` |

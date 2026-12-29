@@ -64,12 +64,16 @@ static inline void *lift27_cfs(const char *s) {
 #define LIFT27_AUT(key, p, m) ((uint64_t)(p))
 #define LIFT27_STRIP(p) ((uint64_t)(p))
 #define LIFT27_FNADDR(fn) ((uint64_t)(uintptr_t)(fn))
+#define LIFT27_CALLRAW(p) ((void *)(uintptr_t)(p))
+#define LIFT27_CALLPTR_IA(p, m) ((void *)(uintptr_t)(p))
+#define LIFT27_CALLPTR_IB(p, m) ((void *)(uintptr_t)(p))
 #define LIFT27_CALLPTR(p, key, m) ((void *)(uintptr_t)(p))
 #define LIFT27_DESC(p, sig, size) (p)
 
 #define CALLLOCAL(fn, kind) (lift27_kind = #kind, lift27_cb ? lift27_cb(0, "L:" #fn, X, VR) : (void)0)
 #define CALLPTR(fn, kind)   (lift27_kind = #kind, lift27_cb ? lift27_cb(0, "indirect", X, VR) : (void)0)
 #define CALLMSG(kind)       (lift27_kind = #kind, lift27_cb ? lift27_cb(1, (const char *)(uintptr_t)X[1], X, VR) : (void)0)
+#define CALLSUPER(kind)     (lift27_kind = #kind, lift27_cb ? lift27_cb(2, (const char *)(uintptr_t)X[1], X, VR) : (void)0)
 #define CALLFN(t, i, kind)  (lift27_kind = #kind, lift27_cb ? lift27_cb(0, (t)[i], X, VR) : (void)0)
 #define LIFT27_PREFLIGHT(f, c, i) ((const char *)0)
 
