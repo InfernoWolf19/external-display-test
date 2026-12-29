@@ -889,11 +889,8 @@ void BP27_RegisterExt16Hooks(void) {
         SEL s = NSSelectorFromString(@"options");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext16_hook_35, "q@:", &gOrig_Ext16_35); installed++; }
     }
-    {
-        Class c = objc_getClass("SBInvalidationDodgingModifierEventResponse");
-        SEL s = NSSelectorFromString(@"type");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext16_hook_36, "q@:", &gOrig_Ext16_36); installed++; }
-    }
+    /* BP27 crash-fix: keep native 16.0 -[SBInvalidationDodgingModifierEventResponse type] (27.3.1 enum values are shifted vs 16.0 _handleEvent:/_handleEventResponse:) */
+    (void)bp27_Ext16_hook_36; (void)gOrig_Ext16_36;
     {
         Class c = objc_getClass("SBHardwareButtonGestureParametersProviderBase");
         SEL s = NSSelectorFromString(@"descriptionBuilderWithMultilinePrefix:");

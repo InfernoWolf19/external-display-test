@@ -1278,11 +1278,8 @@ void BP27_RegisterExt7Hooks(void) {
         SEL s = NSSelectorFromString(@"translation");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext7_hook_48, "{CGPoint=dd}@:", &gOrig_Ext7_48); installed++; }
     }
-    {
-        Class c = objc_getClass("SBSwipeToKillSwitcherModifierEvent");
-        SEL s = NSSelectorFromString(@"type");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext7_hook_49, "q@:", &gOrig_Ext7_49); installed++; }
-    }
+    /* BP27 crash-fix: keep native 16.0 -[SBSwipeToKillSwitcherModifierEvent type] (27.3.1 enum values are shifted vs 16.0 _handleEvent:/_handleEventResponse:) */
+    (void)bp27_Ext7_hook_49; (void)gOrig_Ext7_49;
     {
         Class c = objc_getClass("SBPlusSwitcherPageContentView");
         SEL s = NSSelectorFromString(@"cornerRadius");

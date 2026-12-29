@@ -497,21 +497,15 @@ void BP27_RegisterExt23Hooks(void) {
         SEL s = NSSelectorFromString(@"appLayout");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext23_hook_7, "q@:", &gOrig_Ext23_7); installed++; }
     }
-    {
-        Class c = objc_getClass("SBDosidoScaleAnimationSwitcherEventResponse");
-        SEL s = NSSelectorFromString(@"type");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext23_hook_8, "q@:", &gOrig_Ext23_8); installed++; }
-    }
+    /* BP27 crash-fix: keep native 16.0 -[SBDosidoScaleAnimationSwitcherEventResponse type] (27.3.1 enum values are shifted vs 16.0 _handleEvent:/_handleEventResponse:) */
+    (void)bp27_Ext23_hook_8; (void)gOrig_Ext23_8;
     {
         Class c = objc_getClass("SBFluidSwitcherTouchPassThroughScrollView");
         SEL s = NSSelectorFromString(@"velocityScaleFactor");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext23_hook_9, "d@:", &gOrig_Ext23_9); installed++; }
     }
-    {
-        Class c = objc_getClass("SBDodgingModifierEventResponse");
-        SEL s = NSSelectorFromString(@"type");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext23_hook_10, "q@:", &gOrig_Ext23_10); installed++; }
-    }
+    /* BP27 crash-fix: keep native 16.0 -[SBDodgingModifierEventResponse type] (27.3.1 enum values are shifted vs 16.0 _handleEvent:/_handleEventResponse:) */
+    (void)bp27_Ext23_hook_10; (void)gOrig_Ext23_10;
     {
         Class c = objc_getClass("SBControlCenterWindow");
         SEL s = NSSelectorFromString(@"_canBecomeKeyWindow");
@@ -532,11 +526,8 @@ void BP27_RegisterExt23Hooks(void) {
         SEL s = NSSelectorFromString(@"progress");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext23_hook_14, "d@:", &gOrig_Ext23_14); installed++; }
     }
-    {
-        Class c = objc_getClass("SBBlurProgressSwitcherModifierEvent");
-        SEL s = NSSelectorFromString(@"type");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext23_hook_15, "q@:", &gOrig_Ext23_15); installed++; }
-    }
+    /* BP27 crash-fix: keep native 16.0 -[SBBlurProgressSwitcherModifierEvent type] (27.3.1 enum values are shifted vs 16.0 _handleEvent:/_handleEventResponse:) */
+    (void)bp27_Ext23_hook_15; (void)gOrig_Ext23_15;
     {
         Class c = objc_getClass("SBTransientOverlayWindow");
         SEL s = NSSelectorFromString(@"_canBecomeKeyWindow");
@@ -552,11 +543,8 @@ void BP27_RegisterExt23Hooks(void) {
         SEL s = NSSelectorFromString(@"loggingCategory");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext23_hook_18, "q@:", &gOrig_Ext23_18); installed++; }
     }
-    {
-        Class c = objc_getClass("SBSwitcherModifierEventResponse");
-        SEL s = NSSelectorFromString(@"type");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext23_hook_19, "q@:", &gOrig_Ext23_19); installed++; }
-    }
+    /* BP27 crash-fix: keep native 16.0 -[SBSwitcherModifierEventResponse type] (27.3.1 enum values are shifted vs 16.0 _handleEvent:/_handleEventResponse:) */
+    (void)bp27_Ext23_hook_19; (void)gOrig_Ext23_19;
     {
         Class c = objc_getClass("SBSwitcherModifierEvent");
         SEL s = NSSelectorFromString(@"descriptionBuilderWithMultilinePrefix:");
@@ -602,11 +590,8 @@ void BP27_RegisterExt23Hooks(void) {
         SEL s = NSSelectorFromString(@"options");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext23_hook_28, "q@:", &gOrig_Ext23_28); installed++; }
     }
-    {
-        Class c = objc_getClass("SBPreemptAnimationSwitcherEventResponse");
-        SEL s = NSSelectorFromString(@"type");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext23_hook_29, "q@:", &gOrig_Ext23_29); installed++; }
-    }
+    /* BP27 crash-fix: keep native 16.0 -[SBPreemptAnimationSwitcherEventResponse type] (27.3.1 enum values are shifted vs 16.0 _handleEvent:/_handleEventResponse:) */
+    (void)bp27_Ext23_hook_29; (void)gOrig_Ext23_29;
     {
         Class c = objc_getClass("SBReduceMotionSwitcherModifier");
         SEL s = NSSelectorFromString(@"handleReduceMotionChangedEvent:");

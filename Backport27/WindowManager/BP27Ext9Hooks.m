@@ -918,11 +918,8 @@ void BP27_RegisterExt9Hooks(void) {
         SEL s = NSSelectorFromString(@"translationWithoutScale");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_39, "{CGPoint=dd}@:", &gOrig_Ext9_39); installed++; }
     }
-    {
-        Class c = objc_getClass("SBScrunchGestureSwitcherModifierEvent");
-        SEL s = NSSelectorFromString(@"type");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_40, "q@:", &gOrig_Ext9_40); installed++; }
-    }
+    /* BP27 crash-fix: keep native 16.0 -[SBScrunchGestureSwitcherModifierEvent type] (27.3.1 enum values are shifted vs 16.0 _handleEvent:/_handleEventResponse:) */
+    (void)bp27_Ext9_hook_40; (void)gOrig_Ext9_40;
     {
         Class c = objc_getClass("SBScrollSwitcherModifierEvent");
         SEL s = NSSelectorFromString(@"contentOffset");
@@ -943,11 +940,8 @@ void BP27_RegisterExt9Hooks(void) {
         SEL s = NSSelectorFromString(@"phase");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_44, "q@:", &gOrig_Ext9_44); installed++; }
     }
-    {
-        Class c = objc_getClass("SBScrollSwitcherModifierEvent");
-        SEL s = NSSelectorFromString(@"type");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_45, "q@:", &gOrig_Ext9_45); installed++; }
-    }
+    /* BP27 crash-fix: keep native 16.0 -[SBScrollSwitcherModifierEvent type] (27.3.1 enum values are shifted vs 16.0 _handleEvent:/_handleEventResponse:) */
+    (void)bp27_Ext9_hook_45; (void)gOrig_Ext9_45;
     {
         Class c = objc_getClass("SBRouteToMixedGridSwitcherModifier");
         SEL s = NSSelectorFromString(@"handleTransitionEvent:");

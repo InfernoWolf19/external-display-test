@@ -1154,11 +1154,8 @@ void BP27_RegisterExt20Hooks(void) {
         SEL s = NSSelectorFromString(@"isVisible");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext20_hook_7, "q@:", &gOrig_Ext20_7); installed++; }
     }
-    {
-        Class c = objc_getClass("SBIconViewVisibilitySwitcherEventResponse");
-        SEL s = NSSelectorFromString(@"type");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext20_hook_8, "q@:", &gOrig_Ext20_8); installed++; }
-    }
+    /* BP27 crash-fix: keep native 16.0 -[SBIconViewVisibilitySwitcherEventResponse type] (27.3.1 enum values are shifted vs 16.0 _handleEvent:/_handleEventResponse:) */
+    (void)bp27_Ext20_hook_8; (void)gOrig_Ext20_8;
     {
         Class c = objc_getClass("SBWindowHideRequest");
         SEL s = NSSelectorFromString(@"reason");
@@ -1244,11 +1241,8 @@ void BP27_RegisterExt20Hooks(void) {
         SEL s = NSSelectorFromString(@"isFocused");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext20_hook_25, "q@:", &gOrig_Ext20_25); installed++; }
     }
-    {
-        Class c = objc_getClass("SBUpdateFocusedAppLayoutSwitcherModifierEvent");
-        SEL s = NSSelectorFromString(@"type");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext20_hook_26, "q@:", &gOrig_Ext20_26); installed++; }
-    }
+    /* BP27 crash-fix: keep native 16.0 -[SBUpdateFocusedAppLayoutSwitcherModifierEvent type] (27.3.1 enum values are shifted vs 16.0 _handleEvent:/_handleEventResponse:) */
+    (void)bp27_Ext20_hook_26; (void)gOrig_Ext20_26;
     {
         Class c = objc_getClass("SBTraitsSingleSceneWindow");
         SEL s = NSSelectorFromString(@"hitTest:withEvent:");
@@ -1329,11 +1323,8 @@ void BP27_RegisterExt20Hooks(void) {
         SEL s = NSSelectorFromString(@"descriptionBuilderWithMultilinePrefix:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext20_hook_42, "q@:q", &gOrig_Ext20_42); installed++; }
     }
-    {
-        Class c = objc_getClass("SBScrollToAppLayoutSwitcherEventResponse");
-        SEL s = NSSelectorFromString(@"type");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext20_hook_43, "q@:", &gOrig_Ext20_43); installed++; }
-    }
+    /* BP27 crash-fix: keep native 16.0 -[SBScrollToAppLayoutSwitcherEventResponse type] (27.3.1 enum values are shifted vs 16.0 _handleEvent:/_handleEventResponse:) */
+    (void)bp27_Ext20_hook_43; (void)gOrig_Ext20_43;
     {
         Class c = objc_getClass("SBTraitsExternalDisplayPipelineManager");
         SEL s = NSSelectorFromString(@"orientationStageRoles");
@@ -1394,11 +1385,8 @@ void BP27_RegisterExt20Hooks(void) {
         SEL s = NSSelectorFromString(@"toOrientation");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext20_hook_55, "q@:", &gOrig_Ext20_55); installed++; }
     }
-    {
-        Class c = objc_getClass("SBRotationDodgingModifierEvent");
-        SEL s = NSSelectorFromString(@"type");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext20_hook_56, "q@:", &gOrig_Ext20_56); installed++; }
-    }
+    /* BP27 crash-fix: keep native 16.0 -[SBRotationDodgingModifierEvent type] (27.3.1 enum values are shifted vs 16.0 _handleEvent:/_handleEventResponse:) */
+    (void)bp27_Ext20_hook_56; (void)gOrig_Ext20_56;
     {
         Class c = objc_getClass("SBMutableDodgingModel");
         SEL s = NSSelectorFromString(@"bringIdentifierToFront:");
@@ -1479,11 +1467,8 @@ void BP27_RegisterExt20Hooks(void) {
         SEL s = NSSelectorFromString(@"key");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext20_hook_72, "q@:", &gOrig_Ext20_72); installed++; }
     }
-    {
-        Class c = objc_getClass("SBInjectVelocitySwitcherEventResponse");
-        SEL s = NSSelectorFromString(@"type");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext20_hook_73, "q@:", &gOrig_Ext20_73); installed++; }
-    }
+    /* BP27 crash-fix: keep native 16.0 -[SBInjectVelocitySwitcherEventResponse type] (27.3.1 enum values are shifted vs 16.0 _handleEvent:/_handleEventResponse:) */
+    (void)bp27_Ext20_hook_73; (void)gOrig_Ext20_73;
     {
         Class c = objc_getClass("SBInjectVelocitySwitcherEventResponse");
         SEL s = NSSelectorFromString(@"velocity");
@@ -1509,11 +1494,8 @@ void BP27_RegisterExt20Hooks(void) {
         SEL s = NSSelectorFromString(@"phase");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext20_hook_78, "q@:", &gOrig_Ext20_78); installed++; }
     }
-    {
-        Class c = objc_getClass("SBHighlightSwitcherModifierEvent");
-        SEL s = NSSelectorFromString(@"type");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext20_hook_79, "q@:", &gOrig_Ext20_79); installed++; }
-    }
+    /* BP27 crash-fix: keep native 16.0 -[SBHighlightSwitcherModifierEvent type] (27.3.1 enum values are shifted vs 16.0 _handleEvent:/_handleEventResponse:) */
+    (void)bp27_Ext20_hook_79; (void)gOrig_Ext20_79;
     {
         Class c = objc_getClass("SBInteractivePreferenceChangeDodgingModifier");
         SEL s = NSSelectorFromString(@"animationBehaviorModeForIdentifier:");
@@ -1599,11 +1581,8 @@ void BP27_RegisterExt20Hooks(void) {
         SEL s = NSSelectorFromString(@"succinctDescriptionBuilder");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext20_hook_96, "q@:", &gOrig_Ext20_96); installed++; }
     }
-    {
-        Class c = objc_getClass("SBEmitSBEventSwitcherEventResponse");
-        SEL s = NSSelectorFromString(@"type");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext20_hook_97, "q@:", &gOrig_Ext20_97); installed++; }
-    }
+    /* BP27 crash-fix: keep native 16.0 -[SBEmitSBEventSwitcherEventResponse type] (27.3.1 enum values are shifted vs 16.0 _handleEvent:/_handleEventResponse:) */
+    (void)bp27_Ext20_hook_97; (void)gOrig_Ext20_97;
     {
         Class c = objc_getClass("SBDisplayItemGridLayoutRestrictionInfo");
         SEL s = NSSelectorFromString(@"restrictedSize");
@@ -1639,11 +1618,8 @@ void BP27_RegisterExt20Hooks(void) {
         SEL s = NSSelectorFromString(@"retargeted");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext20_hook_104, "q@:", &gOrig_Ext20_104); installed++; }
     }
-    {
-        Class c = objc_getClass("SBAnimationCompletionDodgingModifierEvent");
-        SEL s = NSSelectorFromString(@"type");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext20_hook_105, "q@:", &gOrig_Ext20_105); installed++; }
-    }
+    /* BP27 crash-fix: keep native 16.0 -[SBAnimationCompletionDodgingModifierEvent type] (27.3.1 enum values are shifted vs 16.0 _handleEvent:/_handleEventResponse:) */
+    (void)bp27_Ext20_hook_105; (void)gOrig_Ext20_105;
     {
         Class c = objc_getClass("SBDeckSwitcherPanGestureWorkspaceTransaction");
         SEL s = NSSelectorFromString(@"_finishWithGesture:");
@@ -1679,11 +1655,8 @@ void BP27_RegisterExt20Hooks(void) {
         SEL s = NSSelectorFromString(@"modifier");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext20_hook_112, "q@:", &gOrig_Ext20_112); installed++; }
     }
-    {
-        Class c = objc_getClass("SBAddModifierSwitcherEventResponse");
-        SEL s = NSSelectorFromString(@"type");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext20_hook_113, "q@:", &gOrig_Ext20_113); installed++; }
-    }
+    /* BP27 crash-fix: keep native 16.0 -[SBAddModifierSwitcherEventResponse type] (27.3.1 enum values are shifted vs 16.0 _handleEvent:/_handleEventResponse:) */
+    (void)bp27_Ext20_hook_113; (void)gOrig_Ext20_113;
     {
         Class c = objc_getClass("SBTransientOverlayDismissToAppsWorkspaceTransaction");
         SEL s = NSSelectorFromString(@"_canBeInterrupted");

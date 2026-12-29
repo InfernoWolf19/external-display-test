@@ -540,6 +540,70 @@ static id bp27_shim_initWithDebugName(id self, SEL _cmd, id debugName) {
     return ((id (*)(id, SEL))objc_msgSend)(self, @selector(init));
 }
 
+static id bp27_shim_windowSceneAuthenticationStatusProvider(id self, SEL _cmd) {
+    (void)self; (void)_cmd;
+    id app = [UIApplication sharedApplication];
+    SEL authSel = sel_registerName("authenticationController");
+    if (app && [app respondsToSelector:authSel]) {
+        return ((id (*)(id, SEL))objc_msgSend)(app, authSel);
+    }
+    return nil;
+}
+
+static id bp27_switcherCoordinator(id switcherController) {
+    SEL coordSel = sel_registerName("switcherCoordinator");
+    if (switcherController && [switcherController respondsToSelector:coordSel]) {
+        id coord = ((id (*)(id, SEL))objc_msgSend)(switcherController, coordSel);
+        if (coord) return coord;
+    }
+    Class coordCls = objc_getClass("SBMainSwitcherControllerCoordinator");
+    SEL sharedSel = sel_registerName("sharedInstanceIfExists");
+    if (coordCls && [coordCls respondsToSelector:sharedSel]) {
+        return ((id (*)(id, SEL))objc_msgSend)(coordCls, sharedSel);
+    }
+    return nil;
+}
+
+static id bp27_shim_switcherDeviceAppSceneHandleForDisplayItem(id self, SEL _cmd, id displayItem) {
+    id coord = bp27_switcherCoordinator(self);
+    if (coord && [coord respondsToSelector:_cmd]) {
+        return ((id (*)(id, SEL, id))objc_msgSend)(coord, _cmd, displayItem);
+    }
+    return nil;
+}
+
+static BOOL bp27_shim_switcherIsInAppStatusBarRequestedHidden(id self, SEL _cmd, id contentController) {
+    id coord = bp27_switcherCoordinator(self);
+    if (coord && [coord respondsToSelector:_cmd]) {
+        return ((BOOL (*)(id, SEL, id))objc_msgSend)(coord, _cmd, contentController);
+    }
+    SEL fallbackSel = sel_registerName("isInAppStatusBarHidden");
+    if ([self respondsToSelector:fallbackSel]) {
+        return ((BOOL (*)(id, SEL))objc_msgSend)(self, fallbackSel);
+    }
+    return NO;
+}
+
+static void bp27_shim_switcherSetContainerStatusBarHidden(id self, SEL _cmd, id contentController, BOOL hidden, NSUInteger partsHidden, double duration) {
+    id coord = bp27_switcherCoordinator(self);
+    if (coord && [coord respondsToSelector:_cmd]) {
+        ((void (*)(id, SEL, id, BOOL, NSUInteger, double))objc_msgSend)(coord, _cmd, contentController, hidden, partsHidden, duration);
+    }
+}
+
+static BOOL bp27_shim_sceneHandleShouldSkipCrossfadeToLive(id self, SEL _cmd) {
+    (void)_cmd;
+    SEL appSel = sel_registerName("application");
+    if (![self respondsToSelector:appSel]) return NO;
+    id app = ((id (*)(id, SEL))objc_msgSend)(self, appSel);
+    SEL infoSel = sel_registerName("info");
+    if (!app || ![app respondsToSelector:infoSel]) return NO;
+    id info = ((id (*)(id, SEL))objc_msgSend)(app, infoSel);
+    SEL skipSel = sel_registerName("shouldSkipCrossfadeToLive");
+    if (!info || ![info respondsToSelector:skipSel]) return NO;
+    return ((BOOL (*)(id, SEL))objc_msgSend)(info, skipSel);
+}
+
 void BP27_InstallLiftCompatShims(void) {
     Class plat = objc_getClass("SBPlatformController");
     if (plat && !class_getInstanceMethod(plat, sel_registerName("supportsMultiwindow"))) {
@@ -555,12 +619,39 @@ void BP27_InstallLiftCompatShims(void) {
         }
     }
     Class ws = objc_getClass("SBWindowScene");
-    if (ws && !class_getInstanceMethod(ws, sel_registerName("backlightController"))) {
-        class_addMethod(ws, sel_registerName("backlightController"), (IMP)bp27_shim_windowSceneBacklightController, "@@:");
+    if (ws) {
+        if (!class_getInstanceMethod(ws, sel_registerName("backlightController"))) {
+            class_addMethod(ws, sel_registerName("backlightController"), (IMP)bp27_shim_windowSceneBacklightController, "@@:");
+        }
+        if (!class_getInstanceMethod(ws, sel_registerName("authenticationStatusProvider"))) {
+            class_addMethod(ws, sel_registerName("authenticationStatusProvider"), (IMP)bp27_shim_windowSceneAuthenticationStatusProvider, "@@:");
+        }
     }
     Class tpv = objc_getClass("SBFTouchPassThroughView");
     if (tpv && !class_getInstanceMethod(tpv, sel_registerName("initWithDebugName:"))) {
         class_addMethod(tpv, sel_registerName("initWithDebugName:"), (IMP)bp27_shim_initWithDebugName, "@@:@");
     }
-    BP27_Log("lift", @"installed 16.0 compatibility shims (supportsMultiwindow, scrollAttr.frame, backlightController, initWithDebugName:)");
+    Class sw = objc_getClass("SBSwitcherController");
+    if (sw) {
+        SEL sceneHandleSel = sel_registerName("_deviceApplicationSceneHandleForDisplayItem:");
+        if (!class_getInstanceMethod(sw, sceneHandleSel)) {
+            class_addMethod(sw, sceneHandleSel, (IMP)bp27_shim_switcherDeviceAppSceneHandleForDisplayItem, "@@:@");
+        }
+        SEL sbReqHiddenSel = sel_registerName("isInAppStatusBarRequestedHiddenForSwitcherContentController:");
+        if (!class_getInstanceMethod(sw, sbReqHiddenSel)) {
+            class_addMethod(sw, sbReqHiddenSel, (IMP)bp27_shim_switcherIsInAppStatusBarRequestedHidden, "B@:@");
+        }
+        SEL sbSetHiddenSel = sel_registerName("switcherContentController:setContainerStatusBarHidden:partsHidden:animationDuration:");
+        if (!class_getInstanceMethod(sw, sbSetHiddenSel)) {
+            class_addMethod(sw, sbSetHiddenSel, (IMP)bp27_shim_switcherSetContainerStatusBarHidden, "v@:@BQd");
+        }
+    }
+    Class sh = objc_getClass("SBDeviceApplicationSceneHandle");
+    if (sh) {
+        SEL skipSel = sel_registerName("shouldSkipCrossfadeToLive");
+        if (!class_getInstanceMethod(sh, skipSel)) {
+            class_addMethod(sh, skipSel, (IMP)bp27_shim_sceneHandleShouldSkipCrossfadeToLive, "B@:");
+        }
+    }
+    BP27_Log("lift", @"installed 16.0 compatibility shims (supportsMultiwindow, scrollAttr.frame, backlightController, authenticationStatusProvider, initWithDebugName:, switcherController->coordinator x3, sceneHandle.shouldSkipCrossfadeToLive)");
 }

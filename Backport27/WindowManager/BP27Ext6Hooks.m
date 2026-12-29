@@ -1675,11 +1675,8 @@ void BP27_RegisterExt6Hooks(void) {
         SEL s = NSSelectorFromString(@"platterViewFrame");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext6_hook_32, "{CGRect={CGPoint=dd}{CGSize=dd}}@:", &gOrig_Ext6_32); installed++; }
     }
-    {
-        Class c = objc_getClass("SBDragAndDropGestureSwitcherModifierEvent");
-        SEL s = NSSelectorFromString(@"type");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext6_hook_33, "q@:", &gOrig_Ext6_33); installed++; }
-    }
+    /* BP27 crash-fix: keep native 16.0 -[SBDragAndDropGestureSwitcherModifierEvent type] (27.3.1 enum values are shifted vs 16.0 _handleEvent:/_handleEventResponse:) */
+    (void)bp27_Ext6_hook_33; (void)gOrig_Ext6_33;
     {
         Class c = objc_getClass("SBFluidSwitcherPageContentViewProvider");
         SEL s = NSSelectorFromString(@"_preferredContentInterfaceOrientationForViewController:preferredInterfaceOrientation:");

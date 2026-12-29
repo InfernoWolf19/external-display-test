@@ -4682,11 +4682,8 @@ void BP27_RegisterExtHooks(void) {
         SEL s = NSSelectorFromString(@"transitionID");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_268, "q@:", &gOrig_Ext_268); installed++; }
     }
-    {
-        Class c = objc_getClass("SBTransitionSwitcherModifierEvent");
-        SEL s = NSSelectorFromString(@"type");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_269, "q@:", &gOrig_Ext_269); installed++; }
-    }
+    /* BP27 crash-fix: keep native 16.0 -[SBTransitionSwitcherModifierEvent type] (27.3.1 enum values are shifted vs 16.0 _handleEvent:/_handleEventResponse:) */
+    (void)bp27_Ext_hook_269; (void)gOrig_Ext_269;
     {
         Class c = objc_getClass("SBTransientOverlayViewController");
         SEL s = NSSelectorFromString(@"_edgeInsetsForChildViewController:insetsAreAbsolute:");

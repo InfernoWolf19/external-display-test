@@ -745,11 +745,8 @@ void BP27_RegisterExt19Hooks(void) {
         SEL s = NSSelectorFromString(@"reason");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext19_hook_17, "q@:", &gOrig_Ext19_17); installed++; }
     }
-    {
-        Class c = objc_getClass("SBRemovalSwitcherModifierEvent");
-        SEL s = NSSelectorFromString(@"type");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext19_hook_18, "q@:", &gOrig_Ext19_18); installed++; }
-    }
+    /* BP27 crash-fix: keep native 16.0 -[SBRemovalSwitcherModifierEvent type] (27.3.1 enum values are shifted vs 16.0 _handleEvent:/_handleEventResponse:) */
+    (void)bp27_Ext19_hook_18; (void)gOrig_Ext19_18;
     {
         Class c = objc_getClass("SBPulseTransitionSwitcherModifier");
         SEL s = NSSelectorFromString(@"handleTimerEvent:");
@@ -875,11 +872,8 @@ void BP27_RegisterExt19Hooks(void) {
         SEL s = NSSelectorFromString(@"shouldBlur");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext19_hook_43, "q@:", &gOrig_Ext19_43); installed++; }
     }
-    {
-        Class c = objc_getClass("SBBlurItemContainerSwitcherEventResponse");
-        SEL s = NSSelectorFromString(@"type");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext19_hook_44, "q@:", &gOrig_Ext19_44); installed++; }
-    }
+    /* BP27 crash-fix: keep native 16.0 -[SBBlurItemContainerSwitcherEventResponse type] (27.3.1 enum values are shifted vs 16.0 _handleEvent:/_handleEventResponse:) */
+    (void)bp27_Ext19_hook_44; (void)gOrig_Ext19_44;
     {
         Class c = objc_getClass("SBWindowDefaultLayoutStrategy");
         SEL s = NSSelectorFromString(@"_init");
@@ -990,11 +984,8 @@ void BP27_RegisterExt19Hooks(void) {
         SEL s = NSSelectorFromString(@"phase");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext19_hook_66, "q@:", &gOrig_Ext19_66); installed++; }
     }
-    {
-        Class c = objc_getClass("SBInsertionSwitcherModifierEvent");
-        SEL s = NSSelectorFromString(@"type");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext19_hook_67, "q@:", &gOrig_Ext19_67); installed++; }
-    }
+    /* BP27 crash-fix: keep native 16.0 -[SBInsertionSwitcherModifierEvent type] (27.3.1 enum values are shifted vs 16.0 _handleEvent:/_handleEventResponse:) */
+    (void)bp27_Ext19_hook_67; (void)gOrig_Ext19_67;
     {
         Class c = objc_getClass("SBPBAppLayout");
         SEL s = NSSelectorFromString(@"readFrom:");
