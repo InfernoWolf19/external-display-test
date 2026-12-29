@@ -1938,7 +1938,7 @@ Lift27Rect bp27_wave3_SBExposeWindowingModifier__visibleSwitcherBoundsIncludingS
     if (((X[16] >> 62) & 1ULL) == 0ULL) goto L_22a77aeb8;
     /* brk #0xc471 */ __builtin_trap();
 L_22a77aeb8:
-    CALLFN(LIFT27_GSYM, 0, x);
+    CALLFN(LIFT27_GSYM, 0, rect);
     return (Lift27Rect){ FD(VR[0][0]), FD(VR[1][0]), FD(VR[2][0]), FD(VR[3][0]) };
     return (Lift27Rect){ FD(VR[0][0]), FD(VR[1][0]), FD(VR[2][0]), FD(VR[3][0]) };
 }
@@ -2781,7 +2781,7 @@ Lift27Point bp27_wave3_SBHomePeekWindowingModifier__perspectiveAngleForPeekingEd
 L_22a77caac:
     VR[0][0] = DB((double)(-(FD(VR[8][0])))); VR[0][1] = 0ULL;
 L_22a77cab0:
-    CALLFN(LIFT27_GSYM, 0, x);
+    CALLFN(LIFT27_GSYM, 0, d);
     VR[1][0] = VR[0][0]; VR[1][1] = VR[0][1];
     VR[0][0] = 0x0ULL; VR[0][1] = 0x0ULL;
     goto L_22a77cacc;

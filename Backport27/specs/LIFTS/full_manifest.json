@@ -16,21 +16,6 @@
   },
   {
     "cls": "SBHomeGestureSwitcherModifier",
-    "sel": "_layoutSettingsForAppLayout:layoutSettings:",
-    "is_class": false,
-    "cname": "bp27_full_SBHomeGestureSwitcherModifier__layoutSettingsForAppLayout_layoutSettings",
-    "sig": "x,x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id",
-      "id"
-    ],
-    "va": "0x22a30b4d8",
-    "insns": 160,
-    "exists_160": true
-  },
-  {
-    "cls": "SBHomeGestureSwitcherModifier",
     "sel": "_responseForActivatingFinalDestination:",
     "is_class": false,
     "cname": "bp27_full_SBHomeGestureSwitcherModifier__responseForActivatingFinalDestination",

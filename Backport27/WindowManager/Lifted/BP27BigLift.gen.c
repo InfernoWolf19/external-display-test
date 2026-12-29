@@ -184,11 +184,11 @@ L_22ad53ed4:
     X[8] = (uint64_t)(LD64((X[31] + (32LL))));
     X[0] = (uint64_t)((!Z) ? (X[26]) : (X[8]));
     X[1] = (uint64_t)SEL(LIFT27_SELS, 8); CALLMSG(rect);
-    CALLFN(LIFT27_GSYM, 1, x);
+    CALLFN(LIFT27_GSYM, 1, d);
     VR[10][0] = VR[0][0]; VR[10][1] = VR[0][1];
     X[0] = (uint64_t)(LD64((X[31] + (40LL))));
     X[1] = (uint64_t)SEL(LIFT27_SELS, 8); CALLMSG(rect);
-    CALLFN(LIFT27_GSYM, 2, x);
+    CALLFN(LIFT27_GSYM, 2, d);
     X[8] = (uint64_t)(0x2724f0000ULL); /* adrp x8 */
     X[8] = (uint64_t)((uint64_t)IVOFF(LIFT27_IVS, 5));
     X[8] = (uint64_t)(X[20] + X[8]);
@@ -205,7 +205,7 @@ L_22ad53fa4:
     ST64(X[31], X[27]);
     X[0] = (uint64_t)(LD64((X[31] + (40LL))));
     X[1] = (uint64_t)SEL(LIFT27_SELS, 8); CALLMSG(rect);
-    CALLFN(LIFT27_GSYM, 1, x);
+    CALLFN(LIFT27_GSYM, 1, d);
     VR[10][0] = VR[0][0]; VR[10][1] = VR[0][1];
     X[8] = (uint64_t)(0x2724f0000ULL); /* adrp x8 */
     X[8] = (uint64_t)((uint64_t)IVOFF(LIFT27_IVS, 5));
@@ -216,7 +216,7 @@ L_22ad53fa4:
     X[27] = (uint64_t)(X[26]);
     X[0] = (uint64_t)((!Z) ? (X[26]) : (X[8]));
     X[1] = (uint64_t)SEL(LIFT27_SELS, 8); CALLMSG(rect);
-    CALLFN(LIFT27_GSYM, 2, x);
+    CALLFN(LIFT27_GSYM, 2, d);
     X[24] = (uint64_t)(0x2724f0000ULL); /* adrp x24 */
     X[26] = (uint64_t)(0x2724f0000ULL); /* adrp x26 */
     if (X[23] == 0ULL) goto L_22ad54070;
@@ -238,7 +238,7 @@ L_22ad54014:
     X[28] = (uint64_t)(LD64((X[31] + (16LL))));
     X[0] = (uint64_t)((!Z) ? (X[25]) : (X[28]));
     X[1] = (uint64_t)SEL(LIFT27_SELS, 8); CALLMSG(rect);
-    CALLFN(LIFT27_GSYM, 1, size);
+    CALLFN(LIFT27_GSYM, 1, d);
     X[8] = (uint64_t)(0x2724f0000ULL); /* adrp x8 */
     X[8] = (uint64_t)((uint64_t)IVOFF(LIFT27_IVS, 7));
     X[8] = (uint64_t)(X[20] + X[8]);
@@ -246,7 +246,7 @@ L_22ad54014:
     VR[12][0] = DB((double)(FD(VR[0][0]) - FD(VR[1][0]))); VR[12][1] = 0ULL;
     X[0] = (uint64_t)(LD64((X[31] + (24LL))));
     X[1] = (uint64_t)SEL(LIFT27_SELS, 8); CALLMSG(rect);
-    CALLFN(LIFT27_GSYM, 2, x);
+    CALLFN(LIFT27_GSYM, 2, d);
     X[8] = (uint64_t)(0x2724f0000ULL); /* adrp x8 */
     X[8] = (uint64_t)((uint64_t)IVOFF(LIFT27_IVS, 6));
     X[8] = (uint64_t)(X[20] + X[8]);
@@ -264,7 +264,7 @@ L_22ad5407c:
     VR[11][0] = DB((double)(FD(VR[0][0]) + FD(VR[1][0]))); VR[11][1] = 0ULL;
     X[0] = (uint64_t)(LD64((X[31] + (24LL))));
     X[1] = (uint64_t)SEL(LIFT27_SELS, 8); CALLMSG(rect);
-    CALLFN(LIFT27_GSYM, 1, size);
+    CALLFN(LIFT27_GSYM, 1, d);
     X[8] = (uint64_t)((uint64_t)IVOFF(LIFT27_IVS, 6));
     X[8] = (uint64_t)(X[20] + X[8]);
     VR[1][0] = LD64(X[8]); VR[1][1] = 0ULL;
@@ -274,7 +274,7 @@ L_22ad5407c:
     X[28] = (uint64_t)(LD64((X[31] + (16LL))));
     X[0] = (uint64_t)((!Z) ? (X[25]) : (X[28]));
     X[1] = (uint64_t)SEL(LIFT27_SELS, 8); CALLMSG(rect);
-    CALLFN(LIFT27_GSYM, 2, size);
+    CALLFN(LIFT27_GSYM, 2, d);
     X[8] = (uint64_t)((uint64_t)IVOFF(LIFT27_IVS, 7));
     X[8] = (uint64_t)(X[20] + X[8]);
     VR[1][0] = LD64(X[8]); VR[1][1] = 0ULL;

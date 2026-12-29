@@ -78,19 +78,19 @@ double bp27_wave4_SBFluidSwitcherItemContainer_preferredRestingVisibleMarginForB
     VR[1][0] = VR[10][0]; VR[1][1] = VR[10][1];
     VR[2][0] = VR[9][0]; VR[2][1] = VR[9][1];
     VR[3][0] = VR[8][0]; VR[3][1] = VR[8][1];
-    CALLFN(LIFT27_GSYM, 0, x);
+    CALLFN(LIFT27_GSYM, 0, d);
     VR[13][0] = VR[0][0]; VR[13][1] = VR[0][1];
     VR[0][0] = VR[11][0]; VR[0][1] = VR[11][1];
     VR[1][0] = VR[10][0]; VR[1][1] = VR[10][1];
     VR[2][0] = VR[9][0]; VR[2][1] = VR[9][1];
     VR[3][0] = VR[8][0]; VR[3][1] = VR[8][1];
-    CALLFN(LIFT27_GSYM, 1, x);
+    CALLFN(LIFT27_GSYM, 1, d);
     VR[14][0] = VR[0][0]; VR[14][1] = VR[0][1];
     VR[0][0] = VR[11][0]; VR[0][1] = VR[11][1];
     VR[1][0] = VR[10][0]; VR[1][1] = VR[10][1];
     VR[2][0] = VR[9][0]; VR[2][1] = VR[9][1];
     VR[3][0] = VR[8][0]; VR[3][1] = VR[8][1];
-    CALLFN(LIFT27_GSYM, 0, size);
+    CALLFN(LIFT27_GSYM, 0, d);
     X[8] = (uint64_t)(0x22af66000ULL); /* adrp x8 */
     VR[1][0] = 0x3fbf06f694467382ULL; VR[1][1] = 0ULL; /* 0.1212 */
     VR[2][0] = DB((double)(20.0)); VR[2][1] = 0ULL;
@@ -102,7 +102,7 @@ double bp27_wave4_SBFluidSwitcherItemContainer_preferredRestingVisibleMarginForB
     FCMP(FD(VR[13][0]), FD(VR[14][0]));
     VR[0][0] = ((!Z && (N == V))) ? VR[1][0] : VR[0][0]; VR[0][1] = 0ULL;
     VR[8][0] = DB((double)(FD(VR[12][0]) + FD(VR[0][0]))); VR[8][1] = 0ULL;
-    CALLFN(LIFT27_GSYM, 2, x);
+    CALLFN(LIFT27_GSYM, 2, d);
     VR[1][0] = VR[0][0]; VR[1][1] = VR[0][1];
     VR[0][0] = VR[8][0]; VR[0][1] = VR[8][1];
     { uint64_t a_ = (X[31] + (64LL)); X[29] = (uint64_t)(LD64(a_)); X[30] = (uint64_t)(LD64(a_ + 8)); }
@@ -115,7 +115,7 @@ double bp27_wave4_SBFluidSwitcherItemContainer_preferredRestingVisibleMarginForB
     if (((X[16] >> 62) & 1ULL) == 0ULL) goto L_22a31491c;
     /* brk #0xc471 */ __builtin_trap();
 L_22a31491c:
-    CALLFN(LIFT27_GSYM, 3, x);
+    CALLFN(LIFT27_GSYM, 3, d);
     return FD(VR[0][0]);
     return FD(VR[0][0]);
 }
@@ -328,10 +328,10 @@ Lift27Point bp27_wave4_SBFluidSwitcherItemContainer__contentOffsetAtRest(uint64_
     X[0] = (uint64_t)(LD64(X[19]));
     X[1] = (uint64_t)SEL(LIFT27_SELS, 2); CALLMSG(rect);
     VR[8][0] = DB((double)(FD(VR[8][0]) - FD(VR[2][0]))); VR[8][1] = 0ULL;
-    CALLFN(LIFT27_GSYM, 1, x);
+    CALLFN(LIFT27_GSYM, 1, d);
     VR[1][0] = VR[0][0]; VR[1][1] = VR[0][1];
     VR[0][0] = VR[8][0]; VR[0][1] = VR[8][1];
-    CALLFN(LIFT27_GSYM, 2, x);
+    CALLFN(LIFT27_GSYM, 2, d);
     VR[1][0] = 0x0ULL; VR[1][1] = 0x0ULL;
     goto L_22a24a270;
 L_22a24a264:
@@ -801,7 +801,7 @@ double bp27_wave4_SBFluidSwitcherItemContainer__inverseScaleTransformFactor(uint
     X[29] = (uint64_t)(X[31] + (16LL));
     X[19] = (uint64_t)(X[0]);
     X[1] = (uint64_t)SEL(LIFT27_SELS, 0); CALLMSG(d);
-    CALLFN(LIFT27_GSYM, 0, d);
+    CALLFN(LIFT27_GSYM, 0, x);
     VR[0][0] = DB((double)(1.0)); VR[0][1] = 0ULL;
     if (((((uint64_t)(uint32_t)X[0]) >> 0) & 1ULL) != 0ULL) goto L_22a7ca5b0;
     X[0] = (uint64_t)(X[19]);
@@ -1180,7 +1180,7 @@ double bp27_wave4_SBFluidSwitcherItemContainer__scaleForHighlightFromCursorHover
     { uint64_t a_ = (X[31] + (16LL)); ST64(a_, X[29]); ST64(a_ + 8, X[30]); }
     X[29] = (uint64_t)(X[31] + (16LL));
     X[19] = (uint64_t)(X[0]);
-    CALLFN(LIFT27_GSYM, 0, d);
+    CALLFN(LIFT27_GSYM, 0, x);
     if (((((uint64_t)(uint32_t)X[0]) >> 0) & 1ULL) == 0ULL) goto L_22a7caca0;
     VR[0][0] = DB((double)(1.0)); VR[0][1] = 0ULL;
     { uint64_t a_ = (X[31] + (16LL)); X[29] = (uint64_t)(LD64(a_)); X[30] = (uint64_t)(LD64(a_ + 8)); }
@@ -1254,7 +1254,7 @@ double bp27_wave4_SBFluidSwitcherItemContainer__scaleForHighlightFromDirectTouch
     { uint64_t a_ = (X[31] + (16LL)); ST64(a_, X[29]); ST64(a_ + 8, X[30]); }
     X[29] = (uint64_t)(X[31] + (16LL));
     X[19] = (uint64_t)(X[0]);
-    CALLFN(LIFT27_GSYM, 0, d);
+    CALLFN(LIFT27_GSYM, 0, x);
     if (((((uint64_t)(uint32_t)X[0]) >> 0) & 1ULL) == 0ULL) goto L_22a7cac0c;
     VR[0][0] = DB((double)(1.0)); VR[0][1] = 0ULL;
     { uint64_t a_ = (X[31] + (16LL)); X[29] = (uint64_t)(LD64(a_)); X[30] = (uint64_t)(LD64(a_ + 8)); }
@@ -3574,7 +3574,7 @@ uint64_t bp27_wave4_SBFluidSwitcherGestureManager__edgeLocationIsOutsideFloating
     X[0] = (uint64_t)RT_CLAIM(((void *)X[0]));
     X[20] = (uint64_t)(X[0]);
     X[1] = (uint64_t)SEL(LIFT27_SELS, 1); CALLMSG(rect);
-    CALLFN(LIFT27_GSYM, 1, x);
+    CALLFN(LIFT27_GSYM, 1, d);
     VR[9][0] = VR[0][0]; VR[9][1] = VR[0][1];
     RT_RELEASE(((void *)X[20]));
     RT_RELEASE(((void *)X[19]));
@@ -4452,7 +4452,7 @@ uint64_t bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction__gestureType(uint
     X[2] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[20]);
     X[1] = (uint64_t)(X[19]);
-    CALLFN(LIFT27_GSYM, 1, x);
+    CALLFN(LIFT27_GSYM, 1, v);
     X[0] = (uint64_t)(0x0ULL);
     { uint64_t a_ = (X[31] + (16LL)); X[29] = (uint64_t)(LD64(a_)); X[30] = (uint64_t)(LD64(a_ + 8)); }
     { uint64_t a_ = X[31]; X[20] = (uint64_t)(LD64(a_)); X[19] = (uint64_t)(LD64(a_ + 8)); }
@@ -7434,7 +7434,7 @@ uint64_t bp27_wave4_SBAppSwitcherSnapshotImageCache__orientationForAppLayout(uin
     X[19] = (uint64_t)(X[0]);
     X[0] = (uint64_t)RT_RETAIN(((void *)X[2]));
     X[20] = (uint64_t)(X[0]);
-    CALLFN(LIFT27_GSYM, 0, x);
+    CALLFN(LIFT27_GSYM, 0, v);
     X[0] = (uint64_t)(X[19]);
     X[1] = (uint64_t)SEL(LIFT27_SELS, 0); CALLMSG(x);
     X[0] = (uint64_t)RT_CLAIM(((void *)X[0]));

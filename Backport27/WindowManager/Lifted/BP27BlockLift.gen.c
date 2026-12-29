@@ -373,7 +373,7 @@ void bp27_b2_22a28c0e4(uint64_t a0) {
     VR[1][0] = VR[0][0]; VR[1][1] = VR[0][1];
     X[8] = (uint64_t)(X[31]);
     VR[0][0] = VR[8][0]; VR[0][1] = VR[8][1];
-    CALLFN(LIFT27_GSYM, 0, x);
+    CALLFN(LIFT27_GSYM, 0, sret48);
     X[2] = (uint64_t)(X[31]);
     X[0] = (uint64_t)(X[20]);
     X[1] = (uint64_t)SEL(LIFT27_SELS, 2); CALLMSG(v);
@@ -430,7 +430,7 @@ void bp27_b2_22a2213a0(uint64_t a0) {
     VR[1][0] = VR[0][0]; VR[1][1] = VR[0][1];
     X[8] = (uint64_t)(X[31]);
     VR[0][0] = VR[8][0]; VR[0][1] = VR[8][1];
-    CALLFN(LIFT27_GSYM, 0, x);
+    CALLFN(LIFT27_GSYM, 0, sret48);
     X[2] = (uint64_t)(X[31]);
     X[0] = (uint64_t)(X[20]);
     X[1] = (uint64_t)SEL(LIFT27_SELS, 2); CALLMSG(v);
@@ -1900,7 +1900,7 @@ void bp27_b2_22acfbe04(uint64_t a0, uint64_t a1, uint64_t a2) {
     X[1] = (uint64_t)SEL(LIFT27_SELS, 0); CALLMSG(x);
     X[0] = (uint64_t)RT_CLAIM(((void *)X[0]));
     ST64((X[31] + (8LL)), X[0]);
-    X[1] = (uint64_t)SEL(LIFT27_SELS, 1); CALLMSG(size);
+    X[1] = (uint64_t)SEL(LIFT27_SELS, 1); CALLMSG(d);
     X[8] = (uint64_t)(LD64((X[19] + (32LL))));
     X[8] = (uint64_t)(LD64((X[8] + (8LL))));
     VR[1][0] = LD64((X[8] + (24LL))); VR[1][1] = 0ULL;
@@ -4075,7 +4075,7 @@ uint64_t bp27_blkwrap_SBFluidSwitcherViewController_beginHidingAppLayout_forReas
     { uint64_t a_ = (X[31] + (24LL)); ST64(a_, X[16]); ST64(a_ + 8, X[8]); }
     X[0] = (uint64_t)(X[25] + (40LL));
     X[1] = (uint64_t)(X[31] + (56LL));
-    CALLFN(LIFT27_GSYM, 3, x);
+    CALLFN(LIFT27_GSYM, 3, v);
     X[0] = (uint64_t)RT_RETAIN(((void *)X[21]));
     X[21] = (uint64_t)(X[0]);
     ST64((X[31] + (40LL)), X[0]);
@@ -4109,9 +4109,9 @@ L_22a54be40:
     X[8] = (uint64_t)(LD64((X[31] + (40LL))));
     RT_RELEASE(((void *)X[8]));
     X[0] = (uint64_t)(X[25] + (40LL));
-    CALLFN(LIFT27_GSYM, 4, x);
+    CALLFN(LIFT27_GSYM, 4, v);
     X[0] = (uint64_t)(X[31] + (56LL));
-    CALLFN(LIFT27_GSYM, 4, x);
+    CALLFN(LIFT27_GSYM, 4, v);
     RT_RELEASE(((void *)X[19]));
     RT_RELEASE(((void *)X[21]));
     X[0] = (uint64_t)(X[22]);
@@ -4131,14 +4131,14 @@ L_22a54be9c:
 L_22a54bea4:
     X[19] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[25] + (40LL));
-    CALLFN(LIFT27_GSYM, 4, x);
+    CALLFN(LIFT27_GSYM, 4, v);
     goto L_22a54beb8;
     X[19] = (uint64_t)(X[0]);
 L_22a54beb8:
     X[0] = (uint64_t)(X[31] + (56LL));
-    CALLFN(LIFT27_GSYM, 4, x);
+    CALLFN(LIFT27_GSYM, 4, v);
     X[0] = (uint64_t)(X[19]);
-    CALLFN(LIFT27_GSYM, 5, x);
+    CALLFN(LIFT27_GSYM, 5, v);
     return X[0];
 }
 #undef LIFT27_SELS
@@ -4230,7 +4230,7 @@ L_22a554580:
 L_22a5545ec:
     X[0] = (uint64_t)(X[31] + (48LL));
     X[1] = (uint64_t)(uint32_t)(0x8ULL);
-    CALLFN(LIFT27_GSYM, 1, x);
+    CALLFN(LIFT27_GSYM, 1, v);
     RT_RELEASE(((void *)X[19]));
     X[0] = (uint64_t)(uint32_t)((((uint64_t)(uint32_t)X[22])) & (1U));
     { uint64_t a_ = (X[31] + (112LL)); X[29] = (uint64_t)(LD64(a_)); X[30] = (uint64_t)(LD64(a_ + 8)); }
@@ -4243,9 +4243,9 @@ L_22a554618:
     X[19] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[31] + (48LL));
     X[1] = (uint64_t)(uint32_t)(0x8ULL);
-    CALLFN(LIFT27_GSYM, 1, x);
+    CALLFN(LIFT27_GSYM, 1, v);
     X[0] = (uint64_t)(X[19]);
-    CALLFN(LIFT27_GSYM, 2, x);
+    CALLFN(LIFT27_GSYM, 2, v);
     return X[0];
 }
 #undef LIFT27_SELS
@@ -4633,7 +4633,7 @@ L_22a555d18:
     X[0] = (uint64_t)(0x2681eb000ULL); /* adrp x0 */
     X[0] = (uint64_t)((uint64_t)GSYM(LIFT27_GSYM, 2));
     X[1] = (uint64_t)(X[31] + (8LL));
-    CALLFN(LIFT27_GSYM, 3, x);
+    CALLFN(LIFT27_GSYM, 3, v);
     RT_RELEASE(((void *)X[20]));
     { uint64_t a_ = (X[31] + (64LL)); X[29] = (uint64_t)(LD64(a_)); X[30] = (uint64_t)(LD64(a_ + 8)); }
     { uint64_t a_ = (X[31] + (48LL)); X[20] = (uint64_t)(LD64(a_)); X[19] = (uint64_t)(LD64(a_ + 8)); }
@@ -4785,7 +4785,7 @@ L_22a807e38:
     X[20] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[31] + (128LL));
     X[1] = (uint64_t)(uint32_t)(0x8ULL);
-    CALLFN(LIFT27_GSYM, 1, x);
+    CALLFN(LIFT27_GSYM, 1, v);
     X[8] = (uint64_t)(LD64((X[31] + (168LL))));
     RT_RELEASE(((void *)X[8]));
     RT_RELEASE(((void *)X[19]));
@@ -4820,10 +4820,10 @@ L_22a807ec8:
     X[19] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[31] + (128LL));
     X[1] = (uint64_t)(uint32_t)(0x8ULL);
-    CALLFN(LIFT27_GSYM, 1, x);
+    CALLFN(LIFT27_GSYM, 1, v);
 L_22a807ed8:
     X[0] = (uint64_t)(X[19]);
-    CALLFN(LIFT27_GSYM, 2, x);
+    CALLFN(LIFT27_GSYM, 2, v);
     return X[0];
 }
 #undef LIFT27_SELS
@@ -4995,7 +4995,7 @@ void bp27_blkwrap_SBSwitcherController_updateOrientationForTraitsDelegate_withUp
     { uint64_t a_ = (X[31] + (24LL)); ST64(a_, X[16]); ST64(a_ + 8, X[8]); }
     X[0] = (uint64_t)(X[25] + (40LL));
     X[1] = (uint64_t)(X[31] + (72LL));
-    CALLFN(LIFT27_GSYM, 2, x);
+    CALLFN(LIFT27_GSYM, 2, v);
     ST64((X[31] + (56LL)), X[24]);
     X[0] = (uint64_t)RT_RETAIN(((void *)X[19]));
     ST64((X[31] + (40LL)), X[0]);
@@ -5015,9 +5015,9 @@ void bp27_blkwrap_SBSwitcherController_updateOrientationForTraitsDelegate_withUp
     X[8] = (uint64_t)(LD64((X[31] + (40LL))));
     RT_RELEASE(((void *)X[8]));
     X[0] = (uint64_t)(X[25] + (40LL));
-    CALLFN(LIFT27_GSYM, 4, x);
+    CALLFN(LIFT27_GSYM, 4, v);
     X[0] = (uint64_t)(X[31] + (72LL));
-    CALLFN(LIFT27_GSYM, 4, x);
+    CALLFN(LIFT27_GSYM, 4, v);
 L_22a8015fc:
     RT_RELEASE(((void *)X[21]));
     RT_RELEASE(((void *)X[20]));
@@ -5031,14 +5031,14 @@ L_22a8015fc:
     return;
     X[19] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[25] + (40LL));
-    CALLFN(LIFT27_GSYM, 4, x);
+    CALLFN(LIFT27_GSYM, 4, v);
     goto L_22a801638;
     X[19] = (uint64_t)(X[0]);
 L_22a801638:
     X[0] = (uint64_t)(X[31] + (72LL));
-    CALLFN(LIFT27_GSYM, 4, x);
+    CALLFN(LIFT27_GSYM, 4, v);
     X[0] = (uint64_t)(X[19]);
-    CALLFN(LIFT27_GSYM, 5, x);
+    CALLFN(LIFT27_GSYM, 5, v);
     return;
 }
 #undef LIFT27_SELS
@@ -5366,7 +5366,7 @@ uint64_t bp27_blkwrap_SBPIPController__shouldStashForTransitionContext_onWindowS
     RT_RELEASE(((void *)X[8]));
     X[0] = (uint64_t)(X[31] + (48LL));
     X[1] = (uint64_t)(uint32_t)(0x8ULL);
-    CALLFN(LIFT27_GSYM, 1, x);
+    CALLFN(LIFT27_GSYM, 1, v);
     RT_RELEASE(((void *)X[19]));
     RT_RELEASE(((void *)X[20]));
     X[0] = (uint64_t)(X[21]);
@@ -5378,9 +5378,9 @@ uint64_t bp27_blkwrap_SBPIPController__shouldStashForTransitionContext_onWindowS
     X[19] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[31] + (48LL));
     X[1] = (uint64_t)(uint32_t)(0x8ULL);
-    CALLFN(LIFT27_GSYM, 1, x);
+    CALLFN(LIFT27_GSYM, 1, v);
     X[0] = (uint64_t)(X[19]);
-    CALLFN(LIFT27_GSYM, 2, x);
+    CALLFN(LIFT27_GSYM, 2, v);
     return X[0];
 }
 #undef LIFT27_SELS
@@ -5481,7 +5481,7 @@ L_22acf9664:
     X[1] = (uint64_t)((uint64_t)GSYM(LIFT27_GSYM, 2));
     X[2] = (uint64_t)(X[31] + (8LL));
     X[0] = (uint64_t)(X[23]);
-    CALLFN(LIFT27_GSYM, 3, x);
+    CALLFN(LIFT27_GSYM, 3, v);
     X[8] = (uint64_t)(LD64((X[31] + (56LL))));
     RT_RELEASE(((void *)X[8]));
     X[8] = (uint64_t)(LD64((X[31] + (40LL))));
@@ -5582,7 +5582,7 @@ void bp27_blkwrap_SBPIPController_bringTetheredContentToFrontOnWindowScene(uint6
     X[1] = (uint64_t)SEL(LIFT27_SELS, 0); CALLMSG(v);
     X[0] = (uint64_t)(X[31] + (80LL));
     X[1] = (uint64_t)(uint32_t)(0x8ULL);
-    CALLFN(LIFT27_GSYM, 1, x);
+    CALLFN(LIFT27_GSYM, 1, v);
     RT_RELEASE(((void *)X[19]));
     { uint64_t a_ = (X[31] + (160LL)); X[29] = (uint64_t)(LD64(a_)); X[30] = (uint64_t)(LD64(a_ + 8)); }
     { uint64_t a_ = (X[31] + (144LL)); X[20] = (uint64_t)(LD64(a_)); X[19] = (uint64_t)(LD64(a_ + 8)); }
@@ -5593,9 +5593,9 @@ void bp27_blkwrap_SBPIPController_bringTetheredContentToFrontOnWindowScene(uint6
     X[19] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[31] + (80LL));
     X[1] = (uint64_t)(uint32_t)(0x8ULL);
-    CALLFN(LIFT27_GSYM, 1, x);
+    CALLFN(LIFT27_GSYM, 1, v);
     X[0] = (uint64_t)(X[19]);
-    CALLFN(LIFT27_GSYM, 2, x);
+    CALLFN(LIFT27_GSYM, 2, v);
     return;
 }
 #undef LIFT27_SELS
@@ -6142,15 +6142,15 @@ void bp27_blkwrap_SBRemoteTransientOverlayHostViewController_setDesiredAutoLockD
     { uint64_t a_ = (X[31] + (24LL)); ST64(a_, X[16]); ST64(a_ + 8, X[8]); }
     X[0] = (uint64_t)(X[20] + (32LL));
     X[1] = (uint64_t)(X[29] - (40LL));
-    CALLFN(LIFT27_GSYM, 2, x);
+    CALLFN(LIFT27_GSYM, 2, v);
     ST64((X[31] + (48LL)), VR[8][0]);
     X[2] = (uint64_t)(X[31] + (8LL));
     X[0] = (uint64_t)(X[19]);
     X[1] = (uint64_t)SEL(LIFT27_SELS, 0); CALLMSG(v);
     X[0] = (uint64_t)(X[20] + (32LL));
-    CALLFN(LIFT27_GSYM, 3, x);
+    CALLFN(LIFT27_GSYM, 3, v);
     X[0] = (uint64_t)(X[29] - (40LL));
-    CALLFN(LIFT27_GSYM, 3, x);
+    CALLFN(LIFT27_GSYM, 3, v);
     { uint64_t a_ = (X[31] + (96LL)); X[29] = (uint64_t)(LD64(a_)); X[30] = (uint64_t)(LD64(a_ + 8)); }
     { uint64_t a_ = (X[31] + (80LL)); X[20] = (uint64_t)(LD64(a_)); X[19] = (uint64_t)(LD64(a_ + 8)); }
     { uint64_t a_ = (X[31] + (64LL)); VR[9][0] = LD64(a_); VR[9][1] = 0; VR[8][0] = LD64(a_+8); VR[8][1] = 0; }
@@ -6158,11 +6158,11 @@ void bp27_blkwrap_SBRemoteTransientOverlayHostViewController_setDesiredAutoLockD
     return;
     X[19] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[20] + (32LL));
-    CALLFN(LIFT27_GSYM, 3, x);
+    CALLFN(LIFT27_GSYM, 3, v);
     X[0] = (uint64_t)(X[29] - (40LL));
-    CALLFN(LIFT27_GSYM, 3, x);
+    CALLFN(LIFT27_GSYM, 3, v);
     X[0] = (uint64_t)(X[19]);
-    CALLFN(LIFT27_GSYM, 4, x);
+    CALLFN(LIFT27_GSYM, 4, v);
     return;
 }
 #undef LIFT27_SELS
@@ -6223,7 +6223,7 @@ void bp27_blkwrap_SBRemoteTransientOverlayHostViewController_setDesiredIdleTimer
     { uint64_t a_ = (X[31] + (24LL)); ST64(a_, X[16]); ST64(a_ + 8, X[8]); }
     X[0] = (uint64_t)(X[21] + (40LL));
     X[1] = (uint64_t)(X[29] - (40LL));
-    CALLFN(LIFT27_GSYM, 2, x);
+    CALLFN(LIFT27_GSYM, 2, v);
     X[0] = (uint64_t)RT_RETAIN(((void *)X[19]));
     X[19] = (uint64_t)(X[0]);
     ST64((X[31] + (40LL)), X[0]);
@@ -6233,9 +6233,9 @@ void bp27_blkwrap_SBRemoteTransientOverlayHostViewController_setDesiredIdleTimer
     X[8] = (uint64_t)(LD64((X[31] + (40LL))));
     RT_RELEASE(((void *)X[8]));
     X[0] = (uint64_t)(X[21] + (40LL));
-    CALLFN(LIFT27_GSYM, 3, x);
+    CALLFN(LIFT27_GSYM, 3, v);
     X[0] = (uint64_t)(X[29] - (40LL));
-    CALLFN(LIFT27_GSYM, 3, x);
+    CALLFN(LIFT27_GSYM, 3, v);
     RT_RELEASE(((void *)X[19]));
     { uint64_t a_ = (X[31] + (96LL)); X[29] = (uint64_t)(LD64(a_)); X[30] = (uint64_t)(LD64(a_ + 8)); }
     { uint64_t a_ = (X[31] + (80LL)); X[20] = (uint64_t)(LD64(a_)); X[19] = (uint64_t)(LD64(a_ + 8)); }
@@ -6244,11 +6244,11 @@ void bp27_blkwrap_SBRemoteTransientOverlayHostViewController_setDesiredIdleTimer
     return;
     X[19] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[21] + (40LL));
-    CALLFN(LIFT27_GSYM, 3, x);
+    CALLFN(LIFT27_GSYM, 3, v);
     X[0] = (uint64_t)(X[29] - (40LL));
-    CALLFN(LIFT27_GSYM, 3, x);
+    CALLFN(LIFT27_GSYM, 3, v);
     X[0] = (uint64_t)(X[19]);
-    CALLFN(LIFT27_GSYM, 4, x);
+    CALLFN(LIFT27_GSYM, 4, v);
     return;
 }
 #undef LIFT27_SELS
@@ -6311,7 +6311,7 @@ void bp27_blkwrap_SBRemoteTransientOverlayHostViewController_setIdleTimerDisable
     { uint64_t a_ = (X[31] + (16LL)); ST64(a_, X[16]); ST64(a_ + 8, X[8]); }
     X[0] = (uint64_t)(X[22] + (40LL));
     X[1] = (uint64_t)(X[29] - (40LL));
-    CALLFN(LIFT27_GSYM, 2, x);
+    CALLFN(LIFT27_GSYM, 2, v);
     ST8((X[31] + (48LL)), ((uint64_t)(uint32_t)X[21]));
     X[0] = (uint64_t)RT_RETAIN(((void *)X[19]));
     ST64((X[31] + (32LL)), X[0]);
@@ -6321,9 +6321,9 @@ void bp27_blkwrap_SBRemoteTransientOverlayHostViewController_setIdleTimerDisable
     X[8] = (uint64_t)(LD64((X[31] + (32LL))));
     RT_RELEASE(((void *)X[8]));
     X[0] = (uint64_t)(X[22] + (40LL));
-    CALLFN(LIFT27_GSYM, 3, x);
+    CALLFN(LIFT27_GSYM, 3, v);
     X[0] = (uint64_t)(X[29] - (40LL));
-    CALLFN(LIFT27_GSYM, 3, x);
+    CALLFN(LIFT27_GSYM, 3, v);
 L_22a9c2f24:
     RT_RELEASE(((void *)X[19]));
     { uint64_t a_ = (X[31] + (96LL)); X[29] = (uint64_t)(LD64(a_)); X[30] = (uint64_t)(LD64(a_ + 8)); }
@@ -6333,11 +6333,11 @@ L_22a9c2f24:
     return;
     X[19] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[22] + (40LL));
-    CALLFN(LIFT27_GSYM, 3, x);
+    CALLFN(LIFT27_GSYM, 3, v);
     X[0] = (uint64_t)(X[29] - (40LL));
-    CALLFN(LIFT27_GSYM, 3, x);
+    CALLFN(LIFT27_GSYM, 3, v);
     X[0] = (uint64_t)(X[19]);
-    CALLFN(LIFT27_GSYM, 4, x);
+    CALLFN(LIFT27_GSYM, 4, v);
     return;
 }
 #undef LIFT27_SELS
@@ -6397,15 +6397,15 @@ void bp27_blkwrap_SBRemoteTransientOverlayHostViewController_setLaunchingInterfa
     { uint64_t a_ = (X[31] + (24LL)); ST64(a_, X[16]); ST64(a_ + 8, X[8]); }
     X[0] = (uint64_t)(X[21] + (32LL));
     X[1] = (uint64_t)(X[29] - (40LL));
-    CALLFN(LIFT27_GSYM, 2, x);
+    CALLFN(LIFT27_GSYM, 2, v);
     ST64((X[31] + (48LL)), X[19]);
     X[2] = (uint64_t)(X[31] + (8LL));
     X[0] = (uint64_t)(X[20]);
     X[1] = (uint64_t)SEL(LIFT27_SELS, 0); CALLMSG(v);
     X[0] = (uint64_t)(X[21] + (32LL));
-    CALLFN(LIFT27_GSYM, 3, x);
+    CALLFN(LIFT27_GSYM, 3, v);
     X[0] = (uint64_t)(X[29] - (40LL));
-    CALLFN(LIFT27_GSYM, 3, x);
+    CALLFN(LIFT27_GSYM, 3, v);
     { uint64_t a_ = (X[31] + (96LL)); X[29] = (uint64_t)(LD64(a_)); X[30] = (uint64_t)(LD64(a_ + 8)); }
     { uint64_t a_ = (X[31] + (80LL)); X[20] = (uint64_t)(LD64(a_)); X[19] = (uint64_t)(LD64(a_ + 8)); }
     { uint64_t a_ = (X[31] + (64LL)); X[22] = (uint64_t)(LD64(a_)); X[21] = (uint64_t)(LD64(a_ + 8)); }
@@ -6413,11 +6413,11 @@ void bp27_blkwrap_SBRemoteTransientOverlayHostViewController_setLaunchingInterfa
     return;
     X[19] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[21] + (32LL));
-    CALLFN(LIFT27_GSYM, 3, x);
+    CALLFN(LIFT27_GSYM, 3, v);
     X[0] = (uint64_t)(X[29] - (40LL));
-    CALLFN(LIFT27_GSYM, 3, x);
+    CALLFN(LIFT27_GSYM, 3, v);
     X[0] = (uint64_t)(X[19]);
-    CALLFN(LIFT27_GSYM, 4, x);
+    CALLFN(LIFT27_GSYM, 4, v);
     return;
 }
 #undef LIFT27_SELS
@@ -6550,15 +6550,15 @@ void bp27_blkwrap_SBRemoteTransientOverlayHostViewController_setWallpaperStyle_w
     { uint64_t a_ = (X[31] + (24LL)); ST64(a_, X[16]); ST64(a_ + 8, X[8]); }
     X[0] = (uint64_t)(X[20] + (32LL));
     X[1] = (uint64_t)(X[29] - (40LL));
-    CALLFN(LIFT27_GSYM, 2, x);
+    CALLFN(LIFT27_GSYM, 2, v);
     ST64((X[31] + (48LL)), VR[8][0]);
     X[2] = (uint64_t)(X[31] + (8LL));
     X[0] = (uint64_t)(X[19]);
     X[1] = (uint64_t)SEL(LIFT27_SELS, 0); CALLMSG(v);
     X[0] = (uint64_t)(X[20] + (32LL));
-    CALLFN(LIFT27_GSYM, 3, x);
+    CALLFN(LIFT27_GSYM, 3, v);
     X[0] = (uint64_t)(X[29] - (40LL));
-    CALLFN(LIFT27_GSYM, 3, x);
+    CALLFN(LIFT27_GSYM, 3, v);
 L_22a9c27bc:
     { uint64_t a_ = (X[31] + (96LL)); X[29] = (uint64_t)(LD64(a_)); X[30] = (uint64_t)(LD64(a_ + 8)); }
     { uint64_t a_ = (X[31] + (80LL)); X[20] = (uint64_t)(LD64(a_)); X[19] = (uint64_t)(LD64(a_ + 8)); }
@@ -6567,11 +6567,11 @@ L_22a9c27bc:
     return;
     X[19] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[20] + (32LL));
-    CALLFN(LIFT27_GSYM, 3, x);
+    CALLFN(LIFT27_GSYM, 3, v);
     X[0] = (uint64_t)(X[29] - (40LL));
-    CALLFN(LIFT27_GSYM, 3, x);
+    CALLFN(LIFT27_GSYM, 3, v);
     X[0] = (uint64_t)(X[19]);
-    CALLFN(LIFT27_GSYM, 4, x);
+    CALLFN(LIFT27_GSYM, 4, v);
     return;
 }
 #undef LIFT27_SELS
@@ -6631,15 +6631,15 @@ void bp27_blkwrap_SBRemoteTransientOverlayHostViewController_setWhitePointAdapti
     { uint64_t a_ = (X[31] + (24LL)); ST64(a_, X[16]); ST64(a_ + 8, X[8]); }
     X[0] = (uint64_t)(X[21] + (32LL));
     X[1] = (uint64_t)(X[29] - (40LL));
-    CALLFN(LIFT27_GSYM, 2, x);
+    CALLFN(LIFT27_GSYM, 2, v);
     ST64((X[31] + (48LL)), X[19]);
     X[2] = (uint64_t)(X[31] + (8LL));
     X[0] = (uint64_t)(X[20]);
     X[1] = (uint64_t)SEL(LIFT27_SELS, 0); CALLMSG(v);
     X[0] = (uint64_t)(X[21] + (32LL));
-    CALLFN(LIFT27_GSYM, 3, x);
+    CALLFN(LIFT27_GSYM, 3, v);
     X[0] = (uint64_t)(X[29] - (40LL));
-    CALLFN(LIFT27_GSYM, 3, x);
+    CALLFN(LIFT27_GSYM, 3, v);
     { uint64_t a_ = (X[31] + (96LL)); X[29] = (uint64_t)(LD64(a_)); X[30] = (uint64_t)(LD64(a_ + 8)); }
     { uint64_t a_ = (X[31] + (80LL)); X[20] = (uint64_t)(LD64(a_)); X[19] = (uint64_t)(LD64(a_ + 8)); }
     { uint64_t a_ = (X[31] + (64LL)); X[22] = (uint64_t)(LD64(a_)); X[21] = (uint64_t)(LD64(a_ + 8)); }
@@ -6647,11 +6647,11 @@ void bp27_blkwrap_SBRemoteTransientOverlayHostViewController_setWhitePointAdapti
     return;
     X[19] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[21] + (32LL));
-    CALLFN(LIFT27_GSYM, 3, x);
+    CALLFN(LIFT27_GSYM, 3, v);
     X[0] = (uint64_t)(X[29] - (40LL));
-    CALLFN(LIFT27_GSYM, 3, x);
+    CALLFN(LIFT27_GSYM, 3, v);
     X[0] = (uint64_t)(X[19]);
-    CALLFN(LIFT27_GSYM, 4, x);
+    CALLFN(LIFT27_GSYM, 4, v);
     return;
 }
 #undef LIFT27_SELS
@@ -6720,7 +6720,7 @@ void bp27_blkwrap_SBRemoteTransientOverlayHostViewController_viewServiceDidTermi
     { uint64_t a_ = (X[31] + (24LL)); ST64(a_, X[16]); ST64(a_ + 8, X[8]); }
     X[0] = (uint64_t)(X[21] + (40LL));
     X[1] = (uint64_t)(X[31] + (56LL));
-    CALLFN(LIFT27_GSYM, 2, x);
+    CALLFN(LIFT27_GSYM, 2, v);
     X[0] = (uint64_t)RT_RETAIN(((void *)X[20]));
     X[20] = (uint64_t)(X[0]);
     ST64((X[31] + (40LL)), X[0]);
@@ -6730,9 +6730,9 @@ void bp27_blkwrap_SBRemoteTransientOverlayHostViewController_viewServiceDidTermi
     X[8] = (uint64_t)(LD64((X[31] + (40LL))));
     RT_RELEASE(((void *)X[8]));
     X[0] = (uint64_t)(X[21] + (40LL));
-    CALLFN(LIFT27_GSYM, 3, x);
+    CALLFN(LIFT27_GSYM, 3, v);
     X[0] = (uint64_t)(X[31] + (56LL));
-    CALLFN(LIFT27_GSYM, 3, x);
+    CALLFN(LIFT27_GSYM, 3, v);
     RT_RELEASE(((void *)X[20]));
     { uint64_t a_ = (X[31] + (112LL)); X[29] = (uint64_t)(LD64(a_)); X[30] = (uint64_t)(LD64(a_ + 8)); }
     { uint64_t a_ = (X[31] + (96LL)); X[20] = (uint64_t)(LD64(a_)); X[19] = (uint64_t)(LD64(a_ + 8)); }
@@ -6741,11 +6741,11 @@ void bp27_blkwrap_SBRemoteTransientOverlayHostViewController_viewServiceDidTermi
     return;
     X[19] = (uint64_t)(X[0]);
     X[0] = (uint64_t)(X[21] + (40LL));
-    CALLFN(LIFT27_GSYM, 3, x);
+    CALLFN(LIFT27_GSYM, 3, v);
     X[0] = (uint64_t)(X[31] + (56LL));
-    CALLFN(LIFT27_GSYM, 3, x);
+    CALLFN(LIFT27_GSYM, 3, v);
     X[0] = (uint64_t)(X[19]);
-    CALLFN(LIFT27_GSYM, 4, x);
+    CALLFN(LIFT27_GSYM, 4, v);
     return;
 }
 #undef LIFT27_SELS

@@ -21,6 +21,8 @@ MISSING_160_GSYMS = {
     "_SBLaunchAngelFallbackLeafIcon",
     "_SBReachabilityGestureShouldActivateFromEdge",
     "_STUIBackgroundActivityIdentifiersForStyleOverrides",
+    "_CAFrameRateRangeMake",
+    "_NSIntersectionRange",
 }
 
 FORCE_QUARANTINE = {

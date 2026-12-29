@@ -226,6 +226,14 @@ def emit_func(ver: str, start: int, end: int, cname: str, sig: list, ret_kind: s
         bare = target_name[8:] if target_name.startswith("msgSend:") else target_name
         if bare in kind_overrides:
             return kind_overrides[bare]
+        if not target_name.startswith("msgSend:"):
+            try:
+                import c_abi_fix
+                exact = c_abi_fix.EXACT_FN_RET.get(target_name) or c_abi_fix.EXACT_FN_RET.get("_" + bare)
+                if exact:
+                    return exact
+            except Exception:
+                pass
         if target_name.startswith("msgSend:"):
             ks = smap.get(bare, [])
             if len(ks) == 1 and ks[0] in ("v", "x", "d", "point", "size", "rect", "insets"):

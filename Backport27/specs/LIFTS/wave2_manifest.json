@@ -265,17 +265,6 @@
   },
   {
     "cls": "SBHomeGestureSwitcherModifier",
-    "sel": "appLayoutsToCacheFullsizeSnapshots",
-    "is_class": false,
-    "cname": "bp27_w2_SBHomeGestureSwitcherModifier_appLayoutsToCacheFullsizeSnapshots",
-    "sig": "x,x",
-    "ret": "x",
-    "va": "0x22a5c4e78",
-    "insns": 56,
-    "exists_160": true
-  },
-  {
-    "cls": "SBHomeGestureSwitcherModifier",
     "sel": "currentFinalDestination",
     "is_class": false,
     "cname": "bp27_w2_SBHomeGestureSwitcherModifier_currentFinalDestination",
@@ -789,17 +778,6 @@
     "ret": "d",
     "va": "0x22a7198d4",
     "insns": 10,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFullScreenToHomeIconZoomSwitcherModifier",
-    "sel": "_settingsByInterpolatingBetween:and:progress:",
-    "is_class": false,
-    "cname": "bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier__settingsByInterpolatingBetween_and_progress",
-    "sig": "x,x,x,x,d",
-    "ret": "x",
-    "va": "0x22a7197a4",
-    "insns": 76,
     "exists_160": true
   },
   {

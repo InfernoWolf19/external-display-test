@@ -1200,7 +1200,7 @@ uint64_t bp27_wave5_SBMenuBarManager__isForegroundColorLight(uint64_t a0, uint64
     { uint64_t a_ = X[31]; ST64(a_, X[29]); ST64(a_ + 8, X[30]); }
     X[29] = (uint64_t)(X[31]);
     X[0] = (uint64_t)(X[2]);
-    X[1] = (uint64_t)SEL(LIFT27_SELS, 0); CALLMSG(size);
+    X[1] = (uint64_t)SEL(LIFT27_SELS, 0); CALLMSG(d);
     VR[1][0] = DB((double)(0.5)); VR[1][1] = 0ULL;
     FCMP(FD(VR[0][0]), FD(VR[1][0]));
     X[0] = (uint64_t)(uint32_t)(((!Z && (N == V))) ? 1ULL : 0ULL);

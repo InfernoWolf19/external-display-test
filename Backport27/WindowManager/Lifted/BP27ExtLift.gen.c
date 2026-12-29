@@ -141,12 +141,12 @@ L_22a2a72c0:
     X[8] = (uint64_t)((uint64_t)IVOFF(LIFT27_IVS, 2));
     X[8] = (uint64_t)(X[19] + X[8]);
     { uint64_t a_ = X[8]; VR[0][0] = LD64(a_); VR[0][1] = 0; VR[1][0] = LD64(a_+8); VR[1][1] = 0; }
-    CALLFN(LIFT27_GSYM, 0, x);
+    CALLFN(LIFT27_GSYM, 0, rect);
     VR[8][0] = VR[0][0]; VR[8][1] = VR[0][1];
     VR[9][0] = VR[1][0]; VR[9][1] = VR[1][1];
     VR[10][0] = VR[2][0]; VR[10][1] = VR[2][1];
     VR[11][0] = VR[3][0]; VR[11][1] = VR[3][1];
-    CALLFN(LIFT27_GSYM, 1, x);
+    CALLFN(LIFT27_GSYM, 1, point);
     VR[14][0] = VR[0][0]; VR[14][1] = VR[0][1];
     VR[15][0] = VR[1][0]; VR[15][1] = VR[1][1];
     X[8] = (uint64_t)(0x268100000ULL); /* adrp x8 */
@@ -166,13 +166,13 @@ L_22a2a72c0:
     X[8] = (uint64_t)(X[19] + X[8]);
     X[0] = (uint64_t)(LD64(X[8]));
     X[1] = (uint64_t)SEL(LIFT27_SELS, 0); CALLMSG(rect);
-    CALLFN(LIFT27_GSYM, 1, d);
+    CALLFN(LIFT27_GSYM, 1, point);
     VR[14][0] = VR[0][0]; VR[14][1] = VR[0][1];
     VR[15][0] = VR[1][0]; VR[15][1] = VR[1][1];
     VR[0][0] = DB((double)(FD(VR[12][0]) / FD(VR[10][0]))); VR[0][1] = 0ULL;
     VR[1][0] = DB((double)(FD(VR[13][0]) / FD(VR[11][0]))); VR[1][1] = 0ULL;
     X[8] = (uint64_t)(X[31] + (48LL));
-    CALLFN(LIFT27_GSYM, 3, x);
+    CALLFN(LIFT27_GSYM, 3, sret48);
 L_22a2a7350:
     X[8] = (uint64_t)(0x2724e0000ULL); /* adrp x8 */
     X[8] = (uint64_t)((uint64_t)IVOFF(LIFT27_IVS, 5));
@@ -598,7 +598,7 @@ void bp27_ext_SBAppSwitcherPageView__updateWallpaperGradientAttributes(uint64_t 
     CALLFN(LIFT27_GSYM, 0, x);
     if (((uint64_t)(uint32_t)X[0]) == 0ULL) goto L_22a3c2a00;
     VR[0][0] = LD64((X[21] + (8LL))); VR[0][1] = 0ULL;
-    CALLFN(LIFT27_GSYM, 0, d);
+    CALLFN(LIFT27_GSYM, 0, x);
     VR[0][0] = 0x0ULL; VR[0][1] = 0x0ULL;
     if (((((uint64_t)(uint32_t)X[0]) >> 0) & 1ULL) != 0ULL) goto L_22a3c2a04;
 L_22a3c2a00:
@@ -6517,7 +6517,7 @@ double bp27_ext_SBMedusaDecoratedDeviceApplicationSceneViewController_statusBarA
     X[8] = (uint64_t)((uint64_t)IVOFF(LIFT27_IVS, 0));
     X[8] = (uint64_t)(X[0] + X[8]);
     X[0] = (uint64_t)(LD64(X[8]));
-    X[1] = (uint64_t)SEL(LIFT27_SELS, 0); CALLMSG(x);
+    X[1] = (uint64_t)SEL(LIFT27_SELS, 0); CALLMSG(d);
     return FD(VR[0][0]);
     return FD(VR[0][0]);
 }
@@ -6777,7 +6777,7 @@ void bp27_ext_SBMedusaDecoratedDeviceApplicationSceneViewController_viewWillLayo
     { uint64_t a_ = X[8], b_ = (2LL), r_ = a_ - b_; lift27_set_nzcv_sub64(a_, b_, r_, &N, &Z, &C, &V); }
     VR[1][0] = (!C) ? VR[12][0] : VR[13][0]; VR[1][1] = 0ULL;
     VR[0][0] = (!C) ? VR[13][0] : VR[12][0]; VR[0][1] = 0ULL;
-    CALLFN(LIFT27_GSYM, 0, x);
+    CALLFN(LIFT27_GSYM, 0, rect);
     X[0] = (uint64_t)(X[20]);
     goto L_22aac8f60;
 L_22aac8f4c:
@@ -6792,7 +6792,7 @@ L_22aac8f60:
     VR[1][0] = VR[9][0]; VR[1][1] = VR[9][1];
     VR[2][0] = VR[10][0]; VR[2][1] = VR[10][1];
     VR[3][0] = VR[11][0]; VR[3][1] = VR[11][1];
-    CALLFN(LIFT27_GSYM, 1, x);
+    CALLFN(LIFT27_GSYM, 1, point);
     X[0] = (uint64_t)(X[20]);
     X[1] = (uint64_t)SEL(LIFT27_SELS, 7); CALLMSG(v);
     X[0] = (uint64_t)(X[19]);
@@ -11706,7 +11706,7 @@ void bp27_ext_SBFullScreenSwitcherSceneLiveContentOverlay_setDisplayLayoutElemen
     X[0] = a0; X[1] = a1; X[2] = a2;
     X[1] = (uint64_t)(X[2]);
     X[0] = (uint64_t)(X[0] + (152LL));
-    CALLFN(LIFT27_GSYM, 0, x);
+    CALLFN(LIFT27_GSYM, 0, v);
     return;
     return;
 }
@@ -14567,7 +14567,7 @@ double bp27_ext_SBFluidSwitcherAnimationSettings_homeScreenScaleForMode(uint64_t
     if (Z) goto L_22a301494;
     { uint64_t a_ = X[2], b_ = (2LL), r_ = a_ - b_; lift27_set_nzcv_sub64(a_, b_, r_, &N, &Z, &C, &V); }
     if (!Z) goto L_22a301484;
-    CALLFN(LIFT27_GSYM, 0, d);
+    CALLFN(LIFT27_GSYM, 0, x);
     if (((((uint64_t)(uint32_t)X[0]) >> 0) & 1ULL) == 0ULL) goto L_22a3014b4;
 L_22a301484:
     VR[0][0] = DB((double)(1.0)); VR[0][1] = 0ULL;
@@ -16246,7 +16246,7 @@ double bp27_ext_SBFluidSwitcherAnimationSettings_wallpaperScaleForMode(uint64_t 
     if (Z) goto L_22a9bed44;
     { uint64_t a_ = X[2], b_ = (2LL), r_ = a_ - b_; lift27_set_nzcv_sub64(a_, b_, r_, &N, &Z, &C, &V); }
     if (!Z) goto L_22a9bed34;
-    CALLFN(LIFT27_GSYM, 0, d);
+    CALLFN(LIFT27_GSYM, 0, x);
     if (((((uint64_t)(uint32_t)X[0]) >> 0) & 1ULL) == 0ULL) goto L_22a9bed64;
 L_22a9bed34:
     VR[0][0] = DB((double)(1.0)); VR[0][1] = 0ULL;
@@ -24824,7 +24824,7 @@ void bp27_ext_SBMainSwitcherControllerCoordinator_setSuspendWallpaperAnimationAs
     X[0] = a0; X[1] = a1; X[2] = a2;
     X[1] = (uint64_t)(X[2]);
     X[0] = (uint64_t)(X[0] + (528LL));
-    CALLFN(LIFT27_GSYM, 0, x);
+    CALLFN(LIFT27_GSYM, 0, v);
     return;
     return;
 }
@@ -26799,7 +26799,7 @@ void bp27_ext_SBFluidSwitcherDragAndDropManager_setActiveDropSessions(uint64_t a
     X[0] = a0; X[1] = a1; X[2] = a2;
     X[1] = (uint64_t)(X[2]);
     X[0] = (uint64_t)(X[0] + (72LL));
-    CALLFN(LIFT27_GSYM, 0, x);
+    CALLFN(LIFT27_GSYM, 0, v);
     return;
     return;
 }
@@ -26833,7 +26833,7 @@ void bp27_ext_SBFluidSwitcherDragAndDropManager_setActiveTransaction(uint64_t a0
     X[0] = a0; X[1] = a1; X[2] = a2;
     X[1] = (uint64_t)(X[2]);
     X[0] = (uint64_t)(X[0] + (64LL));
-    CALLFN(LIFT27_GSYM, 0, x);
+    CALLFN(LIFT27_GSYM, 0, v);
     return;
     return;
 }
@@ -26867,7 +26867,7 @@ void bp27_ext_SBFluidSwitcherDragAndDropManager_setDropInteraction(uint64_t a0, 
     X[0] = a0; X[1] = a1; X[2] = a2;
     X[1] = (uint64_t)(X[2]);
     X[0] = (uint64_t)(X[0] + (56LL));
-    CALLFN(LIFT27_GSYM, 0, x);
+    CALLFN(LIFT27_GSYM, 0, v);
     return;
     return;
 }
@@ -26901,7 +26901,7 @@ void bp27_ext_SBFluidSwitcherDragAndDropManager_setRequiredContextIdentifiersFor
     X[0] = a0; X[1] = a1; X[2] = a2;
     X[1] = (uint64_t)(X[2]);
     X[0] = (uint64_t)(X[0] + (112LL));
-    CALLFN(LIFT27_GSYM, 0, x);
+    CALLFN(LIFT27_GSYM, 0, v);
     return;
     return;
 }
@@ -26935,7 +26935,7 @@ void bp27_ext_SBFluidSwitcherDragAndDropManager_setWindowDragInteraction(uint64_
     X[0] = a0; X[1] = a1; X[2] = a2;
     X[1] = (uint64_t)(X[2]);
     X[0] = (uint64_t)(X[0] + (80LL));
-    CALLFN(LIFT27_GSYM, 0, x);
+    CALLFN(LIFT27_GSYM, 0, v);
     return;
     return;
 }
@@ -26969,7 +26969,7 @@ void bp27_ext_SBFluidSwitcherDragAndDropManager_setWindowDragSceneIdentifier(uin
     X[0] = a0; X[1] = a1; X[2] = a2;
     X[1] = (uint64_t)(X[2]);
     X[0] = (uint64_t)(X[0] + (104LL));
-    CALLFN(LIFT27_GSYM, 0, x);
+    CALLFN(LIFT27_GSYM, 0, v);
     return;
     return;
 }
@@ -27003,7 +27003,7 @@ void bp27_ext_SBFluidSwitcherDragAndDropManager_setWindowDragSession(uint64_t a0
     X[0] = a0; X[1] = a1; X[2] = a2;
     X[1] = (uint64_t)(X[2]);
     X[0] = (uint64_t)(X[0] + (88LL));
-    CALLFN(LIFT27_GSYM, 0, x);
+    CALLFN(LIFT27_GSYM, 0, v);
     return;
     return;
 }
@@ -27036,7 +27036,7 @@ void bp27_ext_SBFluidSwitcherDragAndDropManager_setWindowDragSessionPrepareCompl
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
     X[3] = (uint64_t)(uint32_t)(0x60ULL);
-    CALLFN(LIFT27_GSYM, 0, x);
+    CALLFN(LIFT27_GSYM, 0, v);
     return;
     return;
 }
@@ -27570,21 +27570,21 @@ void bp27_ext_SBTransientOverlayScenePresenter__getContentScale_translation_from
     VR[1][0] = VR[10][0]; VR[1][1] = VR[10][1];
     VR[2][0] = VR[9][0]; VR[2][1] = VR[9][1];
     VR[3][0] = VR[8][0]; VR[3][1] = VR[8][1];
-    CALLFN(LIFT27_GSYM, 1, d);
+    CALLFN(LIFT27_GSYM, 1, point);
     ST64(X[31], VR[0][0]);
     VR[10][0] = VR[1][0]; VR[10][1] = VR[1][1];
     VR[0][0] = VR[12][0]; VR[0][1] = VR[12][1];
     VR[1][0] = VR[13][0]; VR[1][1] = VR[13][1];
     VR[2][0] = VR[14][0]; VR[2][1] = VR[14][1];
     VR[3][0] = VR[15][0]; VR[3][1] = VR[15][1];
-    CALLFN(LIFT27_GSYM, 1, x);
+    CALLFN(LIFT27_GSYM, 1, point);
     VR[11][0] = VR[0][0]; VR[11][1] = VR[0][1];
     VR[8][0] = VR[1][0]; VR[8][1] = VR[1][1];
     VR[0][0] = VR[12][0]; VR[0][1] = VR[12][1];
     VR[1][0] = VR[13][0]; VR[1][1] = VR[13][1];
     VR[2][0] = VR[14][0]; VR[2][1] = VR[14][1];
     VR[3][0] = VR[15][0]; VR[3][1] = VR[15][1];
-    CALLFN(LIFT27_GSYM, 2, size);
+    CALLFN(LIFT27_GSYM, 2, d);
     VR[1][0] = LD64(X[31]); VR[1][1] = 0ULL;
     VR[12][0] = DB((double)(FD(VR[1][0]) - FD(VR[11][0]))); VR[12][1] = 0ULL;
     VR[8][0] = DB((double)(FD(VR[10][0]) - FD(VR[8][0]))); VR[8][1] = 0ULL;
@@ -29770,7 +29770,7 @@ Lift27Size bp27_ext_SBPIPInteractionController__currentSizeForLayoutReason(uint6
     if (((X[16] >> 62) & 1ULL) == 0ULL) goto L_22a834860;
     /* brk #0xc471 */ __builtin_trap();
 L_22a834860:
-    CALLFN(LIFT27_GSYM, 0, x);
+    CALLFN(LIFT27_GSYM, 0, size);
     return (Lift27Size){ FD(VR[0][0]), FD(VR[1][0]) };
     return (Lift27Size){ FD(VR[0][0]), FD(VR[1][0]) };
 }
@@ -33618,7 +33618,7 @@ void bp27_ext_SBTransitionSwitcherModifierEvent_setActivatingAppLayout(uint64_t 
     X[8] = (uint64_t)(0x2724e1000ULL); /* adrp x8 */
     X[8] = (uint64_t)((uint64_t)IVOFF(LIFT27_IVS, 0));
     X[0] = (uint64_t)(X[0] + X[8]);
-    CALLFN(LIFT27_GSYM, 0, x);
+    CALLFN(LIFT27_GSYM, 0, v);
     return;
     return;
 }
@@ -33652,7 +33652,7 @@ void bp27_ext_SBTransitionSwitcherModifierEvent_setAmbiguouslyLaunchedBundleIDIf
     X[0] = a0; X[1] = a1; X[2] = a2;
     X[8] = (uint64_t)(0x2724e1000ULL); /* adrp x8 */
     X[3] = (uint64_t)((uint64_t)IVOFF(LIFT27_IVS, 0));
-    CALLFN(LIFT27_GSYM, 0, x);
+    CALLFN(LIFT27_GSYM, 0, v);
     return;
     return;
 }
@@ -33721,7 +33721,7 @@ void bp27_ext_SBTransitionSwitcherModifierEvent_setBannerUnfurlSourceContext(uin
     X[0] = a0; X[1] = a1; X[2] = a2;
     X[8] = (uint64_t)(0x2724e1000ULL); /* adrp x8 */
     X[3] = (uint64_t)((uint64_t)IVOFF(LIFT27_IVS, 0));
-    CALLFN(LIFT27_GSYM, 0, x);
+    CALLFN(LIFT27_GSYM, 0, v);
     return;
     return;
 }
@@ -33967,7 +33967,7 @@ void bp27_ext_SBTransitionSwitcherModifierEvent_setFromAppLayout(uint64_t a0, ui
     X[8] = (uint64_t)(0x2724e1000ULL); /* adrp x8 */
     X[8] = (uint64_t)((uint64_t)IVOFF(LIFT27_IVS, 0));
     X[0] = (uint64_t)(X[0] + X[8]);
-    CALLFN(LIFT27_GSYM, 0, x);
+    CALLFN(LIFT27_GSYM, 0, v);
     return;
     return;
 }
@@ -34036,7 +34036,7 @@ void bp27_ext_SBTransitionSwitcherModifierEvent_setFromDisplayItemLayoutAttribut
     X[0] = a0; X[1] = a1; X[2] = a2;
     X[8] = (uint64_t)(0x2724e1000ULL); /* adrp x8 */
     X[3] = (uint64_t)((uint64_t)IVOFF(LIFT27_IVS, 0));
-    CALLFN(LIFT27_GSYM, 0, x);
+    CALLFN(LIFT27_GSYM, 0, v);
     return;
     return;
 }
@@ -34070,7 +34070,7 @@ void bp27_ext_SBTransitionSwitcherModifierEvent_setFromDisplayItemsPendingTermin
     X[0] = a0; X[1] = a1; X[2] = a2;
     X[8] = (uint64_t)(0x2724e1000ULL); /* adrp x8 */
     X[3] = (uint64_t)((uint64_t)IVOFF(LIFT27_IVS, 0));
-    CALLFN(LIFT27_GSYM, 0, x);
+    CALLFN(LIFT27_GSYM, 0, v);
     return;
     return;
 }
@@ -34786,7 +34786,7 @@ void bp27_ext_SBTransitionSwitcherModifierEvent_setToAppLayout(uint64_t a0, uint
     X[8] = (uint64_t)(0x2724e1000ULL); /* adrp x8 */
     X[8] = (uint64_t)((uint64_t)IVOFF(LIFT27_IVS, 0));
     X[0] = (uint64_t)(X[0] + X[8]);
-    CALLFN(LIFT27_GSYM, 0, x);
+    CALLFN(LIFT27_GSYM, 0, v);
     return;
     return;
 }
@@ -34855,7 +34855,7 @@ void bp27_ext_SBTransitionSwitcherModifierEvent_setToDisplayItemLayoutAttributes
     X[0] = a0; X[1] = a1; X[2] = a2;
     X[8] = (uint64_t)(0x2724e1000ULL); /* adrp x8 */
     X[3] = (uint64_t)((uint64_t)IVOFF(LIFT27_IVS, 0));
-    CALLFN(LIFT27_GSYM, 0, x);
+    CALLFN(LIFT27_GSYM, 0, v);
     return;
     return;
 }
@@ -38768,7 +38768,7 @@ void bp27_ext_SBTransientOverlayViewController_setGrabberView(uint64_t a0, uint6
     X[8] = (uint64_t)(0x2724f0000ULL); /* adrp x8 */
     X[8] = (uint64_t)((uint64_t)IVOFF(LIFT27_IVS, 0));
     X[0] = (uint64_t)(X[0] + X[8]);
-    CALLFN(LIFT27_GSYM, 0, x);
+    CALLFN(LIFT27_GSYM, 0, v);
     return;
     return;
 }

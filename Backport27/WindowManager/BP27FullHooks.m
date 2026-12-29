@@ -5561,5 +5561,5 @@ void BP27_RegisterFullHooks(void) {
         SEL s = NSSelectorFromString(@"willBeginGestureWithType:identifier:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Full_hook_394, "v@:qq", &gOrig_Full_394); installed++; }
     }
-    BP27_Log("full", @"Full preflight OK (530 lifted, %d live 16.0 hook(s) installed)", installed);
+    BP27_Log("full", @"Full preflight OK (529 lifted, %d live 16.0 hook(s) installed)", installed);
 }
