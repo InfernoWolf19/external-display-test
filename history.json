@@ -695,6 +695,15 @@
   "subject": "Backport27 Phase 4: full 21-class SBMenuBar* subsystem + safe center strip + UIMainMenuSystem entry (retires live_overlay)",
   "version": "0.1.0+31.fc0e648"
  },
+ "com.infernowolf19.backport27:0.1.0+33.606c369": {
+  "date": "2026-12-29T01:15:40Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+33.606c369_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 33,
+  "sha": "606c3691aef7f7bcf271f152116c51728df8aff2",
+  "subject": "chore(Backport27): untrack local .theos and packages build outputs",
+  "version": "0.1.0+33.606c369"
+ },
  "com.infernowolf19.backport27:0.1.0+4.93b11c2": {
   "date": "2026-12-28T23:19:12Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+4.93b11c2_iphoneos-arm64.deb",
