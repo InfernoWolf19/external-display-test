@@ -1001,14 +1001,14 @@
   "subject": "Add persistent Backport27 device-safety rules (AGENTS.md) and SSH deploy/test wrapper",
   "version": "0.1.0+68.9d2a763"
  },
- "com.infernowolf19.backport27:0.1.0+8.1db5e84": {
-  "date": "2026-12-28T23:30:50Z",
-  "file": "debs/com.infernowolf19.backport27_0.1.0+8.1db5e84_iphoneos-arm64.deb",
+ "com.infernowolf19.backport27:0.1.0+69.accd4a3": {
+  "date": "2026-12-29T17:26:25Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+69.accd4a3_iphoneos-arm64.deb",
   "package": "com.infernowolf19.backport27",
-  "run": 8,
-  "sha": "1db5e8433a2b567120e0d493fa0d275579e2f07b",
-  "subject": "Backport27: complete live SpringBoard wiring, Slice 6 SystemUI, and Backport27Prefs bundle",
-  "version": "0.1.0+8.1db5e84"
+  "run": 69,
+  "sha": "accd4a39a70f2955dedbb377024ec32f7747ba91",
+  "subject": "Fix BBD Dopamine slide (idx=1), SM preview card/title, SM traffic lights, and device_test.sh reload",
+  "version": "0.1.0+69.accd4a3"
  },
  "com.infernowolf19.backport27:0.1.0+9.026dea4": {
   "date": "2026-12-28T23:36:16Z",
