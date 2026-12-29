@@ -137,6 +137,16 @@ int main(void) {
         CHECK(![rso itemWithIdentifier:@"bg"].isOverlapped);
         CHECK(![rso itemWithIdentifier:@"bg"].isFullyOccluded);
 
+        printf("8. front-to-back corner ownership (owned vs intersected) and overlapped exclusion from groups\n");
+        BP27AutoLayoutItem *cFront = [[BP27AutoLayoutItem alloc] initWithIdentifier:@"cFront" size:CGSizeMake(400, 400) position:CGPointMake(200, 200)];
+        BP27AutoLayoutItem *cBack  = [[BP27AutoLayoutItem alloc] initWithIdentifier:@"cBack"  size:CGSizeMake(400, 400) position:CGPointMake(200, 200)];
+        BP27AutoLayoutSpace *rc = [ctl spaceByPerformingFlexibleAutoLayoutWithSpace:[[BP27AutoLayoutSpace alloc] initWithItems:@[cFront, cBack]]
+                                                                      configuration:cfg options:0 itemsNeedingPositionSnapping:nil itemsNeedingSizeSnapping:nil];
+        CHECK(([rc itemWithIdentifier:@"cFront"].ownedDisplayRectCorners & BP27RectCornerTopLeft) != 0);
+        CHECK(([rc itemWithIdentifier:@"cBack"].ownedDisplayRectCorners & BP27RectCornerTopLeft) == 0);
+        CHECK(([rc itemWithIdentifier:@"cBack"].intersectedDisplayRectCorners & BP27RectCornerTopLeft) != 0);
+        CHECK(rc.groups.count == 0);
+
         printf(gFails ? "FAILED: %d check(s)\n" : "all flexible layout checks passed\n", gFails);
         return gFails ? 1 : 0;
     }

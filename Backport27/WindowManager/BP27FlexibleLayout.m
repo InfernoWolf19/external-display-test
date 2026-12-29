@@ -602,53 +602,70 @@ static CGRect bp27_clamp_frame(CGRect frame, CGRect bounds, double minW, double 
     space.occupiedAreaPercentage = MIN(1.0, unionArea / stageTotal);
 }
 
+// Matches 27.3.1 0x22a678268: -[SBFlexibleWindowingAutoLayoutController _updateOwnedRectEdgesForSpace:configuration:]
+// Tracks claimed corners front-to-back so only the frontmost window owns each corner (`owned`),
+// while every window touching a corner records it in `intersected`.
 - (void)_updateOwnedRectCornersForSpace:(BP27AutoLayoutSpace *)space configuration:(BP27WindowingConfig *)config {
     CGRect b = config.containerBounds;
     double tol = config.cornerSnapTolerance;
-    BP27RectCorner spaceCorners = 0;
+    BP27RectCorner claimedCorners = 0;
     for (BP27AutoLayoutItem *it in space.autoLayoutItems) {
         CGRect f = it.frame;
+        BP27RectCorner intersected = 0;
         BP27RectCorner owned = 0;
-        if (CGRectGetMinX(f) <= CGRectGetMinX(b) + tol && CGRectGetMinY(f) <= CGRectGetMinY(b) + config.statusBarHeight + tol) {
-            owned |= BP27RectCornerTopLeft;
+
+        BOOL nearLeft   = fabs(CGRectGetMinX(f) - CGRectGetMinX(b)) <= tol;
+        BOOL nearRight  = fabs(CGRectGetMaxX(f) - CGRectGetMaxX(b)) <= tol;
+        BOOL nearTop    = fabs(CGRectGetMinY(f) - CGRectGetMinY(b)) <= tol;
+        BOOL nearBottom = fabs(CGRectGetMaxY(f) - CGRectGetMaxY(b)) <= tol;
+
+        if (nearLeft && nearTop) {
+            intersected |= BP27RectCornerTopLeft;
+            if (!(claimedCorners & BP27RectCornerTopLeft)) { claimedCorners |= BP27RectCornerTopLeft; owned |= BP27RectCornerTopLeft; }
         }
-        if (CGRectGetMaxX(f) >= CGRectGetMaxX(b) - tol && CGRectGetMinY(f) <= CGRectGetMinY(b) + config.statusBarHeight + tol) {
-            owned |= BP27RectCornerTopRight;
+        if (nearRight && nearTop) {
+            intersected |= BP27RectCornerTopRight;
+            if (!(claimedCorners & BP27RectCornerTopRight)) { claimedCorners |= BP27RectCornerTopRight; owned |= BP27RectCornerTopRight; }
         }
-        if (CGRectGetMinX(f) <= CGRectGetMinX(b) + tol && CGRectGetMaxY(f) >= CGRectGetMaxY(b) - tol) {
-            owned |= BP27RectCornerBottomLeft;
+        if (nearLeft && nearBottom) {
+            intersected |= BP27RectCornerBottomLeft;
+            if (!(claimedCorners & BP27RectCornerBottomLeft)) { claimedCorners |= BP27RectCornerBottomLeft; owned |= BP27RectCornerBottomLeft; }
         }
-        if (CGRectGetMaxX(f) >= CGRectGetMaxX(b) - tol && CGRectGetMaxY(f) >= CGRectGetMaxY(b) - tol) {
-            owned |= BP27RectCornerBottomRight;
+        if (nearRight && nearBottom) {
+            intersected |= BP27RectCornerBottomRight;
+            if (!(claimedCorners & BP27RectCornerBottomRight)) { claimedCorners |= BP27RectCornerBottomRight; owned |= BP27RectCornerBottomRight; }
         }
+
         it.ownedDisplayRectCorners = owned;
-        it.intersectedDisplayRectCorners = owned;
-        spaceCorners |= owned;
+        it.intersectedDisplayRectCorners = intersected;
     }
-    space.ownedDisplayRectCorners = spaceCorners;
+    space.ownedDisplayRectCorners = claimedCorners;
 }
 
+// Matches 27.3.1 0x22a677220: -[SBFlexibleWindowingAutoLayoutController _updateGroupingsOnSpace:windowingConfiguration:]
+// Excludes overlapped & Slide-Over windows, requires positive vertical overlap, and checks adjacency <= interItemSpacing.
 - (void)_updateGroupingsForSpace:(BP27AutoLayoutSpace *)space configuration:(BP27WindowingConfig *)config {
     NSMutableSet<BP27AutoLayoutGroup *> *groups = [NSMutableSet set];
     BP27AutoLayoutGroup *spanningSplit = nil;
     NSArray<BP27AutoLayoutItem *> *items = space.autoLayoutItems;
-    double tol = MAX(config.snapDistance, config.interItemSpacing + 4.0);
+    double maxGap = config.interItemSpacing;
 
     for (NSUInteger i = 0; i < items.count; i++) {
         BP27AutoLayoutItem *a = items[i];
-        if (a.isInSlideOver) continue;
+        if (a.isOverlapped || a.isInSlideOver) continue;
         CGRect fa = a.frame;
         for (NSUInteger j = i + 1; j < items.count; j++) {
             BP27AutoLayoutItem *b = items[j];
-            if (b.isInSlideOver) continue;
+            if (b.isOverlapped || b.isInSlideOver) continue;
             CGRect fb = b.frame;
-            BOOL horizAdj = bp27_close(CGRectGetMaxX(fa) + config.interItemSpacing, CGRectGetMinX(fb), tol) ||
-                            bp27_close(CGRectGetMaxX(fb) + config.interItemSpacing, CGRectGetMinX(fa), tol);
-            if (!horizAdj) continue;
             double overlapTop = MAX(CGRectGetMinY(fa), CGRectGetMinY(fb));
             double overlapBot = MIN(CGRectGetMaxY(fa), CGRectGetMaxY(fb));
             double overlapH = overlapBot - overlapTop;
-            if (overlapH < config.minimumWindowHeight * 0.5) continue;
+            if (overlapH <= 0.0) continue;
+
+            BOOL horizAdj = (fabs(CGRectGetMinX(fa) - CGRectGetMaxX(fb)) <= maxGap + 1e-6) ||
+                            (fabs(CGRectGetMinX(fb) - CGRectGetMaxX(fa)) <= maxGap + 1e-6);
+            if (!horizAdj) continue;
 
             CGRect left = (CGRectGetMinX(fa) < CGRectGetMinX(fb)) ? fa : fb;
             CGRect right = (CGRectGetMinX(fa) < CGRectGetMinX(fb)) ? fb : fa;
@@ -747,8 +764,8 @@ static CGRect bp27_clamp_frame(CGRect frame, CGRect bounds, double minW, double 
     out.dockVisible = [self isDockVisibleForBoundingBox:out.boundingBox configuration:config slideOverItem:slideOver];
     out.stageArea = [self stageAreaForBoundingBox:out.boundingBox configuration:config effectiveStripWidth:config.stripWidth slideOverItem:slideOver];
 
-    [self _updateGroupingsForSpace:out configuration:config];
     [self _updateOcclusionForSpace:out];
+    [self _updateGroupingsForSpace:out configuration:config];
     [self _updateOccupiedAreaForSpace:out configuration:config];
     [self _updateOwnedRectCornersForSpace:out configuration:config];
     if (options & BP27AutoLayoutOptionCompactFrames) {
