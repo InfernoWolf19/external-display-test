@@ -911,6 +911,15 @@
   "subject": "Backport27 ext3 20-class pass (+598m/+447 hooks), fix 112 CALLMSG/CALLSUPER/NSRange ABIs & _cmd forwarding",
   "version": "0.1.0+54.18bfa95"
  },
+ "com.infernowolf19.backport27:0.1.0+55.3e28211": {
+  "date": "2026-12-29T10:52:55Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+55.3e28211_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 55,
+  "sha": "3e28211c6a4c3d844c47e1c9781b98403dda91df",
+  "subject": "Backport27 ext4+ext5 50-class passes (+1279m/+1084 hooks, 381/381 Unicorn, 122 ABI fixes)",
+  "version": "0.1.0+55.3e28211"
+ },
  "com.infernowolf19.backport27:0.1.0+6.b34bed4": {
   "date": "2026-12-28T23:26:54Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+6.b34bed4_iphoneos-arm64.deb",
