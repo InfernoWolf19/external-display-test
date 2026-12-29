@@ -749,6 +749,15 @@
   "subject": "fix(a2c27): fix pre-index writeback double-offset stack corruption causing BootGuard trips in Windowed Apps",
   "version": "0.1.0+38.b0ec10f"
  },
+ "com.infernowolf19.backport27:0.1.0+39.7f85f3b": {
+  "date": "2026-12-29T03:16:22Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+39.7f85f3b_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 39,
+  "sha": "7f85f3bd66b62fb4fd2b34bcf933755fbf888eef",
+  "subject": "Backport27 Wave 0: fix arm64e blraa PAC traps, upgrade a2c27 (super2/sret/jt/verify), prove AutoLayout 976/976",
+  "version": "0.1.0+39.7f85f3b"
+ },
  "com.infernowolf19.backport27:0.1.0+4.93b11c2": {
   "date": "2026-12-28T23:19:12Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+4.93b11c2_iphoneos-arm64.deb",

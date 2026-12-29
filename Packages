@@ -1322,6 +1322,27 @@ Package: com.infernowolf19.backport27
 Name: Backport27
 Description: Faithful backport of iPadOS 27.3.1 (24C101) Extended Display, Stage Manager, and Windowed Mode — plus affected daemons and clients (SpringBoard, backboardd, pointeruid, audio routing, UIKit, AVKit) — to iPadOS 16.0 (20A8372). Reboot userspace after installing.
  .
+ Build 39, commit 7f85f3b: Backport27 Wave 0: fix arm64e blraa PAC traps, upgrade a2c27 (super2/sret/jt/verify), prove AutoLayout 976/976
+Maintainer: infernowolf19
+Author: infernowolf19
+Section: Tweaks
+Depends: mobilesubstrate
+Recommends: preferenceloader
+Conflicts: com.infernowolf19.backport162, com.infernowolf19.backport162bbd, com.infernowolf19.extendeddisplayenabler, com.infernowolf19.stagemanagertoggle, com.infernowolf19.speakerpicker, com.infernowolf19.audiorouteprobe, com.infernowolf19.switcherdismissfix
+Replaces: com.infernowolf19.backport162, com.infernowolf19.backport162bbd, com.infernowolf19.extendeddisplayenabler, com.infernowolf19.stagemanagertoggle, com.infernowolf19.speakerpicker, com.infernowolf19.audiorouteprobe, com.infernowolf19.switcherdismissfix
+Architecture: iphoneos-arm64
+Version: 0.1.0+39.7f85f3b
+Installed-Size: 2140
+Filename: debs/com.infernowolf19.backport27_0.1.0+39.7f85f3b_iphoneos-arm64.deb
+Size: 384866
+MD5sum: b2be11a1824433f676f42d99a4c19736
+SHA1: 3585f16ef01c5141619c9ed5c788e66831d8d4d7
+SHA256: 6d9eed0772eee7465fb2b10502d8d1562d2adac48d03f0d6b5a778670174a14e
+
+Package: com.infernowolf19.backport27
+Name: Backport27
+Description: Faithful backport of iPadOS 27.3.1 (24C101) Extended Display, Stage Manager, and Windowed Mode — plus affected daemons and clients (SpringBoard, backboardd, pointeruid, audio routing, UIKit, AVKit) — to iPadOS 16.0 (20A8372). Reboot userspace after installing.
+ .
  Build 38, commit b0ec10f: fix(a2c27): fix pre-index writeback double-offset stack corruption causing BootGuard trips in Windowed Apps
 Maintainer: infernowolf19
 Author: infernowolf19
