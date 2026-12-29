@@ -596,6 +596,15 @@
   "subject": "Backport27: exact 27.3.1 compacted frames (0.6 pull + scale rounding), dock drop margin, and updated parity matrix",
   "version": "0.1.0+21.8b06a0f"
  },
+ "com.infernowolf19.backport27:0.1.0+22.4cbfa9d": {
+  "date": "2026-12-29T00:31:41Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+22.4cbfa9d_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 22,
+  "sha": "4cbfa9dc84ab9b05551297c19f1201cb65676a9d",
+  "subject": "Backport27: LIVE Windowed Apps engine, SBChamoisOverlappingController bridge, auto traffic lights, and 3-card visual Settings picker",
+  "version": "0.1.0+22.4cbfa9d"
+ },
  "com.infernowolf19.backport27:0.1.0+3.500ac47": {
   "date": "2026-12-28T23:14:21Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+3.500ac47_iphoneos-arm64.deb",
