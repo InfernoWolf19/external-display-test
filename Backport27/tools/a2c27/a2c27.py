@@ -265,6 +265,7 @@ def emit_func(ver: str, start: int, end: int, cname: str, sig: list, ret_kind: s
     # Track registers carrying a resolved constant pointer (CFString/CLS/SEL/IVOFF/GSYM)
     # Only invalidated on write to dst register.
     const_addr = {}
+    got_cls = {}
     body = []
     warnings = []
 
@@ -424,10 +425,17 @@ def emit_func(ver: str, start: int, end: int, cname: str, sig: list, ret_kind: s
                     if sym.startswith("OBJC_CLASS_$_"):
                         body.append(f"    {wx(rd, f'(uint64_t)CLS(LIFT27_CLS, {idx(clss, cls_i, sym[13:])})')}")
                         adrp_base.pop(rd, None)
+                        got_cls.pop(rd, None)
+                        continue
+                    if sym.startswith("_ptr._OBJC_CLASS_$_"):
+                        got_cls[rd] = f"(uint64_t)CLS(LIFT27_CLS, {idx(clss, cls_i, sym[19:])})"
+                        body.append(f"    /* got_cls {rd} = {sym[19:]} */")
+                        adrp_base.pop(rd, None)
                         continue
                     if sym == "___stack_chk_guard":
                         body.append(f"    {wx(rd, '(uint64_t)&lift27_guard_cell')}")
                         adrp_base.pop(rd, None)
+                        got_cls.pop(rd, None)
                         continue
             a = rx(rn, is32)
             b = op_val(ins, ops[2], is32)
@@ -662,10 +670,18 @@ def emit_func(ver: str, start: int, end: int, cname: str, sig: list, ret_kind: s
             is32 = reg_is_w(rd)
             a = rx(ins.reg_name(ops[1].reg), is32)
             b = rx(ins.reg_name(ops[2].reg), is32)
+            rn_c = ins.reg_name(ops[1].reg)
+            rm_c = ins.reg_name(ops[2].reg)
             cc = op_s.split(",")[-1].strip()
             cond = CC_EXPR.get(cc, "0")
+            if m == "csel" and rn_c in got_cls and rm_c in got_cls:
+                got_cls[rd] = f"(({cond}) ? ({got_cls[rn_c]}) : ({got_cls[rm_c]}))"
+                body.append(f"    /* got_cls_sel {rd} */")
+                adrp_base.pop(rd, None)
+                continue
             alt = {"csel": b, "csinc": f"(({b}) + 1)", "csinv": f"(~({b}))", "csneg": f"(0ULL - ({b}))"}[m]
             body.append(f"    {wx(rd, f'({cond}) ? ({a}) : ({alt})')}")
+            got_cls.pop(rd, None)
             adrp_base.pop(rd, None)
             continue
         if m in ("cset", "csetm"):
@@ -707,6 +723,12 @@ def emit_func(ver: str, start: int, end: int, cname: str, sig: list, ret_kind: s
         if m in ("ldr", "ldur", "ldar", "ldarb", "ldrb", "ldrh", "ldrsb", "ldrsh", "ldrsw"):
             rd = ins.reg_name(ops[0].reg)
             mem = ops[1]
+            # Symbolic fold for got_cls (adrp+add GOT class ptr, optionally csel'd)
+            if m == "ldr" and mem.type == A.ARM64_OP_MEM and mem.mem.index == 0 and mem.mem.disp == 0 and ins.reg_name(mem.mem.base) in got_cls:
+                cexpr = got_cls.pop(ins.reg_name(mem.mem.base))
+                body.append(f"    {wx(rd, cexpr)} /* got_cls_ldr */")
+                adrp_base.pop(rd, None)
+                continue
             # Symbolic fold for adrp+ldr/ldrsw OR adrp+add+ldr const float/double
             if m in ("ldr", "ldrsw") and mem.type == A.ARM64_OP_MEM and mem.mem.index == 0 and mem.mem.disp == 0 and ins.reg_name(mem.mem.base) in const_addr:
                 vi = vreg_idx(rd)
@@ -1262,7 +1284,8 @@ def verify_lifted_c(src: str, name: str = "") -> list:
     for ln_no, ln in enumerate(src.splitlines(), 1):
         if "UNLIFTED" in ln:
             errs.append(f"{name}:{ln_no}: {ln.strip()}")
-        if re.search(r'\b0x[12][0-9a-f]{8}ULL\b', ln) and "/* adrp" not in ln and "/* const_addr" not in ln:
+        m_raw = re.search(r'\b0x([12][0-9a-f]{8})ULL\b', ln)
+        if m_raw and int(m_raw.group(1), 16) >= 0x180000000 and "/* adrp" not in ln and "/* const_addr" not in ln:
             errs.append(f"{name}:{ln_no}: raw 27.3.1 pointer: {ln.strip()}")
         m_adrp = re.search(r'/\* adrp ([xw]\d+) \*/', ln)
         if m_adrp:

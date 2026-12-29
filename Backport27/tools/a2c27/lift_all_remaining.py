@@ -65,10 +65,10 @@ def _collect_already_hooked() -> set:
 
 
 def _worker(args):
-    cls_name, max_insns, host_mode, already = args
+    cls_name, min_insns, max_insns, prefix, host_mode, already = args
     os.environ["BP27_NO_SAVE_MEMO"] = "1"
     sys.path.insert(0, HERE)
-    import batch_lift27 as bl
+    import batch_lift27 as bl, emu_lib27 as el
     idx27 = bl.load_re_index(bl.CACHE_2731)
     idx16 = bl.load_re_index(bl.CACHE_160)
     c27 = idx27.get(cls_name)
@@ -82,10 +82,15 @@ def _worker(args):
         bare = k[1:]
         if f"{cls_name}.{k}" in already or f"{cls_name}.{bare}" in already or f"*.{bare}" in already:
             continue
+        if min_insns > 0:
+            s, e = el.find_func_range("2731", c27["methods"][k]["va"])
+            n = (e - s) // 4 if (s and e > s) else 0
+            if n <= min_insns or n > max_insns:
+                continue
         sels.append(k)
     if not sels:
         return (cls_name, 0, [], [])
-    res = bl.lift_class_methods(cls_name, sels, prefix="bp27_full", max_insns=max_insns, host_mode=host_mode)
+    res = bl.lift_class_methods(cls_name, sels, prefix=prefix, max_insns=max_insns, host_mode=host_mode)
     kept = []
     skipped = list(res["skipped"])
     for it in res["lifted"]:
@@ -103,15 +108,25 @@ def _worker(args):
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--min-insns", type=int, default=0)
     ap.add_argument("--max-insns", type=int, default=220)
+    ap.add_argument("--tag", default="full")
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--host", action="store_true")
-    ap.add_argument("--out", default=os.path.join(HERE, "../../WindowManager/Lifted/BP27FullLift.gen.c"))
+    ap.add_argument("--out", default="")
     args = ap.parse_args()
 
+    tag_cap = args.tag.capitalize()
+    out_c = args.out or os.path.join(HERE, f"../../WindowManager/Lifted/BP27{tag_cap}Lift.gen.c")
+    prefix = f"bp27_{args.tag}"
     import a2c27
     already = _collect_already_hooked()
-    jobs = [(c, args.max_insns, args.host, already) for c in TARGET_CLASSES]
+    root = pathlib.Path(HERE).parent.parent
+    fm = root / "specs" / "LIFTS" / "full_manifest.json"
+    if args.tag != "full" and fm.exists():
+        for it in json.loads(fm.read_text()):
+            already.add(f"{it['cls']}.{it['sel']}")
+    jobs = [(c, args.min_insns, args.max_insns, prefix, args.host, already) for c in TARGET_CLASSES]
     print(f"Scanning {len(jobs)} core classes with {args.workers} workers (max_insns={args.max_insns})...", flush=True)
 
     header = "liftest27.h" if args.host else "liftdev27.h"
@@ -143,7 +158,7 @@ def main():
             per_cls.append((cls_name, n_scanned, len(kept), len(skipped), cls_ins))
             print(f"  DONE {cls_name:44s} scanned={n_scanned:3d} lifted={len(kept):3d} ({cls_ins:4d} insns) skip={len(skipped):3d}", flush=True)
 
-    parts.append("const char *bp27_full_preflight_all(void) {")
+    parts.append(f"const char *bp27_{args.tag}_preflight_all(void) {{")
     parts.append("    const char *r;")
     for it in all_lifted:
         parts.append(f"    if ((r = {it['cname']}_preflight()) != 0) return r;")
@@ -152,13 +167,13 @@ def main():
     parts.append("")
 
     full = "\n".join(parts)
-    errs = a2c27.verify_lifted_c(full, args.out)
-    os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
-    with open(args.out, "w") as f:
+    errs = a2c27.verify_lifted_c(full, out_c)
+    os.makedirs(os.path.dirname(os.path.abspath(out_c)), exist_ok=True)
+    with open(out_c, "w") as f:
         f.write(full)
 
     if not args.host:
-        mpath = os.path.join(HERE, "../../specs/LIFTS/full_manifest.json")
+        mpath = os.path.join(HERE, f"../../specs/LIFTS/{args.tag}_manifest.json")
         with open(mpath, "w") as f:
             json.dump([
                 {"cls": it["cls"], "sel": it["sel"], "is_class": it["is_class"], "cname": it["cname"],
@@ -167,9 +182,9 @@ def main():
                 for it in all_lifted
             ], f, indent=2)
         rep = [
-            "# Full Uncapped `27.3.1` Shared-Class Lift Pass (`BP27FullLift.gen.c`)",
+            f"# `{args.tag}` `27.3.1` Shared-Class Lift Pass (`BP27{tag_cap}Lift.gen.c`)",
             "",
-            f"Scanned **all remaining** shared-with-`16.0` methods (`max_insns={args.max_insns}`, NO per-class cap): "
+            f"Scanned range `{args.min_insns + 1}..{args.max_insns}` insns across 19 core classes: "
             f"**+{len(all_lifted)} newly lifted methods (+{total_ins} insns, 0 unlifted, {len(errs)} verify errors)**.",
             "",
             "| Class | Remaining Scanned | Newly Lifted | Insns | Skipped |",
@@ -180,10 +195,10 @@ def main():
         rep.extend(["", "## Skip Breakdown (Honest Blocker Reasons)", ""])
         for b, cnt in sorted(skip_summary.items(), key=lambda x: -x[1]):
             rep.append(f"- `{b}`: **{cnt}**")
-        with open(os.path.join(HERE, "../../specs/LIFTS/FULL-UNCAPPED-PASS.md"), "w") as f:
+        with open(os.path.join(HERE, f"../../specs/LIFTS/{args.tag.upper()}-PASS.md"), "w") as f:
             f.write("\n".join(rep) + "\n")
 
-    print(f"\nwrote {args.out}: +{len(all_lifted)} methods (+{total_ins} insns), verify_errs={len(errs)}", flush=True)
+    print(f"\nwrote {out_c}: +{len(all_lifted)} methods (+{total_ins} insns), verify_errs={len(errs)}", flush=True)
     if errs:
         for e in errs[:10]:
             print("  VERIFY FAIL:", e)

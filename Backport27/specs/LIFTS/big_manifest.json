@@ -1,0 +1,31 @@
+[
+  {
+    "cls": "SBFluidSwitcherItemContainerHeaderView",
+    "sel": "_handleTapGestureRecognizer:",
+    "is_class": false,
+    "cname": "bp27_big_SBFluidSwitcherItemContainerHeaderView__handleTapGestureRecognizer",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22ad53d00",
+    "insns": 335,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureWorkspaceTransaction",
+    "sel": "_startSceneUpdateTransaction:forSceneIdentifier:",
+    "is_class": false,
+    "cname": "bp27_big_SBFluidSwitcherGestureWorkspaceTransaction__startSceneUpdateTransaction_forSceneIdentifier",
+    "sig": "x,x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id",
+      "id"
+    ],
+    "va": "0x22a5bde34",
+    "insns": 275,
+    "exists_160": true
+  }
+]

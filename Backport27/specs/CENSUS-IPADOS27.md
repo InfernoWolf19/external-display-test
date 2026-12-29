@@ -13,8 +13,12 @@ Measured directly from the extracted **`iPad14,3`/`14,4`/`14,5`/`14,6`** caches 
 | `FeatureFlags2731/` | 27.3.1 `24C101` | 19 domain plists (`SpringBoard.plist` 89, `UIKit.plist` 111, `MediaExperience.plist` 50, `AudioSession.plist` 7) | Ranged HTTP pull (8.6 MB) |
 | `bins2731/` | 27.3.1 `24C101` | `SpringBoard.app/SpringBoard`, `usr/libexec/backboardd` (800 KB), `usr/libexec/audiomxd` (145 KB), `PointerUIServices.framework/Support/pointeruid`, `com.apple.PointerUI.pointeruid.plist` | Ranged HTTP pull |
 
-> **Needed from the user's iPad (`20A8372`)** to diff the non-DSC executables 1:1 against `bins2731/`:
-> `/usr/libexec/backboardd`, `/usr/libexec/pointeruid`, `/usr/sbin/mediaserverd`, `/usr/libexec/audiomxd`, `/System/Library/CoreServices/SpringBoard.app/SpringBoard` (+ `*.loctable`), `/Applications/SpringBoardEducation.app`, `/System/Library/PreferenceBundles/DisplayAndBrightnessSettings.bundle`.
+> **Local `16.0` (`20A8372`) binaries verified on disk** (used for exact `ipsw class-dump --diff` reports under `specs/LIFTS/`):
+> - `/Users/infernowolf19/Downloads/stage-manager/libexec/backboardd` (1.2 MB) — diff: `specs/LIFTS/daemon_diff_backboardd.md`
+> - `/Users/infernowolf19/Downloads/stage-manager/sbin/mediaserverd` (199 KB; `audiomxd` did not exist separately on `16.0`)
+> - `/Users/infernowolf19/Downloads/stage-manager/CoreServices/SpringBoard.app/SpringBoard` (107 KB)
+> - `/Users/infernowolf19/Downloads/stage-manager/analysis/bins160/Library/PrivateFrameworks/PointerUIServices.framework/Support/pointeruid` (376 KB) — diff: `specs/LIFTS/daemon_diff_pointeruid.md`
+> - `/Users/infernowolf19/Downloads/stage-manager/analysis/bins160/Library/ControlCenter/Bundles/ContinuousExposeModule.bundle/ContinuousExposeModule`
 
 ---
 
@@ -38,8 +42,8 @@ Measured directly from the extracted **`iPad14,3`/`14,4`/`14,5`/`14,6`** caches 
 | **`BackBoardHIDTouchEventProcessor`** *(new)* | — | 3,265 | 37 | Split out of `backboardd` |
 | **`PointerUIServices`** | 599 | 610 | **0** | Barely changed! |
 | **`PointerUISystemServices`** | 112 | 172 | **0** | Barely changed! |
-| **`pointeruid`** | *(need 16.0 bin)* | ~35 ObjC classes | **0** | Tiny, 100% ObjC |
-| **`backboardd`** | *(need 16.0 bin)* | 800 KB | **0** | Clean `BKDisplay*`/`BKKeyboard*`/`BKTVOut*` |
+| **`pointeruid`** | 376 KB (on disk) | ~35 ObjC classes | **0** | Tiny, 100% ObjC (`specs/LIFTS/daemon_diff_pointeruid.md`) |
+| **`backboardd`** | 1.2 MB (on disk) | 800 KB | **0** | Clean `BKDisplay*`/`BKKeyboard*`/`BKTVOut*` (`specs/LIFTS/daemon_diff_backboardd.md`) |
 | **`MediaExperience`** | 1,735 (26 cls) | 5,511 (107 cls) | **0** | 100% ObjC (loaded by thin 145 KB `audiomxd`) |
 | **`AudioSession`** | 594 | 1,333 | **0** | 100% ObjC |
 | **`AudioSessionServer`** | 290 | 450 | **0** | 100% ObjC |
@@ -126,7 +130,7 @@ Only **5** new frameworks are directly linked by `SpringBoard` 27.3.1 (and all a
 | **`QuartzCore` / Liquid Glass GPU shaders** | 16.0 lacks `CoreMaterial3D` shaders; `QuartzCore` itself is still 100% ObjC | Keep 16.0 `CABackdropLayer`/`MTMaterialView` rendering behind clean `SBMenuBarBackground*` / `SWK*` view interfaces. |
 | **Small Swift Helper Frameworks** (`SystemUIWindowingKit`, `SpringBoardDisplay`, `ShellSceneKit`, etc.) | 16.0 ships Swift 5.7 runtime (cannot load Swift 6.x DSC slices) | Clean 1:1 ObjC reimplementation directly from `27.3.1` disassembly (sizes are tiny: 333–1,140 Swift lines!). |
 | **`UIKitCore` 36k Swift lines** | Cannot load 27.3.1 `UIKitCore` Swift metadata into 16.0 apps | Port **only** the ObjC contracts apps actually need (`UIScreen`, keyboard, live resize, `UIMainMenuSystem`, `UISceneWindowingBehaviors`/`ControlStyle`, pointer). |
-| **Non-DSC 16.0 Binaries (`backboardd`, `pointeruid`, `audiomxd`, `mediaserverd`)** | Not in `Archive.zip` | Wait for user upload of those 16.0 binaries before writing exact `BBD`/`PTR`/`AUD` hooks/patches. |
+| **Non-DSC 16.0 Binaries (`backboardd`, `pointeruid`, `mediaserverd`)** | All present locally on disk (`16.0` has `mediaserverd` instead of `audiomxd`) | Exact class-dump diffs committed (`daemon_diff_backboardd.md`, `daemon_diff_pointeruid.md`); `BP27BBD.m`, `BP27PTR.m`, `BP27AUD.c` verified against real `16.0` selectors/ivars. |
 | **Tooling: `tools/a2c` for `27.3.1`** | `27.3.1` uses `NewFormatTLVs` + Slide v5 | Upgrade `a2c` for `27.3.1` DSC layout and chained fixups (or use `ipsw dsc disass` as backend driver) so large ObjC bodies can be faithfully lifted & `tracecmp`-verified. |
 
 ---

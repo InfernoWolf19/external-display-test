@@ -15,6 +15,8 @@
 #import <QuartzCore/QuartzCore.h>
 #import <objc/message.h>
 #import <objc/runtime.h>
+#include <dlfcn.h>
+#include <math.h>
 #include <os/log.h>
 #include <sys/stat.h>
 #include <sys/sysctl.h>
@@ -26,7 +28,39 @@ static IMP gOrigSetSystemRenderingVC;
 static IMP gOrigDisplayAttached;
 static IMP gOrigCreatePortal;
 static IMP gOrigMovePointerToDisplay;
+static IMP gOrigDidReceivePointerEvent;
 static _Thread_local int gSuppressSystemPortalDepth;
+
+// Exact decoded iPadOS 27.3.1 PUIDPointerSettings shakeToFind defaults (0x100015cb0..0x100015d00).
+static const NSInteger kBP27ShakeWiggleCount = 8;
+static const double kBP27ShakeGestureInterval = 0.1;
+static const double kBP27ShakeDecayInterval = 0.1;
+static const double kBP27ShakeScaleFactor = 0.5;
+static const double kBP27ShakeMaxScaleUpFactor = 5.0;
+static const double kBP27ShakeSlopeVarianceThreshold = 0.2;
+static const double kBP27ShakeScaleUpdateInterval = 1.0 / 120.0;
+
+static CFAbsoluteTime gShakeLastTime;
+static double gShakeLastDX;
+static double gShakeLastDY;
+static NSInteger gShakeFlips;
+static double gShakeCurrentScale = 1.0;
+static CFAbsoluteTime gShakeLastScaleUpdate;
+
+// Runtime-resolved IOKit HID helpers inside pointeruid (avoids static IOKit link dependency).
+typedef struct __IOHIDEvent *BP27IOHIDEventRef;
+static double (*gFnHIDGetFloat)(BP27IOHIDEventRef event, uint32_t field);
+static uint32_t (*gFnHIDGetType)(BP27IOHIDEventRef event);
+static void bp27ptr_resolve_hid_syms(void) {
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        gFnHIDGetType  = (uint32_t (*)(BP27IOHIDEventRef))dlsym(RTLD_DEFAULT, "IOHIDEventGetType");
+        gFnHIDGetFloat = (double (*)(BP27IOHIDEventRef, uint32_t))dlsym(RTLD_DEFAULT, "IOHIDEventGetFloatValue");
+    });
+}
+static const uint32_t kBP27HIDEventTypePointer = 17; // kIOHIDEventTypePointer
+static const uint32_t kBP27HIDPointerX = (17U << 16) | 0U;
+static const uint32_t kBP27HIDPointerY = (17U << 16) | 1U;
 
 static bool bp27ptr_exists(const char *path) {
     struct stat st;
@@ -130,6 +164,70 @@ static void bp27ptr_clear_stale_hover_regions(id controller, id prevContext, id 
     }
 }
 
+static void bp27ptr_apply_shake_scale(id controller, double scale) {
+    id activeCtx = bp27ptr_get_ivar_obj(controller, "_activeDisplayContext");
+    UIViewController *renderVC = (UIViewController *)bp27ptr_get_ivar_obj(activeCtx, "_pointerRenderingController");
+    if (!renderVC || !renderVC.viewLoaded) return;
+    UIView *v = renderVC.view;
+    CGAffineTransform t = (scale > 1.01) ? CGAffineTransformMakeScale(scale, scale) : CGAffineTransformIdentity;
+    [UIView animateWithDuration:(scale > 1.01) ? 0.12 : 0.20
+                          delay:0.0
+                        options:UIViewAnimationOptionBeginFromCurrentState | UIViewAnimationOptionAllowUserInteraction
+                     animations:^{ v.transform = t; }
+                     completion:nil];
+}
+
+// Faithful 27.3.1 shakeToFind detector (verified 16.0 selector on PUIDPointerController).
+static void bp27ptr_didReceivePointerEvent(id self, SEL _cmd, id provider, void *event) {
+    ((void (*)(id, SEL, id, void *))gOrigDidReceivePointerEvent)(self, _cmd, provider, event);
+    if (!event || !bp27ptr_switch_enabled("ptr_shake")) return;
+    bp27ptr_resolve_hid_syms();
+    if (!gFnHIDGetType || !gFnHIDGetFloat) return;
+    BP27IOHIDEventRef ev = (BP27IOHIDEventRef)event;
+    if (gFnHIDGetType(ev) != kBP27HIDEventTypePointer) return;
+
+    double dx = gFnHIDGetFloat(ev, kBP27HIDPointerX);
+    double dy = gFnHIDGetFloat(ev, kBP27HIDPointerY);
+    double mag = hypot(dx, dy);
+    CFAbsoluteTime now = CFAbsoluteTimeGetCurrent();
+    double dt = (gShakeLastTime > 0.0) ? (now - gShakeLastTime) : 0.0;
+
+    if (dt > kBP27ShakeDecayInterval) {
+        gShakeFlips = 0;
+        if (gShakeCurrentScale > 1.01) {
+            gShakeCurrentScale = 1.0;
+            __weak id weakSelf = self;
+            dispatch_async(dispatch_get_main_queue(), ^{
+                id strongSelf = weakSelf;
+                if (strongSelf) bp27ptr_apply_shake_scale(strongSelf, 1.0);
+            });
+        }
+    } else if (mag > 6.0 && hypot(gShakeLastDX, gShakeLastDY) > 6.0) {
+        double dot = dx * gShakeLastDX + dy * gShakeLastDY;
+        if (dot < -kBP27ShakeSlopeVarianceThreshold * mag * hypot(gShakeLastDX, gShakeLastDY)) {
+            if (dt <= kBP27ShakeGestureInterval) {
+                gShakeFlips++;
+            }
+            if (gShakeFlips >= kBP27ShakeWiggleCount && (now - gShakeLastScaleUpdate) >= kBP27ShakeScaleUpdateInterval) {
+                gShakeLastScaleUpdate = now;
+                double next = MIN(kBP27ShakeMaxScaleUpFactor,
+                                  1.0 + (double)(gShakeFlips - kBP27ShakeWiggleCount + 1) * kBP27ShakeScaleFactor);
+                if (fabs(next - gShakeCurrentScale) > 0.05) {
+                    gShakeCurrentScale = next;
+                    __weak id weakSelf = self;
+                    dispatch_async(dispatch_get_main_queue(), ^{
+                        id strongSelf = weakSelf;
+                        if (strongSelf) bp27ptr_apply_shake_scale(strongSelf, next);
+                    });
+                }
+            }
+        }
+    }
+    gShakeLastTime = now;
+    gShakeLastDX = dx;
+    gShakeLastDY = dy;
+}
+
 static void bp27ptr_movePointerToDisplay(id self, SEL _cmd, id displayContext) {
     id prev = bp27ptr_get_ivar_obj(self, "_activeDisplayContext");
     ((void (*)(id, SEL, id))gOrigMovePointerToDisplay)(self, _cmd, displayContext);
@@ -198,6 +296,12 @@ __attribute__((constructor)) static void bp27ptr_init(void) {
             if (bp27ptr_switch_enabled("ptr_hover")) {
                 SEL selMove = NSSelectorFromString(@"_movePointerToDisplay:");
                 if (bp27ptr_replace_instance(ctrlCls, selMove, (IMP)bp27ptr_movePointerToDisplay, &gOrigMovePointerToDisplay)) {
+                    installed++;
+                }
+            }
+            if (bp27ptr_switch_enabled("ptr_shake")) {
+                SEL selEvt = NSSelectorFromString(@"pointerEventStreamProvider:didReceivePointerEvent:");
+                if (bp27ptr_replace_instance(ctrlCls, selEvt, (IMP)bp27ptr_didReceivePointerEvent, &gOrigDidReceivePointerEvent)) {
                     installed++;
                 }
             }
