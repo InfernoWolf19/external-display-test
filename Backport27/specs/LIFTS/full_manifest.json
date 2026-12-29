@@ -3125,21 +3125,6 @@
   },
   {
     "cls": "SBRemoteTransientOverlayHostViewController",
-    "sel": "setStyleOverridesToCancel:animationSettings:",
-    "is_class": false,
-    "cname": "bp27_full_SBRemoteTransientOverlayHostViewController_setStyleOverridesToCancel_animationSettings",
-    "sig": "x,x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "unsigned long long",
-      "id"
-    ],
-    "va": "0x22a9c2c74",
-    "insns": 29,
-    "exists_160": true
-  },
-  {
-    "cls": "SBRemoteTransientOverlayHostViewController",
     "sel": "setSupportedInterfaceOrientationOverride:",
     "is_class": false,
     "cname": "bp27_full_SBRemoteTransientOverlayHostViewController_setSupportedInterfaceOrientationOverride",
@@ -3840,20 +3825,6 @@
   },
   {
     "cls": "SBFluidSwitcherViewController",
-    "sel": "_iconForWorkspaceEntity:",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherViewController__iconForWorkspaceEntity",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a243f88",
-    "insns": 182,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherViewController",
     "sel": "_isLayoutStateSwitcher:allowTransitions:",
     "is_class": false,
     "cname": "bp27_full_SBFluidSwitcherViewController__isLayoutStateSwitcher_allowTransitions",
@@ -4120,20 +4091,6 @@
     ],
     "va": "0x22a55ba70",
     "insns": 41,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherViewController",
-    "sel": "_performModifierReachabilityResponse:",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherViewController__performModifierReachabilityResponse",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a55bbe4",
-    "insns": 50,
     "exists_160": true
   },
   {

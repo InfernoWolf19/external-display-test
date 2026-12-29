@@ -18,6 +18,14 @@ MISSING_160_GSYMS = {
     "_SBDisplayItemDescendingZOrderComparator",
     "__SBWindowControlsAnalyticsLogAction",
     "_SBFloatingConfigurationIsStashed",
+    "_SBLaunchAngelFallbackLeafIcon",
+    "_SBReachabilityGestureShouldActivateFromEdge",
+    "_STUIBackgroundActivityIdentifiersForStyleOverrides",
+}
+
+FORCE_QUARANTINE = {
+    # Left dangling adrp page 0x26bba9000ULL in X[2] due to old got_cls matching __objc_doubleobj.
+    "bp27_blkwrap_SBFluidSwitcherViewController__blurItemContainer_blurParameters_withAnimationUpdateMode",
 }
 
 PAIRS = [
@@ -37,7 +45,7 @@ def _extract_bad_cnames(src: str) -> set:
     bad = set()
     for m in re.finditer(r"^(?:uint64_t|void|double|Lift27\w+) (bp27_\w+)\(.*?\n\}", src, re.M | re.S):
         fn, body = m.group(1), m.group(0)
-        if "/* const_addr" in body:
+        if fn in FORCE_QUARANTINE or "/* const_addr" in body:
             bad.add(fn)
         # Reject deep self-copy raw 27.3.1 ivar offsets (never valid on 16.0).
         if not fn.startswith(("bp27_b2_", "bp27_blk_")):

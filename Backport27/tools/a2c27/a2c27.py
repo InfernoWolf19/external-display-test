@@ -427,7 +427,7 @@ def emit_func(ver: str, start: int, end: int, cname: str, sig: list, ret_kind: s
                         adrp_base.pop(rd, None)
                         got_cls.pop(rd, None)
                         continue
-                    if sym.startswith("_ptr._OBJC_CLASS_$_"):
+                    if sym.startswith("_ptr._OBJC_CLASS_$_") and "__got" in sec:
                         got_cls[rd] = f"(uint64_t)CLS(LIFT27_CLS, {idx(clss, cls_i, sym[19:])})"
                         body.append(f"    /* got_cls {rd} = {sym[19:]} */")
                         adrp_base.pop(rd, None)

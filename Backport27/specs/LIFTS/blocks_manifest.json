@@ -31,23 +31,6 @@
   },
   {
     "cls": "SBFluidSwitcherViewController",
-    "sel": "_blurItemContainer:blurParameters:withAnimationUpdateMode:",
-    "is_class": false,
-    "cname": "bp27_blkwrap_SBFluidSwitcherViewController__blurItemContainer_blurParameters_withAnimationUpdateMode",
-    "sig": "x,x,x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id",
-      "id",
-      "long long"
-    ],
-    "va": "0x22a2c0918",
-    "insns": 160,
-    "blocks": 1,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherViewController",
     "sel": "_configureTransitionRequestForGestureBegin:",
     "is_class": false,
     "cname": "bp27_blkwrap_SBFluidSwitcherViewController__configureTransitionRequestForGestureBegin",
