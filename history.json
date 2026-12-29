@@ -560,6 +560,15 @@
   "subject": "Backport27: match 27.3.1 front-to-back corner ownership and grouping overlap/gap rules",
   "version": "0.1.0+17.9d85a90"
  },
+ "com.infernowolf19.backport27:0.1.0+18.5d95365": {
+  "date": "2026-12-29T00:14:30Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+18.5d95365_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 18,
+  "sha": "5d953655e7966350a8f14f1622c5c35062190786",
+  "subject": "Backport27: add Slice 7 spec documenting Unicorn-proven 27.3.1 constants and layout proofs",
+  "version": "0.1.0+18.5d95365"
+ },
  "com.infernowolf19.backport27:0.1.0+3.500ac47": {
   "date": "2026-12-28T23:14:21Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+3.500ac47_iphoneos-arm64.deb",
