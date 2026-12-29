@@ -479,15 +479,6 @@
   "subject": "DELTA-SWEEP Pass 9: the 2239 SpringBoard methods that exist only in 16.2 (1577 relevant): verdicts PORTED / NEEDED / CHAIN / UNREACHED / NOCALLER with the caller scan",
   "version": "0.7.9+415.85c4342"
  },
- "com.infernowolf19.backport27:0.1.0+13.b761375": {
-  "date": "2026-12-28T23:54:33Z",
-  "file": "debs/com.infernowolf19.backport27_0.1.0+13.b761375_iphoneos-arm64.deb",
-  "package": "com.infernowolf19.backport27",
-  "run": 13,
-  "sha": "b76137584f2914a3d9132f0f57753f6aa8da07b0",
-  "subject": "Backport27: Unicorn-proven _isStripVisible (RTL) and 27.3.1 home-gesture spring physics",
-  "version": "0.1.0+13.b761375"
- },
  "com.infernowolf19.backport27:0.1.0+14.7f963b0": {
   "date": "2026-12-29T00:06:29Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+14.7f963b0_iphoneos-arm64.deb",
@@ -1018,5 +1009,14 @@
   "sha": "981a887546752cd25c0a1095dabbcd51abc1b68d",
   "subject": "Apply 27.3.1 controls offsets, SB avoidance hook, uncenter tiled/Windowed, minimize blur & snap sel",
   "version": "0.1.0+73.981a887"
+ },
+ "com.infernowolf19.backport27:0.1.0+74.eb9e691": {
+  "date": "2026-12-29T21:08:20Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+74.eb9e691_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 74,
+  "sha": "eb9e691a0c41785761cdb4df5492bcdda54d576b",
+  "subject": "Mount full-screen traffic lights inline in status bar, shift _UIStatusBar leading region, add 27.3.1 status-bar double-tap zoom, fix menu preview clip & flexible grid half/third sizes",
+  "version": "0.1.0+74.eb9e691"
  }
 }
