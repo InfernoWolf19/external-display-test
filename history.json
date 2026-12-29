@@ -533,6 +533,15 @@
   "subject": "Backport27: port CC/Settings EverEnabled bypass + native 27.3.1 multitasking Settings UI",
   "version": "0.1.0+14.7f963b0"
  },
+ "com.infernowolf19.backport27:0.1.0+15.1857794": {
+  "date": "2026-12-29T00:09:54Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+15.1857794_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 15,
+  "sha": "18577942d14e7e43e5f163ffe982b2c27c8d4025",
+  "subject": "Backport27: Unicorn-proven _stageAreaForBoundingBox:, _boundingBoxForSpace:, and homeScreenOpacitySettings",
+  "version": "0.1.0+15.1857794"
+ },
  "com.infernowolf19.backport27:0.1.0+3.500ac47": {
   "date": "2026-12-28T23:14:21Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+3.500ac47_iphoneos-arm64.deb",
