@@ -1,36 +1,5 @@
 [
   {
-    "cls": "SBHomeGestureSwitcherModifier",
-    "sel": "_beginAnimatingMultitaskingPropertyWithMode:settings:",
-    "is_class": false,
-    "cname": "bp27_blkwrap_SBHomeGestureSwitcherModifier__beginAnimatingMultitaskingPropertyWithMode_settings",
-    "sig": "x,x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "long long",
-      "id"
-    ],
-    "va": "0x22a5c56d0",
-    "insns": 115,
-    "blocks": 2,
-    "exists_160": true
-  },
-  {
-    "cls": "SBHomeGestureSwitcherModifier",
-    "sel": "didMoveToParentModifier:",
-    "is_class": false,
-    "cname": "bp27_blkwrap_SBHomeGestureSwitcherModifier_didMoveToParentModifier",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a32aadc",
-    "insns": 239,
-    "blocks": 2,
-    "exists_160": true
-  },
-  {
     "cls": "SBContinuousExposeRootSwitcherModifier",
     "sel": "handleContinuousExposeIdentifiersChangedEvent:",
     "is_class": false,
@@ -43,36 +12,6 @@
     "va": "0x22ab31690",
     "insns": 315,
     "blocks": 2,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherItemContainer",
-    "sel": "_updateTransformForCurrentHighlight",
-    "is_class": false,
-    "cname": "bp27_blkwrap_SBFluidSwitcherItemContainer__updateTransformForCurrentHighlight",
-    "sig": "x,x",
-    "ret": "v",
-    "arg_types": [],
-    "va": "0x22a7ca86c",
-    "insns": 145,
-    "blocks": 2,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherItemContainer",
-    "sel": "dragInteraction:previewForLiftingItem:session:",
-    "is_class": false,
-    "cname": "bp27_blkwrap_SBFluidSwitcherItemContainer_dragInteraction_previewForLiftingItem_session",
-    "sig": "x,x,x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id",
-      "id",
-      "id"
-    ],
-    "va": "0x22a7c9fec",
-    "insns": 210,
-    "blocks": 1,
     "exists_160": true
   },
   {
@@ -120,23 +59,6 @@
     "va": "0x22a5561e8",
     "insns": 56,
     "blocks": 1,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherViewController",
-    "sel": "_itemContainerNearestLocation:environment:prioritizeForegroundedItemContainers:",
-    "is_class": false,
-    "cname": "bp27_blkwrap_SBFluidSwitcherViewController__itemContainerNearestLocation_environment_prioritizeForegroundedItemContainers",
-    "sig": "x,x,d,d,x,x",
-    "ret": "x",
-    "arg_types": [
-      "struct CGPoint { double x0; double x1; }",
-      "long long",
-      "_Bool"
-    ],
-    "va": "0x22a5563ac",
-    "insns": 81,
-    "blocks": 2,
     "exists_160": true
   },
   {
@@ -248,22 +170,6 @@
   },
   {
     "cls": "SBFluidSwitcherViewController",
-    "sel": "killContainer:forReason:",
-    "is_class": false,
-    "cname": "bp27_blkwrap_SBFluidSwitcherViewController_killContainer_forReason",
-    "sig": "x,x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id",
-      "long long"
-    ],
-    "va": "0x22a55422c",
-    "insns": 150,
-    "blocks": 1,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherViewController",
     "sel": "liveOverlayForSceneHandle:",
     "is_class": false,
     "cname": "bp27_blkwrap_SBFluidSwitcherViewController_liveOverlayForSceneHandle",
@@ -342,23 +248,6 @@
     "exists_160": true
   },
   {
-    "cls": "SBFluidSwitcherViewController",
-    "sel": "shouldAddAppLayoutToFront:forTransitionWithContext:transitionCompleted:",
-    "is_class": false,
-    "cname": "bp27_blkwrap_SBFluidSwitcherViewController_shouldAddAppLayoutToFront_forTransitionWithContext_transitionCompleted",
-    "sig": "x,x,x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id",
-      "id",
-      "_Bool"
-    ],
-    "va": "0x22a243320",
-    "insns": 109,
-    "blocks": 2,
-    "exists_160": true
-  },
-  {
     "cls": "SBSwitcherController",
     "sel": "_appLayoutForScene:",
     "is_class": false,
@@ -385,19 +274,6 @@
     ],
     "va": "0x22a804954",
     "insns": 61,
-    "blocks": 1,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherController",
-    "sel": "statusBarActionsByPartIdentifier",
-    "is_class": false,
-    "cname": "bp27_blkwrap_SBSwitcherController_statusBarActionsByPartIdentifier",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a8026cc",
-    "insns": 102,
     "blocks": 1,
     "exists_160": true
   },

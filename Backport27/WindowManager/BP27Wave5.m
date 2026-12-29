@@ -10,13 +10,15 @@
 typedef struct { double x, y; } Lift27Point;
 typedef struct { double w, h; } Lift27Size;
 typedef struct { double x, y, w, h; } Lift27Rect;
+typedef struct { double top, left, bottom, right; } Lift27Insets;
 
 extern BP27WindowingMode BP27_CurrentLiveMode(void);
 extern const char *bp27_wave5_preflight_all(void);
 
 static BOOL gWave5Ready;
+static BOOL bp27_Wave5_active(void) __attribute__((unused));
 static BOOL bp27_Wave5_active(void) {
-    return gWave5Ready && BP27_SwitchEnabled("window_manager") && BP27_SwitchEnabled("top_affordance") && BP27_CurrentLiveMode() != BP27WindowingModeOff;
+    return gWave5Ready && BP27_SwitchEnabled("window_manager") && BP27_SwitchEnabled("lift_controls") && BP27_CurrentLiveMode() != BP27WindowingModeOff;
 }
 
 extern void bp27_wave5_SBTopAffordanceViewController__updateStyleForOverrideUserInterfaceStyle(uint64_t, uint64_t);
@@ -102,7 +104,7 @@ static uint64_t bp27_Wave5_hook_8(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
 }
 
 void BP27_RegisterWave5(void) {
-    if (!BP27_SwitchEnabled("top_affordance")) return;
+    if (!BP27_SwitchEnabled("lift_controls")) return;
     const char *miss = bp27_wave5_preflight_all();
     if (miss) {
         BP27_Anomaly("wave5", @"bp27_wave5_preflight_all missing: %s", miss);
@@ -155,5 +157,5 @@ void BP27_RegisterWave5(void) {
         SEL s = NSSelectorFromString(@"transientUIHandledTouch:withSystemGestureRecognizer:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave5_hook_8, "q@:qq", &gOrig_Wave5_8); installed++; }
     }
-    BP27_Log("wave5", @"Wave5 preflight OK (45 lifted, %d live 16.0 hook(s) installed)", installed);
+    BP27_Log("wave5", @"Wave5 preflight OK (28 lifted, %d live 16.0 hook(s) installed)", installed);
 }

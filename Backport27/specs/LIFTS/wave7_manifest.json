@@ -45,39 +45,6 @@
   },
   {
     "cls": "SBExternalDisplayService",
-    "sel": "removeObserver:",
-    "is_class": false,
-    "cname": "bp27_wave7_SBExternalDisplayService_removeObserver",
-    "sig": "x,x,x",
-    "ret": "v",
-    "va": "0x22aa5eaec",
-    "insns": 22,
-    "exists_160": true
-  },
-  {
-    "cls": "SBExternalDisplayService",
-    "sel": "_notifyOfPropertyChangesForDisplayConfiguration:requestingClient:",
-    "is_class": false,
-    "cname": "bp27_wave7_SBExternalDisplayService__notifyOfPropertyChangesForDisplayConfiguration_requestingClient",
-    "sig": "x,x,x,x",
-    "ret": "v",
-    "va": "0x22aa60374",
-    "insns": 35,
-    "exists_160": false
-  },
-  {
-    "cls": "SBExternalDisplayService",
-    "sel": "activate",
-    "is_class": false,
-    "cname": "bp27_wave7_SBExternalDisplayService_activate",
-    "sig": "x,x",
-    "ret": "v",
-    "va": "0x22aa5ea08",
-    "insns": 2,
-    "exists_160": false
-  },
-  {
-    "cls": "SBExternalDisplayService",
     "sel": "didUpdateParticipant:",
     "is_class": false,
     "cname": "bp27_wave7_SBExternalDisplayService_didUpdateParticipant",
@@ -111,17 +78,6 @@
   },
   {
     "cls": "SBKeyboardFocusCoordinator",
-    "sel": "_isFocusRequestReasonBlocked:",
-    "is_class": false,
-    "cname": "bp27_wave7_SBKeyboardFocusCoordinator__isFocusRequestReasonBlocked",
-    "sig": "x,x,x",
-    "ret": "x",
-    "va": "0x22adb5520",
-    "insns": 22,
-    "exists_160": false
-  },
-  {
-    "cls": "SBKeyboardFocusCoordinator",
     "sel": "_pendingActiveWindowScene",
     "is_class": false,
     "cname": "bp27_wave7_SBKeyboardFocusCoordinator__pendingActiveWindowScene",
@@ -140,17 +96,6 @@
     "ret": "x",
     "va": "0x22a37a90c",
     "insns": 17,
-    "exists_160": false
-  },
-  {
-    "cls": "SBKeyboardFocusCoordinator",
-    "sel": "_setNeedsArbitrationForReason:",
-    "is_class": false,
-    "cname": "bp27_wave7_SBKeyboardFocusCoordinator__setNeedsArbitrationForReason",
-    "sig": "x,x,x",
-    "ret": "v",
-    "va": "0x22adb7e8c",
-    "insns": 26,
     "exists_160": false
   }
 ]

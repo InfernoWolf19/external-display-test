@@ -39,6 +39,7 @@ extern void *lift27_builtin(const char *bareName);
 extern void *lift27_intercept(const char *bareName);
 extern void *lift27_cfstr(const char *utf8);
 extern void lift27_msg_fix(uint64_t *X);
+extern void lift27_super_fix(uint64_t *X);
 
 #define SEL(t, i) lift27_sel_registerName((t)[i])
 #define CLS(t, i) lift27_class_lookup((t)[i])
@@ -101,7 +102,7 @@ static inline const char *lift27_preflight(const char *const *fns, int nf,
 #define CALLPTR(fn, kind) LIFT27_CALL_##kind(fn)
 #define CALLLOCAL(fn, kind) LIFT27_CALL_##kind((void *)(fn))
 #define CALLMSG(kind) do { lift27_msg_fix(X); LIFT27_CALL_##kind((void *)lift27_objc_msgSend); } while (0)
-#define CALLSUPER(kind) do { lift27_msg_fix(X); LIFT27_CALL_##kind((void *)lift27_objc_msgSendSuper2); } while (0)
+#define CALLSUPER(kind) do { lift27_super_fix(X); LIFT27_CALL_##kind((void *)lift27_objc_msgSendSuper2); } while (0)
 #define CALLFN(t, i, kind) do { void *f_ = lift27_gsym((t)[i]); if (f_) LIFT27_CALL_##kind(f_); } while (0)
 
 extern void *__dso_handle;

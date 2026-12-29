@@ -10,11 +10,13 @@
 typedef struct { double x, y; } Lift27Point;
 typedef struct { double w, h; } Lift27Size;
 typedef struct { double x, y, w, h; } Lift27Rect;
+typedef struct { double top, left, bottom, right; } Lift27Insets;
 
 extern BP27WindowingMode BP27_CurrentLiveMode(void);
 extern const char *bp27_wave2_preflight_all(void);
 
 static BOOL gWave2Ready;
+static BOOL bp27_Wave2_active(void) __attribute__((unused));
 static BOOL bp27_Wave2_active(void) {
     return gWave2Ready && BP27_SwitchEnabled("window_manager") && BP27_SwitchEnabled("lift_switcher") && BP27_CurrentLiveMode() != BP27WindowingModeOff;
 }
@@ -43,19 +45,19 @@ extern uint64_t bp27_w2_SBHomeGestureSwitcherModifier__preventPositioningCardsOf
 static IMP gOrig_Wave2_10;
 extern uint64_t bp27_w2_SBHomeGestureSwitcherModifier__responseForActivatingReachabilityIfNeededWithFinalDestination(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Wave2_11;
-extern uint64_t bp27_w2_SBHomeGestureSwitcherModifier__responseForUpdatingIconViewVisibility(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave2_12;
 extern Lift27Point bp27_w2_SBHomeGestureSwitcherModifier__rubberbandedTranslationForAdjacentCards(uint64_t, uint64_t);
-static IMP gOrig_Wave2_13;
+static IMP gOrig_Wave2_12;
 extern double bp27_w2_SBHomeGestureSwitcherModifier__scaleForAdjacentCards(uint64_t, uint64_t);
-static IMP gOrig_Wave2_14;
+static IMP gOrig_Wave2_13;
 extern double bp27_w2_SBHomeGestureSwitcherModifier__scaleForOffscreenAdjacentCardsForFlyIn(uint64_t, uint64_t);
-static IMP gOrig_Wave2_15;
+static IMP gOrig_Wave2_14;
 extern uint64_t bp27_w2_SBHomeGestureSwitcherModifier__selectedAppLayoutIndex(uint64_t, uint64_t);
-static IMP gOrig_Wave2_16;
+static IMP gOrig_Wave2_15;
 extern uint64_t bp27_w2_SBHomeGestureSwitcherModifier__shouldPositionAdjacentCardsOffscreenForFlyIn(uint64_t, uint64_t);
-static IMP gOrig_Wave2_17;
+static IMP gOrig_Wave2_16;
 extern uint64_t bp27_w2_SBHomeGestureSwitcherModifier__shouldResignActiveBasedOnCardScale(uint64_t, uint64_t);
+static IMP gOrig_Wave2_17;
+extern double bp27_w2_SBHomeGestureSwitcherModifier__switcherCardScale(uint64_t, uint64_t);
 static IMP gOrig_Wave2_18;
 extern Lift27Point bp27_w2_SBHomeGestureSwitcherModifier__unadjustedGestureTranslation(uint64_t, uint64_t);
 static IMP gOrig_Wave2_19;
@@ -286,53 +288,53 @@ static uint64_t bp27_Wave2_hook_11(id self, SEL _cmd, uint64_t p0) {
     return gOrig_Wave2_11 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave2_11)(self, _cmd, p0) : 0ULL;
 }
 
-static uint64_t bp27_Wave2_hook_12(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier__responseForUpdatingIconViewVisibility((uint64_t)(uintptr_t)self, 0ULL, p0);
-    }
-    return gOrig_Wave2_12 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave2_12)(self, _cmd, p0) : 0ULL;
-}
-
-static Lift27Point bp27_Wave2_hook_13(id self, SEL _cmd) {
+static Lift27Point bp27_Wave2_hook_12(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
         return bp27_w2_SBHomeGestureSwitcherModifier__rubberbandedTranslationForAdjacentCards((uint64_t)(uintptr_t)self, 0ULL);
     }
-    return gOrig_Wave2_13 ? ((Lift27Point (*)(id, SEL))gOrig_Wave2_13)(self, _cmd) : (Lift27Point){0,0};
+    return gOrig_Wave2_12 ? ((Lift27Point (*)(id, SEL))gOrig_Wave2_12)(self, _cmd) : (Lift27Point){0,0};
+}
+
+static double bp27_Wave2_hook_13(id self, SEL _cmd) {
+    if (bp27_Wave2_active()) {
+        return bp27_w2_SBHomeGestureSwitcherModifier__scaleForAdjacentCards((uint64_t)(uintptr_t)self, 0ULL);
+    }
+    return gOrig_Wave2_13 ? ((double (*)(id, SEL))gOrig_Wave2_13)(self, _cmd) : 0.0;
 }
 
 static double bp27_Wave2_hook_14(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier__scaleForAdjacentCards((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBHomeGestureSwitcherModifier__scaleForOffscreenAdjacentCardsForFlyIn((uint64_t)(uintptr_t)self, 0ULL);
     }
     return gOrig_Wave2_14 ? ((double (*)(id, SEL))gOrig_Wave2_14)(self, _cmd) : 0.0;
 }
 
-static double bp27_Wave2_hook_15(id self, SEL _cmd) {
+static uint64_t bp27_Wave2_hook_15(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier__scaleForOffscreenAdjacentCardsForFlyIn((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBHomeGestureSwitcherModifier__selectedAppLayoutIndex((uint64_t)(uintptr_t)self, 0ULL);
     }
-    return gOrig_Wave2_15 ? ((double (*)(id, SEL))gOrig_Wave2_15)(self, _cmd) : 0.0;
+    return gOrig_Wave2_15 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_15)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_16(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier__selectedAppLayoutIndex((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBHomeGestureSwitcherModifier__shouldPositionAdjacentCardsOffscreenForFlyIn((uint64_t)(uintptr_t)self, 0ULL);
     }
     return gOrig_Wave2_16 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_16)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_17(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier__shouldPositionAdjacentCardsOffscreenForFlyIn((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBHomeGestureSwitcherModifier__shouldResignActiveBasedOnCardScale((uint64_t)(uintptr_t)self, 0ULL);
     }
     return gOrig_Wave2_17 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_17)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Wave2_hook_18(id self, SEL _cmd) {
+static double bp27_Wave2_hook_18(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier__shouldResignActiveBasedOnCardScale((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBHomeGestureSwitcherModifier__switcherCardScale((uint64_t)(uintptr_t)self, 0ULL);
     }
-    return gOrig_Wave2_18 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_18)(self, _cmd) : 0ULL;
+    return gOrig_Wave2_18 ? ((double (*)(id, SEL))gOrig_Wave2_18)(self, _cmd) : 0.0;
 }
 
 static Lift27Point bp27_Wave2_hook_19(id self, SEL _cmd) {
@@ -910,38 +912,38 @@ void BP27_RegisterWave2(void) {
     }
     {
         Class c = objc_getClass("SBHomeGestureSwitcherModifier");
-        SEL s = NSSelectorFromString(@"_responseForUpdatingIconViewVisibility:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave2_hook_12, "q@:q", &gOrig_Wave2_12); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBHomeGestureSwitcherModifier");
         SEL s = NSSelectorFromString(@"_rubberbandedTranslationForAdjacentCards");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave2_hook_13, "{CGPoint=dd}@:", &gOrig_Wave2_13); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave2_hook_12, "{CGPoint=dd}@:", &gOrig_Wave2_12); installed++; }
     }
     {
         Class c = objc_getClass("SBHomeGestureSwitcherModifier");
         SEL s = NSSelectorFromString(@"_scaleForAdjacentCards");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave2_hook_14, "d@:", &gOrig_Wave2_14); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave2_hook_13, "d@:", &gOrig_Wave2_13); installed++; }
     }
     {
         Class c = objc_getClass("SBHomeGestureSwitcherModifier");
         SEL s = NSSelectorFromString(@"_scaleForOffscreenAdjacentCardsForFlyIn");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave2_hook_15, "d@:", &gOrig_Wave2_15); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave2_hook_14, "d@:", &gOrig_Wave2_14); installed++; }
     }
     {
         Class c = objc_getClass("SBHomeGestureSwitcherModifier");
         SEL s = NSSelectorFromString(@"_selectedAppLayoutIndex");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave2_hook_16, "q@:", &gOrig_Wave2_16); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave2_hook_15, "q@:", &gOrig_Wave2_15); installed++; }
     }
     {
         Class c = objc_getClass("SBHomeGestureSwitcherModifier");
         SEL s = NSSelectorFromString(@"_shouldPositionAdjacentCardsOffscreenForFlyIn");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave2_hook_17, "q@:", &gOrig_Wave2_17); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave2_hook_16, "q@:", &gOrig_Wave2_16); installed++; }
     }
     {
         Class c = objc_getClass("SBHomeGestureSwitcherModifier");
         SEL s = NSSelectorFromString(@"_shouldResignActiveBasedOnCardScale");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave2_hook_18, "q@:", &gOrig_Wave2_18); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave2_hook_17, "q@:", &gOrig_Wave2_17); installed++; }
+    }
+    {
+        Class c = objc_getClass("SBHomeGestureSwitcherModifier");
+        SEL s = NSSelectorFromString(@"_switcherCardScale");
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave2_hook_18, "d@:", &gOrig_Wave2_18); installed++; }
     }
     {
         Class c = objc_getClass("SBHomeGestureSwitcherModifier");
@@ -1303,5 +1305,5 @@ void BP27_RegisterWave2(void) {
         SEL s = NSSelectorFromString(@"homeAffordanceReuseIdentifier");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave2_hook_90, "q@:", &gOrig_Wave2_90); installed++; }
     }
-    BP27_Log("wave2", @"Wave2 preflight OK (166 lifted, %d live 16.0 hook(s) installed)", installed);
+    BP27_Log("wave2", @"Wave2 preflight OK (163 lifted, %d live 16.0 hook(s) installed)", installed);
 }

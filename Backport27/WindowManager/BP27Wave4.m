@@ -10,11 +10,13 @@
 typedef struct { double x, y; } Lift27Point;
 typedef struct { double w, h; } Lift27Size;
 typedef struct { double x, y, w, h; } Lift27Rect;
+typedef struct { double top, left, bottom, right; } Lift27Insets;
 
 extern BP27WindowingMode BP27_CurrentLiveMode(void);
 extern const char *bp27_wave4_preflight_all(void);
 
 static BOOL gWave4Ready;
+static BOOL bp27_Wave4_active(void) __attribute__((unused));
 static BOOL bp27_Wave4_active(void) {
     return gWave4Ready && BP27_SwitchEnabled("window_manager") && BP27_SwitchEnabled("lift_switcher") && BP27_CurrentLiveMode() != BP27WindowingModeOff;
 }
@@ -69,61 +71,61 @@ extern void bp27_wave4_SBFluidSwitcherItemContainer__updatePageViewContentClippi
 static IMP gOrig_Wave4_23;
 extern void bp27_wave4_SBFluidSwitcherItemContainer__updatePageViewContentViewClipping(uint64_t, uint64_t);
 static IMP gOrig_Wave4_24;
-extern void bp27_wave4_SBFluidSwitcherItemContainer_affordancePresenceController_didChangeToPresence(uint64_t, uint64_t, uint64_t, uint64_t);
+extern void bp27_wave4_SBFluidSwitcherItemContainer__updateShadowVisibility(uint64_t, uint64_t);
 static IMP gOrig_Wave4_25;
-extern uint64_t bp27_wave4_SBFluidSwitcherItemContainer_appLayout(uint64_t, uint64_t);
+extern uint64_t bp27_wave4_SBFluidSwitcherItemContainer_affordancePresenceController(uint64_t, uint64_t);
 static IMP gOrig_Wave4_26;
-extern double bp27_wave4_SBFluidSwitcherItemContainer_blurViewIconScale(uint64_t, uint64_t);
+extern void bp27_wave4_SBFluidSwitcherItemContainer_affordancePresenceController_didChangeToPresence(uint64_t, uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Wave4_27;
-extern uint64_t bp27_wave4_SBFluidSwitcherItemContainer_canBecomeFocused(uint64_t, uint64_t);
+extern uint64_t bp27_wave4_SBFluidSwitcherItemContainer_appLayout(uint64_t, uint64_t);
 static IMP gOrig_Wave4_28;
-extern uint64_t bp27_wave4_SBFluidSwitcherItemContainer_clipsToUnobscuredMargin(uint64_t, uint64_t);
+extern double bp27_wave4_SBFluidSwitcherItemContainer_blurViewIconScale(uint64_t, uint64_t);
 static IMP gOrig_Wave4_29;
-extern uint64_t bp27_wave4_SBFluidSwitcherItemContainer_containerViewForBlurContentView(uint64_t, uint64_t);
+extern uint64_t bp27_wave4_SBFluidSwitcherItemContainer_canBecomeFocused(uint64_t, uint64_t);
 static IMP gOrig_Wave4_30;
-extern uint64_t bp27_wave4_SBFluidSwitcherItemContainerHeaderView__makeMultipleWindowsIndicatorView(uint64_t, uint64_t);
+extern uint64_t bp27_wave4_SBFluidSwitcherItemContainer_clipsToUnobscuredMargin(uint64_t, uint64_t);
 static IMP gOrig_Wave4_31;
-extern uint64_t bp27_wave4_SBFluidSwitcherItemContainerHeaderView__multiWindowIndicatorAccessibilityIdentifierForDisplayItem(uint64_t, uint64_t, uint64_t);
+extern uint64_t bp27_wave4_SBFluidSwitcherItemContainer_containerViewForBlurContentView(uint64_t, uint64_t);
 static IMP gOrig_Wave4_32;
-extern uint64_t bp27_wave4_SBFluidSwitcherItemContainerHeaderView__subtitleLabelFont(uint64_t, uint64_t);
+extern uint64_t bp27_wave4_SBFluidSwitcherItemContainerHeaderView__makeMultipleWindowsIndicatorView(uint64_t, uint64_t);
 static IMP gOrig_Wave4_33;
-extern uint64_t bp27_wave4_SBFluidSwitcherItemContainerHeaderView_delegate(uint64_t, uint64_t);
+extern uint64_t bp27_wave4_SBFluidSwitcherItemContainerHeaderView__multiWindowIndicatorAccessibilityIdentifierForDisplayItem(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Wave4_34;
-extern double bp27_wave4_SBFluidSwitcherItemContainerHeaderView_preferredHeaderHeight(uint64_t, uint64_t);
+extern uint64_t bp27_wave4_SBFluidSwitcherItemContainerHeaderView__subtitleLabelFont(uint64_t, uint64_t);
 static IMP gOrig_Wave4_35;
-extern double bp27_wave4_SBFluidSwitcherItemContainerHeaderView_textAlpha(uint64_t, uint64_t);
+extern uint64_t bp27_wave4_SBFluidSwitcherItemContainerHeaderView_delegate(uint64_t, uint64_t);
 static IMP gOrig_Wave4_36;
-extern uint64_t bp27_wave4_SBFluidSwitcherItemContainerHeaderView_titleItems(uint64_t, uint64_t);
+extern double bp27_wave4_SBFluidSwitcherItemContainerHeaderView_preferredHeaderHeight(uint64_t, uint64_t);
 static IMP gOrig_Wave4_37;
-extern void bp27_wave4_SBFluidSwitcherItemContainerFooterView__contentSizeCategoryDidChange(uint64_t, uint64_t, uint64_t);
+extern double bp27_wave4_SBFluidSwitcherItemContainerHeaderView_textAlpha(uint64_t, uint64_t);
 static IMP gOrig_Wave4_38;
-extern uint64_t bp27_wave4_SBFluidSwitcherItemContainerFooterView__hasTitleShadow(uint64_t, uint64_t);
+extern uint64_t bp27_wave4_SBFluidSwitcherItemContainerHeaderView_titleItems(uint64_t, uint64_t);
 static IMP gOrig_Wave4_39;
-extern uint64_t bp27_wave4_SBFluidSwitcherItemContainerFooterView__makeLabel(uint64_t, uint64_t);
+extern void bp27_wave4_SBFluidSwitcherItemContainerFooterView__contentSizeCategoryDidChange(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Wave4_40;
-extern uint64_t bp27_wave4_SBFluidSwitcherItemContainerFooterView_delegate(uint64_t, uint64_t);
+extern uint64_t bp27_wave4_SBFluidSwitcherItemContainerFooterView__hasTitleShadow(uint64_t, uint64_t);
 static IMP gOrig_Wave4_41;
-extern uint64_t bp27_wave4_SBFluidSwitcherItemContainerFooterView_footerStyle(uint64_t, uint64_t);
+extern uint64_t bp27_wave4_SBFluidSwitcherItemContainerFooterView__makeLabel(uint64_t, uint64_t);
 static IMP gOrig_Wave4_42;
-extern uint64_t bp27_wave4_SBFluidSwitcherItemContainerFooterView_iconAlignment(uint64_t, uint64_t);
+extern uint64_t bp27_wave4_SBFluidSwitcherItemContainerFooterView_delegate(uint64_t, uint64_t);
 static IMP gOrig_Wave4_43;
-extern double bp27_wave4_SBFluidSwitcherItemContainerFooterView_textAlpha(uint64_t, uint64_t);
+extern uint64_t bp27_wave4_SBFluidSwitcherItemContainerFooterView_footerStyle(uint64_t, uint64_t);
 static IMP gOrig_Wave4_44;
-extern uint64_t bp27_wave4_SBFluidSwitcherItemContainerFooterView_uniqueIconsOnly(uint64_t, uint64_t);
+extern uint64_t bp27_wave4_SBFluidSwitcherItemContainerFooterView_iconAlignment(uint64_t, uint64_t);
 static IMP gOrig_Wave4_45;
-extern uint64_t bp27_wave4_SBFluidSwitcherItemContainerFooterView_wantsIconPointerInteractions(uint64_t, uint64_t);
+extern double bp27_wave4_SBFluidSwitcherItemContainerFooterView_textAlpha(uint64_t, uint64_t);
 static IMP gOrig_Wave4_46;
-extern uint64_t bp27_wave4_SBFluidSwitcherGestureManager__currentFloatingAppLayout(uint64_t, uint64_t);
+extern uint64_t bp27_wave4_SBFluidSwitcherItemContainerFooterView_uniqueIconsOnly(uint64_t, uint64_t);
 static IMP gOrig_Wave4_47;
-extern uint64_t bp27_wave4_SBFluidSwitcherGestureManager__currentLayoutState(uint64_t, uint64_t);
+extern uint64_t bp27_wave4_SBFluidSwitcherItemContainerFooterView_wantsIconPointerInteractions(uint64_t, uint64_t);
 static IMP gOrig_Wave4_48;
-extern uint64_t bp27_wave4_SBFluidSwitcherGestureManager__currentUnlockedEnvironmentMode(uint64_t, uint64_t);
+extern uint64_t bp27_wave4_SBFluidSwitcherGestureManager__currentFloatingAppLayout(uint64_t, uint64_t);
 static IMP gOrig_Wave4_49;
-extern uint64_t bp27_wave4_SBFluidSwitcherGestureManager__deviceApplicationSceneEntityForFloatingApplicationGrabberTongue(uint64_t, uint64_t);
+extern uint64_t bp27_wave4_SBFluidSwitcherGestureManager__currentLayoutState(uint64_t, uint64_t);
 static IMP gOrig_Wave4_50;
-extern uint64_t bp27_wave4_SBFluidSwitcherGestureManager__edgeLocationIsOutsideFloatingApplicationGrabberFreeRegion(uint64_t, uint64_t, double);
+extern uint64_t bp27_wave4_SBFluidSwitcherGestureManager__currentUnlockedEnvironmentMode(uint64_t, uint64_t);
 static IMP gOrig_Wave4_51;
-extern uint64_t bp27_wave4_SBFluidSwitcherGestureManager__firstFloatingAppLayout(uint64_t, uint64_t);
+extern uint64_t bp27_wave4_SBFluidSwitcherGestureManager__edgeLocationIsOutsideFloatingApplicationGrabberFreeRegion(uint64_t, uint64_t, double);
 static IMP gOrig_Wave4_52;
 extern Lift27Rect bp27_wave4_SBFluidSwitcherGestureManager__floatingApplicationBounds(uint64_t, uint64_t);
 static IMP gOrig_Wave4_53;
@@ -151,128 +153,122 @@ extern void bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction__didInterruptW
 static IMP gOrig_Wave4_64;
 extern void bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction__failRunningLayoutStateTransition(uint64_t, uint64_t);
 static IMP gOrig_Wave4_65;
-extern void bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction__finishWithCompletionType(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave4_66;
 extern uint64_t bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction__gestureType(uint64_t, uint64_t);
-static IMP gOrig_Wave4_67;
+static IMP gOrig_Wave4_66;
 extern uint64_t bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction__sceneUpdateTransactionIsForLiveResize(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave4_68;
+static IMP gOrig_Wave4_67;
 extern void bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction__updateWithGesture(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave4_69;
+static IMP gOrig_Wave4_68;
 extern void bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction__willBeginWithGesture(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave4_70;
+static IMP gOrig_Wave4_69;
 extern uint64_t bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction_activateScenesTimer(uint64_t, uint64_t);
-static IMP gOrig_Wave4_71;
+static IMP gOrig_Wave4_70;
 extern uint64_t bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction_animationController(uint64_t, uint64_t);
-static IMP gOrig_Wave4_72;
+static IMP gOrig_Wave4_71;
 extern Lift27Rect bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction_applicationTransitionContext_frameForApplicationSceneEntity(uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave4_73;
+static IMP gOrig_Wave4_72;
 extern uint64_t bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction_autoPIPWorkspaceTransaction(uint64_t, uint64_t);
-static IMP gOrig_Wave4_74;
+static IMP gOrig_Wave4_73;
 extern uint64_t bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction_backgroundingScenesDeactivationAssertion(uint64_t, uint64_t);
-static IMP gOrig_Wave4_75;
+static IMP gOrig_Wave4_74;
 extern uint64_t bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction_canInterruptForTransitionRequest(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave4_76;
+static IMP gOrig_Wave4_75;
 extern uint64_t bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction_createSceneEntityForHandle(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave4_77;
+static IMP gOrig_Wave4_76;
 extern uint64_t bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction_delegate(uint64_t, uint64_t);
-static IMP gOrig_Wave4_78;
+static IMP gOrig_Wave4_77;
 extern void bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction_didEndAllAnimations(uint64_t, uint64_t);
-static IMP gOrig_Wave4_79;
+static IMP gOrig_Wave4_78;
 extern uint64_t bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction_finalRootTransaction(uint64_t, uint64_t);
-static IMP gOrig_Wave4_80;
+static IMP gOrig_Wave4_79;
 extern uint64_t bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction_gestureID(uint64_t, uint64_t);
-static IMP gOrig_Wave4_81;
+static IMP gOrig_Wave4_80;
 extern uint64_t bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction_hasCompletedAtLeastOneGesture(uint64_t, uint64_t);
-static IMP gOrig_Wave4_82;
+static IMP gOrig_Wave4_81;
 extern uint64_t bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction_isLiveResize(uint64_t, uint64_t);
-static IMP gOrig_Wave4_83;
+static IMP gOrig_Wave4_82;
 extern uint64_t bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction_layoutStateForApplicationTransitionContext(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave4_84;
+static IMP gOrig_Wave4_83;
 extern uint64_t bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction_selectedAppLayout(uint64_t, uint64_t);
-static IMP gOrig_Wave4_85;
+static IMP gOrig_Wave4_84;
 extern void bp27_wave4_SBFluidSwitcherViewController_SBC2GroupCompletionAnimationDidBegin(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave4_86;
+static IMP gOrig_Wave4_85;
 extern void bp27_wave4_SBFluidSwitcherViewController_SBC2GroupCompletionAnimationDidComplete_finished_retargeted(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave4_87;
+static IMP gOrig_Wave4_86;
 extern uint64_t bp27_wave4_SBFluidSwitcherViewController__appLayoutRequiresLegacyRotationSupport(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave4_88;
+static IMP gOrig_Wave4_87;
 extern void bp27_wave4_SBFluidSwitcherViewController__backgroundContrastDidChange(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave4_89;
+static IMP gOrig_Wave4_88;
 extern uint64_t bp27_wave4_SBFluidSwitcherViewController__centerWindowActivationAnimationContextForKey(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave4_90;
+static IMP gOrig_Wave4_89;
 extern void bp27_wave4_SBFluidSwitcherViewController__containerScrolledEnoughToClipSwitcherIconView(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave4_91;
-extern double bp27_wave4_SBFluidSwitcherViewController__delayForTransitionWithContext_animated(uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave4_92;
+static IMP gOrig_Wave4_90;
 extern uint64_t bp27_wave4_SBFluidSwitcherViewController__dequeueOverlayAccessoryViewFromReusePool(uint64_t, uint64_t);
-static IMP gOrig_Wave4_93;
+static IMP gOrig_Wave4_91;
 extern uint64_t bp27_wave4_SBFluidSwitcherViewController__dequeueUnderlayAccessoryViewFromReusePool(uint64_t, uint64_t);
-static IMP gOrig_Wave4_94;
+static IMP gOrig_Wave4_92;
 extern void bp27_wave4_SBFluidSwitcherViewController__enqueueOverlayAccessoryViewInReusePool(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave4_95;
+static IMP gOrig_Wave4_93;
 extern void bp27_wave4_SBFluidSwitcherViewController__enqueueUnderlayAccessoryViewInReusePool(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave4_96;
+static IMP gOrig_Wave4_94;
 extern uint64_t bp27_wave4_SBFluidSwitcherViewController__floatingDockController(uint64_t, uint64_t);
-static IMP gOrig_Wave4_97;
+static IMP gOrig_Wave4_95;
 extern Lift27Rect bp27_wave4_SBFluidSwitcherViewController__frameForItemWithRole_inMainAppLayout_interfaceOrientation(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave4_98;
+static IMP gOrig_Wave4_96;
 extern uint64_t bp27_wave4_SBSwitcherController__currentFloatingAppLayout(uint64_t, uint64_t);
-static IMP gOrig_Wave4_99;
+static IMP gOrig_Wave4_97;
 extern uint64_t bp27_wave4_SBSwitcherController__currentMainAppLayout(uint64_t, uint64_t);
-static IMP gOrig_Wave4_100;
+static IMP gOrig_Wave4_98;
 extern uint64_t bp27_wave4_SBSwitcherController__interfaceOrientationForLayoutElementIdentifier(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave4_101;
+static IMP gOrig_Wave4_99;
 extern uint64_t bp27_wave4_SBSwitcherController__isUnderUILock(uint64_t, uint64_t);
-static IMP gOrig_Wave4_102;
+static IMP gOrig_Wave4_100;
 extern uint64_t bp27_wave4_SBSwitcherController__liveOverlayForTraitsDelegate(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave4_103;
-extern void bp27_wave4_SBSwitcherController__presentMedusaEducationBanner(uint64_t, uint64_t);
-static IMP gOrig_Wave4_104;
+static IMP gOrig_Wave4_101;
 extern uint64_t bp27_wave4_SBSwitcherController__sceneHandleForLayoutElement(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave4_105;
+static IMP gOrig_Wave4_102;
 extern uint64_t bp27_wave4_SBSwitcherController_activeTransientOverlayPresentedAppLayout(uint64_t, uint64_t);
-static IMP gOrig_Wave4_106;
+static IMP gOrig_Wave4_103;
 extern void bp27_wave4_SBSwitcherController_addAcquiredTransientOverlayViewController_forAppLayout(uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave4_107;
+static IMP gOrig_Wave4_104;
 extern void bp27_wave4_SBSwitcherController_addAppLayoutForDisplayItem_completion(uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave4_108;
+static IMP gOrig_Wave4_105;
 extern void bp27_wave4_SBSwitcherController_addAppLayoutForTransientOverlayViewController(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave4_109;
+static IMP gOrig_Wave4_106;
 extern void bp27_wave4_SBSwitcherController_addCenterRoleAppLayoutForDisplayItem_completion(uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave4_110;
+static IMP gOrig_Wave4_107;
 extern uint64_t bp27_wave4_SBSwitcherController_animationControllerForTransitionRequest(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave4_111;
+static IMP gOrig_Wave4_108;
 extern uint64_t bp27_wave4_SBSwitcherController_appLayoutForWorkspaceTransientOverlay(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave4_112;
+static IMP gOrig_Wave4_109;
 extern void bp27_wave4_SBSwitcherController_configureRequest_forSwitcherTransitionRequest_withEventLabel(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave4_113;
+static IMP gOrig_Wave4_110;
 extern uint64_t bp27_wave4_SBSwitcherController_coordinateSpaceForInterfaceOrientation(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave4_114;
+static IMP gOrig_Wave4_111;
 extern uint64_t bp27_wave4_SBSwitcherController_coordinateSpaceForLayoutState(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave4_115;
+static IMP gOrig_Wave4_112;
 extern uint64_t bp27_wave4_SBSwitcherController_createWorkspaceTransientOverlayForAppLayout(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave4_116;
+static IMP gOrig_Wave4_113;
 extern uint64_t bp27_wave4_SBSwitcherController_displayIdentity(uint64_t, uint64_t);
-static IMP gOrig_Wave4_117;
+static IMP gOrig_Wave4_114;
 extern uint64_t bp27_wave4_SBSwitcherController_entityWithRole(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave4_118;
+static IMP gOrig_Wave4_115;
 extern void bp27_wave4_SBSwitcherController_enumerateTransientOverlayViewControllersUsingBlock(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave4_119;
+static IMP gOrig_Wave4_116;
 extern uint64_t bp27_wave4_SBSwitcherController_floatingConfiguration(uint64_t, uint64_t);
-static IMP gOrig_Wave4_120;
+static IMP gOrig_Wave4_117;
 extern uint64_t bp27_wave4_SBAppSwitcherSnapshotImageCache__appLayoutsInPriorityOrder(uint64_t, uint64_t);
-static IMP gOrig_Wave4_121;
+static IMP gOrig_Wave4_118;
 extern uint64_t bp27_wave4_SBAppSwitcherSnapshotImageCache__cachableAppLayoutsForTesting(uint64_t, uint64_t);
-static IMP gOrig_Wave4_122;
+static IMP gOrig_Wave4_119;
 extern uint64_t bp27_wave4_SBAppSwitcherSnapshotImageCache__orientationForAppLayout(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave4_123;
+static IMP gOrig_Wave4_120;
 extern void bp27_wave4_SBAppSwitcherSnapshotImageCache_activeInterfaceOrientationWillChangeToOrientation(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave4_124;
+static IMP gOrig_Wave4_121;
 extern uint64_t bp27_wave4_SBAppSwitcherSnapshotImageCache_delegate(uint64_t, uint64_t);
-static IMP gOrig_Wave4_125;
+static IMP gOrig_Wave4_122;
 extern void bp27_wave4_SBAppSwitcherSnapshotImageCache_reloadSnapshotForDisplayItem(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Wave4_126;
+static IMP gOrig_Wave4_123;
 
 static Lift27Point bp27_Wave4_hook_0(id self, SEL _cmd, double p0) {
     if (bp27_Wave4_active()) {
@@ -449,200 +445,200 @@ static void bp27_Wave4_hook_24(id self, SEL _cmd) {
     if (gOrig_Wave4_24) ((void (*)(id, SEL))gOrig_Wave4_24)(self, _cmd);
 }
 
-static void bp27_Wave4_hook_25(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
+static void bp27_Wave4_hook_25(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
-        bp27_wave4_SBFluidSwitcherItemContainer_affordancePresenceController_didChangeToPresence((uint64_t)(uintptr_t)self, 0ULL, p0, p1); return;
+        bp27_wave4_SBFluidSwitcherItemContainer__updateShadowVisibility((uint64_t)(uintptr_t)self, 0ULL); return;
     }
-    if (gOrig_Wave4_25) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Wave4_25)(self, _cmd, p0, p1);
+    if (gOrig_Wave4_25) ((void (*)(id, SEL))gOrig_Wave4_25)(self, _cmd);
 }
 
 static uint64_t bp27_Wave4_hook_26(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherItemContainer_appLayout((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave4_SBFluidSwitcherItemContainer_affordancePresenceController((uint64_t)(uintptr_t)self, 0ULL);
     }
     return gOrig_Wave4_26 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_26)(self, _cmd) : 0ULL;
 }
 
-static double bp27_Wave4_hook_27(id self, SEL _cmd) {
+static void bp27_Wave4_hook_27(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherItemContainer_blurViewIconScale((uint64_t)(uintptr_t)self, 0ULL);
+        bp27_wave4_SBFluidSwitcherItemContainer_affordancePresenceController_didChangeToPresence((uint64_t)(uintptr_t)self, 0ULL, p0, p1); return;
     }
-    return gOrig_Wave4_27 ? ((double (*)(id, SEL))gOrig_Wave4_27)(self, _cmd) : 0.0;
+    if (gOrig_Wave4_27) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Wave4_27)(self, _cmd, p0, p1);
 }
 
 static uint64_t bp27_Wave4_hook_28(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherItemContainer_canBecomeFocused((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave4_SBFluidSwitcherItemContainer_appLayout((uint64_t)(uintptr_t)self, 0ULL);
     }
     return gOrig_Wave4_28 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_28)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Wave4_hook_29(id self, SEL _cmd) {
+static double bp27_Wave4_hook_29(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherItemContainer_clipsToUnobscuredMargin((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave4_SBFluidSwitcherItemContainer_blurViewIconScale((uint64_t)(uintptr_t)self, 0ULL);
     }
-    return gOrig_Wave4_29 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_29)(self, _cmd) : 0ULL;
+    return gOrig_Wave4_29 ? ((double (*)(id, SEL))gOrig_Wave4_29)(self, _cmd) : 0.0;
 }
 
 static uint64_t bp27_Wave4_hook_30(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherItemContainer_containerViewForBlurContentView((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave4_SBFluidSwitcherItemContainer_canBecomeFocused((uint64_t)(uintptr_t)self, 0ULL);
     }
     return gOrig_Wave4_30 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_30)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave4_hook_31(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherItemContainerHeaderView__makeMultipleWindowsIndicatorView((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave4_SBFluidSwitcherItemContainer_clipsToUnobscuredMargin((uint64_t)(uintptr_t)self, 0ULL);
     }
     return gOrig_Wave4_31 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_31)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Wave4_hook_32(id self, SEL _cmd, uint64_t p0) {
+static uint64_t bp27_Wave4_hook_32(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherItemContainerHeaderView__multiWindowIndicatorAccessibilityIdentifierForDisplayItem((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_wave4_SBFluidSwitcherItemContainer_containerViewForBlurContentView((uint64_t)(uintptr_t)self, 0ULL);
     }
-    return gOrig_Wave4_32 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave4_32)(self, _cmd, p0) : 0ULL;
+    return gOrig_Wave4_32 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_32)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave4_hook_33(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherItemContainerHeaderView__subtitleLabelFont((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave4_SBFluidSwitcherItemContainerHeaderView__makeMultipleWindowsIndicatorView((uint64_t)(uintptr_t)self, 0ULL);
     }
     return gOrig_Wave4_33 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_33)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Wave4_hook_34(id self, SEL _cmd) {
+static uint64_t bp27_Wave4_hook_34(id self, SEL _cmd, uint64_t p0) {
+    if (bp27_Wave4_active()) {
+        return bp27_wave4_SBFluidSwitcherItemContainerHeaderView__multiWindowIndicatorAccessibilityIdentifierForDisplayItem((uint64_t)(uintptr_t)self, 0ULL, p0);
+    }
+    return gOrig_Wave4_34 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave4_34)(self, _cmd, p0) : 0ULL;
+}
+
+static uint64_t bp27_Wave4_hook_35(id self, SEL _cmd) {
+    if (bp27_Wave4_active()) {
+        return bp27_wave4_SBFluidSwitcherItemContainerHeaderView__subtitleLabelFont((uint64_t)(uintptr_t)self, 0ULL);
+    }
+    return gOrig_Wave4_35 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_35)(self, _cmd) : 0ULL;
+}
+
+static uint64_t bp27_Wave4_hook_36(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
         return bp27_wave4_SBFluidSwitcherItemContainerHeaderView_delegate((uint64_t)(uintptr_t)self, 0ULL);
     }
-    return gOrig_Wave4_34 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_34)(self, _cmd) : 0ULL;
+    return gOrig_Wave4_36 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_36)(self, _cmd) : 0ULL;
 }
 
-static double bp27_Wave4_hook_35(id self, SEL _cmd) {
+static double bp27_Wave4_hook_37(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
         return bp27_wave4_SBFluidSwitcherItemContainerHeaderView_preferredHeaderHeight((uint64_t)(uintptr_t)self, 0ULL);
     }
-    return gOrig_Wave4_35 ? ((double (*)(id, SEL))gOrig_Wave4_35)(self, _cmd) : 0.0;
+    return gOrig_Wave4_37 ? ((double (*)(id, SEL))gOrig_Wave4_37)(self, _cmd) : 0.0;
 }
 
-static double bp27_Wave4_hook_36(id self, SEL _cmd) {
+static double bp27_Wave4_hook_38(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
         return bp27_wave4_SBFluidSwitcherItemContainerHeaderView_textAlpha((uint64_t)(uintptr_t)self, 0ULL);
     }
-    return gOrig_Wave4_36 ? ((double (*)(id, SEL))gOrig_Wave4_36)(self, _cmd) : 0.0;
-}
-
-static uint64_t bp27_Wave4_hook_37(id self, SEL _cmd) {
-    if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherItemContainerHeaderView_titleItems((uint64_t)(uintptr_t)self, 0ULL);
-    }
-    return gOrig_Wave4_37 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_37)(self, _cmd) : 0ULL;
-}
-
-static void bp27_Wave4_hook_38(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Wave4_active()) {
-        bp27_wave4_SBFluidSwitcherItemContainerFooterView__contentSizeCategoryDidChange((uint64_t)(uintptr_t)self, 0ULL, p0); return;
-    }
-    if (gOrig_Wave4_38) ((void (*)(id, SEL, uint64_t))gOrig_Wave4_38)(self, _cmd, p0);
+    return gOrig_Wave4_38 ? ((double (*)(id, SEL))gOrig_Wave4_38)(self, _cmd) : 0.0;
 }
 
 static uint64_t bp27_Wave4_hook_39(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherItemContainerFooterView__hasTitleShadow((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave4_SBFluidSwitcherItemContainerHeaderView_titleItems((uint64_t)(uintptr_t)self, 0ULL);
     }
     return gOrig_Wave4_39 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_39)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Wave4_hook_40(id self, SEL _cmd) {
+static void bp27_Wave4_hook_40(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherItemContainerFooterView__makeLabel((uint64_t)(uintptr_t)self, 0ULL);
+        bp27_wave4_SBFluidSwitcherItemContainerFooterView__contentSizeCategoryDidChange((uint64_t)(uintptr_t)self, 0ULL, p0); return;
     }
-    return gOrig_Wave4_40 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_40)(self, _cmd) : 0ULL;
+    if (gOrig_Wave4_40) ((void (*)(id, SEL, uint64_t))gOrig_Wave4_40)(self, _cmd, p0);
 }
 
 static uint64_t bp27_Wave4_hook_41(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherItemContainerFooterView_delegate((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave4_SBFluidSwitcherItemContainerFooterView__hasTitleShadow((uint64_t)(uintptr_t)self, 0ULL);
     }
     return gOrig_Wave4_41 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_41)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave4_hook_42(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherItemContainerFooterView_footerStyle((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave4_SBFluidSwitcherItemContainerFooterView__makeLabel((uint64_t)(uintptr_t)self, 0ULL);
     }
     return gOrig_Wave4_42 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_42)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave4_hook_43(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherItemContainerFooterView_iconAlignment((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave4_SBFluidSwitcherItemContainerFooterView_delegate((uint64_t)(uintptr_t)self, 0ULL);
     }
     return gOrig_Wave4_43 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_43)(self, _cmd) : 0ULL;
 }
 
-static double bp27_Wave4_hook_44(id self, SEL _cmd) {
+static uint64_t bp27_Wave4_hook_44(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherItemContainerFooterView_textAlpha((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave4_SBFluidSwitcherItemContainerFooterView_footerStyle((uint64_t)(uintptr_t)self, 0ULL);
     }
-    return gOrig_Wave4_44 ? ((double (*)(id, SEL))gOrig_Wave4_44)(self, _cmd) : 0.0;
+    return gOrig_Wave4_44 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_44)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave4_hook_45(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherItemContainerFooterView_uniqueIconsOnly((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave4_SBFluidSwitcherItemContainerFooterView_iconAlignment((uint64_t)(uintptr_t)self, 0ULL);
     }
     return gOrig_Wave4_45 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_45)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Wave4_hook_46(id self, SEL _cmd) {
+static double bp27_Wave4_hook_46(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherItemContainerFooterView_wantsIconPointerInteractions((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave4_SBFluidSwitcherItemContainerFooterView_textAlpha((uint64_t)(uintptr_t)self, 0ULL);
     }
-    return gOrig_Wave4_46 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_46)(self, _cmd) : 0ULL;
+    return gOrig_Wave4_46 ? ((double (*)(id, SEL))gOrig_Wave4_46)(self, _cmd) : 0.0;
 }
 
 static uint64_t bp27_Wave4_hook_47(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherGestureManager__currentFloatingAppLayout((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave4_SBFluidSwitcherItemContainerFooterView_uniqueIconsOnly((uint64_t)(uintptr_t)self, 0ULL);
     }
     return gOrig_Wave4_47 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_47)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave4_hook_48(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherGestureManager__currentLayoutState((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave4_SBFluidSwitcherItemContainerFooterView_wantsIconPointerInteractions((uint64_t)(uintptr_t)self, 0ULL);
     }
     return gOrig_Wave4_48 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_48)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave4_hook_49(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherGestureManager__currentUnlockedEnvironmentMode((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave4_SBFluidSwitcherGestureManager__currentFloatingAppLayout((uint64_t)(uintptr_t)self, 0ULL);
     }
     return gOrig_Wave4_49 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_49)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave4_hook_50(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherGestureManager__deviceApplicationSceneEntityForFloatingApplicationGrabberTongue((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave4_SBFluidSwitcherGestureManager__currentLayoutState((uint64_t)(uintptr_t)self, 0ULL);
     }
     return gOrig_Wave4_50 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_50)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Wave4_hook_51(id self, SEL _cmd, double p0) {
+static uint64_t bp27_Wave4_hook_51(id self, SEL _cmd) {
+    if (bp27_Wave4_active()) {
+        return bp27_wave4_SBFluidSwitcherGestureManager__currentUnlockedEnvironmentMode((uint64_t)(uintptr_t)self, 0ULL);
+    }
+    return gOrig_Wave4_51 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_51)(self, _cmd) : 0ULL;
+}
+
+static uint64_t bp27_Wave4_hook_52(id self, SEL _cmd, double p0) {
     if (bp27_Wave4_active()) {
         return bp27_wave4_SBFluidSwitcherGestureManager__edgeLocationIsOutsideFloatingApplicationGrabberFreeRegion((uint64_t)(uintptr_t)self, 0ULL, p0);
     }
-    return gOrig_Wave4_51 ? ((uint64_t (*)(id, SEL, double))gOrig_Wave4_51)(self, _cmd, p0) : 0ULL;
-}
-
-static uint64_t bp27_Wave4_hook_52(id self, SEL _cmd) {
-    if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherGestureManager__firstFloatingAppLayout((uint64_t)(uintptr_t)self, 0ULL);
-    }
-    return gOrig_Wave4_52 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_52)(self, _cmd) : 0ULL;
+    return gOrig_Wave4_52 ? ((uint64_t (*)(id, SEL, double))gOrig_Wave4_52)(self, _cmd, p0) : 0ULL;
 }
 
 static Lift27Rect bp27_Wave4_hook_53(id self, SEL _cmd) {
@@ -736,431 +732,410 @@ static void bp27_Wave4_hook_65(id self, SEL _cmd) {
     if (gOrig_Wave4_65) ((void (*)(id, SEL))gOrig_Wave4_65)(self, _cmd);
 }
 
-static void bp27_Wave4_hook_66(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Wave4_active()) {
-        bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction__finishWithCompletionType((uint64_t)(uintptr_t)self, 0ULL, p0); return;
-    }
-    if (gOrig_Wave4_66) ((void (*)(id, SEL, uint64_t))gOrig_Wave4_66)(self, _cmd, p0);
-}
-
-static uint64_t bp27_Wave4_hook_67(id self, SEL _cmd) {
+static uint64_t bp27_Wave4_hook_66(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
         return bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction__gestureType((uint64_t)(uintptr_t)self, 0ULL);
     }
-    return gOrig_Wave4_67 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_67)(self, _cmd) : 0ULL;
+    return gOrig_Wave4_66 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_66)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Wave4_hook_68(id self, SEL _cmd, uint64_t p0) {
+static uint64_t bp27_Wave4_hook_67(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave4_active()) {
         return bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction__sceneUpdateTransactionIsForLiveResize((uint64_t)(uintptr_t)self, 0ULL, p0);
     }
-    return gOrig_Wave4_68 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave4_68)(self, _cmd, p0) : 0ULL;
+    return gOrig_Wave4_67 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave4_67)(self, _cmd, p0) : 0ULL;
+}
+
+static void bp27_Wave4_hook_68(id self, SEL _cmd, uint64_t p0) {
+    if (bp27_Wave4_active()) {
+        bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction__updateWithGesture((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+    }
+    if (gOrig_Wave4_68) ((void (*)(id, SEL, uint64_t))gOrig_Wave4_68)(self, _cmd, p0);
 }
 
 static void bp27_Wave4_hook_69(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave4_active()) {
-        bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction__updateWithGesture((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction__willBeginWithGesture((uint64_t)(uintptr_t)self, 0ULL, p0); return;
     }
     if (gOrig_Wave4_69) ((void (*)(id, SEL, uint64_t))gOrig_Wave4_69)(self, _cmd, p0);
 }
 
-static void bp27_Wave4_hook_70(id self, SEL _cmd, uint64_t p0) {
+static uint64_t bp27_Wave4_hook_70(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
-        bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction__willBeginWithGesture((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        return bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction_activateScenesTimer((uint64_t)(uintptr_t)self, 0ULL);
     }
-    if (gOrig_Wave4_70) ((void (*)(id, SEL, uint64_t))gOrig_Wave4_70)(self, _cmd, p0);
+    return gOrig_Wave4_70 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_70)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave4_hook_71(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction_activateScenesTimer((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction_animationController((uint64_t)(uintptr_t)self, 0ULL);
     }
     return gOrig_Wave4_71 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_71)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Wave4_hook_72(id self, SEL _cmd) {
-    if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction_animationController((uint64_t)(uintptr_t)self, 0ULL);
-    }
-    return gOrig_Wave4_72 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_72)(self, _cmd) : 0ULL;
-}
-
-static Lift27Rect bp27_Wave4_hook_73(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
+static Lift27Rect bp27_Wave4_hook_72(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Wave4_active()) {
         return bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction_applicationTransitionContext_frameForApplicationSceneEntity((uint64_t)(uintptr_t)self, 0ULL, p0, p1);
     }
-    return gOrig_Wave4_73 ? ((Lift27Rect (*)(id, SEL, uint64_t, uint64_t))gOrig_Wave4_73)(self, _cmd, p0, p1) : (Lift27Rect){0,0,0,0};
+    return gOrig_Wave4_72 ? ((Lift27Rect (*)(id, SEL, uint64_t, uint64_t))gOrig_Wave4_72)(self, _cmd, p0, p1) : (Lift27Rect){0,0,0,0};
+}
+
+static uint64_t bp27_Wave4_hook_73(id self, SEL _cmd) {
+    if (bp27_Wave4_active()) {
+        return bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction_autoPIPWorkspaceTransaction((uint64_t)(uintptr_t)self, 0ULL);
+    }
+    return gOrig_Wave4_73 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_73)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave4_hook_74(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction_autoPIPWorkspaceTransaction((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction_backgroundingScenesDeactivationAssertion((uint64_t)(uintptr_t)self, 0ULL);
     }
     return gOrig_Wave4_74 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_74)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Wave4_hook_75(id self, SEL _cmd) {
+static uint64_t bp27_Wave4_hook_75(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction_backgroundingScenesDeactivationAssertion((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction_canInterruptForTransitionRequest((uint64_t)(uintptr_t)self, 0ULL, p0);
     }
-    return gOrig_Wave4_75 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_75)(self, _cmd) : 0ULL;
+    return gOrig_Wave4_75 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave4_75)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Wave4_hook_76(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction_canInterruptForTransitionRequest((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction_createSceneEntityForHandle((uint64_t)(uintptr_t)self, 0ULL, p0);
     }
     return gOrig_Wave4_76 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave4_76)(self, _cmd, p0) : 0ULL;
 }
 
-static uint64_t bp27_Wave4_hook_77(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction_createSceneEntityForHandle((uint64_t)(uintptr_t)self, 0ULL, p0);
-    }
-    return gOrig_Wave4_77 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave4_77)(self, _cmd, p0) : 0ULL;
-}
-
-static uint64_t bp27_Wave4_hook_78(id self, SEL _cmd) {
+static uint64_t bp27_Wave4_hook_77(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
         return bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction_delegate((uint64_t)(uintptr_t)self, 0ULL);
     }
-    return gOrig_Wave4_78 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_78)(self, _cmd) : 0ULL;
+    return gOrig_Wave4_77 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_77)(self, _cmd) : 0ULL;
 }
 
-static void bp27_Wave4_hook_79(id self, SEL _cmd) {
+static void bp27_Wave4_hook_78(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
         bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction_didEndAllAnimations((uint64_t)(uintptr_t)self, 0ULL); return;
     }
-    if (gOrig_Wave4_79) ((void (*)(id, SEL))gOrig_Wave4_79)(self, _cmd);
+    if (gOrig_Wave4_78) ((void (*)(id, SEL))gOrig_Wave4_78)(self, _cmd);
+}
+
+static uint64_t bp27_Wave4_hook_79(id self, SEL _cmd) {
+    if (bp27_Wave4_active()) {
+        return bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction_finalRootTransaction((uint64_t)(uintptr_t)self, 0ULL);
+    }
+    return gOrig_Wave4_79 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_79)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave4_hook_80(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction_finalRootTransaction((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction_gestureID((uint64_t)(uintptr_t)self, 0ULL);
     }
     return gOrig_Wave4_80 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_80)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave4_hook_81(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction_gestureID((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction_hasCompletedAtLeastOneGesture((uint64_t)(uintptr_t)self, 0ULL);
     }
     return gOrig_Wave4_81 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_81)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave4_hook_82(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction_hasCompletedAtLeastOneGesture((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction_isLiveResize((uint64_t)(uintptr_t)self, 0ULL);
     }
     return gOrig_Wave4_82 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_82)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Wave4_hook_83(id self, SEL _cmd) {
-    if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction_isLiveResize((uint64_t)(uintptr_t)self, 0ULL);
-    }
-    return gOrig_Wave4_83 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_83)(self, _cmd) : 0ULL;
-}
-
-static uint64_t bp27_Wave4_hook_84(id self, SEL _cmd, uint64_t p0) {
+static uint64_t bp27_Wave4_hook_83(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave4_active()) {
         return bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction_layoutStateForApplicationTransitionContext((uint64_t)(uintptr_t)self, 0ULL, p0);
     }
-    return gOrig_Wave4_84 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave4_84)(self, _cmd, p0) : 0ULL;
+    return gOrig_Wave4_83 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave4_83)(self, _cmd, p0) : 0ULL;
 }
 
-static uint64_t bp27_Wave4_hook_85(id self, SEL _cmd) {
+static uint64_t bp27_Wave4_hook_84(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
         return bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction_selectedAppLayout((uint64_t)(uintptr_t)self, 0ULL);
     }
-    return gOrig_Wave4_85 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_85)(self, _cmd) : 0ULL;
+    return gOrig_Wave4_84 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_84)(self, _cmd) : 0ULL;
 }
 
-static void bp27_Wave4_hook_86(id self, SEL _cmd, uint64_t p0) {
+static void bp27_Wave4_hook_85(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave4_active()) {
         bp27_wave4_SBFluidSwitcherViewController_SBC2GroupCompletionAnimationDidBegin((uint64_t)(uintptr_t)self, 0ULL, p0); return;
     }
-    if (gOrig_Wave4_86) ((void (*)(id, SEL, uint64_t))gOrig_Wave4_86)(self, _cmd, p0);
+    if (gOrig_Wave4_85) ((void (*)(id, SEL, uint64_t))gOrig_Wave4_85)(self, _cmd, p0);
 }
 
-static void bp27_Wave4_hook_87(id self, SEL _cmd, uint64_t p0, uint64_t p1, uint64_t p2) {
+static void bp27_Wave4_hook_86(id self, SEL _cmd, uint64_t p0, uint64_t p1, uint64_t p2) {
     if (bp27_Wave4_active()) {
         bp27_wave4_SBFluidSwitcherViewController_SBC2GroupCompletionAnimationDidComplete_finished_retargeted((uint64_t)(uintptr_t)self, 0ULL, p0, p1, p2); return;
     }
-    if (gOrig_Wave4_87) ((void (*)(id, SEL, uint64_t, uint64_t, uint64_t))gOrig_Wave4_87)(self, _cmd, p0, p1, p2);
+    if (gOrig_Wave4_86) ((void (*)(id, SEL, uint64_t, uint64_t, uint64_t))gOrig_Wave4_86)(self, _cmd, p0, p1, p2);
 }
 
-static uint64_t bp27_Wave4_hook_88(id self, SEL _cmd, uint64_t p0) {
+static uint64_t bp27_Wave4_hook_87(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave4_active()) {
         return bp27_wave4_SBFluidSwitcherViewController__appLayoutRequiresLegacyRotationSupport((uint64_t)(uintptr_t)self, 0ULL, p0);
     }
-    return gOrig_Wave4_88 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave4_88)(self, _cmd, p0) : 0ULL;
+    return gOrig_Wave4_87 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave4_87)(self, _cmd, p0) : 0ULL;
 }
 
-static void bp27_Wave4_hook_89(id self, SEL _cmd, uint64_t p0) {
+static void bp27_Wave4_hook_88(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave4_active()) {
         bp27_wave4_SBFluidSwitcherViewController__backgroundContrastDidChange((uint64_t)(uintptr_t)self, 0ULL, p0); return;
     }
-    if (gOrig_Wave4_89) ((void (*)(id, SEL, uint64_t))gOrig_Wave4_89)(self, _cmd, p0);
+    if (gOrig_Wave4_88) ((void (*)(id, SEL, uint64_t))gOrig_Wave4_88)(self, _cmd, p0);
 }
 
-static uint64_t bp27_Wave4_hook_90(id self, SEL _cmd, uint64_t p0) {
+static uint64_t bp27_Wave4_hook_89(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave4_active()) {
         return bp27_wave4_SBFluidSwitcherViewController__centerWindowActivationAnimationContextForKey((uint64_t)(uintptr_t)self, 0ULL, p0);
     }
-    return gOrig_Wave4_90 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave4_90)(self, _cmd, p0) : 0ULL;
+    return gOrig_Wave4_89 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave4_89)(self, _cmd, p0) : 0ULL;
 }
 
-static void bp27_Wave4_hook_91(id self, SEL _cmd, uint64_t p0) {
+static void bp27_Wave4_hook_90(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave4_active()) {
         bp27_wave4_SBFluidSwitcherViewController__containerScrolledEnoughToClipSwitcherIconView((uint64_t)(uintptr_t)self, 0ULL, p0); return;
     }
-    if (gOrig_Wave4_91) ((void (*)(id, SEL, uint64_t))gOrig_Wave4_91)(self, _cmd, p0);
+    if (gOrig_Wave4_90) ((void (*)(id, SEL, uint64_t))gOrig_Wave4_90)(self, _cmd, p0);
 }
 
-static double bp27_Wave4_hook_92(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
-    if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherViewController__delayForTransitionWithContext_animated((uint64_t)(uintptr_t)self, 0ULL, p0, p1);
-    }
-    return gOrig_Wave4_92 ? ((double (*)(id, SEL, uint64_t, uint64_t))gOrig_Wave4_92)(self, _cmd, p0, p1) : 0.0;
-}
-
-static uint64_t bp27_Wave4_hook_93(id self, SEL _cmd) {
+static uint64_t bp27_Wave4_hook_91(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
         return bp27_wave4_SBFluidSwitcherViewController__dequeueOverlayAccessoryViewFromReusePool((uint64_t)(uintptr_t)self, 0ULL);
     }
-    return gOrig_Wave4_93 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_93)(self, _cmd) : 0ULL;
+    return gOrig_Wave4_91 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_91)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Wave4_hook_94(id self, SEL _cmd) {
+static uint64_t bp27_Wave4_hook_92(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
         return bp27_wave4_SBFluidSwitcherViewController__dequeueUnderlayAccessoryViewFromReusePool((uint64_t)(uintptr_t)self, 0ULL);
     }
-    return gOrig_Wave4_94 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_94)(self, _cmd) : 0ULL;
+    return gOrig_Wave4_92 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_92)(self, _cmd) : 0ULL;
 }
 
-static void bp27_Wave4_hook_95(id self, SEL _cmd, uint64_t p0) {
+static void bp27_Wave4_hook_93(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave4_active()) {
         bp27_wave4_SBFluidSwitcherViewController__enqueueOverlayAccessoryViewInReusePool((uint64_t)(uintptr_t)self, 0ULL, p0); return;
     }
-    if (gOrig_Wave4_95) ((void (*)(id, SEL, uint64_t))gOrig_Wave4_95)(self, _cmd, p0);
+    if (gOrig_Wave4_93) ((void (*)(id, SEL, uint64_t))gOrig_Wave4_93)(self, _cmd, p0);
 }
 
-static void bp27_Wave4_hook_96(id self, SEL _cmd, uint64_t p0) {
+static void bp27_Wave4_hook_94(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave4_active()) {
         bp27_wave4_SBFluidSwitcherViewController__enqueueUnderlayAccessoryViewInReusePool((uint64_t)(uintptr_t)self, 0ULL, p0); return;
     }
-    if (gOrig_Wave4_96) ((void (*)(id, SEL, uint64_t))gOrig_Wave4_96)(self, _cmd, p0);
+    if (gOrig_Wave4_94) ((void (*)(id, SEL, uint64_t))gOrig_Wave4_94)(self, _cmd, p0);
+}
+
+static uint64_t bp27_Wave4_hook_95(id self, SEL _cmd) {
+    if (bp27_Wave4_active()) {
+        return bp27_wave4_SBFluidSwitcherViewController__floatingDockController((uint64_t)(uintptr_t)self, 0ULL);
+    }
+    return gOrig_Wave4_95 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_95)(self, _cmd) : 0ULL;
+}
+
+static Lift27Rect bp27_Wave4_hook_96(id self, SEL _cmd, uint64_t p0, uint64_t p1, uint64_t p2) {
+    if (bp27_Wave4_active()) {
+        return bp27_wave4_SBFluidSwitcherViewController__frameForItemWithRole_inMainAppLayout_interfaceOrientation((uint64_t)(uintptr_t)self, 0ULL, p0, p1, p2);
+    }
+    return gOrig_Wave4_96 ? ((Lift27Rect (*)(id, SEL, uint64_t, uint64_t, uint64_t))gOrig_Wave4_96)(self, _cmd, p0, p1, p2) : (Lift27Rect){0,0,0,0};
 }
 
 static uint64_t bp27_Wave4_hook_97(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherViewController__floatingDockController((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave4_SBSwitcherController__currentFloatingAppLayout((uint64_t)(uintptr_t)self, 0ULL);
     }
     return gOrig_Wave4_97 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_97)(self, _cmd) : 0ULL;
 }
 
-static Lift27Rect bp27_Wave4_hook_98(id self, SEL _cmd, uint64_t p0, uint64_t p1, uint64_t p2) {
+static uint64_t bp27_Wave4_hook_98(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherViewController__frameForItemWithRole_inMainAppLayout_interfaceOrientation((uint64_t)(uintptr_t)self, 0ULL, p0, p1, p2);
+        return bp27_wave4_SBSwitcherController__currentMainAppLayout((uint64_t)(uintptr_t)self, 0ULL);
     }
-    return gOrig_Wave4_98 ? ((Lift27Rect (*)(id, SEL, uint64_t, uint64_t, uint64_t))gOrig_Wave4_98)(self, _cmd, p0, p1, p2) : (Lift27Rect){0,0,0,0};
+    return gOrig_Wave4_98 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_98)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Wave4_hook_99(id self, SEL _cmd) {
+static uint64_t bp27_Wave4_hook_99(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBSwitcherController__currentFloatingAppLayout((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave4_SBSwitcherController__interfaceOrientationForLayoutElementIdentifier((uint64_t)(uintptr_t)self, 0ULL, p0);
     }
-    return gOrig_Wave4_99 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_99)(self, _cmd) : 0ULL;
+    return gOrig_Wave4_99 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave4_99)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Wave4_hook_100(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBSwitcherController__currentMainAppLayout((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave4_SBSwitcherController__isUnderUILock((uint64_t)(uintptr_t)self, 0ULL);
     }
     return gOrig_Wave4_100 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_100)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave4_hook_101(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBSwitcherController__interfaceOrientationForLayoutElementIdentifier((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_wave4_SBSwitcherController__liveOverlayForTraitsDelegate((uint64_t)(uintptr_t)self, 0ULL, p0);
     }
     return gOrig_Wave4_101 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave4_101)(self, _cmd, p0) : 0ULL;
 }
 
-static uint64_t bp27_Wave4_hook_102(id self, SEL _cmd) {
-    if (bp27_Wave4_active()) {
-        return bp27_wave4_SBSwitcherController__isUnderUILock((uint64_t)(uintptr_t)self, 0ULL);
-    }
-    return gOrig_Wave4_102 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_102)(self, _cmd) : 0ULL;
-}
-
-static uint64_t bp27_Wave4_hook_103(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Wave4_active()) {
-        return bp27_wave4_SBSwitcherController__liveOverlayForTraitsDelegate((uint64_t)(uintptr_t)self, 0ULL, p0);
-    }
-    return gOrig_Wave4_103 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave4_103)(self, _cmd, p0) : 0ULL;
-}
-
-static void bp27_Wave4_hook_104(id self, SEL _cmd) {
-    if (bp27_Wave4_active()) {
-        bp27_wave4_SBSwitcherController__presentMedusaEducationBanner((uint64_t)(uintptr_t)self, 0ULL); return;
-    }
-    if (gOrig_Wave4_104) ((void (*)(id, SEL))gOrig_Wave4_104)(self, _cmd);
-}
-
-static uint64_t bp27_Wave4_hook_105(id self, SEL _cmd, uint64_t p0) {
+static uint64_t bp27_Wave4_hook_102(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave4_active()) {
         return bp27_wave4_SBSwitcherController__sceneHandleForLayoutElement((uint64_t)(uintptr_t)self, 0ULL, p0);
     }
-    return gOrig_Wave4_105 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave4_105)(self, _cmd, p0) : 0ULL;
+    return gOrig_Wave4_102 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave4_102)(self, _cmd, p0) : 0ULL;
 }
 
-static uint64_t bp27_Wave4_hook_106(id self, SEL _cmd) {
+static uint64_t bp27_Wave4_hook_103(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
         return bp27_wave4_SBSwitcherController_activeTransientOverlayPresentedAppLayout((uint64_t)(uintptr_t)self, 0ULL);
     }
-    return gOrig_Wave4_106 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_106)(self, _cmd) : 0ULL;
+    return gOrig_Wave4_103 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_103)(self, _cmd) : 0ULL;
+}
+
+static void bp27_Wave4_hook_104(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
+    if (bp27_Wave4_active()) {
+        bp27_wave4_SBSwitcherController_addAcquiredTransientOverlayViewController_forAppLayout((uint64_t)(uintptr_t)self, 0ULL, p0, p1); return;
+    }
+    if (gOrig_Wave4_104) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Wave4_104)(self, _cmd, p0, p1);
+}
+
+static void bp27_Wave4_hook_105(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
+    if (bp27_Wave4_active()) {
+        bp27_wave4_SBSwitcherController_addAppLayoutForDisplayItem_completion((uint64_t)(uintptr_t)self, 0ULL, p0, p1); return;
+    }
+    if (gOrig_Wave4_105) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Wave4_105)(self, _cmd, p0, p1);
+}
+
+static void bp27_Wave4_hook_106(id self, SEL _cmd, uint64_t p0) {
+    if (bp27_Wave4_active()) {
+        bp27_wave4_SBSwitcherController_addAppLayoutForTransientOverlayViewController((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+    }
+    if (gOrig_Wave4_106) ((void (*)(id, SEL, uint64_t))gOrig_Wave4_106)(self, _cmd, p0);
 }
 
 static void bp27_Wave4_hook_107(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Wave4_active()) {
-        bp27_wave4_SBSwitcherController_addAcquiredTransientOverlayViewController_forAppLayout((uint64_t)(uintptr_t)self, 0ULL, p0, p1); return;
+        bp27_wave4_SBSwitcherController_addCenterRoleAppLayoutForDisplayItem_completion((uint64_t)(uintptr_t)self, 0ULL, p0, p1); return;
     }
     if (gOrig_Wave4_107) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Wave4_107)(self, _cmd, p0, p1);
 }
 
-static void bp27_Wave4_hook_108(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
+static uint64_t bp27_Wave4_hook_108(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave4_active()) {
-        bp27_wave4_SBSwitcherController_addAppLayoutForDisplayItem_completion((uint64_t)(uintptr_t)self, 0ULL, p0, p1); return;
+        return bp27_wave4_SBSwitcherController_animationControllerForTransitionRequest((uint64_t)(uintptr_t)self, 0ULL, p0);
     }
-    if (gOrig_Wave4_108) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Wave4_108)(self, _cmd, p0, p1);
+    return gOrig_Wave4_108 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave4_108)(self, _cmd, p0) : 0ULL;
 }
 
-static void bp27_Wave4_hook_109(id self, SEL _cmd, uint64_t p0) {
+static uint64_t bp27_Wave4_hook_109(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave4_active()) {
-        bp27_wave4_SBSwitcherController_addAppLayoutForTransientOverlayViewController((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        return bp27_wave4_SBSwitcherController_appLayoutForWorkspaceTransientOverlay((uint64_t)(uintptr_t)self, 0ULL, p0);
     }
-    if (gOrig_Wave4_109) ((void (*)(id, SEL, uint64_t))gOrig_Wave4_109)(self, _cmd, p0);
+    return gOrig_Wave4_109 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave4_109)(self, _cmd, p0) : 0ULL;
 }
 
-static void bp27_Wave4_hook_110(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
+static void bp27_Wave4_hook_110(id self, SEL _cmd, uint64_t p0, uint64_t p1, uint64_t p2) {
     if (bp27_Wave4_active()) {
-        bp27_wave4_SBSwitcherController_addCenterRoleAppLayoutForDisplayItem_completion((uint64_t)(uintptr_t)self, 0ULL, p0, p1); return;
+        bp27_wave4_SBSwitcherController_configureRequest_forSwitcherTransitionRequest_withEventLabel((uint64_t)(uintptr_t)self, 0ULL, p0, p1, p2); return;
     }
-    if (gOrig_Wave4_110) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Wave4_110)(self, _cmd, p0, p1);
+    if (gOrig_Wave4_110) ((void (*)(id, SEL, uint64_t, uint64_t, uint64_t))gOrig_Wave4_110)(self, _cmd, p0, p1, p2);
 }
 
 static uint64_t bp27_Wave4_hook_111(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBSwitcherController_animationControllerForTransitionRequest((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_wave4_SBSwitcherController_coordinateSpaceForInterfaceOrientation((uint64_t)(uintptr_t)self, 0ULL, p0);
     }
     return gOrig_Wave4_111 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave4_111)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Wave4_hook_112(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBSwitcherController_appLayoutForWorkspaceTransientOverlay((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_wave4_SBSwitcherController_coordinateSpaceForLayoutState((uint64_t)(uintptr_t)self, 0ULL, p0);
     }
     return gOrig_Wave4_112 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave4_112)(self, _cmd, p0) : 0ULL;
 }
 
-static void bp27_Wave4_hook_113(id self, SEL _cmd, uint64_t p0, uint64_t p1, uint64_t p2) {
+static uint64_t bp27_Wave4_hook_113(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave4_active()) {
-        bp27_wave4_SBSwitcherController_configureRequest_forSwitcherTransitionRequest_withEventLabel((uint64_t)(uintptr_t)self, 0ULL, p0, p1, p2); return;
+        return bp27_wave4_SBSwitcherController_createWorkspaceTransientOverlayForAppLayout((uint64_t)(uintptr_t)self, 0ULL, p0);
     }
-    if (gOrig_Wave4_113) ((void (*)(id, SEL, uint64_t, uint64_t, uint64_t))gOrig_Wave4_113)(self, _cmd, p0, p1, p2);
+    return gOrig_Wave4_113 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave4_113)(self, _cmd, p0) : 0ULL;
 }
 
-static uint64_t bp27_Wave4_hook_114(id self, SEL _cmd, uint64_t p0) {
+static uint64_t bp27_Wave4_hook_114(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBSwitcherController_coordinateSpaceForInterfaceOrientation((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_wave4_SBSwitcherController_displayIdentity((uint64_t)(uintptr_t)self, 0ULL);
     }
-    return gOrig_Wave4_114 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave4_114)(self, _cmd, p0) : 0ULL;
+    return gOrig_Wave4_114 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_114)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave4_hook_115(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBSwitcherController_coordinateSpaceForLayoutState((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_wave4_SBSwitcherController_entityWithRole((uint64_t)(uintptr_t)self, 0ULL, p0);
     }
     return gOrig_Wave4_115 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave4_115)(self, _cmd, p0) : 0ULL;
 }
 
-static uint64_t bp27_Wave4_hook_116(id self, SEL _cmd, uint64_t p0) {
+static void bp27_Wave4_hook_116(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBSwitcherController_createWorkspaceTransientOverlayForAppLayout((uint64_t)(uintptr_t)self, 0ULL, p0);
+        bp27_wave4_SBSwitcherController_enumerateTransientOverlayViewControllersUsingBlock((uint64_t)(uintptr_t)self, 0ULL, p0); return;
     }
-    return gOrig_Wave4_116 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave4_116)(self, _cmd, p0) : 0ULL;
+    if (gOrig_Wave4_116) ((void (*)(id, SEL, uint64_t))gOrig_Wave4_116)(self, _cmd, p0);
 }
 
 static uint64_t bp27_Wave4_hook_117(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBSwitcherController_displayIdentity((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave4_SBSwitcherController_floatingConfiguration((uint64_t)(uintptr_t)self, 0ULL);
     }
     return gOrig_Wave4_117 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_117)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Wave4_hook_118(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Wave4_active()) {
-        return bp27_wave4_SBSwitcherController_entityWithRole((uint64_t)(uintptr_t)self, 0ULL, p0);
-    }
-    return gOrig_Wave4_118 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave4_118)(self, _cmd, p0) : 0ULL;
-}
-
-static void bp27_Wave4_hook_119(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Wave4_active()) {
-        bp27_wave4_SBSwitcherController_enumerateTransientOverlayViewControllersUsingBlock((uint64_t)(uintptr_t)self, 0ULL, p0); return;
-    }
-    if (gOrig_Wave4_119) ((void (*)(id, SEL, uint64_t))gOrig_Wave4_119)(self, _cmd, p0);
-}
-
-static uint64_t bp27_Wave4_hook_120(id self, SEL _cmd) {
-    if (bp27_Wave4_active()) {
-        return bp27_wave4_SBSwitcherController_floatingConfiguration((uint64_t)(uintptr_t)self, 0ULL);
-    }
-    return gOrig_Wave4_120 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_120)(self, _cmd) : 0ULL;
-}
-
-static uint64_t bp27_Wave4_hook_121(id self, SEL _cmd) {
+static uint64_t bp27_Wave4_hook_118(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
         return bp27_wave4_SBAppSwitcherSnapshotImageCache__appLayoutsInPriorityOrder((uint64_t)(uintptr_t)self, 0ULL);
     }
-    return gOrig_Wave4_121 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_121)(self, _cmd) : 0ULL;
+    return gOrig_Wave4_118 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_118)(self, _cmd) : 0ULL;
+}
+
+static uint64_t bp27_Wave4_hook_119(id self, SEL _cmd) {
+    if (bp27_Wave4_active()) {
+        return bp27_wave4_SBAppSwitcherSnapshotImageCache__cachableAppLayoutsForTesting((uint64_t)(uintptr_t)self, 0ULL);
+    }
+    return gOrig_Wave4_119 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_119)(self, _cmd) : 0ULL;
+}
+
+static uint64_t bp27_Wave4_hook_120(id self, SEL _cmd, uint64_t p0) {
+    if (bp27_Wave4_active()) {
+        return bp27_wave4_SBAppSwitcherSnapshotImageCache__orientationForAppLayout((uint64_t)(uintptr_t)self, 0ULL, p0);
+    }
+    return gOrig_Wave4_120 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave4_120)(self, _cmd, p0) : 0ULL;
+}
+
+static void bp27_Wave4_hook_121(id self, SEL _cmd, uint64_t p0) {
+    if (bp27_Wave4_active()) {
+        bp27_wave4_SBAppSwitcherSnapshotImageCache_activeInterfaceOrientationWillChangeToOrientation((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+    }
+    if (gOrig_Wave4_121) ((void (*)(id, SEL, uint64_t))gOrig_Wave4_121)(self, _cmd, p0);
 }
 
 static uint64_t bp27_Wave4_hook_122(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBAppSwitcherSnapshotImageCache__cachableAppLayoutsForTesting((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave4_SBAppSwitcherSnapshotImageCache_delegate((uint64_t)(uintptr_t)self, 0ULL);
     }
     return gOrig_Wave4_122 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_122)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Wave4_hook_123(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Wave4_active()) {
-        return bp27_wave4_SBAppSwitcherSnapshotImageCache__orientationForAppLayout((uint64_t)(uintptr_t)self, 0ULL, p0);
-    }
-    return gOrig_Wave4_123 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave4_123)(self, _cmd, p0) : 0ULL;
-}
-
-static void bp27_Wave4_hook_124(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Wave4_active()) {
-        bp27_wave4_SBAppSwitcherSnapshotImageCache_activeInterfaceOrientationWillChangeToOrientation((uint64_t)(uintptr_t)self, 0ULL, p0); return;
-    }
-    if (gOrig_Wave4_124) ((void (*)(id, SEL, uint64_t))gOrig_Wave4_124)(self, _cmd, p0);
-}
-
-static uint64_t bp27_Wave4_hook_125(id self, SEL _cmd) {
-    if (bp27_Wave4_active()) {
-        return bp27_wave4_SBAppSwitcherSnapshotImageCache_delegate((uint64_t)(uintptr_t)self, 0ULL);
-    }
-    return gOrig_Wave4_125 ? ((uint64_t (*)(id, SEL))gOrig_Wave4_125)(self, _cmd) : 0ULL;
-}
-
-static void bp27_Wave4_hook_126(id self, SEL _cmd, uint64_t p0) {
+static void bp27_Wave4_hook_123(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave4_active()) {
         bp27_wave4_SBAppSwitcherSnapshotImageCache_reloadSnapshotForDisplayItem((uint64_t)(uintptr_t)self, 0ULL, p0); return;
     }
-    if (gOrig_Wave4_126) ((void (*)(id, SEL, uint64_t))gOrig_Wave4_126)(self, _cmd, p0);
+    if (gOrig_Wave4_123) ((void (*)(id, SEL, uint64_t))gOrig_Wave4_123)(self, _cmd, p0);
 }
 
 void BP27_RegisterWave4(void) {
@@ -1299,143 +1274,143 @@ void BP27_RegisterWave4(void) {
     }
     {
         Class c = objc_getClass("SBFluidSwitcherItemContainer");
-        SEL s = NSSelectorFromString(@"affordancePresenceController:didChangeToPresence:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_25, "v@:qq", &gOrig_Wave4_25); installed++; }
+        SEL s = NSSelectorFromString(@"_updateShadowVisibility");
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_25, "v@:", &gOrig_Wave4_25); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherItemContainer");
-        SEL s = NSSelectorFromString(@"appLayout");
+        SEL s = NSSelectorFromString(@"affordancePresenceController");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_26, "q@:", &gOrig_Wave4_26); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherItemContainer");
-        SEL s = NSSelectorFromString(@"blurViewIconScale");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_27, "d@:", &gOrig_Wave4_27); installed++; }
+        SEL s = NSSelectorFromString(@"affordancePresenceController:didChangeToPresence:");
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_27, "v@:qq", &gOrig_Wave4_27); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherItemContainer");
-        SEL s = NSSelectorFromString(@"canBecomeFocused");
+        SEL s = NSSelectorFromString(@"appLayout");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_28, "q@:", &gOrig_Wave4_28); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherItemContainer");
+        SEL s = NSSelectorFromString(@"blurViewIconScale");
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_29, "d@:", &gOrig_Wave4_29); installed++; }
+    }
+    {
+        Class c = objc_getClass("SBFluidSwitcherItemContainer");
+        SEL s = NSSelectorFromString(@"canBecomeFocused");
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_30, "q@:", &gOrig_Wave4_30); installed++; }
+    }
+    {
+        Class c = objc_getClass("SBFluidSwitcherItemContainer");
         SEL s = NSSelectorFromString(@"clipsToUnobscuredMargin");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_29, "q@:", &gOrig_Wave4_29); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_31, "q@:", &gOrig_Wave4_31); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherItemContainer");
         SEL s = NSSelectorFromString(@"containerViewForBlurContentView");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_30, "q@:", &gOrig_Wave4_30); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_32, "q@:", &gOrig_Wave4_32); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherItemContainerHeaderView");
         SEL s = NSSelectorFromString(@"_makeMultipleWindowsIndicatorView");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_31, "q@:", &gOrig_Wave4_31); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBFluidSwitcherItemContainerHeaderView");
-        SEL s = NSSelectorFromString(@"_multiWindowIndicatorAccessibilityIdentifierForDisplayItem:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_32, "q@:q", &gOrig_Wave4_32); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBFluidSwitcherItemContainerHeaderView");
-        SEL s = NSSelectorFromString(@"_subtitleLabelFont");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_33, "q@:", &gOrig_Wave4_33); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherItemContainerHeaderView");
+        SEL s = NSSelectorFromString(@"_multiWindowIndicatorAccessibilityIdentifierForDisplayItem:");
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_34, "q@:q", &gOrig_Wave4_34); installed++; }
+    }
+    {
+        Class c = objc_getClass("SBFluidSwitcherItemContainerHeaderView");
+        SEL s = NSSelectorFromString(@"_subtitleLabelFont");
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_35, "q@:", &gOrig_Wave4_35); installed++; }
+    }
+    {
+        Class c = objc_getClass("SBFluidSwitcherItemContainerHeaderView");
         SEL s = NSSelectorFromString(@"delegate");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_34, "q@:", &gOrig_Wave4_34); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_36, "q@:", &gOrig_Wave4_36); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherItemContainerHeaderView");
         SEL s = NSSelectorFromString(@"preferredHeaderHeight");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_35, "d@:", &gOrig_Wave4_35); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_37, "d@:", &gOrig_Wave4_37); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherItemContainerHeaderView");
         SEL s = NSSelectorFromString(@"textAlpha");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_36, "d@:", &gOrig_Wave4_36); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_38, "d@:", &gOrig_Wave4_38); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherItemContainerHeaderView");
         SEL s = NSSelectorFromString(@"titleItems");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_37, "q@:", &gOrig_Wave4_37); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBFluidSwitcherItemContainerFooterView");
-        SEL s = NSSelectorFromString(@"_contentSizeCategoryDidChange:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_38, "v@:q", &gOrig_Wave4_38); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBFluidSwitcherItemContainerFooterView");
-        SEL s = NSSelectorFromString(@"_hasTitleShadow");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_39, "q@:", &gOrig_Wave4_39); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherItemContainerFooterView");
-        SEL s = NSSelectorFromString(@"_makeLabel");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_40, "q@:", &gOrig_Wave4_40); installed++; }
+        SEL s = NSSelectorFromString(@"_contentSizeCategoryDidChange:");
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_40, "v@:q", &gOrig_Wave4_40); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherItemContainerFooterView");
-        SEL s = NSSelectorFromString(@"delegate");
+        SEL s = NSSelectorFromString(@"_hasTitleShadow");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_41, "q@:", &gOrig_Wave4_41); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherItemContainerFooterView");
-        SEL s = NSSelectorFromString(@"footerStyle");
+        SEL s = NSSelectorFromString(@"_makeLabel");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_42, "q@:", &gOrig_Wave4_42); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherItemContainerFooterView");
-        SEL s = NSSelectorFromString(@"iconAlignment");
+        SEL s = NSSelectorFromString(@"delegate");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_43, "q@:", &gOrig_Wave4_43); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherItemContainerFooterView");
-        SEL s = NSSelectorFromString(@"textAlpha");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_44, "d@:", &gOrig_Wave4_44); installed++; }
+        SEL s = NSSelectorFromString(@"footerStyle");
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_44, "q@:", &gOrig_Wave4_44); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherItemContainerFooterView");
-        SEL s = NSSelectorFromString(@"uniqueIconsOnly");
+        SEL s = NSSelectorFromString(@"iconAlignment");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_45, "q@:", &gOrig_Wave4_45); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherItemContainerFooterView");
-        SEL s = NSSelectorFromString(@"wantsIconPointerInteractions");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_46, "q@:", &gOrig_Wave4_46); installed++; }
+        SEL s = NSSelectorFromString(@"textAlpha");
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_46, "d@:", &gOrig_Wave4_46); installed++; }
     }
     {
-        Class c = objc_getClass("SBFluidSwitcherGestureManager");
-        SEL s = NSSelectorFromString(@"_currentFloatingAppLayout");
+        Class c = objc_getClass("SBFluidSwitcherItemContainerFooterView");
+        SEL s = NSSelectorFromString(@"uniqueIconsOnly");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_47, "q@:", &gOrig_Wave4_47); installed++; }
     }
     {
-        Class c = objc_getClass("SBFluidSwitcherGestureManager");
-        SEL s = NSSelectorFromString(@"_currentLayoutState");
+        Class c = objc_getClass("SBFluidSwitcherItemContainerFooterView");
+        SEL s = NSSelectorFromString(@"wantsIconPointerInteractions");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_48, "q@:", &gOrig_Wave4_48); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherGestureManager");
-        SEL s = NSSelectorFromString(@"_currentUnlockedEnvironmentMode");
+        SEL s = NSSelectorFromString(@"_currentFloatingAppLayout");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_49, "q@:", &gOrig_Wave4_49); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherGestureManager");
-        SEL s = NSSelectorFromString(@"_deviceApplicationSceneEntityForFloatingApplicationGrabberTongue");
+        SEL s = NSSelectorFromString(@"_currentLayoutState");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_50, "q@:", &gOrig_Wave4_50); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherGestureManager");
-        SEL s = NSSelectorFromString(@"_edgeLocationIsOutsideFloatingApplicationGrabberFreeRegion:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_51, "q@:d", &gOrig_Wave4_51); installed++; }
+        SEL s = NSSelectorFromString(@"_currentUnlockedEnvironmentMode");
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_51, "q@:", &gOrig_Wave4_51); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherGestureManager");
-        SEL s = NSSelectorFromString(@"_firstFloatingAppLayout");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_52, "q@:", &gOrig_Wave4_52); installed++; }
+        SEL s = NSSelectorFromString(@"_edgeLocationIsOutsideFloatingApplicationGrabberFreeRegion:");
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_52, "q@:d", &gOrig_Wave4_52); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherGestureManager");
@@ -1504,308 +1479,293 @@ void BP27_RegisterWave4(void) {
     }
     {
         Class c = objc_getClass("SBFluidSwitcherGestureWorkspaceTransaction");
-        SEL s = NSSelectorFromString(@"_finishWithCompletionType:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_66, "v@:q", &gOrig_Wave4_66); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBFluidSwitcherGestureWorkspaceTransaction");
         SEL s = NSSelectorFromString(@"_gestureType");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_67, "q@:", &gOrig_Wave4_67); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_66, "q@:", &gOrig_Wave4_66); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherGestureWorkspaceTransaction");
         SEL s = NSSelectorFromString(@"_sceneUpdateTransactionIsForLiveResize:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_68, "q@:q", &gOrig_Wave4_68); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_67, "q@:q", &gOrig_Wave4_67); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherGestureWorkspaceTransaction");
         SEL s = NSSelectorFromString(@"_updateWithGesture:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_69, "v@:q", &gOrig_Wave4_69); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_68, "v@:q", &gOrig_Wave4_68); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherGestureWorkspaceTransaction");
         SEL s = NSSelectorFromString(@"_willBeginWithGesture:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_70, "v@:q", &gOrig_Wave4_70); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_69, "v@:q", &gOrig_Wave4_69); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherGestureWorkspaceTransaction");
         SEL s = NSSelectorFromString(@"activateScenesTimer");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_71, "q@:", &gOrig_Wave4_71); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_70, "q@:", &gOrig_Wave4_70); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherGestureWorkspaceTransaction");
         SEL s = NSSelectorFromString(@"animationController");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_72, "q@:", &gOrig_Wave4_72); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_71, "q@:", &gOrig_Wave4_71); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherGestureWorkspaceTransaction");
         SEL s = NSSelectorFromString(@"applicationTransitionContext:frameForApplicationSceneEntity:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_73, "{CGRect={CGPoint=dd}{CGSize=dd}}@:qq", &gOrig_Wave4_73); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_72, "{CGRect={CGPoint=dd}{CGSize=dd}}@:qq", &gOrig_Wave4_72); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherGestureWorkspaceTransaction");
         SEL s = NSSelectorFromString(@"autoPIPWorkspaceTransaction");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_74, "q@:", &gOrig_Wave4_74); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_73, "q@:", &gOrig_Wave4_73); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherGestureWorkspaceTransaction");
         SEL s = NSSelectorFromString(@"backgroundingScenesDeactivationAssertion");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_75, "q@:", &gOrig_Wave4_75); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_74, "q@:", &gOrig_Wave4_74); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherGestureWorkspaceTransaction");
         SEL s = NSSelectorFromString(@"canInterruptForTransitionRequest:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_76, "q@:q", &gOrig_Wave4_76); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_75, "q@:q", &gOrig_Wave4_75); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherGestureWorkspaceTransaction");
         SEL s = NSSelectorFromString(@"createSceneEntityForHandle:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_77, "q@:q", &gOrig_Wave4_77); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_76, "q@:q", &gOrig_Wave4_76); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherGestureWorkspaceTransaction");
         SEL s = NSSelectorFromString(@"delegate");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_78, "q@:", &gOrig_Wave4_78); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_77, "q@:", &gOrig_Wave4_77); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherGestureWorkspaceTransaction");
         SEL s = NSSelectorFromString(@"didEndAllAnimations");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_79, "v@:", &gOrig_Wave4_79); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_78, "v@:", &gOrig_Wave4_78); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherGestureWorkspaceTransaction");
         SEL s = NSSelectorFromString(@"finalRootTransaction");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_80, "q@:", &gOrig_Wave4_80); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_79, "q@:", &gOrig_Wave4_79); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherGestureWorkspaceTransaction");
         SEL s = NSSelectorFromString(@"gestureID");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_81, "q@:", &gOrig_Wave4_81); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_80, "q@:", &gOrig_Wave4_80); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherGestureWorkspaceTransaction");
         SEL s = NSSelectorFromString(@"hasCompletedAtLeastOneGesture");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_82, "q@:", &gOrig_Wave4_82); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_81, "q@:", &gOrig_Wave4_81); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherGestureWorkspaceTransaction");
         SEL s = NSSelectorFromString(@"isLiveResize");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_83, "q@:", &gOrig_Wave4_83); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_82, "q@:", &gOrig_Wave4_82); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherGestureWorkspaceTransaction");
         SEL s = NSSelectorFromString(@"layoutStateForApplicationTransitionContext:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_84, "q@:q", &gOrig_Wave4_84); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_83, "q@:q", &gOrig_Wave4_83); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherGestureWorkspaceTransaction");
         SEL s = NSSelectorFromString(@"selectedAppLayout");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_85, "q@:", &gOrig_Wave4_85); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_84, "q@:", &gOrig_Wave4_84); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherViewController");
         SEL s = NSSelectorFromString(@"SBC2GroupCompletionAnimationDidBegin:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_86, "v@:q", &gOrig_Wave4_86); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_85, "v@:q", &gOrig_Wave4_85); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherViewController");
         SEL s = NSSelectorFromString(@"SBC2GroupCompletionAnimationDidComplete:finished:retargeted:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_87, "v@:qqq", &gOrig_Wave4_87); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_86, "v@:qqq", &gOrig_Wave4_86); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherViewController");
         SEL s = NSSelectorFromString(@"_appLayoutRequiresLegacyRotationSupport:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_88, "q@:q", &gOrig_Wave4_88); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_87, "q@:q", &gOrig_Wave4_87); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherViewController");
         SEL s = NSSelectorFromString(@"_backgroundContrastDidChange:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_89, "v@:q", &gOrig_Wave4_89); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_88, "v@:q", &gOrig_Wave4_88); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherViewController");
         SEL s = NSSelectorFromString(@"_centerWindowActivationAnimationContextForKey:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_90, "q@:q", &gOrig_Wave4_90); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_89, "q@:q", &gOrig_Wave4_89); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherViewController");
         SEL s = NSSelectorFromString(@"_containerScrolledEnoughToClipSwitcherIconView:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_91, "v@:q", &gOrig_Wave4_91); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBFluidSwitcherViewController");
-        SEL s = NSSelectorFromString(@"_delayForTransitionWithContext:animated:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_92, "d@:qq", &gOrig_Wave4_92); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_90, "v@:q", &gOrig_Wave4_90); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherViewController");
         SEL s = NSSelectorFromString(@"_dequeueOverlayAccessoryViewFromReusePool");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_93, "q@:", &gOrig_Wave4_93); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_91, "q@:", &gOrig_Wave4_91); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherViewController");
         SEL s = NSSelectorFromString(@"_dequeueUnderlayAccessoryViewFromReusePool");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_94, "q@:", &gOrig_Wave4_94); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_92, "q@:", &gOrig_Wave4_92); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherViewController");
         SEL s = NSSelectorFromString(@"_enqueueOverlayAccessoryViewInReusePool:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_95, "v@:q", &gOrig_Wave4_95); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_93, "v@:q", &gOrig_Wave4_93); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherViewController");
         SEL s = NSSelectorFromString(@"_enqueueUnderlayAccessoryViewInReusePool:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_96, "v@:q", &gOrig_Wave4_96); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_94, "v@:q", &gOrig_Wave4_94); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherViewController");
         SEL s = NSSelectorFromString(@"_floatingDockController");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_97, "q@:", &gOrig_Wave4_97); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_95, "q@:", &gOrig_Wave4_95); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherViewController");
         SEL s = NSSelectorFromString(@"_frameForItemWithRole:inMainAppLayout:interfaceOrientation:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_98, "{CGRect={CGPoint=dd}{CGSize=dd}}@:qqq", &gOrig_Wave4_98); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_96, "{CGRect={CGPoint=dd}{CGSize=dd}}@:qqq", &gOrig_Wave4_96); installed++; }
     }
     {
         Class c = objc_getClass("SBSwitcherController");
         SEL s = NSSelectorFromString(@"_currentFloatingAppLayout");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_99, "q@:", &gOrig_Wave4_99); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_97, "q@:", &gOrig_Wave4_97); installed++; }
     }
     {
         Class c = objc_getClass("SBSwitcherController");
         SEL s = NSSelectorFromString(@"_currentMainAppLayout");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_100, "q@:", &gOrig_Wave4_100); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_98, "q@:", &gOrig_Wave4_98); installed++; }
     }
     {
         Class c = objc_getClass("SBSwitcherController");
         SEL s = NSSelectorFromString(@"_interfaceOrientationForLayoutElementIdentifier:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_101, "q@:q", &gOrig_Wave4_101); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_99, "q@:q", &gOrig_Wave4_99); installed++; }
     }
     {
         Class c = objc_getClass("SBSwitcherController");
         SEL s = NSSelectorFromString(@"_isUnderUILock");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_102, "q@:", &gOrig_Wave4_102); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_100, "q@:", &gOrig_Wave4_100); installed++; }
     }
     {
         Class c = objc_getClass("SBSwitcherController");
         SEL s = NSSelectorFromString(@"_liveOverlayForTraitsDelegate:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_103, "q@:q", &gOrig_Wave4_103); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBSwitcherController");
-        SEL s = NSSelectorFromString(@"_presentMedusaEducationBanner");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_104, "v@:", &gOrig_Wave4_104); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_101, "q@:q", &gOrig_Wave4_101); installed++; }
     }
     {
         Class c = objc_getClass("SBSwitcherController");
         SEL s = NSSelectorFromString(@"_sceneHandleForLayoutElement:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_105, "q@:q", &gOrig_Wave4_105); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_102, "q@:q", &gOrig_Wave4_102); installed++; }
     }
     {
         Class c = objc_getClass("SBSwitcherController");
         SEL s = NSSelectorFromString(@"activeTransientOverlayPresentedAppLayout");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_106, "q@:", &gOrig_Wave4_106); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_103, "q@:", &gOrig_Wave4_103); installed++; }
     }
     {
         Class c = objc_getClass("SBSwitcherController");
         SEL s = NSSelectorFromString(@"addAcquiredTransientOverlayViewController:forAppLayout:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_107, "v@:qq", &gOrig_Wave4_107); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_104, "v@:qq", &gOrig_Wave4_104); installed++; }
     }
     {
         Class c = objc_getClass("SBSwitcherController");
         SEL s = NSSelectorFromString(@"addAppLayoutForDisplayItem:completion:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_108, "v@:qq", &gOrig_Wave4_108); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_105, "v@:qq", &gOrig_Wave4_105); installed++; }
     }
     {
         Class c = objc_getClass("SBSwitcherController");
         SEL s = NSSelectorFromString(@"addAppLayoutForTransientOverlayViewController:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_109, "v@:q", &gOrig_Wave4_109); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_106, "v@:q", &gOrig_Wave4_106); installed++; }
     }
     {
         Class c = objc_getClass("SBSwitcherController");
         SEL s = NSSelectorFromString(@"addCenterRoleAppLayoutForDisplayItem:completion:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_110, "v@:qq", &gOrig_Wave4_110); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_107, "v@:qq", &gOrig_Wave4_107); installed++; }
     }
     {
         Class c = objc_getClass("SBSwitcherController");
         SEL s = NSSelectorFromString(@"animationControllerForTransitionRequest:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_111, "q@:q", &gOrig_Wave4_111); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_108, "q@:q", &gOrig_Wave4_108); installed++; }
     }
     {
         Class c = objc_getClass("SBSwitcherController");
         SEL s = NSSelectorFromString(@"appLayoutForWorkspaceTransientOverlay:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_112, "q@:q", &gOrig_Wave4_112); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_109, "q@:q", &gOrig_Wave4_109); installed++; }
     }
     {
         Class c = objc_getClass("SBSwitcherController");
         SEL s = NSSelectorFromString(@"configureRequest:forSwitcherTransitionRequest:withEventLabel:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_113, "v@:qqq", &gOrig_Wave4_113); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_110, "v@:qqq", &gOrig_Wave4_110); installed++; }
     }
     {
         Class c = objc_getClass("SBSwitcherController");
         SEL s = NSSelectorFromString(@"coordinateSpaceForInterfaceOrientation:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_114, "q@:q", &gOrig_Wave4_114); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_111, "q@:q", &gOrig_Wave4_111); installed++; }
     }
     {
         Class c = objc_getClass("SBSwitcherController");
         SEL s = NSSelectorFromString(@"coordinateSpaceForLayoutState:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_115, "q@:q", &gOrig_Wave4_115); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_112, "q@:q", &gOrig_Wave4_112); installed++; }
     }
     {
         Class c = objc_getClass("SBSwitcherController");
         SEL s = NSSelectorFromString(@"createWorkspaceTransientOverlayForAppLayout:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_116, "q@:q", &gOrig_Wave4_116); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_113, "q@:q", &gOrig_Wave4_113); installed++; }
     }
     {
         Class c = objc_getClass("SBSwitcherController");
         SEL s = NSSelectorFromString(@"displayIdentity");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_117, "q@:", &gOrig_Wave4_117); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_114, "q@:", &gOrig_Wave4_114); installed++; }
     }
     {
         Class c = objc_getClass("SBSwitcherController");
         SEL s = NSSelectorFromString(@"entityWithRole:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_118, "q@:q", &gOrig_Wave4_118); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_115, "q@:q", &gOrig_Wave4_115); installed++; }
     }
     {
         Class c = objc_getClass("SBSwitcherController");
         SEL s = NSSelectorFromString(@"enumerateTransientOverlayViewControllersUsingBlock:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_119, "v@:q", &gOrig_Wave4_119); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_116, "v@:q", &gOrig_Wave4_116); installed++; }
     }
     {
         Class c = objc_getClass("SBSwitcherController");
         SEL s = NSSelectorFromString(@"floatingConfiguration");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_120, "q@:", &gOrig_Wave4_120); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_117, "q@:", &gOrig_Wave4_117); installed++; }
     }
     {
         Class c = objc_getClass("SBAppSwitcherSnapshotImageCache");
         SEL s = NSSelectorFromString(@"_appLayoutsInPriorityOrder");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_121, "q@:", &gOrig_Wave4_121); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_118, "q@:", &gOrig_Wave4_118); installed++; }
     }
     {
         Class c = objc_getClass("SBAppSwitcherSnapshotImageCache");
         SEL s = NSSelectorFromString(@"_cachableAppLayoutsForTesting");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_122, "q@:", &gOrig_Wave4_122); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_119, "q@:", &gOrig_Wave4_119); installed++; }
     }
     {
         Class c = objc_getClass("SBAppSwitcherSnapshotImageCache");
         SEL s = NSSelectorFromString(@"_orientationForAppLayout:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_123, "q@:q", &gOrig_Wave4_123); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_120, "q@:q", &gOrig_Wave4_120); installed++; }
     }
     {
         Class c = objc_getClass("SBAppSwitcherSnapshotImageCache");
         SEL s = NSSelectorFromString(@"activeInterfaceOrientationWillChangeToOrientation:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_124, "v@:q", &gOrig_Wave4_124); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_121, "v@:q", &gOrig_Wave4_121); installed++; }
     }
     {
         Class c = objc_getClass("SBAppSwitcherSnapshotImageCache");
         SEL s = NSSelectorFromString(@"delegate");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_125, "q@:", &gOrig_Wave4_125); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_122, "q@:", &gOrig_Wave4_122); installed++; }
     }
     {
         Class c = objc_getClass("SBAppSwitcherSnapshotImageCache");
         SEL s = NSSelectorFromString(@"reloadSnapshotForDisplayItem:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_126, "v@:q", &gOrig_Wave4_126); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave4_hook_123, "v@:q", &gOrig_Wave4_123); installed++; }
     }
-    BP27_Log("wave4", @"Wave4 preflight OK (168 lifted, %d live 16.0 hook(s) installed)", installed);
+    BP27_Log("wave4", @"Wave4 preflight OK (143 lifted, %d live 16.0 hook(s) installed)", installed);
 }

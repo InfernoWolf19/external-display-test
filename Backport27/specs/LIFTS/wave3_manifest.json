@@ -254,17 +254,6 @@
   },
   {
     "cls": "SBContinuousExposeAppToAppModifier",
-    "sel": "_topMostDisplayItemInDisplayItemLayoutAttributesMap:",
-    "is_class": false,
-    "cname": "bp27_wave3_SBContinuousExposeAppToAppModifier__topMostDisplayItemInDisplayItemLayoutAttributesMap",
-    "sig": "x,x,x",
-    "ret": "x",
-    "va": "0x22a6f8ef8",
-    "insns": 35,
-    "exists_160": false
-  },
-  {
-    "cls": "SBContinuousExposeAppToAppModifier",
     "sel": "perspectiveAngleForIndex:",
     "is_class": false,
     "cname": "bp27_wave3_SBContinuousExposeAppToAppModifier_perspectiveAngleForIndex",
@@ -437,17 +426,6 @@
     "ret": "x",
     "va": "0x22a77963c",
     "insns": 2,
-    "exists_160": false
-  },
-  {
-    "cls": "SBExposeWindowingModifier",
-    "sel": "adjustedContinuousExposeIdentifiersInStripFromPreviousIdentifiersInStrip:",
-    "is_class": false,
-    "cname": "bp27_wave3_SBExposeWindowingModifier_adjustedContinuousExposeIdentifiersInStripFromPreviousIdentifiersInStrip",
-    "sig": "x,x,x",
-    "ret": "x",
-    "va": "0x22a7794c0",
-    "insns": 41,
     "exists_160": false
   },
   {

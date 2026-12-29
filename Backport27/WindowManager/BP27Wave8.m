@@ -10,13 +10,15 @@
 typedef struct { double x, y; } Lift27Point;
 typedef struct { double w, h; } Lift27Size;
 typedef struct { double x, y, w, h; } Lift27Rect;
+typedef struct { double top, left, bottom, right; } Lift27Insets;
 
 extern BP27WindowingMode BP27_CurrentLiveMode(void);
 extern const char *bp27_wave8_preflight_all(void);
 
 static BOOL gWave8Ready;
+static BOOL bp27_Wave8_active(void) __attribute__((unused));
 static BOOL bp27_Wave8_active(void) {
-    return gWave8Ready && BP27_SwitchEnabled("window_manager") && BP27_SwitchEnabled("lift_switcher") && BP27_CurrentLiveMode() != BP27WindowingModeOff;
+    return gWave8Ready && BP27_SwitchEnabled("window_manager") && BP27_SwitchEnabled("lift_pip") && BP27_CurrentLiveMode() != BP27WindowingModeOff;
 }
 
 extern uint64_t bp27_wave8_SBPIPController__contextForContainerViewController(uint64_t, uint64_t, uint64_t);
@@ -103,24 +105,26 @@ extern uint64_t bp27_wave8_SBRemoteTransientOverlayHostViewController_descriptio
 static IMP gOrig_Wave8_40;
 extern void bp27_wave8_SBRemoteTransientOverlayHostViewController_didInvalidateForRemoteAlert(uint64_t, uint64_t);
 static IMP gOrig_Wave8_41;
-extern void bp27_wave8_SBRemoteTransientOverlayHostViewController_dismiss(uint64_t, uint64_t);
+extern void bp27_wave8_SBRemoteTransientOverlayHostViewController_didTransitionToAttachedToWindowedAccessory_windowedAccessoryCutoutFrameInScreen(uint64_t, uint64_t, uint64_t, double, double, double, double);
 static IMP gOrig_Wave8_42;
-extern uint64_t bp27_wave8_SBRemoteTransientOverlayHostViewController_handleDoubleHeightStatusBarTap(uint64_t, uint64_t);
+extern void bp27_wave8_SBRemoteTransientOverlayHostViewController_dismiss(uint64_t, uint64_t);
 static IMP gOrig_Wave8_43;
-extern uint64_t bp27_wave8_SBRemoteTransientOverlayHostViewController_isAttachedToWindowedAccessory(uint64_t, uint64_t);
+extern uint64_t bp27_wave8_SBRemoteTransientOverlayHostViewController_handleDoubleHeightStatusBarTap(uint64_t, uint64_t);
 static IMP gOrig_Wave8_44;
-extern uint64_t bp27_wave8_SBRemoteTransientOverlayHostViewController_isContentOpaque(uint64_t, uint64_t);
+extern uint64_t bp27_wave8_SBRemoteTransientOverlayHostViewController_isAttachedToWindowedAccessory(uint64_t, uint64_t);
 static IMP gOrig_Wave8_45;
-extern uint64_t bp27_wave8_SBRemoteTransientOverlayHostViewController_preferredSceneDeactivationReasonValue(uint64_t, uint64_t);
+extern uint64_t bp27_wave8_SBRemoteTransientOverlayHostViewController_isContentOpaque(uint64_t, uint64_t);
 static IMP gOrig_Wave8_46;
-extern uint64_t bp27_wave8_SBRemoteTransientOverlayHostViewController_preferredStatusBarStyle(uint64_t, uint64_t);
+extern uint64_t bp27_wave8_SBRemoteTransientOverlayHostViewController_preferredSceneDeactivationReasonValue(uint64_t, uint64_t);
 static IMP gOrig_Wave8_47;
-extern void bp27_wave8_SBRemoteTransientOverlayHostViewController_preserveInputViewsAnimated(uint64_t, uint64_t, uint64_t);
+extern uint64_t bp27_wave8_SBRemoteTransientOverlayHostViewController_preferredStatusBarStyle(uint64_t, uint64_t);
 static IMP gOrig_Wave8_48;
-extern uint64_t bp27_wave8_SBRemoteTransientOverlayHostViewController_resignFirstResponder(uint64_t, uint64_t);
+extern void bp27_wave8_SBRemoteTransientOverlayHostViewController_preserveInputViewsAnimated(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Wave8_49;
-extern void bp27_wave8_SBRemoteTransientOverlayHostViewController_restoreInputViewsAnimated(uint64_t, uint64_t, uint64_t);
+extern uint64_t bp27_wave8_SBRemoteTransientOverlayHostViewController_resignFirstResponder(uint64_t, uint64_t);
 static IMP gOrig_Wave8_50;
+extern void bp27_wave8_SBRemoteTransientOverlayHostViewController_restoreInputViewsAnimated(uint64_t, uint64_t, uint64_t);
+static IMP gOrig_Wave8_51;
 
 static uint64_t bp27_Wave8_hook_0(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave8_active()) {
@@ -416,71 +420,78 @@ static void bp27_Wave8_hook_41(id self, SEL _cmd) {
     if (gOrig_Wave8_41) ((void (*)(id, SEL))gOrig_Wave8_41)(self, _cmd);
 }
 
-static void bp27_Wave8_hook_42(id self, SEL _cmd) {
+static void bp27_Wave8_hook_42(id self, SEL _cmd, uint64_t p0, double p1, double p2, double p3, double p4) {
+    if (bp27_Wave8_active()) {
+        bp27_wave8_SBRemoteTransientOverlayHostViewController_didTransitionToAttachedToWindowedAccessory_windowedAccessoryCutoutFrameInScreen((uint64_t)(uintptr_t)self, 0ULL, p0, p1, p2, p3, p4); return;
+    }
+    if (gOrig_Wave8_42) ((void (*)(id, SEL, uint64_t, double, double, double, double))gOrig_Wave8_42)(self, _cmd, p0, p1, p2, p3, p4);
+}
+
+static void bp27_Wave8_hook_43(id self, SEL _cmd) {
     if (bp27_Wave8_active()) {
         bp27_wave8_SBRemoteTransientOverlayHostViewController_dismiss((uint64_t)(uintptr_t)self, 0ULL); return;
     }
-    if (gOrig_Wave8_42) ((void (*)(id, SEL))gOrig_Wave8_42)(self, _cmd);
-}
-
-static uint64_t bp27_Wave8_hook_43(id self, SEL _cmd) {
-    if (bp27_Wave8_active()) {
-        return bp27_wave8_SBRemoteTransientOverlayHostViewController_handleDoubleHeightStatusBarTap((uint64_t)(uintptr_t)self, 0ULL);
-    }
-    return gOrig_Wave8_43 ? ((uint64_t (*)(id, SEL))gOrig_Wave8_43)(self, _cmd) : 0ULL;
+    if (gOrig_Wave8_43) ((void (*)(id, SEL))gOrig_Wave8_43)(self, _cmd);
 }
 
 static uint64_t bp27_Wave8_hook_44(id self, SEL _cmd) {
     if (bp27_Wave8_active()) {
-        return bp27_wave8_SBRemoteTransientOverlayHostViewController_isAttachedToWindowedAccessory((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave8_SBRemoteTransientOverlayHostViewController_handleDoubleHeightStatusBarTap((uint64_t)(uintptr_t)self, 0ULL);
     }
     return gOrig_Wave8_44 ? ((uint64_t (*)(id, SEL))gOrig_Wave8_44)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave8_hook_45(id self, SEL _cmd) {
     if (bp27_Wave8_active()) {
-        return bp27_wave8_SBRemoteTransientOverlayHostViewController_isContentOpaque((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave8_SBRemoteTransientOverlayHostViewController_isAttachedToWindowedAccessory((uint64_t)(uintptr_t)self, 0ULL);
     }
     return gOrig_Wave8_45 ? ((uint64_t (*)(id, SEL))gOrig_Wave8_45)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave8_hook_46(id self, SEL _cmd) {
     if (bp27_Wave8_active()) {
-        return bp27_wave8_SBRemoteTransientOverlayHostViewController_preferredSceneDeactivationReasonValue((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave8_SBRemoteTransientOverlayHostViewController_isContentOpaque((uint64_t)(uintptr_t)self, 0ULL);
     }
     return gOrig_Wave8_46 ? ((uint64_t (*)(id, SEL))gOrig_Wave8_46)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave8_hook_47(id self, SEL _cmd) {
     if (bp27_Wave8_active()) {
-        return bp27_wave8_SBRemoteTransientOverlayHostViewController_preferredStatusBarStyle((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave8_SBRemoteTransientOverlayHostViewController_preferredSceneDeactivationReasonValue((uint64_t)(uintptr_t)self, 0ULL);
     }
     return gOrig_Wave8_47 ? ((uint64_t (*)(id, SEL))gOrig_Wave8_47)(self, _cmd) : 0ULL;
 }
 
-static void bp27_Wave8_hook_48(id self, SEL _cmd, uint64_t p0) {
+static uint64_t bp27_Wave8_hook_48(id self, SEL _cmd) {
+    if (bp27_Wave8_active()) {
+        return bp27_wave8_SBRemoteTransientOverlayHostViewController_preferredStatusBarStyle((uint64_t)(uintptr_t)self, 0ULL);
+    }
+    return gOrig_Wave8_48 ? ((uint64_t (*)(id, SEL))gOrig_Wave8_48)(self, _cmd) : 0ULL;
+}
+
+static void bp27_Wave8_hook_49(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave8_active()) {
         bp27_wave8_SBRemoteTransientOverlayHostViewController_preserveInputViewsAnimated((uint64_t)(uintptr_t)self, 0ULL, p0); return;
     }
-    if (gOrig_Wave8_48) ((void (*)(id, SEL, uint64_t))gOrig_Wave8_48)(self, _cmd, p0);
+    if (gOrig_Wave8_49) ((void (*)(id, SEL, uint64_t))gOrig_Wave8_49)(self, _cmd, p0);
 }
 
-static uint64_t bp27_Wave8_hook_49(id self, SEL _cmd) {
+static uint64_t bp27_Wave8_hook_50(id self, SEL _cmd) {
     if (bp27_Wave8_active()) {
         return bp27_wave8_SBRemoteTransientOverlayHostViewController_resignFirstResponder((uint64_t)(uintptr_t)self, 0ULL);
     }
-    return gOrig_Wave8_49 ? ((uint64_t (*)(id, SEL))gOrig_Wave8_49)(self, _cmd) : 0ULL;
+    return gOrig_Wave8_50 ? ((uint64_t (*)(id, SEL))gOrig_Wave8_50)(self, _cmd) : 0ULL;
 }
 
-static void bp27_Wave8_hook_50(id self, SEL _cmd, uint64_t p0) {
+static void bp27_Wave8_hook_51(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave8_active()) {
         bp27_wave8_SBRemoteTransientOverlayHostViewController_restoreInputViewsAnimated((uint64_t)(uintptr_t)self, 0ULL, p0); return;
     }
-    if (gOrig_Wave8_50) ((void (*)(id, SEL, uint64_t))gOrig_Wave8_50)(self, _cmd, p0);
+    if (gOrig_Wave8_51) ((void (*)(id, SEL, uint64_t))gOrig_Wave8_51)(self, _cmd, p0);
 }
 
 void BP27_RegisterWave8(void) {
-    if (!BP27_SwitchEnabled("lift_switcher")) return;
+    if (!BP27_SwitchEnabled("lift_pip")) return;
     const char *miss = bp27_wave8_preflight_all();
     if (miss) {
         BP27_Anomaly("wave8", @"bp27_wave8_preflight_all missing: %s", miss);
@@ -700,48 +711,53 @@ void BP27_RegisterWave8(void) {
     }
     {
         Class c = objc_getClass("SBRemoteTransientOverlayHostViewController");
+        SEL s = NSSelectorFromString(@"didTransitionToAttachedToWindowedAccessory:windowedAccessoryCutoutFrameInScreen:");
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave8_hook_42, "v@:qdddd", &gOrig_Wave8_42); installed++; }
+    }
+    {
+        Class c = objc_getClass("SBRemoteTransientOverlayHostViewController");
         SEL s = NSSelectorFromString(@"dismiss");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave8_hook_42, "v@:", &gOrig_Wave8_42); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave8_hook_43, "v@:", &gOrig_Wave8_43); installed++; }
     }
     {
         Class c = objc_getClass("SBRemoteTransientOverlayHostViewController");
         SEL s = NSSelectorFromString(@"handleDoubleHeightStatusBarTap");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave8_hook_43, "q@:", &gOrig_Wave8_43); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBRemoteTransientOverlayHostViewController");
-        SEL s = NSSelectorFromString(@"isAttachedToWindowedAccessory");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave8_hook_44, "q@:", &gOrig_Wave8_44); installed++; }
     }
     {
         Class c = objc_getClass("SBRemoteTransientOverlayHostViewController");
-        SEL s = NSSelectorFromString(@"isContentOpaque");
+        SEL s = NSSelectorFromString(@"isAttachedToWindowedAccessory");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave8_hook_45, "q@:", &gOrig_Wave8_45); installed++; }
     }
     {
         Class c = objc_getClass("SBRemoteTransientOverlayHostViewController");
-        SEL s = NSSelectorFromString(@"preferredSceneDeactivationReasonValue");
+        SEL s = NSSelectorFromString(@"isContentOpaque");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave8_hook_46, "q@:", &gOrig_Wave8_46); installed++; }
     }
     {
         Class c = objc_getClass("SBRemoteTransientOverlayHostViewController");
-        SEL s = NSSelectorFromString(@"preferredStatusBarStyle");
+        SEL s = NSSelectorFromString(@"preferredSceneDeactivationReasonValue");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave8_hook_47, "q@:", &gOrig_Wave8_47); installed++; }
     }
     {
         Class c = objc_getClass("SBRemoteTransientOverlayHostViewController");
+        SEL s = NSSelectorFromString(@"preferredStatusBarStyle");
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave8_hook_48, "q@:", &gOrig_Wave8_48); installed++; }
+    }
+    {
+        Class c = objc_getClass("SBRemoteTransientOverlayHostViewController");
         SEL s = NSSelectorFromString(@"preserveInputViewsAnimated:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave8_hook_48, "v@:q", &gOrig_Wave8_48); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave8_hook_49, "v@:q", &gOrig_Wave8_49); installed++; }
     }
     {
         Class c = objc_getClass("SBRemoteTransientOverlayHostViewController");
         SEL s = NSSelectorFromString(@"resignFirstResponder");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave8_hook_49, "q@:", &gOrig_Wave8_49); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave8_hook_50, "q@:", &gOrig_Wave8_50); installed++; }
     }
     {
         Class c = objc_getClass("SBRemoteTransientOverlayHostViewController");
         SEL s = NSSelectorFromString(@"restoreInputViewsAnimated:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave8_hook_50, "v@:q", &gOrig_Wave8_50); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave8_hook_51, "v@:q", &gOrig_Wave8_51); installed++; }
     }
-    BP27_Log("wave8", @"Wave8 preflight OK (70 lifted, %d live 16.0 hook(s) installed)", installed);
+    BP27_Log("wave8", @"Wave8 preflight OK (58 lifted, %d live 16.0 hook(s) installed)", installed);
 }

@@ -10,6 +10,7 @@
 typedef struct { double x, y; } Lift27Point;
 typedef struct { double w, h; } Lift27Size;
 typedef struct { double x, y, w, h; } Lift27Rect;
+typedef struct { double top, left, bottom, right; } Lift27Insets;
 
 extern BP27WindowingMode BP27_CurrentLiveMode(void);
 extern const char *bp27_wave7_preflight_all(void);
@@ -17,12 +18,12 @@ extern const char *bp27_wave7_preflight_all(void);
 static BOOL gWave7Ready;
 static BOOL bp27_Wave7_active(void) __attribute__((unused));
 static BOOL bp27_Wave7_active(void) {
-    return gWave7Ready && BP27_SwitchEnabled("window_manager") && BP27_SwitchEnabled("lift_switcher") && BP27_CurrentLiveMode() != BP27WindowingModeOff;
+    return gWave7Ready && BP27_SwitchEnabled("window_manager") && BP27_SwitchEnabled("lift_display") && BP27_CurrentLiveMode() != BP27WindowingModeOff;
 }
 
 
 void BP27_RegisterWave7(void) {
-    if (!BP27_SwitchEnabled("lift_switcher")) return;
+    if (!BP27_SwitchEnabled("lift_display")) return;
     const char *miss = bp27_wave7_preflight_all();
     if (miss) {
         BP27_Anomaly("wave7", @"bp27_wave7_preflight_all missing: %s", miss);
@@ -30,5 +31,5 @@ void BP27_RegisterWave7(void) {
     }
     gWave7Ready = YES;
     int installed = 0;
-    BP27_Log("wave7", @"Wave7 preflight OK (14 lifted, %d live 16.0 hook(s) installed)", installed);
+    BP27_Log("wave7", @"Wave7 preflight OK (9 lifted, %d live 16.0 hook(s) installed)", installed);
 }

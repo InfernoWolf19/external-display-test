@@ -23,21 +23,12 @@ static BOOL bp27_Big_active(void) {
 
 extern void bp27_big_SBFluidSwitcherItemContainerHeaderView__handleTapGestureRecognizer(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Big_0;
-extern void bp27_big_SBFluidSwitcherGestureWorkspaceTransaction__startSceneUpdateTransaction_forSceneIdentifier(uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Big_1;
 
 static void bp27_Big_hook_0(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Big_active()) {
         bp27_big_SBFluidSwitcherItemContainerHeaderView__handleTapGestureRecognizer((uint64_t)(uintptr_t)self, 0ULL, p0); return;
     }
     if (gOrig_Big_0) ((void (*)(id, SEL, uint64_t))gOrig_Big_0)(self, _cmd, p0);
-}
-
-static void bp27_Big_hook_1(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
-    if (bp27_Big_active()) {
-        bp27_big_SBFluidSwitcherGestureWorkspaceTransaction__startSceneUpdateTransaction_forSceneIdentifier((uint64_t)(uintptr_t)self, 0ULL, p0, p1); return;
-    }
-    if (gOrig_Big_1) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Big_1)(self, _cmd, p0, p1);
 }
 
 void BP27_RegisterBigHooks(void) {
@@ -54,10 +45,5 @@ void BP27_RegisterBigHooks(void) {
         SEL s = NSSelectorFromString(@"_handleTapGestureRecognizer:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Big_hook_0, "v@:q", &gOrig_Big_0); installed++; }
     }
-    {
-        Class c = objc_getClass("SBFluidSwitcherGestureWorkspaceTransaction");
-        SEL s = NSSelectorFromString(@"_startSceneUpdateTransaction:forSceneIdentifier:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Big_hook_1, "v@:qq", &gOrig_Big_1); installed++; }
-    }
-    BP27_Log("big", @"Big preflight OK (2 lifted, %d live 16.0 hook(s) installed)", installed);
+    BP27_Log("big", @"Big preflight OK (1 lifted, %d live 16.0 hook(s) installed)", installed);
 }

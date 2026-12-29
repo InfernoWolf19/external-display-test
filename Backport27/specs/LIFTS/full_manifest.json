@@ -57,20 +57,6 @@
   },
   {
     "cls": "SBHomeGestureSwitcherModifier",
-    "sel": "_updateGestureTranslationVelocityAndProgressWithEvent:",
-    "is_class": false,
-    "cname": "bp27_full_SBHomeGestureSwitcherModifier__updateGestureTranslationVelocityAndProgressWithEvent",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a32b82c",
-    "insns": 135,
-    "exists_160": true
-  },
-  {
-    "cls": "SBHomeGestureSwitcherModifier",
     "sel": "_updateStackedProgress",
     "is_class": false,
     "cname": "bp27_full_SBHomeGestureSwitcherModifier__updateStackedProgress",
@@ -163,20 +149,6 @@
     "arg_types": [],
     "va": "0x22a6e342c",
     "insns": 135,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherItemContainerFooterView",
-    "sel": "_updateIconViewShadow:",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherItemContainerFooterView__updateIconViewShadow",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a6e43bc",
-    "insns": 61,
     "exists_160": true
   },
   {
@@ -649,54 +621,6 @@
   },
   {
     "cls": "SBSwitcherController",
-    "sel": "layoutStateApplicationSceneHandles",
-    "is_class": false,
-    "cname": "bp27_full_SBSwitcherController_layoutStateApplicationSceneHandles",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a27cb48",
-    "insns": 114,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherController",
-    "sel": "layoutStatePrimaryElement",
-    "is_class": false,
-    "cname": "bp27_full_SBSwitcherController_layoutStatePrimaryElement",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a2aef54",
-    "insns": 22,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherController",
-    "sel": "layoutStateSideElement",
-    "is_class": false,
-    "cname": "bp27_full_SBSwitcherController_layoutStateSideElement",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a2edfcc",
-    "insns": 22,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherController",
-    "sel": "layoutStateStudyLogData",
-    "is_class": false,
-    "cname": "bp27_full_SBSwitcherController_layoutStateStudyLogData",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a8045dc",
-    "insns": 181,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherController",
     "sel": "participantAssociatedSceneIdentityTokens:",
     "is_class": false,
     "cname": "bp27_full_SBSwitcherController_participantAssociatedSceneIdentityTokens",
@@ -908,18 +832,6 @@
   },
   {
     "cls": "SBSwitcherController",
-    "sel": "statusBarOverlayData",
-    "is_class": false,
-    "cname": "bp27_full_SBSwitcherController_statusBarOverlayData",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a802604",
-    "insns": 50,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherController",
     "sel": "traitsParticipantForSceneHandle:",
     "is_class": false,
     "cname": "bp27_full_SBSwitcherController_traitsParticipantForSceneHandle",
@@ -994,18 +906,6 @@
     ],
     "va": "0x22a7ca6d4",
     "insns": 75,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherItemContainer",
-    "sel": "_updateAccessibilityIdentifier",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherItemContainer__updateAccessibilityIdentifier",
-    "sig": "x,x",
-    "ret": "v",
-    "arg_types": [],
-    "va": "0x22a3c335c",
-    "insns": 61,
     "exists_160": true
   },
   {
@@ -2464,18 +2364,6 @@
   },
   {
     "cls": "SBPIPController",
-    "sel": "hostedAppSceneHandles",
-    "is_class": false,
-    "cname": "bp27_full_SBPIPController_hostedAppSceneHandles",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a2418c8",
-    "insns": 21,
-    "exists_160": true
-  },
-  {
-    "cls": "SBPIPController",
     "sel": "isPictureInPictureWindowVisibleOnWindowScene:",
     "is_class": false,
     "cname": "bp27_full_SBPIPController_isPictureInPictureWindowVisibleOnWindowScene",
@@ -2686,21 +2574,6 @@
     ],
     "va": "0x22ac86120",
     "insns": 25,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureManager",
-    "sel": "dragAndDropManager:displayItemForDraggingWindowWithGestureRecognizer:",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherGestureManager_dragAndDropManager_displayItemForDraggingWindowWithGestureRecognizer",
-    "sig": "x,x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id",
-      "id"
-    ],
-    "va": "0x22ac85e0c",
-    "insns": 47,
     "exists_160": true
   },
   {
@@ -3550,21 +3423,6 @@
   },
   {
     "cls": "SBPIPContainerViewController",
-    "sel": "rotationAnimationDidBeginToRotation:contentViewFrame:",
-    "is_class": false,
-    "cname": "bp27_full_SBPIPContainerViewController_rotationAnimationDidBeginToRotation_contentViewFrame",
-    "sig": "x,x,x,d,d,d,d",
-    "ret": "v",
-    "arg_types": [
-      "long long",
-      "struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; }"
-    ],
-    "va": "0x22a8fd43c",
-    "insns": 54,
-    "exists_160": true
-  },
-  {
-    "cls": "SBPIPContainerViewController",
     "sel": "scenePersistenceIdentifier",
     "is_class": false,
     "cname": "bp27_full_SBPIPContainerViewController_scenePersistenceIdentifier",
@@ -3996,20 +3854,6 @@
   },
   {
     "cls": "SBFluidSwitcherViewController",
-    "sel": "_iconLocationsForActivationSource:",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherViewController__iconLocationsForActivationSource",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "long long"
-    ],
-    "va": "0x22a284dac",
-    "insns": 139,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherViewController",
     "sel": "_isLayoutStateSwitcher:allowTransitions:",
     "is_class": false,
     "cname": "bp27_full_SBFluidSwitcherViewController__isLayoutStateSwitcher_allowTransitions",
@@ -4389,20 +4233,6 @@
   },
   {
     "cls": "SBFluidSwitcherViewController",
-    "sel": "_sceneUpdateDidChange:",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherViewController__sceneUpdateDidChange",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a250788",
-    "insns": 94,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherViewController",
     "sel": "_setCenterWindowActivationContext:forKey:",
     "is_class": false,
     "cname": "bp27_full_SBFluidSwitcherViewController__setCenterWindowActivationContext_forKey",
@@ -4454,18 +4284,6 @@
     ],
     "va": "0x22a53b720",
     "insns": 40,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherViewController",
-    "sel": "_toggleFloatingAppVisibility",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherViewController__toggleFloatingAppVisibility",
-    "sig": "x,x",
-    "ret": "v",
-    "arg_types": [],
-    "va": "0x22a5402c8",
-    "insns": 84,
     "exists_160": true
   },
   {
@@ -4607,21 +4425,6 @@
     "arg_types": [],
     "va": "0x22a287040",
     "insns": 71,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherViewController",
-    "sel": "_webClipIdentifierForAppClipBundleIdentifier:sceneIdentifier:",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherViewController__webClipIdentifierForAppClipBundleIdentifier_sceneIdentifier",
-    "sig": "x,x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id",
-      "id"
-    ],
-    "va": "0x22a9be210",
-    "insns": 39,
     "exists_160": true
   },
   {
@@ -4956,18 +4759,6 @@
     "arg_types": [],
     "va": "0x22a2043e4",
     "insns": 13,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherViewController",
-    "sel": "defaultFocusItem",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherViewController_defaultFocusItem",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a541ad8",
-    "insns": 73,
     "exists_160": true
   },
   {
@@ -5776,18 +5567,6 @@
   },
   {
     "cls": "SBFluidSwitcherViewController",
-    "sel": "isInMedusaCapableSpace",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherViewController_isInMedusaCapableSpace",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a539958",
-    "insns": 39,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherViewController",
     "sel": "isJindoEnabled",
     "is_class": false,
     "cname": "bp27_full_SBFluidSwitcherViewController_isJindoEnabled",
@@ -5986,18 +5765,6 @@
     "arg_types": [],
     "va": "0x22a563fb8",
     "insns": 5,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherViewController",
-    "sel": "liveScenesIdentityTokens",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherViewController_liveScenesIdentityTokens",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a27aab8",
-    "insns": 28,
     "exists_160": true
   },
   {
@@ -6296,21 +6063,6 @@
     ],
     "va": "0x22a53d530",
     "insns": 5,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherViewController",
-    "sel": "removeLiveContentOverlayForAppLayout:animated:",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherViewController_removeLiveContentOverlayForAppLayout_animated",
-    "sig": "x,x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id",
-      "_Bool"
-    ],
-    "va": "0x22a540ba4",
-    "insns": 64,
     "exists_160": true
   },
   {
@@ -7191,22 +6943,6 @@
     ],
     "va": "0x22a554004",
     "insns": 1,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherViewController",
-    "sel": "switcherShelfViewController:hitTestedToTopAffordance:window:",
-    "is_class": false,
-    "cname": "bp27_full_SBFluidSwitcherViewController_switcherShelfViewController_hitTestedToTopAffordance_window",
-    "sig": "x,x,x,d,d,x",
-    "ret": "x",
-    "arg_types": [
-      "id",
-      "struct CGPoint { double x0; double x1; }",
-      "id"
-    ],
-    "va": "0x22a55409c",
-    "insns": 86,
     "exists_160": true
   },
   {

@@ -782,17 +782,6 @@
   },
   {
     "cls": "SBFluidSwitcherGestureManager",
-    "sel": "_deviceApplicationSceneEntityForFloatingApplicationGrabberTongue",
-    "is_class": false,
-    "cname": "bp27_wave4_SBFluidSwitcherGestureManager__deviceApplicationSceneEntityForFloatingApplicationGrabberTongue",
-    "sig": "x,x",
-    "ret": "x",
-    "va": "0x22ac8dabc",
-    "insns": 39,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureManager",
     "sel": "_edgeLocationIsOutsideFloatingApplicationGrabberFreeRegion:",
     "is_class": false,
     "cname": "bp27_wave4_SBFluidSwitcherGestureManager__edgeLocationIsOutsideFloatingApplicationGrabberFreeRegion",
@@ -800,17 +789,6 @@
     "ret": "x",
     "va": "0x22ac8db58",
     "insns": 31,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureManager",
-    "sel": "_firstFloatingAppLayout",
-    "is_class": false,
-    "cname": "bp27_wave4_SBFluidSwitcherGestureManager__firstFloatingAppLayout",
-    "sig": "x,x",
-    "ret": "x",
-    "va": "0x22ac9085c",
-    "insns": 27,
     "exists_160": true
   },
   {
@@ -877,39 +855,6 @@
     "ret": "v",
     "va": "0x22ac86274",
     "insns": 23,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureManager",
-    "sel": "_handleSwitcherPanGestureChanged:",
-    "is_class": false,
-    "cname": "bp27_wave4_SBFluidSwitcherGestureManager__handleSwitcherPanGestureChanged",
-    "sig": "x,x,x",
-    "ret": "v",
-    "va": "0x22a330778",
-    "insns": 45,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureManager",
-    "sel": "_handleWindowDragGestureRecognizer:",
-    "is_class": false,
-    "cname": "bp27_wave4_SBFluidSwitcherGestureManager__handleWindowDragGestureRecognizer",
-    "sig": "x,x,x",
-    "ret": "v",
-    "va": "0x22ac857cc",
-    "insns": 35,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureManager",
-    "sel": "_hideGrabberAnimated:",
-    "is_class": false,
-    "cname": "bp27_wave4_SBFluidSwitcherGestureManager__hideGrabberAnimated",
-    "sig": "x,x,x",
-    "ret": "v",
-    "va": "0x22ac8daac",
-    "insns": 4,
     "exists_160": true
   },
   {
@@ -987,17 +932,6 @@
     "ret": "v",
     "va": "0x22a31faf8",
     "insns": 54,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureWorkspaceTransaction",
-    "sel": "_finishWithCompletionType:",
-    "is_class": false,
-    "cname": "bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction__finishWithCompletionType",
-    "sig": "x,x,x",
-    "ret": "v",
-    "va": "0x22a34375c",
-    "insns": 22,
     "exists_160": true
   },
   {
@@ -1277,17 +1211,6 @@
   },
   {
     "cls": "SBFluidSwitcherViewController",
-    "sel": "_delayForTransitionWithContext:animated:",
-    "is_class": false,
-    "cname": "bp27_wave4_SBFluidSwitcherViewController__delayForTransitionWithContext_animated",
-    "sig": "x,x,x,x",
-    "ret": "d",
-    "va": "0x22a2339dc",
-    "insns": 30,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherViewController",
     "sel": "_dequeueOverlayAccessoryViewFromReusePool",
     "is_class": false,
     "cname": "bp27_wave4_SBFluidSwitcherViewController__dequeueOverlayAccessoryViewFromReusePool",
@@ -1354,17 +1277,6 @@
   },
   {
     "cls": "SBSwitcherController",
-    "sel": "_activityModeForScene:",
-    "is_class": false,
-    "cname": "bp27_wave4_SBSwitcherController__activityModeForScene",
-    "sig": "x,x,x",
-    "ret": "x",
-    "va": "0x22a806a6c",
-    "insns": 20,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherController",
     "sel": "_currentFloatingAppLayout",
     "is_class": false,
     "cname": "bp27_wave4_SBSwitcherController__currentFloatingAppLayout",
@@ -1398,34 +1310,12 @@
   },
   {
     "cls": "SBSwitcherController",
-    "sel": "_invalidateMedusaEducationBannerTimer",
-    "is_class": false,
-    "cname": "bp27_wave4_SBSwitcherController__invalidateMedusaEducationBannerTimer",
-    "sig": "x,x",
-    "ret": "v",
-    "va": "0x22a80677c",
-    "insns": 24,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherController",
     "sel": "_isUnderUILock",
     "is_class": false,
     "cname": "bp27_wave4_SBSwitcherController__isUnderUILock",
     "sig": "x,x",
     "ret": "x",
     "va": "0x22a2239e8",
-    "insns": 20,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherController",
-    "sel": "_jetsamModeForScene:",
-    "is_class": false,
-    "cname": "bp27_wave4_SBSwitcherController__jetsamModeForScene",
-    "sig": "x,x,x",
-    "ret": "x",
-    "va": "0x22a806a1c",
     "insns": 20,
     "exists_160": true
   },
@@ -1442,28 +1332,6 @@
   },
   {
     "cls": "SBSwitcherController",
-    "sel": "_prepareForSceneLayoutTransitionWithTransitionContext:",
-    "is_class": false,
-    "cname": "bp27_wave4_SBSwitcherController__prepareForSceneLayoutTransitionWithTransitionContext",
-    "sig": "x,x,x",
-    "ret": "v",
-    "va": "0x22a8067dc",
-    "insns": 2,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherController",
-    "sel": "_presentMedusaEducationBanner",
-    "is_class": false,
-    "cname": "bp27_wave4_SBSwitcherController__presentMedusaEducationBanner",
-    "sig": "x,x",
-    "ret": "v",
-    "va": "0x22a806270",
-    "insns": 46,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherController",
     "sel": "_sceneHandleForLayoutElement:",
     "is_class": false,
     "cname": "bp27_wave4_SBSwitcherController__sceneHandleForLayoutElement",
@@ -1471,39 +1339,6 @@
     "ret": "x",
     "va": "0x22a1f80bc",
     "insns": 47,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherController",
-    "sel": "_traitsParticipantForLayoutElementIdentifier:",
-    "is_class": false,
-    "cname": "bp27_wave4_SBSwitcherController__traitsParticipantForLayoutElementIdentifier",
-    "sig": "x,x,x",
-    "ret": "x",
-    "va": "0x22a275434",
-    "insns": 2,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherController",
-    "sel": "_updateAppTransitionContext:withOrientationActuationContext:",
-    "is_class": false,
-    "cname": "bp27_wave4_SBSwitcherController__updateAppTransitionContext_withOrientationActuationContext",
-    "sig": "x,x,x,x",
-    "ret": "v",
-    "va": "0x22a34c724",
-    "insns": 37,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherController",
-    "sel": "_updateContentViewInterfaceOrientation:",
-    "is_class": false,
-    "cname": "bp27_wave4_SBSwitcherController__updateContentViewInterfaceOrientation",
-    "sig": "x,x,x",
-    "ret": "v",
-    "va": "0x22a23b4cc",
-    "insns": 17,
     "exists_160": true
   },
   {
@@ -1585,17 +1420,6 @@
   },
   {
     "cls": "SBSwitcherController",
-    "sel": "client:attentionLostTimeoutDidExpire:forConfigurationGeneration:withAssociatedObject:",
-    "is_class": false,
-    "cname": "bp27_wave4_SBSwitcherController_client_attentionLostTimeoutDidExpire_forConfigurationGeneration_withAssociatedObject",
-    "sig": "x,x,x,d,x,x",
-    "ret": "v",
-    "va": "0x22a8091ac",
-    "insns": 16,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherController",
     "sel": "configureRequest:forSwitcherTransitionRequest:withEventLabel:",
     "is_class": false,
     "cname": "bp27_wave4_SBSwitcherController_configureRequest_forSwitcherTransitionRequest_withEventLabel",
@@ -1603,17 +1427,6 @@
     "ret": "v",
     "va": "0x22a30e74c",
     "insns": 36,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherController",
-    "sel": "contentViewController",
-    "is_class": false,
-    "cname": "bp27_wave4_SBSwitcherController_contentViewController",
-    "sig": "x,x",
-    "ret": "x",
-    "va": "0x22a2206ac",
-    "insns": 2,
     "exists_160": true
   },
   {
@@ -1694,28 +1507,6 @@
     "exists_160": true
   },
   {
-    "cls": "SBSwitcherController",
-    "sel": "frameForCenterItemWithConfiguration:interfaceOrientation:",
-    "is_class": false,
-    "cname": "bp27_wave4_SBSwitcherController_frameForCenterItemWithConfiguration_interfaceOrientation",
-    "sig": "x,x,x,x",
-    "ret": "rect",
-    "va": "0x22a802b90",
-    "insns": 33,
-    "exists_160": true
-  },
-  {
-    "cls": "SBAppSwitcherSnapshotImageCache",
-    "sel": "_addObserver:forDisplayItem:inAppLayout:",
-    "is_class": false,
-    "cname": "bp27_wave4_SBAppSwitcherSnapshotImageCache__addObserver_forDisplayItem_inAppLayout",
-    "sig": "x,x,x,x,x",
-    "ret": "v",
-    "va": "0x22aa94dec",
-    "insns": 59,
-    "exists_160": true
-  },
-  {
     "cls": "SBAppSwitcherSnapshotImageCache",
     "sel": "_appLayoutsInPriorityOrder",
     "is_class": false,
@@ -1739,39 +1530,6 @@
   },
   {
     "cls": "SBAppSwitcherSnapshotImageCache",
-    "sel": "_createSnapshotRequestWithDisplayItem:inAppLayout:forFullSizeSnapshot:",
-    "is_class": false,
-    "cname": "bp27_wave4_SBAppSwitcherSnapshotImageCache__createSnapshotRequestWithDisplayItem_inAppLayout_forFullSizeSnapshot",
-    "sig": "x,x,x,x,x",
-    "ret": "x",
-    "va": "0x22aa95720",
-    "insns": 56,
-    "exists_160": true
-  },
-  {
-    "cls": "SBAppSwitcherSnapshotImageCache",
-    "sel": "_isValidAppLayout:withSnapshot:givenCachableAppLayouts:",
-    "is_class": false,
-    "cname": "bp27_wave4_SBAppSwitcherSnapshotImageCache__isValidAppLayout_withSnapshot_givenCachableAppLayouts",
-    "sig": "x,x,x,x,x",
-    "ret": "x",
-    "va": "0x22aa95608",
-    "insns": 24,
-    "exists_160": true
-  },
-  {
-    "cls": "SBAppSwitcherSnapshotImageCache",
-    "sel": "_isValidSnapshotRequest:",
-    "is_class": false,
-    "cname": "bp27_wave4_SBAppSwitcherSnapshotImageCache__isValidSnapshotRequest",
-    "sig": "x,x,x",
-    "ret": "x",
-    "va": "0x22aa95800",
-    "insns": 36,
-    "exists_160": true
-  },
-  {
-    "cls": "SBAppSwitcherSnapshotImageCache",
     "sel": "_orientationForAppLayout:",
     "is_class": false,
     "cname": "bp27_wave4_SBAppSwitcherSnapshotImageCache__orientationForAppLayout",
@@ -1783,17 +1541,6 @@
   },
   {
     "cls": "SBAppSwitcherSnapshotImageCache",
-    "sel": "_updateCache",
-    "is_class": false,
-    "cname": "bp27_wave4_SBAppSwitcherSnapshotImageCache__updateCache",
-    "sig": "x,x",
-    "ret": "v",
-    "va": "0x22aa94d90",
-    "insns": 23,
-    "exists_160": true
-  },
-  {
-    "cls": "SBAppSwitcherSnapshotImageCache",
     "sel": "activeInterfaceOrientationWillChangeToOrientation:",
     "is_class": false,
     "cname": "bp27_wave4_SBAppSwitcherSnapshotImageCache_activeInterfaceOrientationWillChangeToOrientation",
@@ -1801,17 +1548,6 @@
     "ret": "v",
     "va": "0x22aa94aa8",
     "insns": 1,
-    "exists_160": true
-  },
-  {
-    "cls": "SBAppSwitcherSnapshotImageCache",
-    "sel": "debugName",
-    "is_class": false,
-    "cname": "bp27_wave4_SBAppSwitcherSnapshotImageCache_debugName",
-    "sig": "x,x",
-    "ret": "x",
-    "va": "0x22aa95f20",
-    "insns": 2,
     "exists_160": true
   },
   {
@@ -1834,17 +1570,6 @@
     "ret": "v",
     "va": "0x22aa9400c",
     "insns": 1,
-    "exists_160": true
-  },
-  {
-    "cls": "SBAppSwitcherSnapshotImageCache",
-    "sel": "reloadsSnapshotsForActiveInterfaceOrientationChange",
-    "is_class": false,
-    "cname": "bp27_wave4_SBAppSwitcherSnapshotImageCache_reloadsSnapshotsForActiveInterfaceOrientationChange",
-    "sig": "x,x",
-    "ret": "x",
-    "va": "0x22aa95f18",
-    "insns": 2,
     "exists_160": true
   }
 ]

@@ -1285,7 +1285,7 @@ def verify_lifted_c(src: str, name: str = "") -> list:
         if "UNLIFTED" in ln:
             errs.append(f"{name}:{ln_no}: {ln.strip()}")
         m_raw = re.search(r'\b0x([12][0-9a-f]{8})ULL\b', ln)
-        if m_raw and int(m_raw.group(1), 16) >= 0x180000000 and "/* adrp" not in ln and "/* const_addr" not in ln:
+        if m_raw and int(m_raw.group(1), 16) >= 0x180000000 and "/* adrp" not in ln:
             errs.append(f"{name}:{ln_no}: raw 27.3.1 pointer: {ln.strip()}")
         m_adrp = re.search(r'/\* adrp ([xw]\d+) \*/', ln)
         if m_adrp:

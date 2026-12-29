@@ -1,28 +1,6 @@
 [
   {
     "cls": "SBPIPController",
-    "sel": "_addPictureInPictureMorphAnimatorController:",
-    "is_class": false,
-    "cname": "bp27_wave8_SBPIPController__addPictureInPictureMorphAnimatorController",
-    "sig": "x,x,x",
-    "ret": "v",
-    "va": "0x22acfd2a4",
-    "insns": 36,
-    "exists_160": true
-  },
-  {
-    "cls": "SBPIPController",
-    "sel": "_allContainerViewControllers",
-    "is_class": false,
-    "cname": "bp27_wave8_SBPIPController__allContainerViewControllers",
-    "sig": "x,x",
-    "ret": "x",
-    "va": "0x22a204710",
-    "insns": 20,
-    "exists_160": true
-  },
-  {
-    "cls": "SBPIPController",
     "sel": "_contextForContainerViewController:",
     "is_class": false,
     "cname": "bp27_wave8_SBPIPController__contextForContainerViewController",
@@ -30,17 +8,6 @@
     "ret": "x",
     "va": "0x22acf78b4",
     "insns": 2,
-    "exists_160": true
-  },
-  {
-    "cls": "SBPIPController",
-    "sel": "_hasStashAssertionForWindowScene:",
-    "is_class": false,
-    "cname": "bp27_wave8_SBPIPController__hasStashAssertionForWindowScene",
-    "sig": "x,x,x",
-    "ret": "x",
-    "va": "0x22acf89e8",
-    "insns": 16,
     "exists_160": true
   },
   {
@@ -63,39 +30,6 @@
     "ret": "x",
     "va": "0x22acfd960",
     "insns": 15,
-    "exists_160": true
-  },
-  {
-    "cls": "SBPIPController",
-    "sel": "_removePictureInPictureMorphAnimatorController:",
-    "is_class": false,
-    "cname": "bp27_wave8_SBPIPController__removePictureInPictureMorphAnimatorController",
-    "sig": "x,x,x",
-    "ret": "v",
-    "va": "0x22acfd528",
-    "insns": 39,
-    "exists_160": true
-  },
-  {
-    "cls": "SBPIPController",
-    "sel": "_restorePictureInPictureForTestForApplicationWithBundleIdentifier:",
-    "is_class": false,
-    "cname": "bp27_wave8_SBPIPController__restorePictureInPictureForTestForApplicationWithBundleIdentifier",
-    "sig": "x,x,x",
-    "ret": "v",
-    "va": "0x22acfc278",
-    "insns": 7,
-    "exists_160": true
-  },
-  {
-    "cls": "SBPIPController",
-    "sel": "_startPictureInPictureTestActionForApplicationWithBundleIdentifier:",
-    "is_class": false,
-    "cname": "bp27_wave8_SBPIPController__startPictureInPictureTestActionForApplicationWithBundleIdentifier",
-    "sig": "x,x,x",
-    "ret": "v",
-    "va": "0x22acfc25c",
-    "insns": 7,
     "exists_160": true
   },
   {
@@ -375,17 +309,6 @@
   },
   {
     "cls": "SBTransientOverlayPresentationManager",
-    "sel": "canActivePresentationBecomeLocalFirstResponder",
-    "is_class": false,
-    "cname": "bp27_wave8_SBTransientOverlayPresentationManager_canActivePresentationBecomeLocalFirstResponder",
-    "sig": "x,x",
-    "ret": "x",
-    "va": "0x22a7ef454",
-    "insns": 27,
-    "exists_160": true
-  },
-  {
-    "cls": "SBTransientOverlayPresentationManager",
     "sel": "defaultDisplayConfigurationForTransientOverlayPresentation",
     "is_class": false,
     "cname": "bp27_wave8_SBTransientOverlayPresentationManager_defaultDisplayConfigurationForTransientOverlayPresentation",
@@ -393,17 +316,6 @@
     "ret": "x",
     "va": "0x22a7eedf4",
     "insns": 19,
-    "exists_160": true
-  },
-  {
-    "cls": "SBTransientOverlayPresentationManager",
-    "sel": "idleTimerCoordinator",
-    "is_class": false,
-    "cname": "bp27_wave8_SBTransientOverlayPresentationManager_idleTimerCoordinator",
-    "sig": "x,x",
-    "ret": "x",
-    "va": "0x22a7ee9cc",
-    "insns": 2,
     "exists_160": true
   },
   {
@@ -419,17 +331,6 @@
   },
   {
     "cls": "SBTransientOverlayPresentationManager",
-    "sel": "setIdleTimerCoordinator:",
-    "is_class": false,
-    "cname": "bp27_wave8_SBTransientOverlayPresentationManager_setIdleTimerCoordinator",
-    "sig": "x,x,x",
-    "ret": "v",
-    "va": "0x22a7ee9d4",
-    "insns": 2,
-    "exists_160": true
-  },
-  {
-    "cls": "SBTransientOverlayPresentationManager",
     "sel": "setPresenterDelegate:",
     "is_class": false,
     "cname": "bp27_wave8_SBTransientOverlayPresentationManager_setPresenterDelegate",
@@ -438,39 +339,6 @@
     "va": "0x22a7f1844",
     "insns": 3,
     "exists_160": true
-  },
-  {
-    "cls": "SBTransientOverlayPresentationManager",
-    "sel": "shouldUseSceneBasedKeyboardFocusForActivePresentation",
-    "is_class": false,
-    "cname": "bp27_wave8_SBTransientOverlayPresentationManager_shouldUseSceneBasedKeyboardFocusForActivePresentation",
-    "sig": "x,x",
-    "ret": "x",
-    "va": "0x22a7ef644",
-    "insns": 27,
-    "exists_160": true
-  },
-  {
-    "cls": "SBTransientOverlayPresentationManager",
-    "sel": "transientOverlayPresenterForWindowScene:",
-    "is_class": false,
-    "cname": "bp27_wave8_SBTransientOverlayPresentationManager_transientOverlayPresenterForWindowScene",
-    "sig": "x,x,x",
-    "ret": "x",
-    "va": "0x22a23aa3c",
-    "insns": 2,
-    "exists_160": true
-  },
-  {
-    "cls": "SBTransientOverlayPresentationManager",
-    "sel": "_defaultWindowSceneForTransientOverlayPresentation",
-    "is_class": false,
-    "cname": "bp27_wave8_SBTransientOverlayPresentationManager__defaultWindowSceneForTransientOverlayPresentation",
-    "sig": "x,x",
-    "ret": "x",
-    "va": "0x22a7eeee4",
-    "insns": 2,
-    "exists_160": false
   },
   {
     "cls": "SBTransientOverlayPresentationManager",

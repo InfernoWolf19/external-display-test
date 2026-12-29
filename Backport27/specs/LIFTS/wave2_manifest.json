@@ -133,17 +133,6 @@
   },
   {
     "cls": "SBHomeGestureSwitcherModifier",
-    "sel": "_responseForUpdatingIconViewVisibility:",
-    "is_class": false,
-    "cname": "bp27_w2_SBHomeGestureSwitcherModifier__responseForUpdatingIconViewVisibility",
-    "sig": "x,x,x",
-    "ret": "x",
-    "va": "0x22a32c100",
-    "insns": 74,
-    "exists_160": true
-  },
-  {
-    "cls": "SBHomeGestureSwitcherModifier",
     "sel": "_rubberbandedTranslationForAdjacentCards",
     "is_class": false,
     "cname": "bp27_w2_SBHomeGestureSwitcherModifier__rubberbandedTranslationForAdjacentCards",
@@ -1321,17 +1310,6 @@
   },
   {
     "cls": "SBFlexibleWindowingItemResizeGestureSwitcherModifier",
-    "sel": "visibleSplitViewHandleDimmingViews",
-    "is_class": false,
-    "cname": "bp27_w2_SBFlexibleWindowingItemResizeGestureSwitcherModifier_visibleSplitViewHandleDimmingViews",
-    "sig": "x,x",
-    "ret": "x",
-    "va": "0x22abddd14",
-    "insns": 21,
-    "exists_160": false
-  },
-  {
-    "cls": "SBFlexibleWindowingItemResizeGestureSwitcherModifier",
     "sel": "wantsDockBehaviorAssertion",
     "is_class": false,
     "cname": "bp27_w2_SBFlexibleWindowingItemResizeGestureSwitcherModifier_wantsDockBehaviorAssertion",
@@ -1702,17 +1680,6 @@
     "ret": "d",
     "va": "0x22a770990",
     "insns": 2,
-    "exists_160": false
-  },
-  {
-    "cls": "SBDefaultWindowingModifier",
-    "sel": "frameForItem:",
-    "is_class": false,
-    "cname": "bp27_w2_SBDefaultWindowingModifier_frameForItem",
-    "sig": "x,x,x",
-    "ret": "rect",
-    "va": "0x22a770864",
-    "insns": 36,
     "exists_160": false
   },
   {

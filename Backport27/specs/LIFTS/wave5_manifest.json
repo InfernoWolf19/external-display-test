@@ -199,39 +199,6 @@
   },
   {
     "cls": "SBTopAffordanceViewController",
-    "sel": "windowControlsViewController:didRequestAction:",
-    "is_class": false,
-    "cname": "bp27_wave5_SBTopAffordanceViewController_windowControlsViewController_didRequestAction",
-    "sig": "x,x,x,x",
-    "ret": "v",
-    "va": "0x22acca70c",
-    "insns": 33,
-    "exists_160": false
-  },
-  {
-    "cls": "SBTopAffordanceViewController",
-    "sel": "windowControlsViewController:didRequestArrangeWithConfiguration:",
-    "is_class": false,
-    "cname": "bp27_wave5_SBTopAffordanceViewController_windowControlsViewController_didRequestArrangeWithConfiguration",
-    "sig": "x,x,x,x",
-    "ret": "v",
-    "va": "0x22acca800",
-    "insns": 33,
-    "exists_160": false
-  },
-  {
-    "cls": "SBTopAffordanceViewController",
-    "sel": "windowControlsViewController:didRequestMoveToDisplay:",
-    "is_class": false,
-    "cname": "bp27_wave5_SBTopAffordanceViewController_windowControlsViewController_didRequestMoveToDisplay",
-    "sig": "x,x,x,x",
-    "ret": "v",
-    "va": "0x22acca884",
-    "insns": 33,
-    "exists_160": false
-  },
-  {
-    "cls": "SBTopAffordanceViewController",
     "sel": "windowControlsViewController:didRequestSlideOverAction:",
     "is_class": false,
     "cname": "bp27_wave5_SBTopAffordanceViewController_windowControlsViewController_didRequestSlideOverAction",
@@ -243,61 +210,6 @@
   },
   {
     "cls": "SBMenuBarManager",
-    "sel": "_acquireHideSystemStatusBarAssertionIfNeeded",
-    "is_class": false,
-    "cname": "bp27_wave5_SBMenuBarManager__acquireHideSystemStatusBarAssertionIfNeeded",
-    "sig": "x,x",
-    "ret": "v",
-    "va": "0x22a5aa8ec",
-    "insns": 56,
-    "exists_160": false
-  },
-  {
-    "cls": "SBMenuBarManager",
-    "sel": "_applicationNameForOverlayStatusBar",
-    "is_class": false,
-    "cname": "bp27_wave5_SBMenuBarManager__applicationNameForOverlayStatusBar",
-    "sig": "x,x",
-    "ret": "x",
-    "va": "0x22a5a5f5c",
-    "insns": 21,
-    "exists_160": false
-  },
-  {
-    "cls": "SBMenuBarManager",
-    "sel": "_cancelDismissPeekedMenuBarTimer",
-    "is_class": false,
-    "cname": "bp27_wave5_SBMenuBarManager__cancelDismissPeekedMenuBarTimer",
-    "sig": "x,x",
-    "ret": "v",
-    "va": "0x22a5aae18",
-    "insns": 14,
-    "exists_160": false
-  },
-  {
-    "cls": "SBMenuBarManager",
-    "sel": "_cancelMenuRevealTimer",
-    "is_class": false,
-    "cname": "bp27_wave5_SBMenuBarManager__cancelMenuRevealTimer",
-    "sig": "x,x",
-    "ret": "v",
-    "va": "0x22a5aac98",
-    "insns": 16,
-    "exists_160": false
-  },
-  {
-    "cls": "SBMenuBarManager",
-    "sel": "_createWindowControlsViewControllerIfNecessary",
-    "is_class": false,
-    "cname": "bp27_wave5_SBMenuBarManager__createWindowControlsViewControllerIfNecessary",
-    "sig": "x,x",
-    "ret": "v",
-    "va": "0x22a5a8da8",
-    "insns": 20,
-    "exists_160": false
-  },
-  {
-    "cls": "SBMenuBarManager",
     "sel": "_dismissMenuBarAnimated:clearStatusBarAssertions:",
     "is_class": false,
     "cname": "bp27_wave5_SBMenuBarManager__dismissMenuBarAnimated_clearStatusBarAssertions",
@@ -305,17 +217,6 @@
     "ret": "v",
     "va": "0x22a5a9a90",
     "insns": 2,
-    "exists_160": false
-  },
-  {
-    "cls": "SBMenuBarManager",
-    "sel": "_handleAdjustPresentedMenuHoverGesture:",
-    "is_class": false,
-    "cname": "bp27_wave5_SBMenuBarManager__handleAdjustPresentedMenuHoverGesture",
-    "sig": "x,x,x",
-    "ret": "v",
-    "va": "0x22a5a87e0",
-    "insns": 43,
     "exists_160": false
   },
   {
@@ -342,28 +243,6 @@
   },
   {
     "cls": "SBMenuBarManager",
-    "sel": "_handleMenuBarActivationLongPressGesture:",
-    "is_class": false,
-    "cname": "bp27_wave5_SBMenuBarManager__handleMenuBarActivationLongPressGesture",
-    "sig": "x,x,x",
-    "ret": "v",
-    "va": "0x22a5a826c",
-    "insns": 40,
-    "exists_160": false
-  },
-  {
-    "cls": "SBMenuBarManager",
-    "sel": "_handleMenuBarActivationPanGesture:",
-    "is_class": false,
-    "cname": "bp27_wave5_SBMenuBarManager__handleMenuBarActivationPanGesture",
-    "sig": "x,x,x",
-    "ret": "v",
-    "va": "0x22a5a81cc",
-    "insns": 40,
-    "exists_160": false
-  },
-  {
-    "cls": "SBMenuBarManager",
     "sel": "_handleMenuBarActivationTapGesture:",
     "is_class": false,
     "cname": "bp27_wave5_SBMenuBarManager__handleMenuBarActivationTapGesture",
@@ -371,28 +250,6 @@
     "ret": "v",
     "va": "0x22a5a81c4",
     "insns": 2,
-    "exists_160": false
-  },
-  {
-    "cls": "SBMenuBarManager",
-    "sel": "_hitTestInMenuBarContentWithPoint:gestureWindow:",
-    "is_class": false,
-    "cname": "bp27_wave5_SBMenuBarManager__hitTestInMenuBarContentWithPoint_gestureWindow",
-    "sig": "x,x,d,d,x",
-    "ret": "x",
-    "va": "0x22a5a8940",
-    "insns": 53,
-    "exists_160": false
-  },
-  {
-    "cls": "SBMenuBarManager",
-    "sel": "_hitTestInMenuBarWindowWithPoint:gestureWindow:",
-    "is_class": false,
-    "cname": "bp27_wave5_SBMenuBarManager__hitTestInMenuBarWindowWithPoint_gestureWindow",
-    "sig": "x,x,d,d,x",
-    "ret": "x",
-    "va": "0x22a5a888c",
-    "insns": 45,
     "exists_160": false
   },
   {
@@ -415,50 +272,6 @@
     "ret": "x",
     "va": "0x22a5a5aac",
     "insns": 10,
-    "exists_160": false
-  },
-  {
-    "cls": "SBMenuBarManager",
-    "sel": "_isPointerOverMenuBarRegion",
-    "is_class": false,
-    "cname": "bp27_wave5_SBMenuBarManager__isPointerOverMenuBarRegion",
-    "sig": "x,x",
-    "ret": "x",
-    "va": "0x22a5a8758",
-    "insns": 34,
-    "exists_160": false
-  },
-  {
-    "cls": "SBMenuBarManager",
-    "sel": "_menuBarPrefersPersistentDisplay",
-    "is_class": false,
-    "cname": "bp27_wave5_SBMenuBarManager__menuBarPrefersPersistentDisplay",
-    "sig": "x,x",
-    "ret": "x",
-    "va": "0x22a5a8d40",
-    "insns": 26,
-    "exists_160": false
-  },
-  {
-    "cls": "SBMenuBarManager",
-    "sel": "_menuBarProvidingAppExists",
-    "is_class": false,
-    "cname": "bp27_wave5_SBMenuBarManager__menuBarProvidingAppExists",
-    "sig": "x,x",
-    "ret": "x",
-    "va": "0x22a5a8cf0",
-    "insns": 20,
-    "exists_160": false
-  },
-  {
-    "cls": "SBMenuBarManager",
-    "sel": "adjustPresentedMenuHoverGestureRecognizer",
-    "is_class": false,
-    "cname": "bp27_wave5_SBMenuBarManager_adjustPresentedMenuHoverGestureRecognizer",
-    "sig": "x,x",
-    "ret": "x",
-    "va": "0x22a5ab190",
-    "insns": 2,
     "exists_160": false
   },
   {

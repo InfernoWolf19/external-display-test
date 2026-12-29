@@ -122,6 +122,33 @@ void lift27_msg_fix(uint64_t *X) {
     }
 }
 
+void lift27_super_fix(uint64_t *X) {
+    if (!X || !X[0] || !X[1]) return;
+    if (!gBP27ShimsReady) {
+        for (size_t i = 0; i < sizeof(kBP27SelShims) / sizeof(kBP27SelShims[0]); i++) {
+            gBP27ShimFrom[i] = sel_registerName(kBP27SelShims[i].from27);
+            gBP27ShimTo[i] = sel_registerName(kBP27SelShims[i].to16);
+        }
+        gBP27ShimsReady = YES;
+    }
+    SEL s = NULL;
+    memcpy(&s, &X[1], sizeof(s));
+    if (!s) return;
+    // On objc_msgSendSuper2, X[0] points to struct objc_super { id receiver; Class current_class; }.
+    struct bp27_objc_super_hdr { void *receiver; void *cls; };
+    struct bp27_objc_super_hdr *sup = (struct bp27_objc_super_hdr *)(uintptr_t)X[0];
+    if (!sup->receiver) return;
+    id recv = (__bridge id)sup->receiver;
+    for (size_t i = 0; i < sizeof(kBP27SelShims) / sizeof(kBP27SelShims[0]); i++) {
+        if (sel_isEqual(s, gBP27ShimFrom[i]) && ![recv respondsToSelector:s] && [recv respondsToSelector:gBP27ShimTo[i]]) {
+            uint64_t next = 0;
+            memcpy(&next, &gBP27ShimTo[i], sizeof(gBP27ShimTo[i]));
+            X[1] = next;
+            return;
+        }
+    }
+}
+
 // ------------------------------------------------------------------ 27.3.1 symbol intercepts
 
 static void *bp27_malloc_type_calloc(size_t count, size_t size, unsigned long long type_id) {
