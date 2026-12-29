@@ -1322,6 +1322,27 @@ Package: com.infernowolf19.backport27
 Name: Backport27
 Description: Faithful backport of iPadOS 27.3.1 (24C101) Extended Display, Stage Manager, and Windowed Mode — plus affected daemons and clients (SpringBoard, backboardd, pointeruid, audio routing, UIKit, AVKit) — to iPadOS 16.0 (20A8372). Reboot userspace after installing.
  .
+ Build 61, commit 535250b: Backport27: fix universal a2c27 [Xn, Xm, lsl #N] dropped-shift crash across 93 fns + intercept non-exported log preflight symbols
+Maintainer: infernowolf19
+Author: infernowolf19
+Section: Tweaks
+Depends: mobilesubstrate
+Recommends: preferenceloader
+Conflicts: com.infernowolf19.backport162, com.infernowolf19.backport162bbd, com.infernowolf19.extendeddisplayenabler, com.infernowolf19.stagemanagertoggle, com.infernowolf19.speakerpicker, com.infernowolf19.audiorouteprobe, com.infernowolf19.switcherdismissfix
+Replaces: com.infernowolf19.backport162, com.infernowolf19.backport162bbd, com.infernowolf19.extendeddisplayenabler, com.infernowolf19.stagemanagertoggle, com.infernowolf19.speakerpicker, com.infernowolf19.audiorouteprobe, com.infernowolf19.switcherdismissfix
+Architecture: iphoneos-arm64
+Version: 0.1.0+61.535250b
+Installed-Size: 15804
+Filename: debs/com.infernowolf19.backport27_0.1.0+61.535250b_iphoneos-arm64.deb
+Size: 3387686
+MD5sum: 000e381f363ff8f7f488b71d41ad7e1c
+SHA1: 9ff3da25cc5301ad60ed9088e7fade6286049d37
+SHA256: f40c5281c799c2e5c9a009ba91d38bdfe6123b0670e8329416faafc080e3e518
+
+Package: com.infernowolf19.backport27
+Name: Backport27
+Description: Faithful backport of iPadOS 27.3.1 (24C101) Extended Display, Stage Manager, and Windowed Mode — plus affected daemons and clients (SpringBoard, backboardd, pointeruid, audio routing, UIKit, AVKit) — to iPadOS 16.0 (20A8372). Reboot userspace after installing.
+ .
  Build 60, commit 0e4aa8a: Backport27: eliminate 27.3.1-only selector boot crashes (scrub 728 fns + forwarding-safe lift27_msg_fix guard) & add final domain sweep ext20-ext23 (+477m/+334 hooks, 261/261 Unicorn)
 Maintainer: infernowolf19
 Author: infernowolf19

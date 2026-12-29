@@ -974,6 +974,15 @@
   "subject": "Backport27: eliminate 27.3.1-only selector boot crashes (scrub 728 fns + forwarding-safe lift27_msg_fix guard) & add final domain sweep ext20-ext23 (+477m/+334 hooks, 261/261 Unicorn)",
   "version": "0.1.0+60.0e4aa8a"
  },
+ "com.infernowolf19.backport27:0.1.0+61.535250b": {
+  "date": "2026-12-29T12:21:08Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+61.535250b_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 61,
+  "sha": "535250b256fbb4037198060226479d3e5b052489",
+  "subject": "Backport27: fix universal a2c27 [Xn, Xm, lsl #N] dropped-shift crash across 93 fns + intercept non-exported log preflight symbols",
+  "version": "0.1.0+61.535250b"
+ },
  "com.infernowolf19.backport27:0.1.0+7.6b883d4": {
   "date": "2026-12-28T23:28:22Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+7.6b883d4_iphoneos-arm64.deb",
