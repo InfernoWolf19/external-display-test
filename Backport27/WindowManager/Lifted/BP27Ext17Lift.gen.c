@@ -4464,13 +4464,13 @@ double bp27_ext17_SBApplicationSceneViewController_statusBarAlpha(uint64_t a0, u
     X[21] = (uint64_t)((uint64_t)IVOFF(LIFT27_IVS, 0));
     X[8] = (uint64_t)(X[0] + X[21]);
     X[0] = (uint64_t)(LD64(X[8]));
-    X[1] = (uint64_t)SEL(LIFT27_SELS, 0); CALLMSG(d);
+    X[1] = (uint64_t)SEL(LIFT27_SELS, 0); CALLMSG(x);
     X[0] = (uint64_t)RT_CLAIM(((void *)X[0]));
     X[20] = (uint64_t)(X[0]);
     RT_RELEASE(((void *)X[20]));
     if (X[20] == 0ULL) goto L_22abf9594;
     X[0] = (uint64_t)(LD64((X[19] + X[21])));
-    X[1] = (uint64_t)SEL(LIFT27_SELS, 0); CALLMSG(d);
+    X[1] = (uint64_t)SEL(LIFT27_SELS, 0); CALLMSG(x);
     X[0] = (uint64_t)RT_CLAIM(((void *)X[0]));
     X[19] = (uint64_t)(X[0]);
     X[1] = (uint64_t)SEL(LIFT27_SELS, 1); CALLMSG(d);

@@ -447,11 +447,11 @@ static BOOL bp27_BSFloatApproximatelyEqualToFloat(double a, double b) { return f
 static BOOL bp27_BSEqualObjects(id a, id b) { return (a == b) || [a isEqual:b]; }
 static CGPoint bp27_UIRectGetCenter(CGRect r) { return CGPointMake(CGRectGetMidX(r), CGRectGetMidY(r)); }
 static CGSize bp27_UISizeRoundToScale(CGSize s, double scale) {
-    if (scale <= 0.0) scale = 1.0;
+    if (!isfinite(scale) || scale <= 0.0) scale = 1.0;
     return CGSizeMake(round(s.width * scale) / scale, round(s.height * scale) / scale);
 }
 static CGRect bp27_UIRectRoundToScale(CGRect r, double scale) {
-    if (scale <= 0.0) scale = 1.0;
+    if (!isfinite(scale) || scale <= 0.0) scale = 1.0;
     return CGRectMake(round(r.origin.x * scale) / scale, round(r.origin.y * scale) / scale,
                       round(r.size.width * scale) / scale, round(r.size.height * scale) / scale);
 }

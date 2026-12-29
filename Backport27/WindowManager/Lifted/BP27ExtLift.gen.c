@@ -24830,7 +24830,7 @@ uint64_t bp27_ext_SBTransientOverlayScenePresenter__isPresentationStatusBarHidde
     X[19] = (uint64_t)(X[2]);
     if (((uint64_t)(uint32_t)X[2]) != 0ULL) goto L_22ad27f90;
     X[0] = (uint64_t)(X[3]);
-    X[1] = (uint64_t)SEL(LIFT27_SELS, 0); CALLMSG(d);
+    X[1] = (uint64_t)SEL(LIFT27_SELS, 0); CALLMSG(x);
     X[0] = (uint64_t)RT_CLAIM(((void *)X[0]));
     X[20] = (uint64_t)(X[0]);
     X[1] = (uint64_t)SEL(LIFT27_SELS, 1); CALLMSG(x);

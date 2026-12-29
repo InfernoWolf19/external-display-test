@@ -804,7 +804,7 @@ uint64_t bp27_ext15_SBKeyboardBrightnessController_setBrightnessLevel_animated(u
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; VR[0][0] = DB(f0); VR[0][1] = 0ULL; X[2] = a2;
-    X[1] = (uint64_t)SEL(LIFT27_SELS, 0); CALLMSG(v);
+    X[1] = (uint64_t)SEL(LIFT27_SELS, 0); CALLMSG(x);
     return X[0];
     return X[0];
 }

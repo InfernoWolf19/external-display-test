@@ -6,6 +6,14 @@
 #import "WindowManager/BP27WindowingModeCoordinator.h"
 #import <objc/runtime.h>
 #include <stdint.h>
+#include <math.h>
+static inline BOOL bp27_finite1(double a) __attribute__((unused));
+static inline BOOL bp27_finite1(double a) { return isfinite(a) ? YES : NO; }
+static inline BOOL bp27_finite2(double a, double b) __attribute__((unused));
+static inline BOOL bp27_finite2(double a, double b) { return (isfinite(a) && isfinite(b)) ? YES : NO; }
+static inline BOOL bp27_finite4(double a, double b, double c, double d) __attribute__((unused));
+static inline BOOL bp27_finite4(double a, double b, double c, double d) { return (isfinite(a) && isfinite(b) && isfinite(c) && isfinite(d)) ? YES : NO; }
+
 #include <string.h>
 
 static inline uint64_t bp27_sel_u64(SEL s) { uint64_t v = 0; memcpy(&v, &s, sizeof(s)); return v; }
@@ -21,7 +29,7 @@ extern const char *bp27_wave4_preflight_all(void);
 static BOOL gWave4Ready;
 static BOOL bp27_Wave4_active(void) __attribute__((unused));
 static BOOL bp27_Wave4_active(void) {
-    return gWave4Ready && BP27_SwitchEnabled("window_manager") && BP27_SwitchEnabled("lift_switcher") && BP27_CurrentLiveMode() != BP27WindowingModeOff;
+    return gWave4Ready && BP27_SwitchEnabled("window_manager") && BP27_SwitchEnabled("lift_switcher") && BP27_SwitchEnabled("lift_wave4") && BP27_CurrentLiveMode() != BP27WindowingModeOff;
 }
 
 extern Lift27Point bp27_wave4_SBFluidSwitcherItemContainer__CGPointFromScalarBasedOnKillAxis(uint64_t, uint64_t, double);
@@ -217,49 +225,63 @@ static IMP gOrig_Wave4_94;
 
 static Lift27Point bp27_Wave4_hook_0(id self, SEL _cmd, double p0) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherItemContainer__CGPointFromScalarBasedOnKillAxis((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        Lift27Point r_ = bp27_wave4_SBFluidSwitcherItemContainer__CGPointFromScalarBasedOnKillAxis((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        if (bp27_finite2(r_.x, r_.y)) return r_;
+        BP27_Anomaly("lift_wave4", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave4_0 ? ((Lift27Point (*)(id, SEL, double))gOrig_Wave4_0)(self, _cmd, p0) : (Lift27Point){0,0};
 }
 
 static double bp27_Wave4_hook_1(id self, SEL _cmd, double p0, double p1) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherItemContainer__CGPointXOrYBasedOnKillAxis((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
+        double r_ = bp27_wave4_SBFluidSwitcherItemContainer__CGPointXOrYBasedOnKillAxis((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_wave4", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave4_1 ? ((double (*)(id, SEL, double, double))gOrig_Wave4_1)(self, _cmd, p0, p1) : 0.0;
 }
 
 static Lift27Size bp27_Wave4_hook_2(id self, SEL _cmd, double p0) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherItemContainer__CGSizeFromLengthBasedOnKillAxis((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        Lift27Size r_ = bp27_wave4_SBFluidSwitcherItemContainer__CGSizeFromLengthBasedOnKillAxis((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        if (bp27_finite2(r_.w, r_.h)) return r_;
+        BP27_Anomaly("lift_wave4", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave4_2 ? ((Lift27Size (*)(id, SEL, double))gOrig_Wave4_2)(self, _cmd, p0) : (Lift27Size){0,0};
 }
 
 static double bp27_Wave4_hook_3(id self, SEL _cmd, double p0, double p1) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherItemContainer__CGSizeWidthOrHeightBasedOnKillAxis((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
+        double r_ = bp27_wave4_SBFluidSwitcherItemContainer__CGSizeWidthOrHeightBasedOnKillAxis((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_wave4", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave4_3 ? ((double (*)(id, SEL, double, double))gOrig_Wave4_3)(self, _cmd, p0, p1) : 0.0;
 }
 
 static Lift27Point bp27_Wave4_hook_4(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherItemContainer__contentOffsetAtRest((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        Lift27Point r_ = bp27_wave4_SBFluidSwitcherItemContainer__contentOffsetAtRest((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite2(r_.x, r_.y)) return r_;
+        BP27_Anomaly("lift_wave4", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave4_4 ? ((Lift27Point (*)(id, SEL))gOrig_Wave4_4)(self, _cmd) : (Lift27Point){0,0};
 }
 
 static Lift27Point bp27_Wave4_hook_5(id self, SEL _cmd, double p0) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherItemContainer__contentOffsetForKillingProgress((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        Lift27Point r_ = bp27_wave4_SBFluidSwitcherItemContainer__contentOffsetForKillingProgress((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        if (bp27_finite2(r_.x, r_.y)) return r_;
+        BP27_Anomaly("lift_wave4", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave4_5 ? ((Lift27Point (*)(id, SEL, double))gOrig_Wave4_5)(self, _cmd, p0) : (Lift27Point){0,0};
 }
 
 static Lift27Size bp27_Wave4_hook_6(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherItemContainer__contentSizeForScrollView((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        Lift27Size r_ = bp27_wave4_SBFluidSwitcherItemContainer__contentSizeForScrollView((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite2(r_.w, r_.h)) return r_;
+        BP27_Anomaly("lift_wave4", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave4_6 ? ((Lift27Size (*)(id, SEL))gOrig_Wave4_6)(self, _cmd) : (Lift27Size){0,0};
 }
@@ -280,14 +302,18 @@ static void bp27_Wave4_hook_8(id self, SEL _cmd, uint64_t p0) {
 
 static double bp27_Wave4_hook_9(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherItemContainer__inverseScaleTransformFactor((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_wave4_SBFluidSwitcherItemContainer__inverseScaleTransformFactor((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_wave4", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave4_9 ? ((double (*)(id, SEL))gOrig_Wave4_9)(self, _cmd) : 0.0;
 }
 
 static double bp27_Wave4_hook_10(id self, SEL _cmd, double p0, double p1) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherItemContainer__killingProgressForContentOffset((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
+        double r_ = bp27_wave4_SBFluidSwitcherItemContainer__killingProgressForContentOffset((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_wave4", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave4_10 ? ((double (*)(id, SEL, double, double))gOrig_Wave4_10)(self, _cmd, p0, p1) : 0.0;
 }
@@ -315,14 +341,18 @@ static void bp27_Wave4_hook_13(id self, SEL _cmd) {
 
 static double bp27_Wave4_hook_14(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherItemContainer__scaleForHighlightFromCursorHover((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_wave4_SBFluidSwitcherItemContainer__scaleForHighlightFromCursorHover((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_wave4", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave4_14 ? ((double (*)(id, SEL))gOrig_Wave4_14)(self, _cmd) : 0.0;
 }
 
 static double bp27_Wave4_hook_15(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherItemContainer__scaleForHighlightFromDirectTouch((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_wave4_SBFluidSwitcherItemContainer__scaleForHighlightFromDirectTouch((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_wave4", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave4_15 ? ((double (*)(id, SEL))gOrig_Wave4_15)(self, _cmd) : 0.0;
 }
@@ -392,7 +422,9 @@ static uint64_t bp27_Wave4_hook_24(id self, SEL _cmd) {
 
 static double bp27_Wave4_hook_25(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherItemContainer_blurViewIconScale((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_wave4_SBFluidSwitcherItemContainer_blurViewIconScale((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_wave4", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave4_25 ? ((double (*)(id, SEL))gOrig_Wave4_25)(self, _cmd) : 0.0;
 }
@@ -448,14 +480,18 @@ static uint64_t bp27_Wave4_hook_32(id self, SEL _cmd) {
 
 static double bp27_Wave4_hook_33(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherItemContainerHeaderView_preferredHeaderHeight((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_wave4_SBFluidSwitcherItemContainerHeaderView_preferredHeaderHeight((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_wave4", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave4_33 ? ((double (*)(id, SEL))gOrig_Wave4_33)(self, _cmd) : 0.0;
 }
 
 static double bp27_Wave4_hook_34(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherItemContainerHeaderView_textAlpha((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_wave4_SBFluidSwitcherItemContainerHeaderView_textAlpha((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_wave4", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave4_34 ? ((double (*)(id, SEL))gOrig_Wave4_34)(self, _cmd) : 0.0;
 }
@@ -504,7 +540,9 @@ static uint64_t bp27_Wave4_hook_40(id self, SEL _cmd) {
 
 static double bp27_Wave4_hook_41(id self, SEL _cmd) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherItemContainerFooterView_textAlpha((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_wave4_SBFluidSwitcherItemContainerFooterView_textAlpha((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_wave4", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave4_41 ? ((double (*)(id, SEL))gOrig_Wave4_41)(self, _cmd) : 0.0;
 }
@@ -630,7 +668,9 @@ static uint64_t bp27_Wave4_hook_58(id self, SEL _cmd) {
 
 static Lift27Rect bp27_Wave4_hook_59(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction_applicationTransitionContext_frameForApplicationSceneEntity((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
+        Lift27Rect r_ = bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction_applicationTransitionContext_frameForApplicationSceneEntity((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
+        if (bp27_finite4(r_.x, r_.y, r_.w, r_.h)) return r_;
+        BP27_Anomaly("lift_wave4", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave4_59 ? ((Lift27Rect (*)(id, SEL, uint64_t, uint64_t))gOrig_Wave4_59)(self, _cmd, p0, p1) : (Lift27Rect){0,0,0,0};
 }
@@ -777,7 +817,9 @@ static uint64_t bp27_Wave4_hook_79(id self, SEL _cmd) {
 
 static Lift27Rect bp27_Wave4_hook_80(id self, SEL _cmd, uint64_t p0, uint64_t p1, uint64_t p2) {
     if (bp27_Wave4_active()) {
-        return bp27_wave4_SBFluidSwitcherViewController__frameForItemWithRole_inMainAppLayout_interfaceOrientation((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1, p2);
+        Lift27Rect r_ = bp27_wave4_SBFluidSwitcherViewController__frameForItemWithRole_inMainAppLayout_interfaceOrientation((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1, p2);
+        if (bp27_finite4(r_.x, r_.y, r_.w, r_.h)) return r_;
+        BP27_Anomaly("lift_wave4", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave4_80 ? ((Lift27Rect (*)(id, SEL, uint64_t, uint64_t, uint64_t))gOrig_Wave4_80)(self, _cmd, p0, p1, p2) : (Lift27Rect){0,0,0,0};
 }
@@ -881,7 +923,7 @@ static void bp27_Wave4_hook_94(id self, SEL _cmd, uint64_t p0) {
 }
 
 void BP27_RegisterWave4(void) {
-    if (!BP27_SwitchEnabled("lift_switcher")) return;
+    if (!BP27_SwitchEnabled("lift_switcher") && BP27_SwitchEnabled("lift_wave4")) return;
     const char *miss = bp27_wave4_preflight_all();
     if (miss) {
         BP27_Anomaly("wave4", @"bp27_wave4_preflight_all missing: %s", miss);

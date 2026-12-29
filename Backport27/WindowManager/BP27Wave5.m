@@ -6,6 +6,14 @@
 #import "WindowManager/BP27WindowingModeCoordinator.h"
 #import <objc/runtime.h>
 #include <stdint.h>
+#include <math.h>
+static inline BOOL bp27_finite1(double a) __attribute__((unused));
+static inline BOOL bp27_finite1(double a) { return isfinite(a) ? YES : NO; }
+static inline BOOL bp27_finite2(double a, double b) __attribute__((unused));
+static inline BOOL bp27_finite2(double a, double b) { return (isfinite(a) && isfinite(b)) ? YES : NO; }
+static inline BOOL bp27_finite4(double a, double b, double c, double d) __attribute__((unused));
+static inline BOOL bp27_finite4(double a, double b, double c, double d) { return (isfinite(a) && isfinite(b) && isfinite(c) && isfinite(d)) ? YES : NO; }
+
 #include <string.h>
 
 static inline uint64_t bp27_sel_u64(SEL s) { uint64_t v = 0; memcpy(&v, &s, sizeof(s)); return v; }

@@ -22,6 +22,7 @@ SRET_RE = re.compile(r"CALL(MSG|SUPER)\(sret\d+\)")
 
 def infer_from_use(lines: list, j: int, rk: str):
     wx, wv = ({0} if rk == "x" else set()), set()
+    used_x0 = False
     used_x1 = False
     used_vr = set()
     for k in range(j + 1, min(len(lines), j + 14)):
@@ -29,6 +30,8 @@ def infer_from_use(lines: list, j: int, rk: str):
         if not lk or lk.startswith(("L_", "goto ", "}")):
             break
         if lk.startswith("return "):
+            if rk != "x" and 0 not in wx and re.search(r"\bX\[0\](?!\w)", lk):
+                used_x0 = True
             if rk == "x" and 1 not in wx and re.search(r"\bX\[1\](?!\w)", lk):
                 used_x1 = True
             for vi in range(4):
@@ -37,7 +40,13 @@ def infer_from_use(lines: list, j: int, rk: str):
             break
         if "CALLMSG(" in lk or "CALLSUPER(" in lk or "CALLFN(" in lk or "CALLPTR(" in lk:
             break
+        if "RT_CLAIM(" in lk and re.search(r"\bX\[0\](?!\w)", lk):
+            if rk != "x" and 0 not in wx:
+                used_x0 = True
+            continue
         if lk.startswith("{"):
+            if rk != "x" and 0 not in wx and re.search(r"ST64\([^;]*X\[0\]", lk):
+                used_x0 = True
             if rk == "x" and 1 not in wx and re.search(r"ST64\([^;]*X\[1\]", lk):
                 used_x1 = True
             for vi in range(4):
@@ -48,6 +57,8 @@ def infer_from_use(lines: list, j: int, rk: str):
             continue
         if "=" in lk and not lk.startswith("if "):
             lhs, rhs = lk.split("=", 1)
+            if rk != "x" and 0 not in wx and re.search(r"\bX\[0\](?!\w)", rhs):
+                used_x0 = True
             if rk == "x" and 1 not in wx and re.search(r"\bX\[1\](?!\w)", rhs):
                 used_x1 = True
             for vi in range(4):
@@ -59,6 +70,17 @@ def infer_from_use(lines: list, j: int, rk: str):
             mv = re.match(r"VR\[(\d+)\]", lhs.strip())
             if mv:
                 wv.add(int(mv.group(1)))
+    if rk != "x":
+        if used_x0 and not used_vr:
+            return "x"
+        if rk == "v":
+            if 2 in used_vr or 3 in used_vr:
+                return "rect"
+            if 1 in used_vr:
+                return "point"
+            if 0 in used_vr:
+                return "d"
+        return None
     if used_x1 and not used_vr:
         return "pair"
     if 2 in used_vr or 3 in used_vr:
@@ -91,7 +113,7 @@ def main():
             if not cm:
                 continue
             ck, rk = cm.group(1), cm.group(2)
-            if rk not in ("x", "v"):
+            if rk == "pair":
                 continue
             want = infer_from_use(lines, j, rk)
             if not want:

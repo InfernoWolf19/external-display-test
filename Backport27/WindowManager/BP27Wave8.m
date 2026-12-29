@@ -6,6 +6,14 @@
 #import "WindowManager/BP27WindowingModeCoordinator.h"
 #import <objc/runtime.h>
 #include <stdint.h>
+#include <math.h>
+static inline BOOL bp27_finite1(double a) __attribute__((unused));
+static inline BOOL bp27_finite1(double a) { return isfinite(a) ? YES : NO; }
+static inline BOOL bp27_finite2(double a, double b) __attribute__((unused));
+static inline BOOL bp27_finite2(double a, double b) { return (isfinite(a) && isfinite(b)) ? YES : NO; }
+static inline BOOL bp27_finite4(double a, double b, double c, double d) __attribute__((unused));
+static inline BOOL bp27_finite4(double a, double b, double c, double d) { return (isfinite(a) && isfinite(b) && isfinite(c) && isfinite(d)) ? YES : NO; }
+
 #include <string.h>
 
 static inline uint64_t bp27_sel_u64(SEL s) { uint64_t v = 0; memcpy(&v, &s, sizeof(s)); return v; }
@@ -168,7 +176,9 @@ static void bp27_Wave8_hook_6(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
 
 static double bp27_Wave8_hook_7(id self, SEL _cmd) {
     if (bp27_Wave8_active()) {
-        return bp27_wave8_SBPIPContainerViewController_SB_accessibilityContentViewScale((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_wave8_SBPIPContainerViewController_SB_accessibilityContentViewScale((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_wave8", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave8_7 ? ((double (*)(id, SEL))gOrig_Wave8_7)(self, _cmd) : 0.0;
 }
@@ -189,7 +199,9 @@ static void bp27_Wave8_hook_9(id self, SEL _cmd) {
 
 static Lift27Rect bp27_Wave8_hook_10(id self, SEL _cmd) {
     if (bp27_Wave8_active()) {
-        return bp27_wave8_SBPIPContainerViewController__contentViewFrameInDisplayReferenceSpace((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        Lift27Rect r_ = bp27_wave8_SBPIPContainerViewController__contentViewFrameInDisplayReferenceSpace((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite4(r_.x, r_.y, r_.w, r_.h)) return r_;
+        BP27_Anomaly("lift_wave8", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave8_10 ? ((Lift27Rect (*)(id, SEL))gOrig_Wave8_10)(self, _cmd) : (Lift27Rect){0,0,0,0};
 }
@@ -210,7 +222,9 @@ static uint64_t bp27_Wave8_hook_12(id self, SEL _cmd) {
 
 static double bp27_Wave8_hook_13(id self, SEL _cmd) {
     if (bp27_Wave8_active()) {
-        return bp27_wave8_SBPIPContainerViewController_contentScale((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_wave8_SBPIPContainerViewController_contentScale((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_wave8", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave8_13 ? ((double (*)(id, SEL))gOrig_Wave8_13)(self, _cmd) : 0.0;
 }
@@ -558,16 +572,10 @@ void BP27_RegisterWave8(void) {
         SEL s = NSSelectorFromString(@"isActivelyTethered");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave8_hook_21, "q@:", &gOrig_Wave8_21); installed++; }
     }
-    {
-        Class c = objc_getClass("SBTransientOverlayPresentationManager");
-        SEL s = NSSelectorFromString(@"activePresentationPreventsDragAndDrop");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave8_hook_22, "q@:", &gOrig_Wave8_22); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBTransientOverlayPresentationManager");
-        SEL s = NSSelectorFromString(@"canActivePresentationBecomeFirstResponder");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave8_hook_23, "q@:", &gOrig_Wave8_23); installed++; }
-    }
+    /* BP27 Option A: stripped non-core class -[SBTransientOverlayPresentationManager activePresentationPreventsDragAndDrop] */
+    (void)bp27_Wave8_hook_22; (void)gOrig_Wave8_22;
+    /* BP27 Option A: stripped non-core class -[SBTransientOverlayPresentationManager canActivePresentationBecomeFirstResponder] */
+    (void)bp27_Wave8_hook_23; (void)gOrig_Wave8_23;
     {
         Class c = objc_getClass("SBRemoteTransientOverlayHostViewController");
         SEL s = NSSelectorFromString(@"_canShowWhileLocked");

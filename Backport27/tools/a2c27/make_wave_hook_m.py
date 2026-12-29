@@ -107,8 +107,16 @@ def main():
         '#import "Compat/BP27Compat.h"',
         '#import "WindowManager/BP27WindowingModeCoordinator.h"',
         "#import <objc/runtime.h>",
+        "#include <math.h>",
         "#include <stdint.h>",
         "#include <string.h>",
+        "",
+        "static inline BOOL bp27_finite1(double a) __attribute__((unused));",
+        "static inline BOOL bp27_finite1(double a) { return isfinite(a) ? YES : NO; }",
+        "static inline BOOL bp27_finite2(double a, double b) __attribute__((unused));",
+        "static inline BOOL bp27_finite2(double a, double b) { return (isfinite(a) && isfinite(b)) ? YES : NO; }",
+        "static inline BOOL bp27_finite4(double a, double b, double c, double d) __attribute__((unused));",
+        "static inline BOOL bp27_finite4(double a, double b, double c, double d) { return (isfinite(a) && isfinite(b) && isfinite(c) && isfinite(d)) ? YES : NO; }",
         "",
         "static inline uint64_t bp27_sel_u64(SEL s) __attribute__((unused));",
         "static inline uint64_t bp27_sel_u64(SEL s) { uint64_t v = 0; memcpy(&v, &s, sizeof(s)); return v; }",
@@ -149,8 +157,19 @@ def main():
         lines.append(f"    if (bp27_{args.tag}_active()) {{")
         if it["ret"] == "v":
             lines.append(f"        {it['cname']}({', '.join(f_args)}); return;")
-        else:
+        elif it["ret"] == "x":
             lines.append(f"        return {it['cname']}({', '.join(f_args)});")
+        else:
+            fchk = {
+                "d": "bp27_finite1(r_)",
+                "point": "bp27_finite2(r_.x, r_.y)",
+                "size": "bp27_finite2(r_.w, r_.h)",
+                "rect": "bp27_finite4(r_.x, r_.y, r_.w, r_.h)",
+                "insets": "bp27_finite4(r_.top, r_.left, r_.bottom, r_.right)",
+            }[it["ret"]]
+            lines.append(f"        {rt} r_ = {it['cname']}({', '.join(f_args)});")
+            lines.append(f"        if ({fchk}) return r_;")
+            lines.append(f'        BP27_Anomaly("{args.tag.lower()}", @"non-finite return from -[{it["cls"]} {it["sel"]}], falling back to 16.0");')
         lines.append("    }")
         if it["ret"] == "v":
             lines.append(f"    if (gOrig_{args.tag}_{i}) (({rt} (*)({', '.join(o_cast_args)}))gOrig_{args.tag}_{i})({', '.join(o_call_args)});")

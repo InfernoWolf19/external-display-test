@@ -6,6 +6,14 @@
 #import "WindowManager/BP27WindowingModeCoordinator.h"
 #import <objc/runtime.h>
 #include <stdint.h>
+#include <math.h>
+static inline BOOL bp27_finite1(double a) __attribute__((unused));
+static inline BOOL bp27_finite1(double a) { return isfinite(a) ? YES : NO; }
+static inline BOOL bp27_finite2(double a, double b) __attribute__((unused));
+static inline BOOL bp27_finite2(double a, double b) { return (isfinite(a) && isfinite(b)) ? YES : NO; }
+static inline BOOL bp27_finite4(double a, double b, double c, double d) __attribute__((unused));
+static inline BOOL bp27_finite4(double a, double b, double c, double d) { return (isfinite(a) && isfinite(b) && isfinite(c) && isfinite(d)) ? YES : NO; }
+
 #include <string.h>
 
 static inline uint64_t bp27_sel_u64(SEL s) { uint64_t v = 0; memcpy(&v, &s, sizeof(s)); return v; }
@@ -21,7 +29,7 @@ extern const char *bp27_wave2_preflight_all(void);
 static BOOL gWave2Ready;
 static BOOL bp27_Wave2_active(void) __attribute__((unused));
 static BOOL bp27_Wave2_active(void) {
-    return gWave2Ready && BP27_SwitchEnabled("window_manager") && BP27_SwitchEnabled("lift_switcher") && BP27_CurrentLiveMode() != BP27WindowingModeOff;
+    return gWave2Ready && BP27_SwitchEnabled("window_manager") && BP27_SwitchEnabled("lift_switcher") && BP27_SwitchEnabled("lift_wave2") && BP27_CurrentLiveMode() != BP27WindowingModeOff;
 }
 
 extern double bp27_w2_SBHomeGestureSwitcherModifier__centerYOffsetDuringGesture(uint64_t, uint64_t);
@@ -187,14 +195,18 @@ static IMP gOrig_Wave2_79;
 
 static double bp27_Wave2_hook_0(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier__centerYOffsetDuringGesture((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_w2_SBHomeGestureSwitcherModifier__centerYOffsetDuringGesture((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_wave2", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave2_0 ? ((double (*)(id, SEL))gOrig_Wave2_0)(self, _cmd) : 0.0;
 }
 
 static double bp27_Wave2_hook_1(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier__coplanarSpacing((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_w2_SBHomeGestureSwitcherModifier__coplanarSpacing((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_wave2", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave2_1 ? ((double (*)(id, SEL))gOrig_Wave2_1)(self, _cmd) : 0.0;
 }
@@ -208,28 +220,36 @@ static uint64_t bp27_Wave2_hook_2(id self, SEL _cmd) {
 
 static double bp27_Wave2_hook_3(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier__distanceYToInSwitcherCardScale((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_w2_SBHomeGestureSwitcherModifier__distanceYToInSwitcherCardScale((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_wave2", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave2_3 ? ((double (*)(id, SEL))gOrig_Wave2_3)(self, _cmd) : 0.0;
 }
 
 static double bp27_Wave2_hook_4(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier__distanceYToMaxTranslation((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_w2_SBHomeGestureSwitcherModifier__distanceYToMaxTranslation((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_wave2", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave2_4 ? ((double (*)(id, SEL))gOrig_Wave2_4)(self, _cmd) : 0.0;
 }
 
 static double bp27_Wave2_hook_5(id self, SEL _cmd, double p0) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier__gestureProgressToMaxTranslationForTranslation((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        double r_ = bp27_w2_SBHomeGestureSwitcherModifier__gestureProgressToMaxTranslationForTranslation((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_wave2", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave2_5 ? ((double (*)(id, SEL, double))gOrig_Wave2_5)(self, _cmd, p0) : 0.0;
 }
 
 static double bp27_Wave2_hook_6(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier__inSwitcherCenterYOffsetWhenPresented((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_w2_SBHomeGestureSwitcherModifier__inSwitcherCenterYOffsetWhenPresented((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_wave2", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave2_6 ? ((double (*)(id, SEL))gOrig_Wave2_6)(self, _cmd) : 0.0;
 }
@@ -257,21 +277,27 @@ static uint64_t bp27_Wave2_hook_9(id self, SEL _cmd) {
 
 static Lift27Point bp27_Wave2_hook_10(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier__rubberbandedTranslationForAdjacentCards((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        Lift27Point r_ = bp27_w2_SBHomeGestureSwitcherModifier__rubberbandedTranslationForAdjacentCards((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite2(r_.x, r_.y)) return r_;
+        BP27_Anomaly("lift_wave2", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave2_10 ? ((Lift27Point (*)(id, SEL))gOrig_Wave2_10)(self, _cmd) : (Lift27Point){0,0};
 }
 
 static double bp27_Wave2_hook_11(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier__scaleForAdjacentCards((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_w2_SBHomeGestureSwitcherModifier__scaleForAdjacentCards((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_wave2", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave2_11 ? ((double (*)(id, SEL))gOrig_Wave2_11)(self, _cmd) : 0.0;
 }
 
 static double bp27_Wave2_hook_12(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier__scaleForOffscreenAdjacentCardsForFlyIn((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_w2_SBHomeGestureSwitcherModifier__scaleForOffscreenAdjacentCardsForFlyIn((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_wave2", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave2_12 ? ((double (*)(id, SEL))gOrig_Wave2_12)(self, _cmd) : 0.0;
 }
@@ -292,14 +318,18 @@ static uint64_t bp27_Wave2_hook_14(id self, SEL _cmd) {
 
 static double bp27_Wave2_hook_15(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier__switcherCardScale((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_w2_SBHomeGestureSwitcherModifier__switcherCardScale((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_wave2", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave2_15 ? ((double (*)(id, SEL))gOrig_Wave2_15)(self, _cmd) : 0.0;
 }
 
 static Lift27Point bp27_Wave2_hook_16(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier__unadjustedGestureTranslation((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        Lift27Point r_ = bp27_w2_SBHomeGestureSwitcherModifier__unadjustedGestureTranslation((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite2(r_.x, r_.y)) return r_;
+        BP27_Anomaly("lift_wave2", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave2_16 ? ((Lift27Point (*)(id, SEL))gOrig_Wave2_16)(self, _cmd) : (Lift27Point){0,0};
 }
@@ -334,7 +364,9 @@ static uint64_t bp27_Wave2_hook_20(id self, SEL _cmd) {
 
 static double bp27_Wave2_hook_21(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_dimmingAlphaForLayoutRole_inAppLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
+        double r_ = bp27_w2_SBHomeGestureSwitcherModifier_dimmingAlphaForLayoutRole_inAppLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_wave2", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave2_21 ? ((double (*)(id, SEL, uint64_t, uint64_t))gOrig_Wave2_21)(self, _cmd, p0, p1) : 0.0;
 }
@@ -376,7 +408,9 @@ static uint64_t bp27_Wave2_hook_26(id self, SEL _cmd, uint64_t p0) {
 
 static double bp27_Wave2_hook_27(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_homeScreenAlpha((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_w2_SBHomeGestureSwitcherModifier_homeScreenAlpha((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_wave2", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave2_27 ? ((double (*)(id, SEL))gOrig_Wave2_27)(self, _cmd) : 0.0;
 }
@@ -390,14 +424,18 @@ static uint64_t bp27_Wave2_hook_28(id self, SEL _cmd) {
 
 static double bp27_Wave2_hook_29(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_homeScreenDimmingAlpha((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_w2_SBHomeGestureSwitcherModifier_homeScreenDimmingAlpha((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_wave2", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave2_29 ? ((double (*)(id, SEL))gOrig_Wave2_29)(self, _cmd) : 0.0;
 }
 
 static double bp27_Wave2_hook_30(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_homeScreenScale((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_w2_SBHomeGestureSwitcherModifier_homeScreenScale((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_wave2", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave2_30 ? ((double (*)(id, SEL))gOrig_Wave2_30)(self, _cmd) : 0.0;
 }
@@ -460,28 +498,36 @@ static uint64_t bp27_Wave2_hook_38(id self, SEL _cmd) {
 
 static Lift27Point bp27_Wave2_hook_39(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_liftOffTranslationForGestureEnd((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        Lift27Point r_ = bp27_w2_SBHomeGestureSwitcherModifier_liftOffTranslationForGestureEnd((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite2(r_.x, r_.y)) return r_;
+        BP27_Anomaly("lift_wave2", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave2_39 ? ((Lift27Point (*)(id, SEL))gOrig_Wave2_39)(self, _cmd) : (Lift27Point){0,0};
 }
 
 static Lift27Point bp27_Wave2_hook_40(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_liftOffVelocityForGestureEnd((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        Lift27Point r_ = bp27_w2_SBHomeGestureSwitcherModifier_liftOffVelocityForGestureEnd((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite2(r_.x, r_.y)) return r_;
+        BP27_Anomaly("lift_wave2", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave2_40 ? ((Lift27Point (*)(id, SEL))gOrig_Wave2_40)(self, _cmd) : (Lift27Point){0,0};
 }
 
 static double bp27_Wave2_hook_41(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_lighteningAlphaForIndex((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        double r_ = bp27_w2_SBHomeGestureSwitcherModifier_lighteningAlphaForIndex((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_wave2", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave2_41 ? ((double (*)(id, SEL, uint64_t))gOrig_Wave2_41)(self, _cmd, p0) : 0.0;
 }
 
 static double bp27_Wave2_hook_42(id self, SEL _cmd, uint64_t p0, uint64_t p1, uint64_t p2) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_opacityForLayoutRole_inAppLayout_atIndex((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1, p2);
+        double r_ = bp27_w2_SBHomeGestureSwitcherModifier_opacityForLayoutRole_inAppLayout_atIndex((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1, p2);
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_wave2", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave2_42 ? ((double (*)(id, SEL, uint64_t, uint64_t, uint64_t))gOrig_Wave2_42)(self, _cmd, p0, p1, p2) : 0.0;
 }
@@ -495,7 +541,9 @@ static uint64_t bp27_Wave2_hook_43(id self, SEL _cmd) {
 
 static double bp27_Wave2_hook_44(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_scaleForIndex((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        double r_ = bp27_w2_SBHomeGestureSwitcherModifier_scaleForIndex((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_wave2", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave2_44 ? ((double (*)(id, SEL, uint64_t))gOrig_Wave2_44)(self, _cmd, p0) : 0.0;
 }
@@ -509,35 +557,45 @@ static uint64_t bp27_Wave2_hook_45(id self, SEL _cmd) {
 
 static double bp27_Wave2_hook_46(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_shadowOpacityForLayoutRole_atIndex((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
+        double r_ = bp27_w2_SBHomeGestureSwitcherModifier_shadowOpacityForLayoutRole_atIndex((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_wave2", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave2_46 ? ((double (*)(id, SEL, uint64_t, uint64_t))gOrig_Wave2_46)(self, _cmd, p0, p1) : 0.0;
 }
 
 static double bp27_Wave2_hook_47(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_titleAndIconOpacityForIndex((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        double r_ = bp27_w2_SBHomeGestureSwitcherModifier_titleAndIconOpacityForIndex((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_wave2", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave2_47 ? ((double (*)(id, SEL, uint64_t))gOrig_Wave2_47)(self, _cmd, p0) : 0.0;
 }
 
 static double bp27_Wave2_hook_48(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_titleOpacityForIndex((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        double r_ = bp27_w2_SBHomeGestureSwitcherModifier_titleOpacityForIndex((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_wave2", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave2_48 ? ((double (*)(id, SEL, uint64_t))gOrig_Wave2_48)(self, _cmd, p0) : 0.0;
 }
 
 static double bp27_Wave2_hook_49(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_wallpaperOverlayAlphaForIndex((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        double r_ = bp27_w2_SBHomeGestureSwitcherModifier_wallpaperOverlayAlphaForIndex((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_wave2", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave2_49 ? ((double (*)(id, SEL, uint64_t))gOrig_Wave2_49)(self, _cmd, p0) : 0.0;
 }
 
 static double bp27_Wave2_hook_50(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_wallpaperScale((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_w2_SBHomeGestureSwitcherModifier_wallpaperScale((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_wave2", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave2_50 ? ((double (*)(id, SEL))gOrig_Wave2_50)(self, _cmd) : 0.0;
 }
@@ -586,14 +644,18 @@ static uint64_t bp27_Wave2_hook_56(id self, SEL _cmd) {
 
 static double bp27_Wave2_hook_57(id self, SEL _cmd, double p0, double p1) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier__normalizedHomeScreenIconZoomPercentBetweenTopAndBottom((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
+        double r_ = bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier__normalizedHomeScreenIconZoomPercentBetweenTopAndBottom((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_wave2", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave2_57 ? ((double (*)(id, SEL, double, double))gOrig_Wave2_57)(self, _cmd, p0, p1) : 0.0;
 }
 
 static double bp27_Wave2_hook_58(id self, SEL _cmd, double p0, double p1) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier__normalizedHomeScreenTargetZoomPercentBetweenCenterAndEdge((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
+        double r_ = bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier__normalizedHomeScreenTargetZoomPercentBetweenCenterAndEdge((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_wave2", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave2_58 ? ((double (*)(id, SEL, double, double))gOrig_Wave2_58)(self, _cmd, p0, p1) : 0.0;
 }
@@ -614,14 +676,18 @@ static uint64_t bp27_Wave2_hook_60(id self, SEL _cmd, uint64_t p0) {
 
 static double bp27_Wave2_hook_61(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_dockProgress((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_dockProgress((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_wave2", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave2_61 ? ((double (*)(id, SEL))gOrig_Wave2_61)(self, _cmd) : 0.0;
 }
 
 static double bp27_Wave2_hook_62(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_dockWindowLevel((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_dockWindowLevel((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_wave2", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave2_62 ? ((double (*)(id, SEL))gOrig_Wave2_62)(self, _cmd) : 0.0;
 }
@@ -635,7 +701,9 @@ static uint64_t bp27_Wave2_hook_63(id self, SEL _cmd) {
 
 static double bp27_Wave2_hook_64(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_homeScreenAlpha((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_homeScreenAlpha((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_wave2", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave2_64 ? ((double (*)(id, SEL))gOrig_Wave2_64)(self, _cmd) : 0.0;
 }
@@ -733,7 +801,9 @@ static uint64_t bp27_Wave2_hook_77(id self, SEL _cmd) {
 
 static Lift27Rect bp27_Wave2_hook_78(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBFullScreenAppLayoutSwitcherModifier_fullScreenFrameForAppLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        Lift27Rect r_ = bp27_w2_SBFullScreenAppLayoutSwitcherModifier_fullScreenFrameForAppLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        if (bp27_finite4(r_.x, r_.y, r_.w, r_.h)) return r_;
+        BP27_Anomaly("lift_wave2", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Wave2_78 ? ((Lift27Rect (*)(id, SEL, uint64_t))gOrig_Wave2_78)(self, _cmd, p0) : (Lift27Rect){0,0,0,0};
 }
@@ -746,7 +816,7 @@ static uint64_t bp27_Wave2_hook_79(id self, SEL _cmd) {
 }
 
 void BP27_RegisterWave2(void) {
-    if (!BP27_SwitchEnabled("lift_switcher")) return;
+    if (!BP27_SwitchEnabled("lift_switcher") && BP27_SwitchEnabled("lift_wave2")) return;
     const char *miss = bp27_wave2_preflight_all();
     if (miss) {
         BP27_Anomaly("wave2", @"bp27_wave2_preflight_all missing: %s", miss);

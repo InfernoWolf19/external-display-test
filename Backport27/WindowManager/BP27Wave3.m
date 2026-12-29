@@ -6,6 +6,14 @@
 #import "WindowManager/BP27WindowingModeCoordinator.h"
 #import <objc/runtime.h>
 #include <stdint.h>
+#include <math.h>
+static inline BOOL bp27_finite1(double a) __attribute__((unused));
+static inline BOOL bp27_finite1(double a) { return isfinite(a) ? YES : NO; }
+static inline BOOL bp27_finite2(double a, double b) __attribute__((unused));
+static inline BOOL bp27_finite2(double a, double b) { return (isfinite(a) && isfinite(b)) ? YES : NO; }
+static inline BOOL bp27_finite4(double a, double b, double c, double d) __attribute__((unused));
+static inline BOOL bp27_finite4(double a, double b, double c, double d) { return (isfinite(a) && isfinite(b) && isfinite(c) && isfinite(d)) ? YES : NO; }
+
 #include <string.h>
 
 static inline uint64_t bp27_sel_u64(SEL s) { uint64_t v = 0; memcpy(&v, &s, sizeof(s)); return v; }
@@ -21,7 +29,7 @@ extern const char *bp27_wave3_preflight_all(void);
 static BOOL gWave3Ready;
 static BOOL bp27_Wave3_active(void) __attribute__((unused));
 static BOOL bp27_Wave3_active(void) {
-    return gWave3Ready && BP27_SwitchEnabled("window_manager") && BP27_SwitchEnabled("lift_switcher") && BP27_CurrentLiveMode() != BP27WindowingModeOff;
+    return gWave3Ready && BP27_SwitchEnabled("window_manager") && BP27_SwitchEnabled("lift_switcher") && BP27_SwitchEnabled("lift_wave3") && BP27_CurrentLiveMode() != BP27WindowingModeOff;
 }
 
 extern uint64_t bp27_wave3_SBContinuousExposeRootSwitcherModifier_focusedAppModifierForUpdateFocusedAppLayoutEvent(uint64_t, uint64_t, uint64_t);
@@ -170,7 +178,7 @@ static uint64_t bp27_Wave3_hook_15(id self, SEL _cmd) {
 }
 
 void BP27_RegisterWave3(void) {
-    if (!BP27_SwitchEnabled("lift_switcher")) return;
+    if (!BP27_SwitchEnabled("lift_switcher") && BP27_SwitchEnabled("lift_wave3")) return;
     const char *miss = bp27_wave3_preflight_all();
     if (miss) {
         BP27_Anomaly("wave3", @"bp27_wave3_preflight_all missing: %s", miss);

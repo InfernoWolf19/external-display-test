@@ -6,6 +6,14 @@
 #import "WindowManager/BP27WindowingModeCoordinator.h"
 #import <objc/runtime.h>
 #include <stdint.h>
+#include <math.h>
+static inline BOOL bp27_finite1(double a) __attribute__((unused));
+static inline BOOL bp27_finite1(double a) { return isfinite(a) ? YES : NO; }
+static inline BOOL bp27_finite2(double a, double b) __attribute__((unused));
+static inline BOOL bp27_finite2(double a, double b) { return (isfinite(a) && isfinite(b)) ? YES : NO; }
+static inline BOOL bp27_finite4(double a, double b, double c, double d) __attribute__((unused));
+static inline BOOL bp27_finite4(double a, double b, double c, double d) { return (isfinite(a) && isfinite(b) && isfinite(c) && isfinite(d)) ? YES : NO; }
+
 #include <string.h>
 
 static inline uint64_t bp27_sel_u64(SEL s) __attribute__((unused));
@@ -22,7 +30,7 @@ extern const char *bp27_full_preflight_all(void);
 static BOOL gFullReady;
 static BOOL bp27_Full_active(void) __attribute__((unused));
 static BOOL bp27_Full_active(void) {
-    return gFullReady && BP27_SwitchEnabled("window_manager") && BP27_SwitchEnabled("lift_switcher") && BP27_CurrentLiveMode() != BP27WindowingModeOff;
+    return gFullReady && BP27_SwitchEnabled("window_manager") && BP27_SwitchEnabled("lift_switcher") && BP27_SwitchEnabled("lift_full") && BP27_CurrentLiveMode() != BP27WindowingModeOff;
 }
 
 extern uint64_t bp27_full_SBHomeGestureSwitcherModifier__responseForUpdatingLayoutForGestureBegan(uint64_t, uint64_t);
@@ -646,7 +654,9 @@ static void bp27_Full_hook_1(id self, SEL _cmd) {
 
 static double bp27_Full_hook_2(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainerFooterView__maximumTitleLabelHeight((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_full_SBFluidSwitcherItemContainerFooterView__maximumTitleLabelHeight((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_2 ? ((double (*)(id, SEL))gOrig_Full_2)(self, _cmd) : 0.0;
 }
@@ -800,14 +810,18 @@ static void bp27_Full_hook_23(id self, SEL _cmd, uint64_t p0, uint64_t p1, uint6
 
 static Lift27Rect bp27_Full_hook_24(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBSwitcherController_statusBarAvoidanceFrameForLayoutRole((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        Lift27Rect r_ = bp27_full_SBSwitcherController_statusBarAvoidanceFrameForLayoutRole((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        if (bp27_finite4(r_.x, r_.y, r_.w, r_.h)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_24 ? ((Lift27Rect (*)(id, SEL, uint64_t))gOrig_Full_24)(self, _cmd, p0) : (Lift27Rect){0,0,0,0};
 }
 
 static Lift27Insets bp27_Full_hook_25(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBSwitcherController_statusBarEdgeInsets((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        Lift27Insets r_ = bp27_full_SBSwitcherController_statusBarEdgeInsets((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite4(r_.top, r_.left, r_.bottom, r_.right)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_25 ? ((Lift27Insets (*)(id, SEL))gOrig_Full_25)(self, _cmd) : (Lift27Insets){0,0,0,0};
 }
@@ -835,7 +849,9 @@ static uint64_t bp27_Full_hook_28(id self, SEL _cmd) {
 
 static double bp27_Full_hook_29(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_contentAlpha((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_full_SBFluidSwitcherItemContainer_contentAlpha((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_29 ? ((double (*)(id, SEL))gOrig_Full_29)(self, _cmd) : 0.0;
 }
@@ -849,7 +865,9 @@ static uint64_t bp27_Full_hook_30(id self, SEL _cmd) {
 
 static double bp27_Full_hook_31(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_contentPageViewScale((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_full_SBFluidSwitcherItemContainer_contentPageViewScale((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_31 ? ((double (*)(id, SEL))gOrig_Full_31)(self, _cmd) : 0.0;
 }
@@ -877,7 +895,9 @@ static uint64_t bp27_Full_hook_34(id self, SEL _cmd) {
 
 static double bp27_Full_hook_35(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_currentStatusBarHeight((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_full_SBFluidSwitcherItemContainer_currentStatusBarHeight((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_35 ? ((double (*)(id, SEL))gOrig_Full_35)(self, _cmd) : 0.0;
 }
@@ -891,21 +911,27 @@ static uint64_t bp27_Full_hook_36(id self, SEL _cmd) {
 
 static double bp27_Full_hook_37(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_dimmingAlpha((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_full_SBFluidSwitcherItemContainer_dimmingAlpha((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_37 ? ((double (*)(id, SEL))gOrig_Full_37)(self, _cmd) : 0.0;
 }
 
 static double bp27_Full_hook_38(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_effectivePageViewPresentationCornerRadius((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_full_SBFluidSwitcherItemContainer_effectivePageViewPresentationCornerRadius((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_38 ? ((double (*)(id, SEL))gOrig_Full_38)(self, _cmd) : 0.0;
 }
 
 static Lift27Rect bp27_Full_hook_39(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_effectivePageViewPresentationFrame((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        Lift27Rect r_ = bp27_full_SBFluidSwitcherItemContainer_effectivePageViewPresentationFrame((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite4(r_.x, r_.y, r_.w, r_.h)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_39 ? ((Lift27Rect (*)(id, SEL))gOrig_Full_39)(self, _cmd) : (Lift27Rect){0,0,0,0};
 }
@@ -1052,7 +1078,9 @@ static uint64_t bp27_Full_hook_59(id self, SEL _cmd) {
 
 static double bp27_Full_hook_60(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_killingProgress((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_full_SBFluidSwitcherItemContainer_killingProgress((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_60 ? ((double (*)(id, SEL))gOrig_Full_60)(self, _cmd) : 0.0;
 }
@@ -1066,7 +1094,9 @@ static uint64_t bp27_Full_hook_61(id self, SEL _cmd) {
 
 static double bp27_Full_hook_62(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_lighteningAlpha((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_full_SBFluidSwitcherItemContainer_lighteningAlpha((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_62 ? ((double (*)(id, SEL))gOrig_Full_62)(self, _cmd) : 0.0;
 }
@@ -1080,35 +1110,45 @@ static uint64_t bp27_Full_hook_63(id self, SEL _cmd) {
 
 static Lift27Point bp27_Full_hook_64(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_meshWarpCollapsedTargetPosition((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        Lift27Point r_ = bp27_full_SBFluidSwitcherItemContainer_meshWarpCollapsedTargetPosition((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite2(r_.x, r_.y)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_64 ? ((Lift27Point (*)(id, SEL))gOrig_Full_64)(self, _cmd) : (Lift27Point){0,0};
 }
 
 static Lift27Point bp27_Full_hook_65(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_meshWarpExpandedSourcePosition((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        Lift27Point r_ = bp27_full_SBFluidSwitcherItemContainer_meshWarpExpandedSourcePosition((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite2(r_.x, r_.y)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_65 ? ((Lift27Point (*)(id, SEL))gOrig_Full_65)(self, _cmd) : (Lift27Point){0,0};
 }
 
 static double bp27_Full_hook_66(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_minimumTranslationForKillingContainer((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_full_SBFluidSwitcherItemContainer_minimumTranslationForKillingContainer((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_66 ? ((double (*)(id, SEL))gOrig_Full_66)(self, _cmd) : 0.0;
 }
 
 static Lift27Point bp27_Full_hook_67(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_pageViewAnchorPoint((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        Lift27Point r_ = bp27_full_SBFluidSwitcherItemContainer_pageViewAnchorPoint((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite2(r_.x, r_.y)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_67 ? ((Lift27Point (*)(id, SEL))gOrig_Full_67)(self, _cmd) : (Lift27Point){0,0};
 }
 
 static Lift27Point bp27_Full_hook_68(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_pageViewOffset((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        Lift27Point r_ = bp27_full_SBFluidSwitcherItemContainer_pageViewOffset((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite2(r_.x, r_.y)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_68 ? ((Lift27Point (*)(id, SEL))gOrig_Full_68)(self, _cmd) : (Lift27Point){0,0};
 }
@@ -1157,7 +1197,9 @@ static void bp27_Full_hook_74(id self, SEL _cmd, uint64_t p0) {
 
 static double bp27_Full_hook_75(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_shadowOffset((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_full_SBFluidSwitcherItemContainer_shadowOffset((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_75 ? ((double (*)(id, SEL))gOrig_Full_75)(self, _cmd) : 0.0;
 }
@@ -1199,7 +1241,9 @@ static uint64_t bp27_Full_hook_80(id self, SEL _cmd) {
 
 static Lift27Size bp27_Full_hook_81(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_sizeForContainingSpace((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        Lift27Size r_ = bp27_full_SBFluidSwitcherItemContainer_sizeForContainingSpace((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite2(r_.w, r_.h)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_81 ? ((Lift27Size (*)(id, SEL))gOrig_Full_81)(self, _cmd) : (Lift27Size){0,0};
 }
@@ -1234,14 +1278,18 @@ static uint64_t bp27_Full_hook_85(id self, SEL _cmd) {
 
 static double bp27_Full_hook_86(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_unobscuredMargin((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_full_SBFluidSwitcherItemContainer_unobscuredMargin((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_86 ? ((double (*)(id, SEL))gOrig_Full_86)(self, _cmd) : 0.0;
 }
 
 static double bp27_Full_hook_87(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_wallpaperOverlayAlpha((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_full_SBFluidSwitcherItemContainer_wallpaperOverlayAlpha((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_87 ? ((double (*)(id, SEL))gOrig_Full_87)(self, _cmd) : 0.0;
 }
@@ -1283,7 +1331,9 @@ static void bp27_Full_hook_92(id self, SEL _cmd, uint64_t p0) {
 
 static double bp27_Full_hook_93(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBPIPController_windowLevelForWindowScene((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        double r_ = bp27_full_SBPIPController_windowLevelForWindowScene((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_93 ? ((double (*)(id, SEL, uint64_t))gOrig_Full_93)(self, _cmd, p0) : 0.0;
 }
@@ -1409,7 +1459,9 @@ static uint64_t bp27_Full_hook_110(id self, SEL _cmd) {
 
 static Lift27Rect bp27_Full_hook_111(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBRemoteTransientOverlayHostViewController_windowedAccessoryCutoutFrameInScreen((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        Lift27Rect r_ = bp27_full_SBRemoteTransientOverlayHostViewController_windowedAccessoryCutoutFrameInScreen((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite4(r_.x, r_.y, r_.w, r_.h)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_111 ? ((Lift27Rect (*)(id, SEL))gOrig_Full_111)(self, _cmd) : (Lift27Rect){0,0,0,0};
 }
@@ -1423,7 +1475,9 @@ static uint64_t bp27_Full_hook_112(id self, SEL _cmd) {
 
 static Lift27Rect bp27_Full_hook_113(id self, SEL _cmd, Lift27Rect p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        return bp27_full_SBPIPContainerViewController__frameInFixedCoordinateSpace_transformedToInterfaceOrientation((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0.x, p0.y, p0.w, p0.h, p1);
+        Lift27Rect r_ = bp27_full_SBPIPContainerViewController__frameInFixedCoordinateSpace_transformedToInterfaceOrientation((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0.x, p0.y, p0.w, p0.h, p1);
+        if (bp27_finite4(r_.x, r_.y, r_.w, r_.h)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_113 ? ((Lift27Rect (*)(id, SEL, Lift27Rect, uint64_t))gOrig_Full_113)(self, _cmd, p0, p1) : (Lift27Rect){0,0,0,0};
 }
@@ -1829,7 +1883,9 @@ static uint64_t bp27_Full_hook_170(id self, SEL _cmd) {
 
 static Lift27Rect bp27_Full_hook_171(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_centerWindowFrameInInterfaceOrientation_centerConfiguration((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
+        Lift27Rect r_ = bp27_full_SBFluidSwitcherViewController_centerWindowFrameInInterfaceOrientation_centerConfiguration((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
+        if (bp27_finite4(r_.x, r_.y, r_.w, r_.h)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_171 ? ((Lift27Rect (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_171)(self, _cmd, p0, p1) : (Lift27Rect){0,0,0,0};
 }
@@ -1843,7 +1899,9 @@ static void bp27_Full_hook_172(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
 
 static Lift27Rect bp27_Full_hook_173(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_containerViewBounds((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        Lift27Rect r_ = bp27_full_SBFluidSwitcherViewController_containerViewBounds((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite4(r_.x, r_.y, r_.w, r_.h)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_173 ? ((Lift27Rect (*)(id, SEL))gOrig_Full_173)(self, _cmd) : (Lift27Rect){0,0,0,0};
 }
@@ -1878,7 +1936,9 @@ static uint64_t bp27_Full_hook_177(id self, SEL _cmd) {
 
 static double bp27_Full_hook_178(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_currentStatusBarHeightOfContainer((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        double r_ = bp27_full_SBFluidSwitcherViewController_currentStatusBarHeightOfContainer((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_178 ? ((double (*)(id, SEL, uint64_t))gOrig_Full_178)(self, _cmd, p0) : 0.0;
 }
@@ -1948,7 +2008,9 @@ static uint64_t bp27_Full_hook_187(id self, SEL _cmd) {
 
 static double bp27_Full_hook_188(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_displayScaleForContentOverlay((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_full_SBFluidSwitcherViewController_displayScaleForContentOverlay((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_188 ? ((double (*)(id, SEL))gOrig_Full_188)(self, _cmd) : 0.0;
 }
@@ -1962,28 +2024,36 @@ static uint64_t bp27_Full_hook_189(id self, SEL _cmd) {
 
 static Lift27Rect bp27_Full_hook_190(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_floatingApplicationFrameInInterfaceOrientation_floatingConfiguration((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
+        Lift27Rect r_ = bp27_full_SBFluidSwitcherViewController_floatingApplicationFrameInInterfaceOrientation_floatingConfiguration((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
+        if (bp27_finite4(r_.x, r_.y, r_.w, r_.h)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_190 ? ((Lift27Rect (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_190)(self, _cmd, p0, p1) : (Lift27Rect){0,0,0,0};
 }
 
 static double bp27_Full_hook_191(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_floatingDockHeight((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_full_SBFluidSwitcherViewController_floatingDockHeight((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_191 ? ((double (*)(id, SEL))gOrig_Full_191)(self, _cmd) : 0.0;
 }
 
 static double bp27_Full_hook_192(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_floatingDockViewTopMargin((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_full_SBFluidSwitcherViewController_floatingDockViewTopMargin((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_192 ? ((double (*)(id, SEL))gOrig_Full_192)(self, _cmd) : 0.0;
 }
 
 static double bp27_Full_hook_193(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_floatingDockWindowLevel((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_full_SBFluidSwitcherViewController_floatingDockWindowLevel((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_193 ? ((double (*)(id, SEL))gOrig_Full_193)(self, _cmd) : 0.0;
 }
@@ -2011,7 +2081,9 @@ static uint64_t bp27_Full_hook_196(id self, SEL _cmd) {
 
 static Lift27Point bp27_Full_hook_197(id self, SEL _cmd, uint64_t p0, double p1) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_gestureHandlingModifier_averageVelocityOverDuration((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
+        Lift27Point r_ = bp27_full_SBFluidSwitcherViewController_gestureHandlingModifier_averageVelocityOverDuration((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
+        if (bp27_finite2(r_.x, r_.y)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_197 ? ((Lift27Point (*)(id, SEL, uint64_t, double))gOrig_Full_197)(self, _cmd, p0, p1) : (Lift27Point){0,0};
 }
@@ -2144,7 +2216,9 @@ static uint64_t bp27_Full_hook_215(id self, SEL _cmd) {
 
 static double bp27_Full_hook_216(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_homeScreenWindowLevel((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_full_SBFluidSwitcherViewController_homeScreenWindowLevel((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_216 ? ((double (*)(id, SEL))gOrig_Full_216)(self, _cmd) : 0.0;
 }
@@ -2256,7 +2330,9 @@ static uint64_t bp27_Full_hook_231(id self, SEL _cmd) {
 
 static double bp27_Full_hook_232(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_keyboardHeight((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_full_SBFluidSwitcherViewController_keyboardHeight((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_232 ? ((double (*)(id, SEL))gOrig_Full_232)(self, _cmd) : 0.0;
 }
@@ -2298,42 +2374,54 @@ static uint64_t bp27_Full_hook_237(id self, SEL _cmd) {
 
 static double bp27_Full_hook_238(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_minimumHomeScreenScale((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_full_SBFluidSwitcherViewController_minimumHomeScreenScale((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_238 ? ((double (*)(id, SEL))gOrig_Full_238)(self, _cmd) : 0.0;
 }
 
 static double bp27_Full_hook_239(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_morphToPIPClippingCornerRadius((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_full_SBFluidSwitcherViewController_morphToPIPClippingCornerRadius((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_239 ? ((double (*)(id, SEL))gOrig_Full_239)(self, _cmd) : 0.0;
 }
 
 static Lift27Rect bp27_Full_hook_240(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_morphToPIPClippingFrame((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        Lift27Rect r_ = bp27_full_SBFluidSwitcherViewController_morphToPIPClippingFrame((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite4(r_.x, r_.y, r_.w, r_.h)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_240 ? ((Lift27Rect (*)(id, SEL))gOrig_Full_240)(self, _cmd) : (Lift27Rect){0,0,0,0};
 }
 
 static double bp27_Full_hook_241(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_morphToPIPSourceAlpha((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_full_SBFluidSwitcherViewController_morphToPIPSourceAlpha((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_241 ? ((double (*)(id, SEL))gOrig_Full_241)(self, _cmd) : 0.0;
 }
 
 static Lift27Point bp27_Full_hook_242(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_morphToPIPTargetCenter((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        Lift27Point r_ = bp27_full_SBFluidSwitcherViewController_morphToPIPTargetCenter((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite2(r_.x, r_.y)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_242 ? ((Lift27Point (*)(id, SEL))gOrig_Full_242)(self, _cmd) : (Lift27Point){0,0};
 }
 
 static double bp27_Full_hook_243(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_morphToPIPTargetScale((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_full_SBFluidSwitcherViewController_morphToPIPTargetScale((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_243 ? ((double (*)(id, SEL))gOrig_Full_243)(self, _cmd) : 0.0;
 }
@@ -2403,7 +2491,9 @@ static uint64_t bp27_Full_hook_252(id self, SEL _cmd) {
 
 static Lift27Rect bp27_Full_hook_253(id self, SEL _cmd, uint64_t p0, uint64_t p1, Lift27Rect p2, uint64_t p3) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_preferredFrameForLayoutRole_inAppLayout_bounds_interfaceOrientation((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1, p2.x, p2.y, p2.w, p2.h, p3);
+        Lift27Rect r_ = bp27_full_SBFluidSwitcherViewController_preferredFrameForLayoutRole_inAppLayout_bounds_interfaceOrientation((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1, p2.x, p2.y, p2.w, p2.h, p3);
+        if (bp27_finite4(r_.x, r_.y, r_.w, r_.h)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_253 ? ((Lift27Rect (*)(id, SEL, uint64_t, uint64_t, Lift27Rect, uint64_t))gOrig_Full_253)(self, _cmd, p0, p1, p2, p3) : (Lift27Rect){0,0,0,0};
 }
@@ -2417,7 +2507,9 @@ static void bp27_Full_hook_254(id self, SEL _cmd, uint64_t p0) {
 
 static double bp27_Full_hook_255(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_presentationValueForAnimatableProperty((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        double r_ = bp27_full_SBFluidSwitcherViewController_presentationValueForAnimatableProperty((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_255 ? ((double (*)(id, SEL, uint64_t))gOrig_Full_255)(self, _cmd, p0) : 0.0;
 }
@@ -2459,7 +2551,9 @@ static void bp27_Full_hook_260(id self, SEL _cmd, uint64_t p0) {
 
 static double bp27_Full_hook_261(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_screenScale((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_full_SBFluidSwitcherViewController_screenScale((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_261 ? ((double (*)(id, SEL))gOrig_Full_261)(self, _cmd) : 0.0;
 }
@@ -2473,7 +2567,9 @@ static uint64_t bp27_Full_hook_262(id self, SEL _cmd) {
 
 static Lift27Point bp27_Full_hook_263(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_scrollViewContentOffset((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        Lift27Point r_ = bp27_full_SBFluidSwitcherViewController_scrollViewContentOffset((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite2(r_.x, r_.y)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_263 ? ((Lift27Point (*)(id, SEL))gOrig_Full_263)(self, _cmd) : (Lift27Point){0,0};
 }
@@ -2487,14 +2583,18 @@ static void bp27_Full_hook_264(id self, SEL _cmd, uint64_t p0) {
 
 static Lift27Point bp27_Full_hook_265(id self, SEL _cmd, uint64_t p0, Lift27Point p1) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_scrollableQueryModifier_contentOffsetVelocityConsideringNextContentOffset((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1.x, p1.y);
+        Lift27Point r_ = bp27_full_SBFluidSwitcherViewController_scrollableQueryModifier_contentOffsetVelocityConsideringNextContentOffset((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1.x, p1.y);
+        if (bp27_finite2(r_.x, r_.y)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_265 ? ((Lift27Point (*)(id, SEL, uint64_t, Lift27Point))gOrig_Full_265)(self, _cmd, p0, p1) : (Lift27Point){0,0};
 }
 
 static Lift27Point bp27_Full_hook_266(id self, SEL _cmd, uint64_t p0, Lift27Point p1) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_scrollableQueryModifier_convertScrollViewPointToContainerViewCoordinateSpace((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1.x, p1.y);
+        Lift27Point r_ = bp27_full_SBFluidSwitcherViewController_scrollableQueryModifier_convertScrollViewPointToContainerViewCoordinateSpace((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1.x, p1.y);
+        if (bp27_finite2(r_.x, r_.y)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_266 ? ((Lift27Point (*)(id, SEL, uint64_t, Lift27Point))gOrig_Full_266)(self, _cmd, p0, p1) : (Lift27Point){0,0};
 }
@@ -2522,7 +2622,9 @@ static void bp27_Full_hook_269(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
 
 static double bp27_Full_hook_270(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_separatorViewWidth((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_full_SBFluidSwitcherViewController_separatorViewWidth((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_270 ? ((double (*)(id, SEL))gOrig_Full_270)(self, _cmd) : 0.0;
 }
@@ -2536,21 +2638,27 @@ static uint64_t bp27_Full_hook_271(id self, SEL _cmd) {
 
 static double bp27_Full_hook_272(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_shelfItemCornerRadiusForAppLayout_inShelf((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
+        double r_ = bp27_full_SBFluidSwitcherViewController_shelfItemCornerRadiusForAppLayout_inShelf((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_272 ? ((double (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_272)(self, _cmd, p0, p1) : 0.0;
 }
 
 static Lift27Rect bp27_Full_hook_273(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_shelfItemFrameForAppLayout_inShelf((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
+        Lift27Rect r_ = bp27_full_SBFluidSwitcherViewController_shelfItemFrameForAppLayout_inShelf((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
+        if (bp27_finite4(r_.x, r_.y, r_.w, r_.h)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_273 ? ((Lift27Rect (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_273)(self, _cmd, p0, p1) : (Lift27Rect){0,0,0,0};
 }
 
 static double bp27_Full_hook_274(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_shelfItemScaleForAppLayout_inShelf((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
+        double r_ = bp27_full_SBFluidSwitcherViewController_shelfItemScaleForAppLayout_inShelf((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_274 ? ((double (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_274)(self, _cmd, p0, p1) : 0.0;
 }
@@ -2571,7 +2679,9 @@ static uint64_t bp27_Full_hook_276(id self, SEL _cmd, uint64_t p0) {
 
 static Lift27Size bp27_Full_hook_277(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_sizeForAppLayout_fromProvider((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
+        Lift27Size r_ = bp27_full_SBFluidSwitcherViewController_sizeForAppLayout_fromProvider((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
+        if (bp27_finite2(r_.w, r_.h)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_277 ? ((Lift27Size (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_277)(self, _cmd, p0, p1) : (Lift27Size){0,0};
 }
@@ -2669,21 +2779,27 @@ static uint64_t bp27_Full_hook_290(id self, SEL _cmd, uint64_t p0, uint64_t p1) 
 
 static Lift27Rect bp27_Full_hook_291(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_switcherViewBounds((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        Lift27Rect r_ = bp27_full_SBFluidSwitcherViewController_switcherViewBounds((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite4(r_.x, r_.y, r_.w, r_.h)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_291 ? ((Lift27Rect (*)(id, SEL))gOrig_Full_291)(self, _cmd) : (Lift27Rect){0,0,0,0};
 }
 
 static double bp27_Full_hook_292(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_switcherWindowLevel((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        double r_ = bp27_full_SBFluidSwitcherViewController_switcherWindowLevel((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite1(r_)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_292 ? ((double (*)(id, SEL))gOrig_Full_292)(self, _cmd) : 0.0;
 }
 
 static Lift27Rect bp27_Full_hook_293(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_systemApertureDefaultFrame((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        Lift27Rect r_ = bp27_full_SBFluidSwitcherViewController_systemApertureDefaultFrame((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        if (bp27_finite4(r_.x, r_.y, r_.w, r_.h)) return r_;
+        BP27_Anomaly("lift_full", @"non-finite return from %s, falling back to 16.0", __func__);
     }
     return gOrig_Full_293 ? ((Lift27Rect (*)(id, SEL))gOrig_Full_293)(self, _cmd) : (Lift27Rect){0,0,0,0};
 }
@@ -2745,7 +2861,7 @@ static void bp27_Full_hook_301(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
 }
 
 void BP27_RegisterFullHooks(void) {
-    if (!BP27_SwitchEnabled("lift_switcher")) return;
+    if (!BP27_SwitchEnabled("lift_switcher") && BP27_SwitchEnabled("lift_full")) return;
     const char *miss = bp27_full_preflight_all();
     if (miss) {
         BP27_Anomaly("full", @"bp27_full_preflight_all missing: %s", miss);

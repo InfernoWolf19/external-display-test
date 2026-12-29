@@ -359,15 +359,15 @@ static CGPoint bp27_iconZoomAnchorForIndex(id self, SEL _cmd, NSUInteger index) 
     SEL fpSel = NSSelectorFromString(@"fullyPresentedFrameForIndex:frame:");
     if (![self respondsToSelector:fSel] || ![self respondsToSelector:fpSel]) return orig;
     CGRect frame = ((CGRect (*)(id, SEL, NSUInteger))objc_msgSend)(self, fSel, index);
-    if (frame.size.width <= 1.0 || frame.size.height <= 1.0) return orig;
+    if (!isfinite(frame.size.width) || !isfinite(frame.size.height) || frame.size.width <= 1.0 || frame.size.height <= 1.0) return orig;
     CGRect full = ((CGRect (*)(id, SEL, NSUInteger, CGRect))objc_msgSend)(self, fpSel, index, frame);
-    if (full.size.width <= 1.0 || full.size.height <= 1.0) return orig;
+    if (!isfinite(full.size.width) || !isfinite(full.size.height) || full.size.width <= 1.0 || full.size.height <= 1.0) return orig;
     if (fabs(full.size.width - frame.size.width) < 1.0 && fabs(full.size.height - frame.size.height) < 1.0) {
         return orig;
     }
     CGFloat ax = (0.5 * full.size.width) / frame.size.width;
     CGFloat ay = (0.5 * full.size.height) / frame.size.height;
-    if (ax < 0.05 || ax > 0.95 || ay < 0.05 || ay > 0.95) return orig;
+    if (!isfinite(ax) || !isfinite(ay) || ax < 0.05 || ax > 0.95 || ay < 0.05 || ay > 0.95) return orig;
     return CGPointMake(ax, ay);
 }
 

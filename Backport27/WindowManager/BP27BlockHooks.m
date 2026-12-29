@@ -6,6 +6,14 @@
 #import "WindowManager/BP27WindowingModeCoordinator.h"
 #import <objc/runtime.h>
 #include <stdint.h>
+#include <math.h>
+static inline BOOL bp27_finite1(double a) __attribute__((unused));
+static inline BOOL bp27_finite1(double a) { return isfinite(a) ? YES : NO; }
+static inline BOOL bp27_finite2(double a, double b) __attribute__((unused));
+static inline BOOL bp27_finite2(double a, double b) { return (isfinite(a) && isfinite(b)) ? YES : NO; }
+static inline BOOL bp27_finite4(double a, double b, double c, double d) __attribute__((unused));
+static inline BOOL bp27_finite4(double a, double b, double c, double d) { return (isfinite(a) && isfinite(b) && isfinite(c) && isfinite(d)) ? YES : NO; }
+
 #include <string.h>
 
 static inline uint64_t bp27_sel_u64(SEL s) { uint64_t v = 0; memcpy(&v, &s, sizeof(s)); return v; }
@@ -21,7 +29,7 @@ extern const char *bp27_blocks_preflight_all(void);
 static BOOL gBlocksReady;
 static BOOL bp27_Blocks_active(void) __attribute__((unused));
 static BOOL bp27_Blocks_active(void) {
-    return gBlocksReady && BP27_SwitchEnabled("window_manager") && BP27_SwitchEnabled("lift_switcher") && BP27_CurrentLiveMode() != BP27WindowingModeOff;
+    return gBlocksReady && BP27_SwitchEnabled("window_manager") && BP27_SwitchEnabled("lift_switcher") && BP27_SwitchEnabled("lift_blocks") && BP27_CurrentLiveMode() != BP27WindowingModeOff;
 }
 
 extern uint64_t bp27_blkwrap_SBFluidSwitcherViewController__appLayoutWantsToBeKeptInViewHierarchy(uint64_t, uint64_t, uint64_t);
@@ -179,7 +187,7 @@ static void bp27_Blocks_hook_16(id self, SEL _cmd, uint64_t p0) {
 }
 
 void BP27_RegisterBlockHooks(void) {
-    if (!BP27_SwitchEnabled("lift_switcher")) return;
+    if (!BP27_SwitchEnabled("lift_switcher") && BP27_SwitchEnabled("lift_blocks")) return;
     const char *miss = bp27_blocks_preflight_all();
     if (miss) {
         BP27_Anomaly("blocks", @"bp27_blocks_preflight_all missing: %s", miss);

@@ -123,3 +123,15 @@ Class delta: `16.0` has `7` classes (`SBTopAffordanceDotView`, `SBTopAffordanceD
 | Earlier | `BP27SwitcherContainerLift.gen.c` (5m/57i) + `BP27MilestoneCLift.gen.c` (4m/22i) | 9 (79) | Verified | **4** (`BP27MilestoneC.m`) + Phase 5 | `showsSubtitle` guarded in `BP27SwitcherPhase5.m` |
 
 **Grand total in final `.deb` (post-16.0-selector-scrub of 697+31 fns + forwarding-safe `lift27_msg_fix` guard + `ext20`–`ext23`):** **6,696 lifted `27.3.1` functions/blocks across 36 `.gen.c` files (`422` unique referenced classes, `2,299` verified `16.0` symbolic ivars; `0` `UNLIFTED`, `0` raw `27.3.1` pointers, `0` `/* const_addr */`, `0` intra-block or CFG-escaped dangling ADRP, `0` CFG SP overflows, `0` raw `self+offset` / post-`CALLSUPER` / post-`CALLMSG(x)` `obj+offset` / block-closure raw ivars, `0` `27.3.1`-only selectors across all live-hooked files, `0` nested-struct/ptr-to-struct/`float`/`CALLFN`/`CALLMSG`/`CALLSUPER`/`NSRange` ABI mismatches, `0` `_cmd=0ULL` forwards, `0` inherited replacements or RET/ARG type mismatches vs `16.0` `sb_objc.txt`, `0` missing `dsc160` gsyms, `0` dangling `extern`s), 3,494/3,494 Unicorn bit-exact cases + 6/6 smoke, 4,868 unique safe live SpringBoard hooks (`0` duplicates), plus forwarding-safe runtime `respondsToSelector:` crash guard in `BP27LiftRT.m`, 1:1 `SystemUIWindowingKit` 4-state controls, 1:1 `SpringBoardDisplay` scale/settings/predicate/profile layer, live `UIKitCore`<->`SBMenuBarManager` Darwin IPC bridge, `BP27PTR.m` `shakeToFind` + `PUIDPointerSettings setDefaultValues`, and safe `os_log_*_impl` no-op intercepts.**
+
+---
+
+## 9. Option A Core Stability Architecture (Current Active Build)
+To eliminate blanket non-core hook blast radius, `NaN` geometry propagation (`CALayerInvalidGeometry`), and `CALLMSG`/`CALLSUPER` ABI mismatches on live `16.0` SpringBoard:
+- **Active compiled lifted waves (11 `.gen.c` files)**: `BP27AutoLayoutLift`, `BP27Wave1Lift`, `BP27SwitcherContainerLift`, `BP27MilestoneCLift`, `BP27Wave2Lift` (`80` live hooks), `BP27Wave3Lift` (`16`), `BP27Wave4Lift` (`95`), `BP27Wave5Lift` (`9`), `BP27Wave8Lift` (`44`), `BP27FullLift` (`302`), `BP27BlockLift` (`17`) — **563 live wave hooks** + `BP27AutoLayoutLift` (`17`m) + `BP27Wave1Lift` (`6`m) + `BP27SwitcherContainerLift` (`5`m) + `BP27MilestoneC`.
+- **Unwired blanket waves**: `BP27Wave7`, `BP27BigHooks`, and `BP27Ext..Ext23` unwired from `Backport27/Makefile` and `Backport27/WindowManager/BP27WindowManagerSlice.m`.
+- **Runtime & ABI hardening**:
+  - `105` `isfinite()` NaN/Inf guards with `BP27_Anomaly` + `gOrig` fallback across all `double`/`CGPoint`/`CGSize`/`CGRect`/`UIEdgeInsets` hooks.
+  - Per-wave granular kill switches (`lift_wave2`, `lift_wave3`, `lift_wave4`, `lift_wave5`, `lift_wave8`, `lift_full`, `lift_blocks`) alongside `window_manager` and `lift_switcher`.
+  - Post-call register dataflow verification in `fix_msg_super_abi.py` (fixed 4 corrupted `CALLMSG` sites: `0` remaining).
+  - Stack frame reduction `stk_[16384]` -> `stk_[2048]` across all `6,693` lifted functions (`max = 928` bytes, `8x` stack reduction).
