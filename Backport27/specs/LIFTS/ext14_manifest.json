@@ -710,20 +710,6 @@
   },
   {
     "cls": "SBStatusBarReusePool",
-    "sel": "getReusableStatusBarWithReason:",
-    "is_class": false,
-    "cname": "bp27_ext14_SBStatusBarReusePool_getReusableStatusBarWithReason",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a23d258",
-    "insns": 2,
-    "exists_160": true
-  },
-  {
-    "cls": "SBStatusBarReusePool",
     "sel": "setNewStatusBarConfigurationHandler:",
     "is_class": false,
     "cname": "bp27_ext14_SBStatusBarReusePool_setNewStatusBarConfigurationHandler",
@@ -1066,20 +1052,6 @@
     ],
     "va": "0x22ad0bf3c",
     "insns": 30,
-    "exists_160": true
-  },
-  {
-    "cls": "SBMainStatusBarStateProvider",
-    "sel": "disableDataUpdateAnimationsForRequestor:",
-    "is_class": false,
-    "cname": "bp27_ext14_SBMainStatusBarStateProvider_disableDataUpdateAnimationsForRequestor",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22ad0bd98",
-    "insns": 35,
     "exists_160": true
   },
   {
@@ -1627,30 +1599,6 @@
   },
   {
     "cls": "SBDeviceApplicationSceneEntity",
-    "sel": "supportsPresentationAtAnySize",
-    "is_class": false,
-    "cname": "bp27_ext14_SBDeviceApplicationSceneEntity_supportsPresentationAtAnySize",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a23c42c",
-    "insns": 38,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDeviceApplicationSceneEntity",
-    "sel": "supportsSplitView",
-    "is_class": false,
-    "cname": "bp27_ext14_SBDeviceApplicationSceneEntity_supportsSplitView",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a27132c",
-    "insns": 45,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDeviceApplicationSceneEntity",
     "sel": "wantsExclusiveForeground",
     "is_class": false,
     "cname": "bp27_ext14_SBDeviceApplicationSceneEntity_wantsExclusiveForeground",
@@ -1815,20 +1763,6 @@
     ],
     "va": "0x22a9f4e84",
     "insns": 19,
-    "exists_160": true
-  },
-  {
-    "cls": "SBWindowLevelAssertionManager",
-    "sel": "highestPriorityWindowLevelAssertionForWindowScene:",
-    "is_class": false,
-    "cname": "bp27_ext14_SBWindowLevelAssertionManager_highestPriorityWindowLevelAssertionForWindowScene",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a9f4d94",
-    "insns": 32,
     "exists_160": true
   },
   {

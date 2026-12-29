@@ -46,20 +46,6 @@
   },
   {
     "cls": "SBFloatingDockController",
-    "sel": "libraryContainerViewControllerForFloatingDockRootViewController:",
-    "is_class": false,
-    "cname": "bp27_ext12_SBFloatingDockController_libraryContainerViewControllerForFloatingDockRootViewController",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a939ca8",
-    "insns": 33,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFloatingDockController",
     "sel": "succinctDescriptionBuilder",
     "is_class": false,
     "cname": "bp27_ext12_SBFloatingDockController_succinctDescriptionBuilder",
@@ -82,34 +68,6 @@
     ],
     "va": "0x22a7cb604",
     "insns": 82,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherItemContainer",
-    "sel": "initWithCoder:",
-    "is_class": false,
-    "cname": "bp27_ext12_SBFluidSwitcherItemContainer_initWithCoder",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a7c88f4",
-    "insns": 38,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherItemContainer",
-    "sel": "initWithFrame:",
-    "is_class": false,
-    "cname": "bp27_ext12_SBFluidSwitcherItemContainer_initWithFrame",
-    "sig": "x,x,d,d,d,d",
-    "ret": "x",
-    "arg_types": [
-      "struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; }"
-    ],
-    "va": "0x22a7c883c",
-    "insns": 46,
     "exists_160": true
   },
   {
@@ -155,20 +113,6 @@
     "exists_160": true
   },
   {
-    "cls": "SBFluidSwitcherGestureWorkspaceTransaction",
-    "sel": "_finishWithGesture:",
-    "is_class": false,
-    "cname": "bp27_ext12_SBFluidSwitcherGestureWorkspaceTransaction__finishWithGesture",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a330dd0",
-    "insns": 112,
-    "exists_160": true
-  },
-  {
     "cls": "SBFluidSwitcherGestureManager",
     "sel": "succinctDescriptionBuilder",
     "is_class": false,
@@ -190,22 +134,6 @@
     "arg_types": [],
     "va": "0x22a28a414",
     "insns": 42,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherViewController",
-    "sel": "_setupLiveContentOverlayForAppLayout:itemContainer:overlay:",
-    "is_class": false,
-    "cname": "bp27_ext12_SBFluidSwitcherViewController__setupLiveContentOverlayForAppLayout_itemContainer_overlay",
-    "sig": "x,x,x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id",
-      "id",
-      "id"
-    ],
-    "va": "0x22a287d94",
-    "insns": 82,
     "exists_160": true
   },
   {
@@ -259,18 +187,6 @@
     "arg_types": [],
     "va": "0x22a5371c4",
     "insns": 4,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherViewController",
-    "sel": "viewDidLoad",
-    "is_class": false,
-    "cname": "bp27_ext12_SBFluidSwitcherViewController_viewDidLoad",
-    "sig": "x,x",
-    "ret": "v",
-    "arg_types": [],
-    "va": "0x22a536920",
-    "insns": 25,
     "exists_160": true
   }
 ]

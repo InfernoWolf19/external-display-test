@@ -219,7 +219,7 @@ static double bp27_hv_multiWinAlpha(id self, SEL _cmd, id item) {
 
 static double bp27_hv_subtitleAlpha(id self, SEL _cmd, id item) {
     (void)_cmd;
-    if (gSwitcherLiftReady && bp27_p5_active()) {
+    if (gSwitcherLiftReady && bp27_p5_active() && item && [item respondsToSelector:@selector(showsSubtitle)]) {
         return bp27_sw_hv_subtitleAlpha((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), (uint64_t)(uintptr_t)item);
     }
     double a = [self respondsToSelector:@selector(textAlpha)] ? ((double (*)(id, SEL))objc_msgSend)(self, @selector(textAlpha)) : 1.0;

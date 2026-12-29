@@ -8,13 +8,14 @@
 #include <stdint.h>
 #include <string.h>
 
+static inline uint64_t bp27_sel_u64(SEL s) { uint64_t v = 0; memcpy(&v, &s, sizeof(s)); return v; }
+
 typedef struct { double x, y; } Lift27Point;
 typedef struct { double w, h; } Lift27Size;
 typedef struct { double x, y, w, h; } Lift27Rect;
 typedef struct { double top, left, bottom, right; } Lift27Insets;
 
 extern BP27WindowingMode BP27_CurrentLiveMode(void);
-static inline uint64_t bp27_sel_u64(SEL s) { uint64_t v = 0; memcpy(&v, &s, sizeof(s)); return v; }
 extern const char *bp27_wave3_preflight_all(void);
 
 static BOOL gWave3Ready;
@@ -257,5 +258,5 @@ void BP27_RegisterWave3(void) {
         SEL s = NSSelectorFromString(@"toInterfaceOrientation");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave3_hook_15, "q@:", &gOrig_Wave3_15); installed++; }
     }
-    BP27_Log("wave3", @"Wave3 preflight OK (82 lifted, %d live 16.0 hook(s) installed)", installed);
+    BP27_Log("wave3", @"Wave3 preflight OK (57 lifted, %d live 16.0 hook(s) installed)", installed);
 }

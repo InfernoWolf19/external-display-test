@@ -1,20 +1,5 @@
 [
   {
-    "cls": "SBContinuousExposeRootSwitcherModifier",
-    "sel": "handleContinuousExposeIdentifiersChangedEvent:",
-    "is_class": false,
-    "cname": "bp27_blkwrap_SBContinuousExposeRootSwitcherModifier_handleContinuousExposeIdentifiersChangedEvent",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22ab31690",
-    "insns": 315,
-    "blocks": 2,
-    "exists_160": true
-  },
-  {
     "cls": "SBFluidSwitcherViewController",
     "sel": "_appLayoutWantsToBeKeptInViewHierarchy:",
     "is_class": false,
@@ -42,21 +27,6 @@
     "va": "0x22a5561e8",
     "insns": 56,
     "blocks": 1,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherViewController",
-    "sel": "_performModifierIconViewVisibilityUpdateResponse:",
-    "is_class": false,
-    "cname": "bp27_blkwrap_SBFluidSwitcherViewController__performModifierIconViewVisibilityUpdateResponse",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a291b1c",
-    "insns": 254,
-    "blocks": 4,
     "exists_160": true
   },
   {
@@ -152,54 +122,6 @@
   },
   {
     "cls": "SBFluidSwitcherViewController",
-    "sel": "liveOverlayForSceneIdentityToken:",
-    "is_class": false,
-    "cname": "bp27_blkwrap_SBFluidSwitcherViewController_liveOverlayForSceneIdentityToken",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a54183c",
-    "insns": 55,
-    "blocks": 1,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherViewController",
-    "sel": "noteModelDidMutateForInsertionOfAppLayouts:atIndexes:willAnimate:",
-    "is_class": false,
-    "cname": "bp27_blkwrap_SBFluidSwitcherViewController_noteModelDidMutateForInsertionOfAppLayouts_atIndexes_willAnimate",
-    "sig": "x,x,x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id",
-      "id",
-      "_Bool"
-    ],
-    "va": "0x22a543690",
-    "insns": 46,
-    "blocks": 1,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherViewController",
-    "sel": "prepareAnimatedInsertionOfAppLayouts:atIndexes:",
-    "is_class": false,
-    "cname": "bp27_blkwrap_SBFluidSwitcherViewController_prepareAnimatedInsertionOfAppLayouts_atIndexes",
-    "sig": "x,x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id",
-      "id"
-    ],
-    "va": "0x22a543418",
-    "insns": 38,
-    "blocks": 1,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherViewController",
     "sel": "settings:changedValueForKeyPath:",
     "is_class": false,
     "cname": "bp27_blkwrap_SBFluidSwitcherViewController_settings_changedValueForKeyPath",
@@ -227,21 +149,6 @@
     "va": "0x22a807c9c",
     "insns": 145,
     "blocks": 3,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherController",
-    "sel": "activeAndVisibleSceneIdentifiersForApplication:",
-    "is_class": false,
-    "cname": "bp27_blkwrap_SBSwitcherController_activeAndVisibleSceneIdentifiersForApplication",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a804954",
-    "insns": 61,
-    "blocks": 1,
     "exists_160": true
   },
   {
@@ -325,21 +232,6 @@
   },
   {
     "cls": "SBPIPController",
-    "sel": "containerViewControllersOnWindowScene:",
-    "is_class": false,
-    "cname": "bp27_blkwrap_SBPIPController_containerViewControllersOnWindowScene",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22acf9144",
-    "insns": 60,
-    "blocks": 1,
-    "exists_160": true
-  },
-  {
-    "cls": "SBPIPController",
     "sel": "hideContainersExcludingContainerForContentViewControllerAndTetheredOnes:animated:",
     "is_class": false,
     "cname": "bp27_blkwrap_SBPIPController_hideContainersExcludingContainerForContentViewControllerAndTetheredOnes_animated",
@@ -383,83 +275,6 @@
     "exists_160": true
   },
   {
-    "cls": "SBPIPContainerViewController",
-    "sel": "viewWillTransitionToSize:withTransitionCoordinator:",
-    "is_class": false,
-    "cname": "bp27_blkwrap_SBPIPContainerViewController_viewWillTransitionToSize_withTransitionCoordinator",
-    "sig": "x,x,d,d,x",
-    "ret": "v",
-    "arg_types": [
-      "struct CGSize { double x0; double x1; }",
-      "id"
-    ],
-    "va": "0x22a8fb5e4",
-    "insns": 75,
-    "blocks": 1,
-    "exists_160": true
-  },
-  {
-    "cls": "SBRemoteTransientOverlayHostViewController",
-    "sel": "setDesiredAutoLockDuration:",
-    "is_class": false,
-    "cname": "bp27_blkwrap_SBRemoteTransientOverlayHostViewController_setDesiredAutoLockDuration",
-    "sig": "x,x,d",
-    "ret": "v",
-    "arg_types": [
-      "double"
-    ],
-    "va": "0x22a9c2fcc",
-    "insns": 51,
-    "blocks": 1,
-    "exists_160": true
-  },
-  {
-    "cls": "SBRemoteTransientOverlayHostViewController",
-    "sel": "setDesiredIdleTimerSettings:",
-    "is_class": false,
-    "cname": "bp27_blkwrap_SBRemoteTransientOverlayHostViewController_setDesiredIdleTimerSettings",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a9c36e8",
-    "insns": 57,
-    "blocks": 1,
-    "exists_160": true
-  },
-  {
-    "cls": "SBRemoteTransientOverlayHostViewController",
-    "sel": "setIdleTimerDisabled:forReason:",
-    "is_class": false,
-    "cname": "bp27_blkwrap_SBRemoteTransientOverlayHostViewController_setIdleTimerDisabled_forReason",
-    "sig": "x,x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "_Bool",
-      "id"
-    ],
-    "va": "0x22a9c2e6c",
-    "insns": 59,
-    "blocks": 1,
-    "exists_160": true
-  },
-  {
-    "cls": "SBRemoteTransientOverlayHostViewController",
-    "sel": "setLaunchingInterfaceOrientation:",
-    "is_class": false,
-    "cname": "bp27_blkwrap_SBRemoteTransientOverlayHostViewController_setLaunchingInterfaceOrientation",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "long long"
-    ],
-    "va": "0x22a9c3318",
-    "insns": 51,
-    "blocks": 1,
-    "exists_160": true
-  },
-  {
     "cls": "SBRemoteTransientOverlayHostViewController",
     "sel": "setStatusBarHidden:withDuration:",
     "is_class": false,
@@ -472,52 +287,6 @@
     ],
     "va": "0x22a9c3108",
     "insns": 37,
-    "blocks": 1,
-    "exists_160": true
-  },
-  {
-    "cls": "SBRemoteTransientOverlayHostViewController",
-    "sel": "setWallpaperStyle:withDuration:",
-    "is_class": false,
-    "cname": "bp27_blkwrap_SBRemoteTransientOverlayHostViewController_setWallpaperStyle_withDuration",
-    "sig": "x,x,x,d",
-    "ret": "v",
-    "arg_types": [
-      "long long",
-      "double"
-    ],
-    "va": "0x22a9c2704",
-    "insns": 58,
-    "blocks": 1,
-    "exists_160": true
-  },
-  {
-    "cls": "SBRemoteTransientOverlayHostViewController",
-    "sel": "setWhitePointAdaptivityStyle:",
-    "is_class": false,
-    "cname": "bp27_blkwrap_SBRemoteTransientOverlayHostViewController_setWhitePointAdaptivityStyle",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "long long"
-    ],
-    "va": "0x22a9c35ac",
-    "insns": 51,
-    "blocks": 1,
-    "exists_160": true
-  },
-  {
-    "cls": "SBRemoteTransientOverlayHostViewController",
-    "sel": "viewServiceDidTerminateWithError:",
-    "is_class": false,
-    "cname": "bp27_blkwrap_SBRemoteTransientOverlayHostViewController_viewServiceDidTerminateWithError",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a9c3c64",
-    "insns": 65,
     "blocks": 1,
     "exists_160": true
   }

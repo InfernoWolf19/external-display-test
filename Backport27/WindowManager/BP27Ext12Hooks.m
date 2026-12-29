@@ -28,30 +28,22 @@ extern void bp27_ext12_SBFloatingDockController_floatingDockRootViewController_d
 static IMP gOrig_Ext12_0;
 extern void bp27_ext12_SBFloatingDockController_floatingDockRootViewController_willChangeToHeight_interactive(uint64_t, uint64_t, uint64_t, double, uint64_t);
 static IMP gOrig_Ext12_1;
-extern uint64_t bp27_ext12_SBFloatingDockController_libraryContainerViewControllerForFloatingDockRootViewController(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext12_2;
 extern uint64_t bp27_ext12_SBFloatingDockController_succinctDescriptionBuilder(uint64_t, uint64_t);
-static IMP gOrig_Ext12_3;
+static IMP gOrig_Ext12_2;
 extern uint64_t bp27_ext12_SBFluidSwitcherItemContainer__scrollViewShouldPanGestureTryToBegin(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext12_4;
+static IMP gOrig_Ext12_3;
 extern void bp27_ext12_SBFluidSwitcherItemContainer_scrollViewWillEndDragging_withVelocity_targetContentOffset(uint64_t, uint64_t, uint64_t, double, double, uint64_t);
-static IMP gOrig_Ext12_5;
+static IMP gOrig_Ext12_4;
 extern double bp27_ext12_SBFluidSwitcherItemContainer_shadowAlpha(uint64_t, uint64_t);
-static IMP gOrig_Ext12_6;
-extern void bp27_ext12_SBFluidSwitcherGestureWorkspaceTransaction__finishWithGesture(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext12_7;
+static IMP gOrig_Ext12_5;
 extern uint64_t bp27_ext12_SBFluidSwitcherGestureManager_succinctDescriptionBuilder(uint64_t, uint64_t);
-static IMP gOrig_Ext12_8;
+static IMP gOrig_Ext12_6;
 extern void bp27_ext12_SBFluidSwitcherViewController__resetItemContainerShadowPathDisplayLink(uint64_t, uint64_t);
-static IMP gOrig_Ext12_9;
-extern void bp27_ext12_SBFluidSwitcherViewController__setupLiveContentOverlayForAppLayout_itemContainer_overlay(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext12_10;
+static IMP gOrig_Ext12_7;
 extern uint64_t bp27_ext12_SBFluidSwitcherViewController_appLayouts(uint64_t, uint64_t);
-static IMP gOrig_Ext12_11;
+static IMP gOrig_Ext12_8;
 extern uint64_t bp27_ext12_SBFluidSwitcherViewController_succinctDescriptionBuilder(uint64_t, uint64_t);
-static IMP gOrig_Ext12_12;
-extern void bp27_ext12_SBFluidSwitcherViewController_viewDidLoad(uint64_t, uint64_t);
-static IMP gOrig_Ext12_13;
+static IMP gOrig_Ext12_9;
 
 static void bp27_Ext12_hook_0(id self, SEL _cmd, uint64_t p0, Lift27Rect p1) {
     if (bp27_Ext12_active()) {
@@ -67,88 +59,60 @@ static void bp27_Ext12_hook_1(id self, SEL _cmd, uint64_t p0, double p1, uint64_
     if (gOrig_Ext12_1) ((void (*)(id, SEL, uint64_t, double, uint64_t))gOrig_Ext12_1)(self, _cmd, p0, p1, p2);
 }
 
-static uint64_t bp27_Ext12_hook_2(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Ext12_active()) {
-        return bp27_ext12_SBFloatingDockController_libraryContainerViewControllerForFloatingDockRootViewController((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
-    }
-    return gOrig_Ext12_2 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext12_2)(self, _cmd, p0) : 0ULL;
-}
-
-static uint64_t bp27_Ext12_hook_3(id self, SEL _cmd) {
+static uint64_t bp27_Ext12_hook_2(id self, SEL _cmd) {
     if (bp27_Ext12_active()) {
         return bp27_ext12_SBFloatingDockController_succinctDescriptionBuilder((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
-    return gOrig_Ext12_3 ? ((uint64_t (*)(id, SEL))gOrig_Ext12_3)(self, _cmd) : 0ULL;
+    return gOrig_Ext12_2 ? ((uint64_t (*)(id, SEL))gOrig_Ext12_2)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Ext12_hook_4(id self, SEL _cmd, uint64_t p0) {
+static uint64_t bp27_Ext12_hook_3(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext12_active()) {
         return bp27_ext12_SBFluidSwitcherItemContainer__scrollViewShouldPanGestureTryToBegin((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
-    return gOrig_Ext12_4 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext12_4)(self, _cmd, p0) : 0ULL;
+    return gOrig_Ext12_3 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext12_3)(self, _cmd, p0) : 0ULL;
 }
 
-static void bp27_Ext12_hook_5(id self, SEL _cmd, uint64_t p0, Lift27Point p1, uint64_t p2) {
+static void bp27_Ext12_hook_4(id self, SEL _cmd, uint64_t p0, Lift27Point p1, uint64_t p2) {
     if (bp27_Ext12_active()) {
         bp27_ext12_SBFluidSwitcherItemContainer_scrollViewWillEndDragging_withVelocity_targetContentOffset((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1.x, p1.y, p2); return;
     }
-    if (gOrig_Ext12_5) ((void (*)(id, SEL, uint64_t, Lift27Point, uint64_t))gOrig_Ext12_5)(self, _cmd, p0, p1, p2);
+    if (gOrig_Ext12_4) ((void (*)(id, SEL, uint64_t, Lift27Point, uint64_t))gOrig_Ext12_4)(self, _cmd, p0, p1, p2);
 }
 
-static double bp27_Ext12_hook_6(id self, SEL _cmd) {
+static double bp27_Ext12_hook_5(id self, SEL _cmd) {
     if (bp27_Ext12_active()) {
         return bp27_ext12_SBFluidSwitcherItemContainer_shadowAlpha((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
-    return gOrig_Ext12_6 ? ((double (*)(id, SEL))gOrig_Ext12_6)(self, _cmd) : 0.0;
+    return gOrig_Ext12_5 ? ((double (*)(id, SEL))gOrig_Ext12_5)(self, _cmd) : 0.0;
 }
 
-static void bp27_Ext12_hook_7(id self, SEL _cmd, uint64_t p0) {
+static uint64_t bp27_Ext12_hook_6(id self, SEL _cmd) {
     if (bp27_Ext12_active()) {
-        bp27_ext12_SBFluidSwitcherGestureWorkspaceTransaction__finishWithGesture((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
+        return bp27_ext12_SBFluidSwitcherGestureManager_succinctDescriptionBuilder((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
-    if (gOrig_Ext12_7) ((void (*)(id, SEL, uint64_t))gOrig_Ext12_7)(self, _cmd, p0);
+    return gOrig_Ext12_6 ? ((uint64_t (*)(id, SEL))gOrig_Ext12_6)(self, _cmd) : 0ULL;
+}
+
+static void bp27_Ext12_hook_7(id self, SEL _cmd) {
+    if (bp27_Ext12_active()) {
+        bp27_ext12_SBFluidSwitcherViewController__resetItemContainerShadowPathDisplayLink((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
+    }
+    if (gOrig_Ext12_7) ((void (*)(id, SEL))gOrig_Ext12_7)(self, _cmd);
 }
 
 static uint64_t bp27_Ext12_hook_8(id self, SEL _cmd) {
     if (bp27_Ext12_active()) {
-        return bp27_ext12_SBFluidSwitcherGestureManager_succinctDescriptionBuilder((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext12_SBFluidSwitcherViewController_appLayouts((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Ext12_8 ? ((uint64_t (*)(id, SEL))gOrig_Ext12_8)(self, _cmd) : 0ULL;
 }
 
-static void bp27_Ext12_hook_9(id self, SEL _cmd) {
-    if (bp27_Ext12_active()) {
-        bp27_ext12_SBFluidSwitcherViewController__resetItemContainerShadowPathDisplayLink((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
-    }
-    if (gOrig_Ext12_9) ((void (*)(id, SEL))gOrig_Ext12_9)(self, _cmd);
-}
-
-static void bp27_Ext12_hook_10(id self, SEL _cmd, uint64_t p0, uint64_t p1, uint64_t p2) {
-    if (bp27_Ext12_active()) {
-        bp27_ext12_SBFluidSwitcherViewController__setupLiveContentOverlayForAppLayout_itemContainer_overlay((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1, p2); return;
-    }
-    if (gOrig_Ext12_10) ((void (*)(id, SEL, uint64_t, uint64_t, uint64_t))gOrig_Ext12_10)(self, _cmd, p0, p1, p2);
-}
-
-static uint64_t bp27_Ext12_hook_11(id self, SEL _cmd) {
-    if (bp27_Ext12_active()) {
-        return bp27_ext12_SBFluidSwitcherViewController_appLayouts((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext12_11 ? ((uint64_t (*)(id, SEL))gOrig_Ext12_11)(self, _cmd) : 0ULL;
-}
-
-static uint64_t bp27_Ext12_hook_12(id self, SEL _cmd) {
+static uint64_t bp27_Ext12_hook_9(id self, SEL _cmd) {
     if (bp27_Ext12_active()) {
         return bp27_ext12_SBFluidSwitcherViewController_succinctDescriptionBuilder((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
-    return gOrig_Ext12_12 ? ((uint64_t (*)(id, SEL))gOrig_Ext12_12)(self, _cmd) : 0ULL;
-}
-
-static void bp27_Ext12_hook_13(id self, SEL _cmd) {
-    if (bp27_Ext12_active()) {
-        bp27_ext12_SBFluidSwitcherViewController_viewDidLoad((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
-    }
-    if (gOrig_Ext12_13) ((void (*)(id, SEL))gOrig_Ext12_13)(self, _cmd);
+    return gOrig_Ext12_9 ? ((uint64_t (*)(id, SEL))gOrig_Ext12_9)(self, _cmd) : 0ULL;
 }
 
 void BP27_RegisterExt12Hooks(void) {
@@ -172,63 +136,43 @@ void BP27_RegisterExt12Hooks(void) {
     }
     {
         Class c = objc_getClass("SBFloatingDockController");
-        SEL s = NSSelectorFromString(@"libraryContainerViewControllerForFloatingDockRootViewController:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext12_hook_2, "q@:q", &gOrig_Ext12_2); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBFloatingDockController");
         SEL s = NSSelectorFromString(@"succinctDescriptionBuilder");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext12_hook_3, "q@:", &gOrig_Ext12_3); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext12_hook_2, "q@:", &gOrig_Ext12_2); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherItemContainer");
         SEL s = NSSelectorFromString(@"_scrollViewShouldPanGestureTryToBegin:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext12_hook_4, "q@:q", &gOrig_Ext12_4); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext12_hook_3, "q@:q", &gOrig_Ext12_3); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherItemContainer");
         SEL s = NSSelectorFromString(@"scrollViewWillEndDragging:withVelocity:targetContentOffset:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext12_hook_5, "v@:q{CGPoint=dd}q", &gOrig_Ext12_5); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext12_hook_4, "v@:q{CGPoint=dd}q", &gOrig_Ext12_4); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherItemContainer");
         SEL s = NSSelectorFromString(@"shadowAlpha");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext12_hook_6, "d@:", &gOrig_Ext12_6); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBFluidSwitcherGestureWorkspaceTransaction");
-        SEL s = NSSelectorFromString(@"_finishWithGesture:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext12_hook_7, "v@:q", &gOrig_Ext12_7); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext12_hook_5, "d@:", &gOrig_Ext12_5); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherGestureManager");
         SEL s = NSSelectorFromString(@"succinctDescriptionBuilder");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext12_hook_8, "q@:", &gOrig_Ext12_8); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext12_hook_6, "q@:", &gOrig_Ext12_6); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherViewController");
         SEL s = NSSelectorFromString(@"_resetItemContainerShadowPathDisplayLink");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext12_hook_9, "v@:", &gOrig_Ext12_9); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBFluidSwitcherViewController");
-        SEL s = NSSelectorFromString(@"_setupLiveContentOverlayForAppLayout:itemContainer:overlay:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext12_hook_10, "v@:qqq", &gOrig_Ext12_10); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext12_hook_7, "v@:", &gOrig_Ext12_7); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherViewController");
         SEL s = NSSelectorFromString(@"appLayouts");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext12_hook_11, "q@:", &gOrig_Ext12_11); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext12_hook_8, "q@:", &gOrig_Ext12_8); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherViewController");
         SEL s = NSSelectorFromString(@"succinctDescriptionBuilder");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext12_hook_12, "q@:", &gOrig_Ext12_12); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext12_hook_9, "q@:", &gOrig_Ext12_9); installed++; }
     }
-    {
-        Class c = objc_getClass("SBFluidSwitcherViewController");
-        SEL s = NSSelectorFromString(@"viewDidLoad");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext12_hook_13, "v@:", &gOrig_Ext12_13); installed++; }
-    }
-    BP27_Log("ext12", @"Ext12 preflight OK (20 lifted, %d live 16.0 hook(s) installed)", installed);
+    BP27_Log("ext12", @"Ext12 preflight OK (14 lifted, %d live 16.0 hook(s) installed)", installed);
 }

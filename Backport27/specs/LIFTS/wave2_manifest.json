@@ -78,17 +78,6 @@
   },
   {
     "cls": "SBHomeGestureSwitcherModifier",
-    "sel": "_isSelectedAppLayoutAtIndex:",
-    "is_class": false,
-    "cname": "bp27_w2_SBHomeGestureSwitcherModifier__isSelectedAppLayoutAtIndex",
-    "sig": "x,x,x",
-    "ret": "x",
-    "va": "0x22a30ae9c",
-    "insns": 28,
-    "exists_160": true
-  },
-  {
-    "cls": "SBHomeGestureSwitcherModifier",
     "sel": "_isTranslationPastDistanceThresholdToUnconditionallyGoHome:",
     "is_class": false,
     "cname": "bp27_w2_SBHomeGestureSwitcherModifier__isTranslationPastDistanceThresholdToUnconditionallyGoHome",
@@ -122,17 +111,6 @@
   },
   {
     "cls": "SBHomeGestureSwitcherModifier",
-    "sel": "_responseForActivatingReachabilityIfNeededWithFinalDestination:",
-    "is_class": false,
-    "cname": "bp27_w2_SBHomeGestureSwitcherModifier__responseForActivatingReachabilityIfNeededWithFinalDestination",
-    "sig": "x,x,x",
-    "ret": "x",
-    "va": "0x22a3314ac",
-    "insns": 78,
-    "exists_160": true
-  },
-  {
-    "cls": "SBHomeGestureSwitcherModifier",
     "sel": "_rubberbandedTranslationForAdjacentCards",
     "is_class": false,
     "cname": "bp27_w2_SBHomeGestureSwitcherModifier__rubberbandedTranslationForAdjacentCards",
@@ -162,17 +140,6 @@
     "ret": "d",
     "va": "0x22a330320",
     "insns": 25,
-    "exists_160": true
-  },
-  {
-    "cls": "SBHomeGestureSwitcherModifier",
-    "sel": "_selectedAppLayoutIndex",
-    "is_class": false,
-    "cname": "bp27_w2_SBHomeGestureSwitcherModifier__selectedAppLayoutIndex",
-    "sig": "x,x",
-    "ret": "x",
-    "va": "0x22a32d6a0",
-    "insns": 24,
     "exists_160": true
   },
   {
@@ -250,17 +217,6 @@
     "ret": "v",
     "va": "0x22a32cfb8",
     "insns": 74,
-    "exists_160": true
-  },
-  {
-    "cls": "SBHomeGestureSwitcherModifier",
-    "sel": "animationAttributesForLayoutElement:",
-    "is_class": false,
-    "cname": "bp27_w2_SBHomeGestureSwitcherModifier_animationAttributesForLayoutElement",
-    "sig": "x,x,x",
-    "ret": "x",
-    "va": "0x22a30b368",
-    "insns": 63,
     "exists_160": true
   },
   {
@@ -606,17 +562,6 @@
   },
   {
     "cls": "SBHomeGestureSwitcherModifier",
-    "sel": "shouldPinLayoutRolesToSpace:",
-    "is_class": false,
-    "cname": "bp27_w2_SBHomeGestureSwitcherModifier_shouldPinLayoutRolesToSpace",
-    "sig": "x,x,x",
-    "ret": "x",
-    "va": "0x22a31c018",
-    "insns": 41,
-    "exists_160": true
-  },
-  {
-    "cls": "SBHomeGestureSwitcherModifier",
     "sel": "titleAndIconOpacityForIndex:",
     "is_class": false,
     "cname": "bp27_w2_SBHomeGestureSwitcherModifier_titleAndIconOpacityForIndex",
@@ -734,17 +679,6 @@
     "ret": "x",
     "va": "0x22a245a00",
     "insns": 32,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFullScreenToHomeIconZoomSwitcherModifier",
-    "sel": "_isIndexZoomAppLayout:",
-    "is_class": false,
-    "cname": "bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier__isIndexZoomAppLayout",
-    "sig": "x,x,x",
-    "ret": "x",
-    "va": "0x22a298e3c",
-    "insns": 28,
     "exists_160": true
   },
   {
@@ -867,17 +801,6 @@
     "va": "0x22a7194e0",
     "insns": 22,
     "exists_160": true
-  },
-  {
-    "cls": "SBFullScreenToHomeIconZoomSwitcherModifier",
-    "sel": "fadeInDelayForSplitViewHandles",
-    "is_class": false,
-    "cname": "bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_fadeInDelayForSplitViewHandles",
-    "sig": "x,x",
-    "ret": "d",
-    "va": "0x22a7193b4",
-    "insns": 33,
-    "exists_160": false
   },
   {
     "cls": "SBFullScreenToHomeIconZoomSwitcherModifier",
@@ -1046,28 +969,6 @@
   },
   {
     "cls": "SBFullScreenToHomeIconZoomSwitcherModifier",
-    "sel": "topMostLayoutElements",
-    "is_class": false,
-    "cname": "bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_topMostLayoutElements",
-    "sig": "x,x",
-    "ret": "x",
-    "va": "0x22a2214ec",
-    "insns": 38,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFullScreenToHomeIconZoomSwitcherModifier",
-    "sel": "visibleAppLayouts",
-    "is_class": false,
-    "cname": "bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_visibleAppLayouts",
-    "sig": "x,x",
-    "ret": "x",
-    "va": "0x22a2338b0",
-    "insns": 55,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFullScreenToHomeIconZoomSwitcherModifier",
     "sel": "wallpaperScale",
     "is_class": false,
     "cname": "bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_wallpaperScale",
@@ -1112,17 +1013,6 @@
   },
   {
     "cls": "SBFullScreenAppLayoutSwitcherModifier",
-    "sel": "didMoveToParentModifier:",
-    "is_class": false,
-    "cname": "bp27_w2_SBFullScreenAppLayoutSwitcherModifier_didMoveToParentModifier",
-    "sig": "x,x,x",
-    "ret": "v",
-    "va": "0x22a2ae42c",
-    "insns": 24,
-    "exists_160": false
-  },
-  {
-    "cls": "SBFullScreenAppLayoutSwitcherModifier",
     "sel": "fullScreenFrameForAppLayout:",
     "is_class": false,
     "cname": "bp27_w2_SBFullScreenAppLayoutSwitcherModifier_fullScreenFrameForAppLayout",
@@ -1131,28 +1021,6 @@
     "va": "0x22a7b0aac",
     "insns": 5,
     "exists_160": true
-  },
-  {
-    "cls": "SBFullScreenAppLayoutSwitcherModifier",
-    "sel": "handleAssistantPresentationChangedEvent:",
-    "is_class": false,
-    "cname": "bp27_w2_SBFullScreenAppLayoutSwitcherModifier_handleAssistantPresentationChangedEvent",
-    "sig": "x,x,x",
-    "ret": "x",
-    "va": "0x22a7b0ac0",
-    "insns": 29,
-    "exists_160": false
-  },
-  {
-    "cls": "SBFullScreenAppLayoutSwitcherModifier",
-    "sel": "handleTransitionEvent:",
-    "is_class": false,
-    "cname": "bp27_w2_SBFullScreenAppLayoutSwitcherModifier_handleTransitionEvent",
-    "sig": "x,x,x",
-    "ret": "x",
-    "va": "0x22a7b0b34",
-    "insns": 47,
-    "exists_160": false
   },
   {
     "cls": "SBFullScreenAppLayoutSwitcherModifier",
@@ -1244,17 +1112,6 @@
   },
   {
     "cls": "SBFlexibleWindowingItemResizeGestureSwitcherModifier",
-    "sel": "_animationSettingsForLayout",
-    "is_class": false,
-    "cname": "bp27_w2_SBFlexibleWindowingItemResizeGestureSwitcherModifier__animationSettingsForLayout",
-    "sig": "x,x",
-    "ret": "x",
-    "va": "0x22abdd988",
-    "insns": 25,
-    "exists_160": false
-  },
-  {
-    "cls": "SBFlexibleWindowingItemResizeGestureSwitcherModifier",
     "sel": "isLayoutRoleMatchMovedToScene:inAppLayout:",
     "is_class": false,
     "cname": "bp27_w2_SBFlexibleWindowingItemResizeGestureSwitcherModifier_isLayoutRoleMatchMovedToScene_inAppLayout",
@@ -1273,17 +1130,6 @@
     "ret": "x",
     "va": "0x22abdd494",
     "insns": 2,
-    "exists_160": false
-  },
-  {
-    "cls": "SBFlexibleWindowingItemResizeGestureSwitcherModifier",
-    "sel": "wantsDockBehaviorAssertion",
-    "is_class": false,
-    "cname": "bp27_w2_SBFlexibleWindowingItemResizeGestureSwitcherModifier_wantsDockBehaviorAssertion",
-    "sig": "x,x",
-    "ret": "x",
-    "va": "0x22abde528",
-    "insns": 15,
     "exists_160": false
   },
   {
@@ -1486,28 +1332,6 @@
   },
   {
     "cls": "SBFlexibleWindowingArcSwipeSwitcherModifier",
-    "sel": "_layoutSettings",
-    "is_class": false,
-    "cname": "bp27_w2_SBFlexibleWindowingArcSwipeSwitcherModifier__layoutSettings",
-    "sig": "x,x",
-    "ret": "x",
-    "va": "0x22ad9771c",
-    "insns": 54,
-    "exists_160": false
-  },
-  {
-    "cls": "SBFlexibleWindowingArcSwipeSwitcherModifier",
-    "sel": "fadeInDelayForSplitViewHandles",
-    "is_class": false,
-    "cname": "bp27_w2_SBFlexibleWindowingArcSwipeSwitcherModifier_fadeInDelayForSplitViewHandles",
-    "sig": "x,x",
-    "ret": "d",
-    "va": "0x22ad97898",
-    "insns": 33,
-    "exists_160": false
-  },
-  {
-    "cls": "SBFlexibleWindowingArcSwipeSwitcherModifier",
     "sel": "homeScreenBackdropBlurType",
     "is_class": false,
     "cname": "bp27_w2_SBFlexibleWindowingArcSwipeSwitcherModifier_homeScreenBackdropBlurType",
@@ -1570,17 +1394,6 @@
     "ret": "d",
     "va": "0x22ad977f4",
     "insns": 2,
-    "exists_160": false
-  },
-  {
-    "cls": "SBFlexibleWindowingArcSwipeSwitcherModifier",
-    "sel": "shouldAsyncRenderUntilDelay:",
-    "is_class": false,
-    "cname": "bp27_w2_SBFlexibleWindowingArcSwipeSwitcherModifier_shouldAsyncRenderUntilDelay",
-    "sig": "x,x,x",
-    "ret": "x",
-    "va": "0x22ad97548",
-    "insns": 35,
     "exists_160": false
   },
   {
@@ -1728,34 +1541,12 @@
   },
   {
     "cls": "SBSplitResizeWindowingModifier",
-    "sel": "_animationSettingsForLayout",
-    "is_class": false,
-    "cname": "bp27_w2_SBSplitResizeWindowingModifier__animationSettingsForLayout",
-    "sig": "x,x",
-    "ret": "x",
-    "va": "0x22a7712c4",
-    "insns": 25,
-    "exists_160": false
-  },
-  {
-    "cls": "SBSplitResizeWindowingModifier",
     "sel": "gestureDidUpdate:",
     "is_class": false,
     "cname": "bp27_w2_SBSplitResizeWindowingModifier_gestureDidUpdate",
     "sig": "x,x,x",
     "ret": "v",
     "va": "0x22a771c34",
-    "insns": 1,
-    "exists_160": false
-  },
-  {
-    "cls": "SBSplitResizeWindowingModifier",
-    "sel": "transitionDidComplete:",
-    "is_class": false,
-    "cname": "bp27_w2_SBSplitResizeWindowingModifier_transitionDidComplete",
-    "sig": "x,x,x",
-    "ret": "v",
-    "va": "0x22a772160",
     "insns": 1,
     "exists_160": false
   }

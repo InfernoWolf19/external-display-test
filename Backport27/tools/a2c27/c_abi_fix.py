@@ -247,6 +247,18 @@ EXACT_FN_RET = {
     "__SBPIPContentViewPaddingWhileStashed": "d",
     "_clock_gettime_nsec_np": "x",
     "_objc_getProperty": "x",
+    # ext20-ext23 verified AAPCS64 return kinds
+    "_CACurrentMediaTime": "d",
+    "_CGRectIntegral": "rect",
+    "_NSStringFromAnalyticsEventType": "x",
+    "_NSStringFromSBSwitcherModifierEventType": "x",
+    "_SBPBDisplayItemLayoutAttributesReadFrom": "x",
+    "_SBPIPStashStateOverrideReasonForString": "x",
+    "_SBStringFromAnimationUpdateMode": "x",
+    "_SBWTErrorCreateForTransaction": "x",
+    "__SBFluidSwitcherTitledButtonContentImageWithTitle": "x",
+    "__UISystemGestureLocationInView": "point",
+    "_objc_setProperty_atomic_copy": "v",
 }
 
 

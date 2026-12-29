@@ -1,16 +1,1 @@
-[
-  {
-    "cls": "SBFluidSwitcherItemContainerHeaderView",
-    "sel": "_handleTapGestureRecognizer:",
-    "is_class": false,
-    "cname": "bp27_big_SBFluidSwitcherItemContainerHeaderView__handleTapGestureRecognizer",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22ad53d00",
-    "insns": 335,
-    "exists_160": true
-  }
-]
+[]

@@ -130,18 +130,6 @@
   },
   {
     "cls": "SBSwitcherWallpaperPageContentView",
-    "sel": "_updateWallpaperOrientation",
-    "is_class": false,
-    "cname": "bp27_ext5_SBSwitcherWallpaperPageContentView__updateWallpaperOrientation",
-    "sig": "x,x",
-    "ret": "v",
-    "arg_types": [],
-    "va": "0x22a5c62d8",
-    "insns": 59,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherWallpaperPageContentView",
     "sel": "_viewForWallpaperWrapper",
     "is_class": false,
     "cname": "bp27_ext5_SBSwitcherWallpaperPageContentView__viewForWallpaperWrapper",
@@ -150,18 +138,6 @@
     "arg_types": [],
     "va": "0x22a5c62d4",
     "insns": 1,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherWallpaperPageContentView",
-    "sel": "_wallpaperFrame",
-    "is_class": false,
-    "cname": "bp27_ext5_SBSwitcherWallpaperPageContentView__wallpaperFrame",
-    "sig": "x,x",
-    "ret": "rect",
-    "arg_types": [],
-    "va": "0x22a5c61e0",
-    "insns": 50,
     "exists_160": true
   },
   {
@@ -469,18 +445,6 @@
   },
   {
     "cls": "SBExternalDisplayCoverSheetViewController",
-    "sel": "newWallpaperEffectView",
-    "is_class": false,
-    "cname": "bp27_ext5_SBExternalDisplayCoverSheetViewController_newWallpaperEffectView",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22aa71a98",
-    "insns": 28,
-    "exists_160": true
-  },
-  {
-    "cls": "SBExternalDisplayCoverSheetViewController",
     "sel": "setExternalDisplayFloatingDockBehaviorAssertion:",
     "is_class": false,
     "cname": "bp27_ext5_SBExternalDisplayCoverSheetViewController_setExternalDisplayFloatingDockBehaviorAssertion",
@@ -561,18 +525,6 @@
     ],
     "va": "0x22aa71bf8",
     "insns": 5,
-    "exists_160": true
-  },
-  {
-    "cls": "SBExternalDisplayCoverSheetViewController",
-    "sel": "viewDidLoad",
-    "is_class": false,
-    "cname": "bp27_ext5_SBExternalDisplayCoverSheetViewController_viewDidLoad",
-    "sig": "x,x",
-    "ret": "v",
-    "arg_types": [],
-    "va": "0x22aa71648",
-    "insns": 109,
     "exists_160": true
   },
   {
@@ -666,20 +618,6 @@
   },
   {
     "cls": "SBFluidSwitcherButton",
-    "sel": "_configureBackgroundViewIfNecessaryForStyle:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBFluidSwitcherButton__configureBackgroundViewIfNecessaryForStyle",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "long long"
-    ],
-    "va": "0x22a7a5a94",
-    "insns": 83,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherButton",
     "sel": "_configureGlyphImageViewIfNecessaryForStyle:",
     "is_class": false,
     "cname": "bp27_ext5_SBFluidSwitcherButton__configureGlyphImageViewIfNecessaryForStyle",
@@ -762,20 +700,6 @@
     "arg_types": [],
     "va": "0x22a7a5e08",
     "insns": 6,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherButton",
-    "sel": "gestureRecognizerShouldBegin:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBFluidSwitcherButton_gestureRecognizerShouldBegin",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a7a5764",
-    "insns": 40,
     "exists_160": true
   },
   {
@@ -901,18 +825,6 @@
   },
   {
     "cls": "SBSwitcherAppSuggestionBannerView",
-    "sel": "_createDarkeningView",
-    "is_class": false,
-    "cname": "bp27_ext5_SBSwitcherAppSuggestionBannerView__createDarkeningView",
-    "sig": "x,x",
-    "ret": "v",
-    "arg_types": [],
-    "va": "0x22a64fb28",
-    "insns": 54,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherAppSuggestionBannerView",
     "sel": "_createDescriptionLabelForSuggestion:",
     "is_class": false,
     "cname": "bp27_ext5_SBSwitcherAppSuggestionBannerView__createDescriptionLabelForSuggestion",
@@ -947,18 +859,6 @@
     "arg_types": [],
     "va": "0x22a64e254",
     "insns": 28,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherAppSuggestionBannerView",
-    "sel": "_updateAppearanceForCurrentUserInterfaceStyle",
-    "is_class": false,
-    "cname": "bp27_ext5_SBSwitcherAppSuggestionBannerView__updateAppearanceForCurrentUserInterfaceStyle",
-    "sig": "x,x",
-    "ret": "v",
-    "arg_types": [],
-    "va": "0x22a64e198",
-    "insns": 47,
     "exists_160": true
   },
   {
@@ -1049,20 +949,6 @@
     "arg_types": [],
     "va": "0x22a6bb158",
     "insns": 18,
-    "exists_160": true
-  },
-  {
-    "cls": "SBEntityRemovalToHomeSwitcherModifier",
-    "sel": "animationAttributesForLayoutElement:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBEntityRemovalToHomeSwitcherModifier_animationAttributesForLayoutElement",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a6bb098",
-    "insns": 48,
     "exists_160": true
   },
   {
@@ -1318,34 +1204,6 @@
   },
   {
     "cls": "SBFullScreenToHomePIPSwitcherModifier",
-    "sel": "_isIndexSelectedAppLayout:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBFullScreenToHomePIPSwitcherModifier__isIndexSelectedAppLayout",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "unsigned long long"
-    ],
-    "va": "0x22aad7e64",
-    "insns": 28,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFullScreenToHomePIPSwitcherModifier",
-    "sel": "animationAttributesForLayoutElement:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBFullScreenToHomePIPSwitcherModifier_animationAttributesForLayoutElement",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22aad7610",
-    "insns": 62,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFullScreenToHomePIPSwitcherModifier",
     "sel": "appLayoutsToCacheSnapshots",
     "is_class": false,
     "cname": "bp27_ext5_SBFullScreenToHomePIPSwitcherModifier_appLayoutsToCacheSnapshots",
@@ -1456,74 +1314,6 @@
     "arg_types": [],
     "va": "0x22aad7cc8",
     "insns": 2,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFullScreenToHomePIPSwitcherModifier",
-    "sel": "opacityForLayoutRole:inAppLayout:atIndex:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBFullScreenToHomePIPSwitcherModifier_opacityForLayoutRole_inAppLayout_atIndex",
-    "sig": "x,x,x,x,x",
-    "ret": "d",
-    "arg_types": [
-      "long long",
-      "id",
-      "unsigned long long"
-    ],
-    "va": "0x22aad7bc4",
-    "insns": 63,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFullScreenToHomePIPSwitcherModifier",
-    "sel": "rotationAngleForIndex:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBFullScreenToHomePIPSwitcherModifier_rotationAngleForIndex",
-    "sig": "x,x,x",
-    "ret": "d",
-    "arg_types": [
-      "unsigned long long"
-    ],
-    "va": "0x22aad74f8",
-    "insns": 70,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFullScreenToHomePIPSwitcherModifier",
-    "sel": "scaleForIndex:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBFullScreenToHomePIPSwitcherModifier_scaleForIndex",
-    "sig": "x,x,x",
-    "ret": "d",
-    "arg_types": [
-      "unsigned long long"
-    ],
-    "va": "0x22aad70a0",
-    "insns": 30,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFullScreenToHomePIPSwitcherModifier",
-    "sel": "topMostLayoutElements",
-    "is_class": false,
-    "cname": "bp27_ext5_SBFullScreenToHomePIPSwitcherModifier_topMostLayoutElements",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22aad7cf0",
-    "insns": 72,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFullScreenToHomePIPSwitcherModifier",
-    "sel": "transitionWillBegin",
-    "is_class": false,
-    "cname": "bp27_ext5_SBFullScreenToHomePIPSwitcherModifier_transitionWillBegin",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22aad6b98",
-    "insns": 116,
     "exists_160": true
   },
   {
@@ -1654,20 +1444,6 @@
     ],
     "va": "0x22a589fdc",
     "insns": 31,
-    "exists_160": true
-  },
-  {
-    "cls": "SBMainSwitcherRootSwitcherModifier",
-    "sel": "gestureModifierForGestureEvent:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBMainSwitcherRootSwitcherModifier_gestureModifierForGestureEvent",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a588b3c",
-    "insns": 56,
     "exists_160": true
   },
   {
@@ -1810,34 +1586,6 @@
   },
   {
     "cls": "SBAppDragAndDropGestureSwitcherModifier",
-    "sel": "animationAttributesForLayoutElement:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBAppDragAndDropGestureSwitcherModifier_animationAttributesForLayoutElement",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22abf6718",
-    "insns": 44,
-    "exists_160": true
-  },
-  {
-    "cls": "SBAppDragAndDropGestureSwitcherModifier",
-    "sel": "backgroundOpacityForIndex:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBAppDragAndDropGestureSwitcherModifier_backgroundOpacityForIndex",
-    "sig": "x,x,x",
-    "ret": "d",
-    "arg_types": [
-      "unsigned long long"
-    ],
-    "va": "0x22abf5c58",
-    "insns": 29,
-    "exists_160": true
-  },
-  {
-    "cls": "SBAppDragAndDropGestureSwitcherModifier",
     "sel": "completesWhenChildrenComplete",
     "is_class": false,
     "cname": "bp27_ext5_SBAppDragAndDropGestureSwitcherModifier_completesWhenChildrenComplete",
@@ -1846,32 +1594,6 @@
     "arg_types": [],
     "va": "0x22abf4c6c",
     "insns": 7,
-    "exists_160": true
-  },
-  {
-    "cls": "SBAppDragAndDropGestureSwitcherModifier",
-    "sel": "frameForIndex:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBAppDragAndDropGestureSwitcherModifier_frameForIndex",
-    "sig": "x,x,x",
-    "ret": "rect",
-    "arg_types": [
-      "unsigned long long"
-    ],
-    "va": "0x22abf591c",
-    "insns": 91,
-    "exists_160": true
-  },
-  {
-    "cls": "SBAppDragAndDropGestureSwitcherModifier",
-    "sel": "homeScreenDimmingAlpha",
-    "is_class": false,
-    "cname": "bp27_ext5_SBAppDragAndDropGestureSwitcherModifier_homeScreenDimmingAlpha",
-    "sig": "x,x",
-    "ret": "d",
-    "arg_types": [],
-    "va": "0x22abf5ccc",
-    "insns": 37,
     "exists_160": true
   },
   {
@@ -1920,20 +1642,6 @@
   },
   {
     "cls": "SBAppDragAndDropGestureSwitcherModifier",
-    "sel": "scaleForIndex:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBAppDragAndDropGestureSwitcherModifier_scaleForIndex",
-    "sig": "x,x,x",
-    "ret": "d",
-    "arg_types": [
-      "unsigned long long"
-    ],
-    "va": "0x22abf6574",
-    "insns": 55,
-    "exists_160": true
-  },
-  {
-    "cls": "SBAppDragAndDropGestureSwitcherModifier",
     "sel": "switcherHitTestsAsOpaque",
     "is_class": false,
     "cname": "bp27_ext5_SBAppDragAndDropGestureSwitcherModifier_switcherHitTestsAsOpaque",
@@ -1946,32 +1654,6 @@
   },
   {
     "cls": "SBArcSwipeSwitcherModifier",
-    "sel": "_layoutSettings",
-    "is_class": false,
-    "cname": "bp27_ext5_SBArcSwipeSwitcherModifier__layoutSettings",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22ad17a54",
-    "insns": 57,
-    "exists_160": true
-  },
-  {
-    "cls": "SBArcSwipeSwitcherModifier",
-    "sel": "animationAttributesForLayoutElement:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBArcSwipeSwitcherModifier_animationAttributesForLayoutElement",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22ad179c0",
-    "insns": 37,
-    "exists_160": true
-  },
-  {
-    "cls": "SBArcSwipeSwitcherModifier",
     "sel": "homeScreenBackdropBlurType",
     "is_class": false,
     "cname": "bp27_ext5_SBArcSwipeSwitcherModifier_homeScreenBackdropBlurType",
@@ -1980,20 +1662,6 @@
     "arg_types": [],
     "va": "0x22ad17b40",
     "insns": 2,
-    "exists_160": true
-  },
-  {
-    "cls": "SBArcSwipeSwitcherModifier",
-    "sel": "isContentStatusBarVisibleForIndex:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBArcSwipeSwitcherModifier_isContentStatusBarVisibleForIndex",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "unsigned long long"
-    ],
-    "va": "0x22ad17b6c",
-    "insns": 31,
     "exists_160": true
   },
   {
@@ -2074,20 +1742,6 @@
   },
   {
     "cls": "SBArcSwipeSwitcherModifier",
-    "sel": "shouldAsyncRenderUntilDelay:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBArcSwipeSwitcherModifier_shouldAsyncRenderUntilDelay",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "inout double *"
-    ],
-    "va": "0x22ad17888",
-    "insns": 35,
-    "exists_160": true
-  },
-  {
-    "cls": "SBArcSwipeSwitcherModifier",
     "sel": "shouldPerformCrossfadeForReduceMotion",
     "is_class": false,
     "cname": "bp27_ext5_SBArcSwipeSwitcherModifier_shouldPerformCrossfadeForReduceMotion",
@@ -2096,18 +1750,6 @@
     "arg_types": [],
     "va": "0x22ad17f5c",
     "insns": 2,
-    "exists_160": true
-  },
-  {
-    "cls": "SBArcSwipeSwitcherModifier",
-    "sel": "visibleAppLayouts",
-    "is_class": false,
-    "cname": "bp27_ext5_SBArcSwipeSwitcherModifier_visibleAppLayouts",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22ad17914",
-    "insns": 43,
     "exists_160": true
   },
   {
@@ -2404,32 +2046,6 @@
   },
   {
     "cls": "SBHomeToDeckSwitcherModifier",
-    "sel": "animationAttributesForLayoutElement:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBHomeToDeckSwitcherModifier_animationAttributesForLayoutElement",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a56ddc4",
-    "insns": 45,
-    "exists_160": true
-  },
-  {
-    "cls": "SBHomeToDeckSwitcherModifier",
-    "sel": "appLayoutToScrollToDuringTransition",
-    "is_class": false,
-    "cname": "bp27_ext5_SBHomeToDeckSwitcherModifier_appLayoutToScrollToDuringTransition",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a56d8ec",
-    "insns": 26,
-    "exists_160": true
-  },
-  {
-    "cls": "SBHomeToDeckSwitcherModifier",
     "sel": "headerStyleForIndex:",
     "is_class": false,
     "cname": "bp27_ext5_SBHomeToDeckSwitcherModifier_headerStyleForIndex",
@@ -2516,48 +2132,6 @@
   },
   {
     "cls": "SBSplitRemovalSwitcherModifier",
-    "sel": "adjustedAppLayoutsForAppLayouts:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBSplitRemovalSwitcherModifier_adjustedAppLayoutsForAppLayouts",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a4f2768",
-    "insns": 49,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSplitRemovalSwitcherModifier",
-    "sel": "animationAttributesForLayoutElement:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBSplitRemovalSwitcherModifier_animationAttributesForLayoutElement",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a4f282c",
-    "insns": 127,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSplitRemovalSwitcherModifier",
-    "sel": "frameForIndex:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBSplitRemovalSwitcherModifier_frameForIndex",
-    "sig": "x,x,x",
-    "ret": "rect",
-    "arg_types": [
-      "unsigned long long"
-    ],
-    "va": "0x22a4f2b24",
-    "insns": 59,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSplitRemovalSwitcherModifier",
     "sel": "frameForLayoutRole:inAppLayout:withBounds:",
     "is_class": false,
     "cname": "bp27_ext5_SBSplitRemovalSwitcherModifier_frameForLayoutRole_inAppLayout_withBounds",
@@ -2598,20 +2172,6 @@
     ],
     "va": "0x22a4f23d8",
     "insns": 61,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSplitRemovalSwitcherModifier",
-    "sel": "isContentStatusBarVisibleForIndex:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBSplitRemovalSwitcherModifier_isContentStatusBarVisibleForIndex",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "unsigned long long"
-    ],
-    "va": "0x22a4f2e74",
-    "insns": 49,
     "exists_160": true
   },
   {
@@ -2689,18 +2249,6 @@
   },
   {
     "cls": "SBSplitRemovalSwitcherModifier",
-    "sel": "topMostLayoutElements",
-    "is_class": false,
-    "cname": "bp27_ext5_SBSplitRemovalSwitcherModifier_topMostLayoutElements",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a4f3228",
-    "insns": 57,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSplitRemovalSwitcherModifier",
     "sel": "transitionWillBegin",
     "is_class": false,
     "cname": "bp27_ext5_SBSplitRemovalSwitcherModifier_transitionWillBegin",
@@ -2709,18 +2257,6 @@
     "arg_types": [],
     "va": "0x22a4f24cc",
     "insns": 35,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSplitRemovalSwitcherModifier",
-    "sel": "visibleAppLayouts",
-    "is_class": false,
-    "cname": "bp27_ext5_SBSplitRemovalSwitcherModifier_visibleAppLayouts",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a4f330c",
-    "insns": 47,
     "exists_160": true
   },
   {
@@ -2843,18 +2379,6 @@
     "arg_types": [],
     "va": "0x22ab847c8",
     "insns": 2,
-    "exists_160": true
-  },
-  {
-    "cls": "SBToAppsWorkspaceTransaction",
-    "sel": "_customizedDescriptionProperties",
-    "is_class": false,
-    "cname": "bp27_ext5_SBToAppsWorkspaceTransaction__customizedDescriptionProperties",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22ab84b6c",
-    "insns": 168,
     "exists_160": true
   },
   {
@@ -3657,32 +3181,6 @@
   },
   {
     "cls": "SBDeviceApplicationSceneViewController",
-    "sel": "_configureForCurrentSecureDisplayState",
-    "is_class": false,
-    "cname": "bp27_ext5_SBDeviceApplicationSceneViewController__configureForCurrentSecureDisplayState",
-    "sig": "x,x",
-    "ret": "v",
-    "arg_types": [],
-    "va": "0x22a2199e0",
-    "insns": 32,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDeviceApplicationSceneViewController",
-    "sel": "_configureForSecureDisplay:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBDeviceApplicationSceneViewController__configureForSecureDisplay",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "_Bool"
-    ],
-    "va": "0x22a219a60",
-    "insns": 126,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDeviceApplicationSceneViewController",
     "sel": "_currentStatusBarStyle",
     "is_class": false,
     "cname": "bp27_ext5_SBDeviceApplicationSceneViewController__currentStatusBarStyle",
@@ -3735,18 +3233,6 @@
   },
   {
     "cls": "SBDeviceApplicationSceneViewController",
-    "sel": "_isApplicationStatusBarHidden",
-    "is_class": false,
-    "cname": "bp27_ext5_SBDeviceApplicationSceneViewController__isApplicationStatusBarHidden",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a21c48c",
-    "insns": 53,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDeviceApplicationSceneViewController",
     "sel": "_relinquishResignActiveAssertion",
     "is_class": false,
     "cname": "bp27_ext5_SBDeviceApplicationSceneViewController__relinquishResignActiveAssertion",
@@ -3767,20 +3253,6 @@
     "arg_types": [],
     "va": "0x22a728a9c",
     "insns": 22,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDeviceApplicationSceneViewController",
-    "sel": "_setRealStatusBarStyleDelegate:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBDeviceApplicationSceneViewController__setRealStatusBarStyleDelegate",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a217df0",
-    "insns": 59,
     "exists_160": true
   },
   {
@@ -3824,20 +3296,6 @@
     ],
     "va": "0x22a2466ec",
     "insns": 28,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDeviceApplicationSceneViewController",
-    "sel": "_setupStatusBarStylesFromSceneHandle:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBDeviceApplicationSceneViewController__setupStatusBarStylesFromSceneHandle",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a21ad2c",
-    "insns": 63,
     "exists_160": true
   },
   {
@@ -3954,20 +3412,6 @@
     "arg_types": [],
     "va": "0x22a2065d4",
     "insns": 19,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDeviceApplicationSceneViewController",
-    "sel": "bestHomeAffordanceOrientationForOrientation:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBDeviceApplicationSceneViewController_bestHomeAffordanceOrientationForOrientation",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "long long"
-    ],
-    "va": "0x22a21e6d8",
-    "insns": 26,
     "exists_160": true
   },
   {
@@ -4205,21 +3649,6 @@
   },
   {
     "cls": "SBDeviceApplicationSceneViewController",
-    "sel": "sceneHandle:didCreateScene:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBDeviceApplicationSceneViewController_sceneHandle_didCreateScene",
-    "sig": "x,x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id",
-      "id"
-    ],
-    "va": "0x22a725b10",
-    "insns": 20,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDeviceApplicationSceneViewController",
     "sel": "sceneMinificationFilter",
     "is_class": false,
     "cname": "bp27_ext5_SBDeviceApplicationSceneViewController_sceneMinificationFilter",
@@ -4256,21 +3685,6 @@
   },
   {
     "cls": "SBDeviceApplicationSceneViewController",
-    "sel": "sceneView:changedPreferredStatusBarStyleTo:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBDeviceApplicationSceneViewController_sceneView_changedPreferredStatusBarStyleTo",
-    "sig": "x,x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id",
-      "long long"
-    ],
-    "va": "0x22a2a28ac",
-    "insns": 70,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDeviceApplicationSceneViewController",
     "sel": "sceneWithIdentifier:didChangeStatusBarAlphaTo:",
     "is_class": false,
     "cname": "bp27_ext5_SBDeviceApplicationSceneViewController_sceneWithIdentifier_didChangeStatusBarAlphaTo",
@@ -4282,22 +3696,6 @@
     ],
     "va": "0x22a725c78",
     "insns": 1,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDeviceApplicationSceneViewController",
-    "sel": "sceneWithIdentifier:didChangeStatusBarHiddenTo:withAnimation:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBDeviceApplicationSceneViewController_sceneWithIdentifier_didChangeStatusBarHiddenTo_withAnimation",
-    "sig": "x,x,x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id",
-      "_Bool",
-      "long long"
-    ],
-    "va": "0x22a725c7c",
-    "insns": 31,
     "exists_160": true
   },
   {
@@ -4599,47 +3997,6 @@
     "arg_types": [],
     "va": "0x22a725f0c",
     "insns": 13,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDeviceApplicationSceneViewController",
-    "sel": "viewDidLayoutSubviews",
-    "is_class": false,
-    "cname": "bp27_ext5_SBDeviceApplicationSceneViewController_viewDidLayoutSubviews",
-    "sig": "x,x",
-    "ret": "v",
-    "arg_types": [],
-    "va": "0x22a24a16c",
-    "insns": 21,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDeviceApplicationSceneViewController",
-    "sel": "viewDidLoad",
-    "is_class": false,
-    "cname": "bp27_ext5_SBDeviceApplicationSceneViewController_viewDidLoad",
-    "sig": "x,x",
-    "ret": "v",
-    "arg_types": [],
-    "va": "0x22a20d4f8",
-    "insns": 84,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDeviceApplicationSceneViewController",
-    "sel": "willRotateFromInterfaceOrientation:toInterfaceOrientation:alongsideContainerView:animated:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBDeviceApplicationSceneViewController_willRotateFromInterfaceOrientation_toInterfaceOrientation_alongsideContainerView_animated",
-    "sig": "x,x,x,x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "long long",
-      "long long",
-      "id",
-      "_Bool"
-    ],
-    "va": "0x22a7261c4",
-    "insns": 118,
     "exists_160": true
   },
   {
@@ -5707,20 +5064,6 @@
   },
   {
     "cls": "SBMainDisplaySceneLayoutStatusBarView",
-    "sel": "_effectiveStyleForPartIdentifier:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBMainDisplaySceneLayoutStatusBarView__effectiveStyleForPartIdentifier",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a68fdc0",
-    "insns": 47,
-    "exists_160": true
-  },
-  {
-    "cls": "SBMainDisplaySceneLayoutStatusBarView",
     "sel": "_hiddenAlphaForAnimation:",
     "is_class": false,
     "cname": "bp27_ext5_SBMainDisplaySceneLayoutStatusBarView__hiddenAlphaForAnimation",
@@ -5887,20 +5230,6 @@
   },
   {
     "cls": "SBMainDisplaySceneLayoutStatusBarView",
-    "sel": "beginRequiringStatusBarForReason:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBMainDisplaySceneLayoutStatusBarView_beginRequiringStatusBarForReason",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a68cac4",
-    "insns": 43,
-    "exists_160": true
-  },
-  {
-    "cls": "SBMainDisplaySceneLayoutStatusBarView",
     "sel": "containerOrientation",
     "is_class": false,
     "cname": "bp27_ext5_SBMainDisplaySceneLayoutStatusBarView_containerOrientation",
@@ -5909,22 +5238,6 @@
     "arg_types": [],
     "va": "0x22a68e334",
     "insns": 5,
-    "exists_160": true
-  },
-  {
-    "cls": "SBMainDisplaySceneLayoutStatusBarView",
-    "sel": "createStatusBarWithFrame:interfaceOrientation:reason:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBMainDisplaySceneLayoutStatusBarView_createStatusBarWithFrame_interfaceOrientation_reason",
-    "sig": "x,x,d,d,d,d,x,x",
-    "ret": "x",
-    "arg_types": [
-      "struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; }",
-      "long long",
-      "id"
-    ],
-    "va": "0x22a68cc04",
-    "insns": 63,
     "exists_160": true
   },
   {
@@ -6333,32 +5646,6 @@
   },
   {
     "cls": "SBDeviceApplicationSceneHandle",
-    "sel": "_classicPhoneOnPadActivationOrientationForOrientation:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBDeviceApplicationSceneHandle__classicPhoneOnPadActivationOrientationForOrientation",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "long long"
-    ],
-    "va": "0x22a904d44",
-    "insns": 76,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDeviceApplicationSceneHandle",
-    "sel": "_currentClassicModeAllowsLaunchingToAnySupportedOrientation",
-    "is_class": false,
-    "cname": "bp27_ext5_SBDeviceApplicationSceneHandle__currentClassicModeAllowsLaunchingToAnySupportedOrientation",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a278c14",
-    "insns": 43,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDeviceApplicationSceneHandle",
     "sel": "_defaultStatusBarForAssociatedDisplay",
     "is_class": false,
     "cname": "bp27_ext5_SBDeviceApplicationSceneHandle__defaultStatusBarForAssociatedDisplay",
@@ -6395,32 +5682,6 @@
   },
   {
     "cls": "SBDeviceApplicationSceneHandle",
-    "sel": "_initialMainSceneCompabilityMode:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBDeviceApplicationSceneHandle__initialMainSceneCompabilityMode",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a2167e0",
-    "insns": 55,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDeviceApplicationSceneHandle",
-    "sel": "_interfaceOrientationMode",
-    "is_class": false,
-    "cname": "bp27_ext5_SBDeviceApplicationSceneHandle__interfaceOrientationMode",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a2b4d24",
-    "insns": 53,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDeviceApplicationSceneHandle",
     "sel": "_isEnhancedWindowingEffectivelyEnabled",
     "is_class": false,
     "cname": "bp27_ext5_SBDeviceApplicationSceneHandle__isEnhancedWindowingEffectivelyEnabled",
@@ -6429,18 +5690,6 @@
     "arg_types": [],
     "va": "0x22a906858",
     "insns": 13,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDeviceApplicationSceneHandle",
-    "sel": "_mainSceneSupportedInterfaceOrientations",
-    "is_class": false,
-    "cname": "bp27_ext5_SBDeviceApplicationSceneHandle__mainSceneSupportedInterfaceOrientations",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a2731f8",
-    "insns": 52,
     "exists_160": true
   },
   {
@@ -6455,34 +5704,6 @@
     ],
     "va": "0x22a27d2c8",
     "insns": 14,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDeviceApplicationSceneHandle",
-    "sel": "_modifyApplicationTransitionContext:fromRequestContext:entity:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBDeviceApplicationSceneHandle__modifyApplicationTransitionContext_fromRequestContext_entity",
-    "sig": "x,x,x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id",
-      "id",
-      "id"
-    ],
-    "va": "0x22a2c2a80",
-    "insns": 37,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDeviceApplicationSceneHandle",
-    "sel": "_potentiallyJailedDisplayConfiguration",
-    "is_class": false,
-    "cname": "bp27_ext5_SBDeviceApplicationSceneHandle__potentiallyJailedDisplayConfiguration",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a29e3bc",
-    "insns": 59,
     "exists_160": true
   },
   {
@@ -6529,30 +5750,6 @@
   },
   {
     "cls": "SBDeviceApplicationSceneHandle",
-    "sel": "_supportsMixedOrientation",
-    "is_class": false,
-    "cname": "bp27_ext5_SBDeviceApplicationSceneHandle__supportsMixedOrientation",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a2a94ec",
-    "insns": 17,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDeviceApplicationSceneHandle",
-    "sel": "_supportsMultiWindowLayouts",
-    "is_class": false,
-    "cname": "bp27_ext5_SBDeviceApplicationSceneHandle__supportsMultiWindowLayouts",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a9097c0",
-    "insns": 39,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDeviceApplicationSceneHandle",
     "sel": "_updateIdleTimerForReason:",
     "is_class": false,
     "cname": "bp27_ext5_SBDeviceApplicationSceneHandle__updateIdleTimerForReason",
@@ -6575,20 +5772,6 @@
     "arg_types": [],
     "va": "0x22a28020c",
     "insns": 2,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDeviceApplicationSceneHandle",
-    "sel": "activationInterfaceOrientationForOrientation:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBDeviceApplicationSceneHandle_activationInterfaceOrientationForOrientation",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "long long"
-    ],
-    "va": "0x22a27ff90",
-    "insns": 70,
     "exists_160": true
   },
   {
@@ -6618,18 +5801,6 @@
     ],
     "va": "0x22a23ce08",
     "insns": 11,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDeviceApplicationSceneHandle",
-    "sel": "backgroundStyle",
-    "is_class": false,
-    "cname": "bp27_ext5_SBDeviceApplicationSceneHandle_backgroundStyle",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a23d4ac",
-    "insns": 41,
     "exists_160": true
   },
   {
@@ -6668,18 +5839,6 @@
     "arg_types": [],
     "va": "0x22a299764",
     "insns": 15,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDeviceApplicationSceneHandle",
-    "sel": "currentInterfaceOrientation",
-    "is_class": false,
-    "cname": "bp27_ext5_SBDeviceApplicationSceneHandle_currentInterfaceOrientation",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a279488",
-    "insns": 14,
     "exists_160": true
   },
   {
@@ -6732,20 +5891,6 @@
   },
   {
     "cls": "SBDeviceApplicationSceneHandle",
-    "sel": "defaultStatusBarHeightForOrientation:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBDeviceApplicationSceneHandle_defaultStatusBarHeightForOrientation",
-    "sig": "x,x,x",
-    "ret": "d",
-    "arg_types": [
-      "long long"
-    ],
-    "va": "0x22a902688",
-    "insns": 47,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDeviceApplicationSceneHandle",
     "sel": "defaultStatusBarStyle",
     "is_class": false,
     "cname": "bp27_ext5_SBDeviceApplicationSceneHandle_defaultStatusBarStyle",
@@ -6766,32 +5911,6 @@
     "arg_types": [],
     "va": "0x22a272144",
     "insns": 5,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDeviceApplicationSceneHandle",
-    "sel": "isAutoHideEnabledForHomeAffordance",
-    "is_class": false,
-    "cname": "bp27_ext5_SBDeviceApplicationSceneHandle_isAutoHideEnabledForHomeAffordance",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a398b78",
-    "insns": 20,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDeviceApplicationSceneHandle",
-    "sel": "isCurrentStatusBarHiddenForOrientation:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBDeviceApplicationSceneHandle_isCurrentStatusBarHiddenForOrientation",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "long long"
-    ],
-    "va": "0x22a902384",
-    "insns": 3,
     "exists_160": true
   },
   {
@@ -6852,20 +5971,6 @@
     "arg_types": [],
     "va": "0x22a901f9c",
     "insns": 12,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDeviceApplicationSceneHandle",
-    "sel": "isStatusBarForcedHiddenForOrientation:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBDeviceApplicationSceneHandle_isStatusBarForcedHiddenForOrientation",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "long long"
-    ],
-    "va": "0x22a3c1978",
-    "insns": 35,
     "exists_160": true
   },
   {
@@ -7102,18 +6207,6 @@
   },
   {
     "cls": "SBDeviceApplicationSceneHandle",
-    "sel": "statusBarAlpha",
-    "is_class": false,
-    "cname": "bp27_ext5_SBDeviceApplicationSceneHandle_statusBarAlpha",
-    "sig": "x,x",
-    "ret": "d",
-    "arg_types": [],
-    "va": "0x22a9025c8",
-    "insns": 27,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDeviceApplicationSceneHandle",
     "sel": "statusBarAvoidanceFrame",
     "is_class": false,
     "cname": "bp27_ext5_SBDeviceApplicationSceneHandle_statusBarAvoidanceFrame",
@@ -7136,18 +6229,6 @@
     ],
     "va": "0x22a902634",
     "insns": 21,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDeviceApplicationSceneHandle",
-    "sel": "statusBarOrientation",
-    "is_class": false,
-    "cname": "bp27_ext5_SBDeviceApplicationSceneHandle_statusBarOrientation",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a2ba010",
-    "insns": 20,
     "exists_160": true
   },
   {
@@ -7196,18 +6277,6 @@
     "arg_types": [],
     "va": "0x22a275238",
     "insns": 10,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDeviceApplicationSceneHandle",
-    "sel": "wantsDeviceOrientationEventsEnabled",
-    "is_class": false,
-    "cname": "bp27_ext5_SBDeviceApplicationSceneHandle_wantsDeviceOrientationEventsEnabled",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a2ba440",
-    "insns": 48,
     "exists_160": true
   },
   {
@@ -7285,20 +6354,6 @@
     ],
     "va": "0x22ab33fb8",
     "insns": 57,
-    "exists_160": true
-  },
-  {
-    "cls": "SBAppViewController",
-    "sel": "_transformHostedAppViewForRotationToOrientation:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBAppViewController__transformHostedAppViewForRotationToOrientation",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "long long"
-    ],
-    "va": "0x22ab335d4",
-    "insns": 130,
     "exists_160": true
   },
   {
@@ -9587,20 +8642,6 @@
     "arg_types": [],
     "va": "0x22adb33a8",
     "insns": 5,
-    "exists_160": true
-  },
-  {
-    "cls": "SBHomeScreenOverlayViewController",
-    "sel": "makeTitledButtonOfClass:",
-    "is_class": false,
-    "cname": "bp27_ext5_SBHomeScreenOverlayViewController_makeTitledButtonOfClass",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "Class"
-    ],
-    "va": "0x22adb1eb4",
-    "insns": 67,
     "exists_160": true
   },
   {

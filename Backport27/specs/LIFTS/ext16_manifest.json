@@ -402,20 +402,6 @@
   },
   {
     "cls": "SBPIPMorphAnimatorDataSource",
-    "sel": "sourceBlackCurtainCornerRadiusForAnimator:",
-    "is_class": false,
-    "cname": "bp27_ext16_SBPIPMorphAnimatorDataSource_sourceBlackCurtainCornerRadiusForAnimator",
-    "sig": "x,x,x",
-    "ret": "d",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22ab4f32c",
-    "insns": 56,
-    "exists_160": true
-  },
-  {
-    "cls": "SBPIPMorphAnimatorDataSource",
     "sel": "sourceCornerRadiusForAnimator:",
     "is_class": false,
     "cname": "bp27_ext16_SBPIPMorphAnimatorDataSource_sourceCornerRadiusForAnimator",
@@ -936,20 +922,6 @@
   },
   {
     "cls": "SBMainDisplaySystemGestureManager",
-    "sel": "setSystemGesturesDisabledForAccessibility:",
-    "is_class": false,
-    "cname": "bp27_ext16_SBMainDisplaySystemGestureManager_setSystemGesturesDisabledForAccessibility",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "_Bool"
-    ],
-    "va": "0x22aa12714",
-    "insns": 43,
-    "exists_160": true
-  },
-  {
-    "cls": "SBMainDisplaySystemGestureManager",
     "sel": "zStackParticipant:updatePreferences:",
     "is_class": false,
     "cname": "bp27_ext16_SBMainDisplaySystemGestureManager_zStackParticipant_updatePreferences",
@@ -1020,20 +992,6 @@
     ],
     "va": "0x22a27c1d0",
     "insns": 6,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDeviceApplicationSceneViewPlaceholderContentViewProvider",
-    "sel": "initWithApplication:",
-    "is_class": false,
-    "cname": "bp27_ext16_SBDeviceApplicationSceneViewPlaceholderContentViewProvider_initWithApplication",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22acf2564",
-    "insns": 2,
     "exists_160": true
   },
   {
@@ -1214,20 +1172,6 @@
   },
   {
     "cls": "SBSceneIdentityProvider",
-    "sel": "newSceneIdentityForApplication:",
-    "is_class": false,
-    "cname": "bp27_ext16_SBSceneIdentityProvider_newSceneIdentityForApplication",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a41a864",
-    "insns": 20,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSceneIdentityProvider",
     "sel": "sceneIdentityForApplication:",
     "is_class": false,
     "cname": "bp27_ext16_SBSceneIdentityProvider_sceneIdentityForApplication",
@@ -1306,21 +1250,6 @@
   },
   {
     "cls": "SBSceneIdentityProvider",
-    "sel": "sceneIdentityForApplication:uniqueIdentifier:",
-    "is_class": false,
-    "cname": "bp27_ext16_SBSceneIdentityProvider_sceneIdentityForApplication_uniqueIdentifier",
-    "sig": "x,x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id",
-      "id"
-    ],
-    "va": "0x22a41a9cc",
-    "insns": 29,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSceneIdentityProvider",
     "sel": "sceneIdentityForApplication:uniqueIdentifier:targetContentIdentifier:",
     "is_class": false,
     "cname": "bp27_ext16_SBSceneIdentityProvider_sceneIdentityForApplication_uniqueIdentifier_targetContentIdentifier",
@@ -1350,21 +1279,6 @@
     ],
     "va": "0x22a41aa94",
     "insns": 1,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSceneDisconnectionManager",
-    "sel": "shouldDisconnectScene:inSwitcher:",
-    "is_class": false,
-    "cname": "bp27_ext16_SBSceneDisconnectionManager_shouldDisconnectScene_inSwitcher",
-    "sig": "x,x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id",
-      "id"
-    ],
-    "va": "0x22ab1628c",
-    "insns": 44,
     "exists_160": true
   },
   {

@@ -8,13 +8,15 @@
 #include <stdint.h>
 #include <string.h>
 
+static inline uint64_t bp27_sel_u64(SEL s) __attribute__((unused));
+static inline uint64_t bp27_sel_u64(SEL s) { uint64_t v = 0; memcpy(&v, &s, sizeof(s)); return v; }
+
 typedef struct { double x, y; } Lift27Point;
 typedef struct { double w, h; } Lift27Size;
 typedef struct { double x, y, w, h; } Lift27Rect;
 typedef struct { double top, left, bottom, right; } Lift27Insets;
 
 extern BP27WindowingMode BP27_CurrentLiveMode(void);
-static inline uint64_t bp27_sel_u64(SEL s) { uint64_t v = 0; memcpy(&v, &s, sizeof(s)); return v; }
 extern const char *bp27_big_preflight_all(void);
 
 static BOOL gBigReady;
@@ -23,15 +25,6 @@ static BOOL bp27_Big_active(void) {
     return gBigReady && BP27_SwitchEnabled("window_manager") && BP27_SwitchEnabled("lift_switcher") && BP27_CurrentLiveMode() != BP27WindowingModeOff;
 }
 
-extern void bp27_big_SBFluidSwitcherItemContainerHeaderView__handleTapGestureRecognizer(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Big_0;
-
-static void bp27_Big_hook_0(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Big_active()) {
-        bp27_big_SBFluidSwitcherItemContainerHeaderView__handleTapGestureRecognizer((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
-    }
-    if (gOrig_Big_0) ((void (*)(id, SEL, uint64_t))gOrig_Big_0)(self, _cmd, p0);
-}
 
 void BP27_RegisterBigHooks(void) {
     if (!BP27_SwitchEnabled("lift_switcher")) return;
@@ -42,10 +35,5 @@ void BP27_RegisterBigHooks(void) {
     }
     gBigReady = YES;
     int installed = 0;
-    {
-        Class c = objc_getClass("SBFluidSwitcherItemContainerHeaderView");
-        SEL s = NSSelectorFromString(@"_handleTapGestureRecognizer:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Big_hook_0, "v@:q", &gOrig_Big_0); installed++; }
-    }
-    BP27_Log("big", @"Big preflight OK (1 lifted, %d live 16.0 hook(s) installed)", installed);
+    BP27_Log("big", @"Big preflight OK (0 lifted, %d live 16.0 hook(s) installed)", installed);
 }

@@ -31,38 +31,5 @@
     "va": "0x22aa5ed0c",
     "insns": 1,
     "exists_160": false
-  },
-  {
-    "cls": "SBKeyboardFocusCoordinator",
-    "sel": "_deferringGraph_applyPendingActiveWindowSceneChange",
-    "is_class": false,
-    "cname": "bp27_wave7_SBKeyboardFocusCoordinator__deferringGraph_applyPendingActiveWindowSceneChange",
-    "sig": "x,x",
-    "ret": "v",
-    "va": "0x22adba4e4",
-    "insns": 2,
-    "exists_160": false
-  },
-  {
-    "cls": "SBKeyboardFocusCoordinator",
-    "sel": "_deferringGraph_focusTargetToRequestForActiveWindowScene:reason:",
-    "is_class": false,
-    "cname": "bp27_wave7_SBKeyboardFocusCoordinator__deferringGraph_focusTargetToRequestForActiveWindowScene_reason",
-    "sig": "x,x,x,x",
-    "ret": "x",
-    "va": "0x22adb97e0",
-    "insns": 2,
-    "exists_160": false
-  },
-  {
-    "cls": "SBKeyboardFocusCoordinator",
-    "sel": "_sbWindowSceneHostingFBSSceneIdentityTokenString:",
-    "is_class": false,
-    "cname": "bp27_wave7_SBKeyboardFocusCoordinator__sbWindowSceneHostingFBSSceneIdentityTokenString",
-    "sig": "x,x,x",
-    "ret": "x",
-    "va": "0x22a37a90c",
-    "insns": 17,
-    "exists_160": false
   }
 ]

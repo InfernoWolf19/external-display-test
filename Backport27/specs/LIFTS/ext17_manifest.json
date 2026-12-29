@@ -14,116 +14,6 @@
     "exists_160": true
   },
   {
-    "cls": "SBLayoutStateSceneIdentityProvider",
-    "sel": "sceneIdentityForApplication:",
-    "is_class": false,
-    "cname": "bp27_ext17_SBLayoutStateSceneIdentityProvider_sceneIdentityForApplication",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a5c2520",
-    "insns": 18,
-    "exists_160": true
-  },
-  {
-    "cls": "SBLayoutStateSceneIdentityProvider",
-    "sel": "sceneIdentityForApplication:excludingIdentifiers:",
-    "is_class": false,
-    "cname": "bp27_ext17_SBLayoutStateSceneIdentityProvider_sceneIdentityForApplication_excludingIdentifiers",
-    "sig": "x,x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id",
-      "id"
-    ],
-    "va": "0x22a5c2568",
-    "insns": 18,
-    "exists_160": true
-  },
-  {
-    "cls": "SBLayoutStateSceneIdentityProvider",
-    "sel": "sceneIdentityForApplication:targetContentIdentifier:",
-    "is_class": false,
-    "cname": "bp27_ext17_SBLayoutStateSceneIdentityProvider_sceneIdentityForApplication_targetContentIdentifier",
-    "sig": "x,x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id",
-      "id"
-    ],
-    "va": "0x22a5c25b0",
-    "insns": 18,
-    "exists_160": true
-  },
-  {
-    "cls": "SBLayoutStateSceneIdentityProvider",
-    "sel": "sceneIdentityForApplication:targetContentIdentifier:allowCanMatches:preferNewScene:visibleIdentifiers:",
-    "is_class": false,
-    "cname": "bp27_ext17_SBLayoutStateSceneIdentityProvider_sceneIdentityForApplication_targetContentIdentifier_allowCanMatches_preferNewScene_visibleIdentifiers",
-    "sig": "x,x,x,x,x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id",
-      "id",
-      "_Bool",
-      "_Bool",
-      "id"
-    ],
-    "va": "0x22a5c25f8",
-    "insns": 19,
-    "exists_160": true
-  },
-  {
-    "cls": "SBLayoutStateSceneIdentityProvider",
-    "sel": "sceneIdentityForApplication:uniqueIdentifier:",
-    "is_class": false,
-    "cname": "bp27_ext17_SBLayoutStateSceneIdentityProvider_sceneIdentityForApplication_uniqueIdentifier",
-    "sig": "x,x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id",
-      "id"
-    ],
-    "va": "0x22a247718",
-    "insns": 17,
-    "exists_160": true
-  },
-  {
-    "cls": "SBLayoutStateSceneIdentityProvider",
-    "sel": "sceneIdentityForApplication:uniqueIdentifier:targetContentIdentifier:",
-    "is_class": false,
-    "cname": "bp27_ext17_SBLayoutStateSceneIdentityProvider_sceneIdentityForApplication_uniqueIdentifier_targetContentIdentifier",
-    "sig": "x,x,x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id",
-      "id",
-      "id"
-    ],
-    "va": "0x22a300f24",
-    "insns": 16,
-    "exists_160": true
-  },
-  {
-    "cls": "SBLayoutStateSceneIdentityProvider",
-    "sel": "sceneIdentityForApplication:uniqueIdentifier:targetContentIdentifier:sceneSessionRole:",
-    "is_class": false,
-    "cname": "bp27_ext17_SBLayoutStateSceneIdentityProvider_sceneIdentityForApplication_uniqueIdentifier_targetContentIdentifier_sceneSessionRole",
-    "sig": "x,x,x,x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id",
-      "id",
-      "id",
-      "id"
-    ],
-    "va": "0x22a5c2644",
-    "insns": 13,
-    "exists_160": true
-  },
-  {
     "cls": "SBWindowDragInteraction",
     "sel": "_locationInView:",
     "is_class": false,
@@ -698,22 +588,6 @@
   },
   {
     "cls": "SBStatusBarPartVisibilityAssertion",
-    "sel": "setStatusBarPartWithIdentifier:hidden:animatedWithDuration:",
-    "is_class": false,
-    "cname": "bp27_ext17_SBStatusBarPartVisibilityAssertion_setStatusBarPartWithIdentifier_hidden_animatedWithDuration",
-    "sig": "x,x,x,x,d",
-    "ret": "v",
-    "arg_types": [
-      "id",
-      "_Bool",
-      "double"
-    ],
-    "va": "0x22a351ff0",
-    "insns": 50,
-    "exists_160": true
-  },
-  {
-    "cls": "SBStatusBarPartVisibilityAssertion",
     "sel": "succinctDescriptionBuilder",
     "is_class": false,
     "cname": "bp27_ext17_SBStatusBarPartVisibilityAssertion_succinctDescriptionBuilder",
@@ -1144,18 +1018,6 @@
     "exists_160": true
   },
   {
-    "cls": "SBPreferenceChangeDodgingModifier",
-    "sel": "zOrderedIdentifiers",
-    "is_class": false,
-    "cname": "bp27_ext17_SBPreferenceChangeDodgingModifier_zOrderedIdentifiers",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a719f0c",
-    "insns": 62,
-    "exists_160": true
-  },
-  {
     "cls": "SBLogWindowController",
     "sel": "hide",
     "is_class": false,
@@ -1229,18 +1091,6 @@
     "arg_types": [],
     "va": "0x22abbd3f4",
     "insns": 53,
-    "exists_160": true
-  },
-  {
-    "cls": "SBApplicationSceneViewController",
-    "sel": "_applicationStatusBarAlpha",
-    "is_class": false,
-    "cname": "bp27_ext17_SBApplicationSceneViewController__applicationStatusBarAlpha",
-    "sig": "x,x",
-    "ret": "d",
-    "arg_types": [],
-    "va": "0x22a2d49dc",
-    "insns": 28,
     "exists_160": true
   },
   {
@@ -1319,22 +1169,6 @@
   },
   {
     "cls": "SBDisplayItemLayoutAttributesCalculator",
-    "sel": "frameForCenterItemWithConfiguration:interfaceOrientation:bounds:",
-    "is_class": false,
-    "cname": "bp27_ext17_SBDisplayItemLayoutAttributesCalculator_frameForCenterItemWithConfiguration_interfaceOrientation_bounds",
-    "sig": "x,x,x,x,d,d,d,d",
-    "ret": "rect",
-    "arg_types": [
-      "long long",
-      "long long",
-      "struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; }"
-    ],
-    "va": "0x22a6ff9b8",
-    "insns": 39,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDisplayItemLayoutAttributesCalculator",
     "sel": "frameForCenterItemWithConfiguration:interfaceOrientation:windowScene:",
     "is_class": false,
     "cname": "bp27_ext17_SBDisplayItemLayoutAttributesCalculator_frameForCenterItemWithConfiguration_interfaceOrientation_windowScene",
@@ -1363,23 +1197,6 @@
     ],
     "va": "0x22a6ff6a0",
     "insns": 39,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDisplayItemLayoutAttributesCalculator",
-    "sel": "frameForLayoutRole:inAppLayout:containerOrientation:windowScene:",
-    "is_class": false,
-    "cname": "bp27_ext17_SBDisplayItemLayoutAttributesCalculator_frameForLayoutRole_inAppLayout_containerOrientation_windowScene",
-    "sig": "x,x,x,x,x,x",
-    "ret": "rect",
-    "arg_types": [
-      "long long",
-      "id",
-      "long long",
-      "id"
-    ],
-    "va": "0x22a24104c",
-    "insns": 4,
     "exists_160": true
   }
 ]

@@ -89,17 +89,6 @@
   },
   {
     "cls": "SBContinuousExposeRootSwitcherModifier",
-    "sel": "displayItemsToExcludeFromStrip",
-    "is_class": false,
-    "cname": "bp27_wave3_SBContinuousExposeRootSwitcherModifier_displayItemsToExcludeFromStrip",
-    "sig": "x,x",
-    "ret": "x",
-    "va": "0x22ab32204",
-    "insns": 26,
-    "exists_160": false
-  },
-  {
-    "cls": "SBContinuousExposeRootSwitcherModifier",
     "sel": "shouldScaleContentToFillBoundsAtIndex:",
     "is_class": false,
     "cname": "bp27_wave3_SBContinuousExposeRootSwitcherModifier_shouldScaleContentToFillBoundsAtIndex",
@@ -119,28 +108,6 @@
     "va": "0x22ab322d4",
     "insns": 2,
     "exists_160": false
-  },
-  {
-    "cls": "SBContinuousExposeRootSwitcherModifier",
-    "sel": "switcherModifierLevelForTransitionEvent:",
-    "is_class": false,
-    "cname": "bp27_wave3_SBContinuousExposeRootSwitcherModifier_switcherModifierLevelForTransitionEvent",
-    "sig": "x,x,x",
-    "ret": "x",
-    "va": "0x22ab30968",
-    "insns": 27,
-    "exists_160": false
-  },
-  {
-    "cls": "SBContinuousExposeAppToAppModifier",
-    "sel": "_layoutSettings",
-    "is_class": false,
-    "cname": "bp27_wave3_SBContinuousExposeAppToAppModifier__layoutSettings",
-    "sig": "x,x",
-    "ret": "x",
-    "va": "0x22a6f8dcc",
-    "insns": 25,
-    "exists_160": true
   },
   {
     "cls": "SBContinuousExposeAppToAppModifier",
@@ -242,28 +209,6 @@
     "exists_160": true
   },
   {
-    "cls": "SBContinuousExposeAppToAppModifier",
-    "sel": "_shouldIgnoreTapsUntilDelay:",
-    "is_class": false,
-    "cname": "bp27_wave3_SBContinuousExposeAppToAppModifier__shouldIgnoreTapsUntilDelay",
-    "sig": "x,x,x",
-    "ret": "x",
-    "va": "0x22a6f8e30",
-    "insns": 32,
-    "exists_160": false
-  },
-  {
-    "cls": "SBContinuousExposeAppToAppModifier",
-    "sel": "perspectiveAngleForIndex:",
-    "is_class": false,
-    "cname": "bp27_wave3_SBContinuousExposeAppToAppModifier_perspectiveAngleForIndex",
-    "sig": "x,x,x",
-    "ret": "point",
-    "va": "0x22a6f8834",
-    "insns": 51,
-    "exists_160": false
-  },
-  {
     "cls": "SBContinuousExposeToHomeSwitcherModifier",
     "sel": "footerViewIconAlignmentForAppLayout:",
     "is_class": false,
@@ -287,17 +232,6 @@
   },
   {
     "cls": "SBStripLayoutWindowingModifier",
-    "sel": "_applyAnimationAttributes:forAppLayout:",
-    "is_class": false,
-    "cname": "bp27_wave3_SBStripLayoutWindowingModifier__applyAnimationAttributes_forAppLayout",
-    "sig": "x,x,x,x",
-    "ret": "v",
-    "va": "0x22a77f044",
-    "insns": 75,
-    "exists_160": false
-  },
-  {
-    "cls": "SBStripLayoutWindowingModifier",
     "sel": "_highlightScaleForAppLayout:pileIndex:",
     "is_class": false,
     "cname": "bp27_wave3_SBStripLayoutWindowingModifier__highlightScaleForAppLayout_pileIndex",
@@ -305,17 +239,6 @@
     "ret": "d",
     "va": "0x22a77f878",
     "insns": 39,
-    "exists_160": false
-  },
-  {
-    "cls": "SBStripLayoutWindowingModifier",
-    "sel": "_isStripStashed",
-    "is_class": false,
-    "cname": "bp27_wave3_SBStripLayoutWindowingModifier__isStripStashed",
-    "sig": "x,x",
-    "ret": "x",
-    "va": "0x22a77fce0",
-    "insns": 64,
     "exists_160": false
   },
   {
@@ -331,28 +254,6 @@
   },
   {
     "cls": "SBStripLayoutWindowingModifier",
-    "sel": "_stripItems",
-    "is_class": false,
-    "cname": "bp27_wave3_SBStripLayoutWindowingModifier__stripItems",
-    "sig": "x,x",
-    "ret": "x",
-    "va": "0x22a77fde8",
-    "insns": 29,
-    "exists_160": false
-  },
-  {
-    "cls": "SBStripLayoutWindowingModifier",
-    "sel": "_stripOriginX",
-    "is_class": false,
-    "cname": "bp27_wave3_SBStripLayoutWindowingModifier__stripOriginX",
-    "sig": "x,x",
-    "ret": "d",
-    "va": "0x22a77fc34",
-    "insns": 43,
-    "exists_160": false
-  },
-  {
-    "cls": "SBStripLayoutWindowingModifier",
     "sel": "_wallpaperDimmingForAppLayout:row:pileIndex:",
     "is_class": false,
     "cname": "bp27_wave3_SBStripLayoutWindowingModifier__wallpaperDimmingForAppLayout_row_pileIndex",
@@ -360,39 +261,6 @@
     "ret": "d",
     "va": "0x22a77f6f0",
     "insns": 20,
-    "exists_160": false
-  },
-  {
-    "cls": "SBStripLayoutWindowingModifier",
-    "sel": "transitionDidUpdate:",
-    "is_class": false,
-    "cname": "bp27_wave3_SBStripLayoutWindowingModifier_transitionDidUpdate",
-    "sig": "x,x,x",
-    "ret": "v",
-    "va": "0x22a77ec04",
-    "insns": 61,
-    "exists_160": false
-  },
-  {
-    "cls": "SBStripLayoutWindowingModifier",
-    "sel": "transitionWillBegin:",
-    "is_class": false,
-    "cname": "bp27_wave3_SBStripLayoutWindowingModifier_transitionWillBegin",
-    "sig": "x,x,x",
-    "ret": "v",
-    "va": "0x22a77ebac",
-    "insns": 22,
-    "exists_160": false
-  },
-  {
-    "cls": "SBStripLayoutWindowingModifier",
-    "sel": "willBegin",
-    "is_class": false,
-    "cname": "bp27_wave3_SBStripLayoutWindowingModifier_willBegin",
-    "sig": "x,x",
-    "ret": "v",
-    "va": "0x22a77da20",
-    "insns": 1,
     "exists_160": false
   },
   {
@@ -595,50 +463,6 @@
   },
   {
     "cls": "SBHomePeekWindowingModifier",
-    "sel": "_configureAndAddDismissalTransitionRequest:",
-    "is_class": false,
-    "cname": "bp27_wave3_SBHomePeekWindowingModifier__configureAndAddDismissalTransitionRequest",
-    "sig": "x,x,x",
-    "ret": "v",
-    "va": "0x22a77c2bc",
-    "insns": 35,
-    "exists_160": false
-  },
-  {
-    "cls": "SBHomePeekWindowingModifier",
-    "sel": "_numberOfPeekingItemsAboveDisplayItem:inAppLayout:bounds:",
-    "is_class": false,
-    "cname": "bp27_wave3_SBHomePeekWindowingModifier__numberOfPeekingItemsAboveDisplayItem_inAppLayout_bounds",
-    "sig": "x,x,x,x,d,d,d,d",
-    "ret": "x",
-    "va": "0x22a77d26c",
-    "insns": 66,
-    "exists_160": false
-  },
-  {
-    "cls": "SBHomePeekWindowingModifier",
-    "sel": "_perspectiveAngleForPeekingEdge:",
-    "is_class": false,
-    "cname": "bp27_wave3_SBHomePeekWindowingModifier__perspectiveAngleForPeekingEdge",
-    "sig": "x,x,x",
-    "ret": "point",
-    "va": "0x22a77ca64",
-    "insns": 30,
-    "exists_160": false
-  },
-  {
-    "cls": "SBHomePeekWindowingModifier",
-    "sel": "destinationAppLayoutForDismissingCurrentMode",
-    "is_class": false,
-    "cname": "bp27_wave3_SBHomePeekWindowingModifier_destinationAppLayoutForDismissingCurrentMode",
-    "sig": "x,x",
-    "ret": "x",
-    "va": "0x22a77d034",
-    "insns": 1,
-    "exists_160": false
-  },
-  {
-    "cls": "SBHomePeekWindowingModifier",
     "sel": "isHomeScreenContentRequired",
     "is_class": false,
     "cname": "bp27_wave3_SBHomePeekWindowingModifier_isHomeScreenContentRequired",
@@ -716,17 +540,6 @@
   },
   {
     "cls": "SBHomePeekWindowingModifier",
-    "sel": "tappedOutsideToDismiss:",
-    "is_class": false,
-    "cname": "bp27_wave3_SBHomePeekWindowingModifier_tappedOutsideToDismiss",
-    "sig": "x,x,x",
-    "ret": "v",
-    "va": "0x22a77c240",
-    "insns": 31,
-    "exists_160": false
-  },
-  {
-    "cls": "SBHomePeekWindowingModifier",
     "sel": "transactionCompletionOptions",
     "is_class": false,
     "cname": "bp27_wave3_SBHomePeekWindowingModifier_transactionCompletionOptions",
@@ -734,28 +547,6 @@
     "ret": "x",
     "va": "0x22a77cc94",
     "insns": 10,
-    "exists_160": false
-  },
-  {
-    "cls": "SBHomePeekWindowingModifier",
-    "sel": "transitionWillBegin:",
-    "is_class": false,
-    "cname": "bp27_wave3_SBHomePeekWindowingModifier_transitionWillBegin",
-    "sig": "x,x,x",
-    "ret": "v",
-    "va": "0x22a77c080",
-    "insns": 22,
-    "exists_160": false
-  },
-  {
-    "cls": "SBHomePeekWindowingModifier",
-    "sel": "willBegin",
-    "is_class": false,
-    "cname": "bp27_wave3_SBHomePeekWindowingModifier_willBegin",
-    "sig": "x,x",
-    "ret": "v",
-    "va": "0x22a77bfd0",
-    "insns": 1,
     "exists_160": false
   },
   {
@@ -767,17 +558,6 @@
     "ret": "x",
     "va": "0x22a776764",
     "insns": 2,
-    "exists_160": false
-  },
-  {
-    "cls": "SBAppExposeWindowingModifier",
-    "sel": "appLayoutToScrollToBeforeReopeningClosedWindows",
-    "is_class": false,
-    "cname": "bp27_wave3_SBAppExposeWindowingModifier_appLayoutToScrollToBeforeReopeningClosedWindows",
-    "sig": "x,x",
-    "ret": "x",
-    "va": "0x22a7767f4",
-    "insns": 34,
     "exists_160": false
   },
   {
@@ -815,17 +595,6 @@
   },
   {
     "cls": "SBAppExposeWindowingModifier",
-    "sel": "itemInserted:",
-    "is_class": false,
-    "cname": "bp27_wave3_SBAppExposeWindowingModifier_itemInserted",
-    "sig": "x,x,x",
-    "ret": "v",
-    "va": "0x22a776628",
-    "insns": 30,
-    "exists_160": false
-  },
-  {
-    "cls": "SBAppExposeWindowingModifier",
     "sel": "plusButtonAlpha",
     "is_class": false,
     "cname": "bp27_wave3_SBAppExposeWindowingModifier_plusButtonAlpha",
@@ -848,17 +617,6 @@
   },
   {
     "cls": "SBAppExposeWindowingModifier",
-    "sel": "transitionDidUpdate:",
-    "is_class": false,
-    "cname": "bp27_wave3_SBAppExposeWindowingModifier_transitionDidUpdate",
-    "sig": "x,x,x",
-    "ret": "v",
-    "va": "0x22a7760f8",
-    "insns": 57,
-    "exists_160": false
-  },
-  {
-    "cls": "SBAppExposeWindowingModifier",
     "sel": "wantsSpaceAccessoryViewPointerInteractionsForAppLayout:",
     "is_class": false,
     "cname": "bp27_wave3_SBAppExposeWindowingModifier_wantsSpaceAccessoryViewPointerInteractionsForAppLayout",
@@ -866,39 +624,6 @@
     "ret": "x",
     "va": "0x22a776774",
     "insns": 2,
-    "exists_160": false
-  },
-  {
-    "cls": "SBFlexibleWindowingExposeToHomePeekWindowingModifier",
-    "sel": "transitionDidComplete:",
-    "is_class": false,
-    "cname": "bp27_wave3_SBFlexibleWindowingExposeToHomePeekWindowingModifier_transitionDidComplete",
-    "sig": "x,x,x",
-    "ret": "v",
-    "va": "0x22a784a6c",
-    "insns": 1,
-    "exists_160": false
-  },
-  {
-    "cls": "SBFlexibleWindowingToAppExposeWindowingModifier",
-    "sel": "didComplete",
-    "is_class": false,
-    "cname": "bp27_wave3_SBFlexibleWindowingToAppExposeWindowingModifier_didComplete",
-    "sig": "x,x",
-    "ret": "v",
-    "va": "0x22a7856e4",
-    "insns": 22,
-    "exists_160": false
-  },
-  {
-    "cls": "SBFlexibleWindowingToAppExposeWindowingModifier",
-    "sel": "transitionDidComplete:",
-    "is_class": false,
-    "cname": "bp27_wave3_SBFlexibleWindowingToAppExposeWindowingModifier_transitionDidComplete",
-    "sig": "x,x,x",
-    "ret": "v",
-    "va": "0x22a78596c",
-    "insns": 1,
     "exists_160": false
   }
 ]

@@ -24,851 +24,689 @@ static BOOL bp27_Ext9_active(void) {
     return gExt9Ready && BP27_SwitchEnabled("window_manager") && BP27_SwitchEnabled("lift_switcher") && BP27_CurrentLiveMode() != BP27WindowingModeOff;
 }
 
-extern Lift27Rect bp27_ext9_SBHomeScreenContinuousExposeSwitcherModifier_frameForIndex(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext9_0;
 extern uint64_t bp27_ext9_SBHomeScreenContinuousExposeSwitcherModifier_isContainerStatusBarVisible(uint64_t, uint64_t);
-static IMP gOrig_Ext9_1;
+static IMP gOrig_Ext9_0;
 extern uint64_t bp27_ext9_SBHomeScreenContinuousExposeSwitcherModifier_isLayoutRoleSelectable_inAppLayout(uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext9_2;
+static IMP gOrig_Ext9_1;
 extern uint64_t bp27_ext9_SBHomeScreenContinuousExposeSwitcherModifier_isScrollEnabled(uint64_t, uint64_t);
-static IMP gOrig_Ext9_3;
+static IMP gOrig_Ext9_2;
 extern uint64_t bp27_ext9_SBHomeScreenContinuousExposeSwitcherModifier_shadowStyleForLayoutRole_inAppLayout(uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext9_4;
+static IMP gOrig_Ext9_3;
 extern uint64_t bp27_ext9_SBHomeScreenContinuousExposeSwitcherModifier_shouldAllowContentViewTouchesForLayoutRole_inAppLayout(uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext9_5;
+static IMP gOrig_Ext9_4;
 extern double bp27_ext9_SBHomeScreenContinuousExposeSwitcherModifier_titleAndIconOpacityForIndex(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext9_6;
+static IMP gOrig_Ext9_5;
 extern double bp27_ext9_SBHomeScreenContinuousExposeSwitcherModifier_titleOpacityForIndex(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext9_7;
+static IMP gOrig_Ext9_6;
 extern uint64_t bp27_ext9_SBHomeScreenContinuousExposeSwitcherModifier_touchBehaviorForLayoutRole_inAppLayout(uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext9_8;
+static IMP gOrig_Ext9_7;
 extern uint64_t bp27_ext9_SBHomeGestureToZoomDownSwitcherModifier_completesWhenChildrenComplete(uint64_t, uint64_t);
-static IMP gOrig_Ext9_9;
+static IMP gOrig_Ext9_8;
 extern uint64_t bp27_ext9_SBHomeGestureToZoomDownSwitcherModifier_homeScreenBackdropBlurType(uint64_t, uint64_t);
-static IMP gOrig_Ext9_10;
+static IMP gOrig_Ext9_9;
 extern uint64_t bp27_ext9_SBHomeGestureToZoomDownSwitcherModifier_isHomeScreenContentRequired(uint64_t, uint64_t);
-static IMP gOrig_Ext9_11;
+static IMP gOrig_Ext9_10;
 extern uint64_t bp27_ext9_SBHomeGestureToZoomDownSwitcherModifier_isSwitcherWindowUserInteractionEnabled(uint64_t, uint64_t);
-static IMP gOrig_Ext9_12;
+static IMP gOrig_Ext9_11;
 extern uint64_t bp27_ext9_SBHomeGestureToZoomDownSwitcherModifier_isSwitcherWindowVisible(uint64_t, uint64_t);
-static IMP gOrig_Ext9_13;
+static IMP gOrig_Ext9_12;
 extern uint64_t bp27_ext9_SBHomeGestureToZoomDownSwitcherModifier_isWallpaperRequiredForSwitcher(uint64_t, uint64_t);
-static IMP gOrig_Ext9_14;
+static IMP gOrig_Ext9_13;
 extern uint64_t bp27_ext9_SBHomeGestureToZoomDownSwitcherModifier_wallpaperStyle(uint64_t, uint64_t);
-static IMP gOrig_Ext9_15;
+static IMP gOrig_Ext9_14;
 extern uint64_t bp27_ext9_SBHomeToSwitcherSwitcherModifier__dismissForEmptySwitcherResponseName(uint64_t, uint64_t);
-static IMP gOrig_Ext9_16;
+static IMP gOrig_Ext9_15;
 extern uint64_t bp27_ext9_SBHomeToSwitcherSwitcherModifier_appLayoutToScrollToDuringTransition(uint64_t, uint64_t);
-static IMP gOrig_Ext9_17;
+static IMP gOrig_Ext9_16;
 extern double bp27_ext9_SBHomeToSwitcherSwitcherModifier_containerStatusBarAnimationDuration(uint64_t, uint64_t);
-static IMP gOrig_Ext9_18;
+static IMP gOrig_Ext9_17;
 extern uint64_t bp27_ext9_SBHomeToSwitcherSwitcherModifier_direction(uint64_t, uint64_t);
-static IMP gOrig_Ext9_19;
+static IMP gOrig_Ext9_18;
 extern uint64_t bp27_ext9_SBHomeToSwitcherSwitcherModifier_handleTimerEvent(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext9_20;
+static IMP gOrig_Ext9_19;
 extern uint64_t bp27_ext9_SBHomeToSwitcherSwitcherModifier_isEffectivelyHome(uint64_t, uint64_t);
-static IMP gOrig_Ext9_21;
+static IMP gOrig_Ext9_20;
 extern uint64_t bp27_ext9_SBHomeToSwitcherSwitcherModifier_multitaskingModifier(uint64_t, uint64_t);
-static IMP gOrig_Ext9_22;
-extern uint64_t bp27_ext9_SBHomeToSwitcherSwitcherModifier_transitionWillBegin(uint64_t, uint64_t);
-static IMP gOrig_Ext9_23;
+static IMP gOrig_Ext9_21;
 extern uint64_t bp27_ext9_SBHomeToSwitcherSwitcherModifier_transitionWillUpdate(uint64_t, uint64_t);
-static IMP gOrig_Ext9_24;
+static IMP gOrig_Ext9_22;
 extern uint64_t bp27_ext9_SBSplitDisplayItemPulseTransitionSwitcherModifier_appLayout(uint64_t, uint64_t);
-static IMP gOrig_Ext9_25;
-extern double bp27_ext9_SBSplitDisplayItemPulseTransitionSwitcherModifier_backgroundOpacityForIndex(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext9_26;
+static IMP gOrig_Ext9_23;
 extern uint64_t bp27_ext9_SBSplitDisplayItemPulseTransitionSwitcherModifier_completesWhenChildrenComplete(uint64_t, uint64_t);
-static IMP gOrig_Ext9_27;
+static IMP gOrig_Ext9_24;
 extern uint64_t bp27_ext9_SBSplitDisplayItemPulseTransitionSwitcherModifier_handleTransitionEvent(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext9_28;
+static IMP gOrig_Ext9_25;
 extern uint64_t bp27_ext9_SBSplitDisplayItemPulseTransitionSwitcherModifier_layoutRole(uint64_t, uint64_t);
-static IMP gOrig_Ext9_29;
+static IMP gOrig_Ext9_26;
 extern uint64_t bp27_ext9_SBSplitDisplayItemPulseTransitionSwitcherModifier_visibleHomeAffordanceLayoutElements(uint64_t, uint64_t);
-static IMP gOrig_Ext9_30;
+static IMP gOrig_Ext9_27;
 extern uint64_t bp27_ext9_SBHomeGestureToMixedGridSwitcherSwitcherModifier__dismissForEmptySwitcherResponseName(uint64_t, uint64_t);
-static IMP gOrig_Ext9_31;
+static IMP gOrig_Ext9_28;
 extern uint64_t bp27_ext9_SBHomeGestureToMixedGridSwitcherSwitcherModifier__firstFloatingAppLayout(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext9_32;
+static IMP gOrig_Ext9_29;
 extern uint64_t bp27_ext9_SBHomeGestureToMixedGridSwitcherSwitcherModifier__newMixedGridModifier(uint64_t, uint64_t);
-static IMP gOrig_Ext9_33;
-extern uint64_t bp27_ext9_SBGestureInitiatedIconZoomAnimationAttributesSwitcherModifier_animationAttributesForLayoutElement(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext9_34;
+static IMP gOrig_Ext9_30;
 extern uint64_t bp27_ext9_SBGestureInitiatedIconZoomAnimationAttributesSwitcherModifier_handleTimerEvent(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext9_35;
-extern double bp27_ext9_SBGestureInitiatedIconZoomAnimationAttributesSwitcherModifier_scaleForIndex(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext9_36;
+static IMP gOrig_Ext9_31;
 extern uint64_t bp27_ext9_SBSwitcherToAppExposeSwitcherModifier__newAppExposeModifier(uint64_t, uint64_t);
-static IMP gOrig_Ext9_37;
-extern double bp27_ext9_SBSwitcherToAppExposeSwitcherModifier__offsetForPushingCardsOffscreenAtIndex(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext9_38;
-extern uint64_t bp27_ext9_SBSwitcherToAppExposeSwitcherModifier_animationAttributesForLayoutElement(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext9_39;
+static IMP gOrig_Ext9_32;
 extern Lift27Rect bp27_ext9_SBSwitcherToAppExposeSwitcherModifier_frameForIndex(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext9_40;
-extern uint64_t bp27_ext9_SBSwitcherToAppExposeSwitcherModifier_handleTimerEvent(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext9_41;
+static IMP gOrig_Ext9_33;
 extern uint64_t bp27_ext9_SBSwitcherToAppExposeSwitcherModifier_transitionWillBegin(uint64_t, uint64_t);
-static IMP gOrig_Ext9_42;
+static IMP gOrig_Ext9_34;
 extern uint64_t bp27_ext9_SBSwitcherToAppExposeSwitcherModifier_transitionWillUpdate(uint64_t, uint64_t);
-static IMP gOrig_Ext9_43;
+static IMP gOrig_Ext9_35;
 extern uint64_t bp27_ext9_SBSwitcherToAppExposeSwitcherModifier_visibleAppLayouts(uint64_t, uint64_t);
-static IMP gOrig_Ext9_44;
+static IMP gOrig_Ext9_36;
 extern double bp27_ext9_SBScrunchGestureSwitcherModifierEvent_absoluteScale(uint64_t, uint64_t);
-static IMP gOrig_Ext9_45;
+static IMP gOrig_Ext9_37;
 extern Lift27Point bp27_ext9_SBScrunchGestureSwitcherModifierEvent_centroid(uint64_t, uint64_t);
-static IMP gOrig_Ext9_46;
+static IMP gOrig_Ext9_38;
 extern Lift27Point bp27_ext9_SBScrunchGestureSwitcherModifierEvent_translationWithoutScale(uint64_t, uint64_t);
-static IMP gOrig_Ext9_47;
+static IMP gOrig_Ext9_39;
 extern uint64_t bp27_ext9_SBScrunchGestureSwitcherModifierEvent_type(uint64_t, uint64_t);
-static IMP gOrig_Ext9_48;
+static IMP gOrig_Ext9_40;
 extern Lift27Point bp27_ext9_SBScrollSwitcherModifierEvent_contentOffset(uint64_t, uint64_t);
-static IMP gOrig_Ext9_49;
+static IMP gOrig_Ext9_41;
 extern uint64_t bp27_ext9_SBScrollSwitcherModifierEvent_descriptionBuilderWithMultilinePrefix(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext9_50;
+static IMP gOrig_Ext9_42;
 extern uint64_t bp27_ext9_SBScrollSwitcherModifierEvent_isUserInitiated(uint64_t, uint64_t);
-static IMP gOrig_Ext9_51;
+static IMP gOrig_Ext9_43;
 extern uint64_t bp27_ext9_SBScrollSwitcherModifierEvent_phase(uint64_t, uint64_t);
-static IMP gOrig_Ext9_52;
+static IMP gOrig_Ext9_44;
 extern uint64_t bp27_ext9_SBScrollSwitcherModifierEvent_type(uint64_t, uint64_t);
-static IMP gOrig_Ext9_53;
+static IMP gOrig_Ext9_45;
 extern uint64_t bp27_ext9_SBRouteToMixedGridSwitcherModifier_handleTransitionEvent(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext9_54;
+static IMP gOrig_Ext9_46;
 extern uint64_t bp27_ext9_SBRouteToMixedGridSwitcherModifier_reversesFloatingCardDirection(uint64_t, uint64_t);
-static IMP gOrig_Ext9_55;
+static IMP gOrig_Ext9_47;
 extern uint64_t bp27_ext9_SBMixedGridHomeGestureRootSwitcherModifier__newMultitaskingModifier(uint64_t, uint64_t);
-static IMP gOrig_Ext9_56;
+static IMP gOrig_Ext9_48;
 extern uint64_t bp27_ext9_SBMixedGridHomeGestureRootSwitcherModifier_canTransitionWithoutGestureModifier(uint64_t, uint64_t);
-static IMP gOrig_Ext9_57;
+static IMP gOrig_Ext9_49;
 extern uint64_t bp27_ext9_SBMixedGridHomeGestureRootSwitcherModifier_completesWhenChildrenComplete(uint64_t, uint64_t);
-static IMP gOrig_Ext9_58;
+static IMP gOrig_Ext9_50;
 extern uint64_t bp27_ext9_SBMixedGridHomeGestureRootSwitcherModifier_gestureChildModifierForGestureEvent_activeTransitionModifier(uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext9_59;
+static IMP gOrig_Ext9_51;
 extern uint64_t bp27_ext9_SBMixedGridHomeGestureRootSwitcherModifier_gestureType(uint64_t, uint64_t);
-static IMP gOrig_Ext9_60;
+static IMP gOrig_Ext9_52;
 extern uint64_t bp27_ext9_SBMixedGridHomeGestureRootSwitcherModifier_wantsAsynchronousSurfaceRetentionAssertion(uint64_t, uint64_t);
-static IMP gOrig_Ext9_61;
-extern uint64_t bp27_ext9_SBHomeGrabberRotationView__addWrapperViewWithOrientation(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext9_62;
+static IMP gOrig_Ext9_53;
 extern uint64_t bp27_ext9_SBHomeGrabberRotationView_grabberView(uint64_t, uint64_t);
-static IMP gOrig_Ext9_63;
+static IMP gOrig_Ext9_54;
 extern void bp27_ext9_SBHomeGrabberRotationView_layoutSubviews(uint64_t, uint64_t);
-static IMP gOrig_Ext9_64;
+static IMP gOrig_Ext9_55;
 extern uint64_t bp27_ext9_SBHomeGrabberRotationView_orientation(uint64_t, uint64_t);
-static IMP gOrig_Ext9_65;
-extern uint64_t bp27_ext9_SBInsertionSwitcherModifier_animationAttributesForLayoutElement(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext9_66;
+static IMP gOrig_Ext9_56;
 extern uint64_t bp27_ext9_SBInsertionSwitcherModifier_clipsToUnobscuredMarginAtIndex(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext9_67;
-extern double bp27_ext9_SBInsertionSwitcherModifier_opacityForLayoutRole_inAppLayout_atIndex(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext9_68;
+static IMP gOrig_Ext9_57;
 extern uint64_t bp27_ext9_SBInsertionSwitcherModifier_phase(uint64_t, uint64_t);
-static IMP gOrig_Ext9_69;
+static IMP gOrig_Ext9_58;
 extern Lift27Point bp27_ext9_SBInsertionSwitcherModifier_scrollViewContentOffset(uint64_t, uint64_t);
-static IMP gOrig_Ext9_70;
-extern uint64_t bp27_ext9_SBHighlightSwitcherModifier_animationAttributesForLayoutElement(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext9_71;
+static IMP gOrig_Ext9_59;
 extern uint64_t bp27_ext9_SBHighlightSwitcherModifier_handleHighlightEvent(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext9_72;
+static IMP gOrig_Ext9_60;
 extern uint64_t bp27_ext9_SBHighlightSwitcherModifier_shouldAccessoryDrawShadowForAppLayout(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext9_73;
+static IMP gOrig_Ext9_61;
 extern uint64_t bp27_ext9_SBHighlightSwitcherModifier_stylesCornerRadii(uint64_t, uint64_t);
-static IMP gOrig_Ext9_74;
-extern uint64_t bp27_ext9_SBHighlightSwitcherModifier_topMostLayoutElements(uint64_t, uint64_t);
-static IMP gOrig_Ext9_75;
+static IMP gOrig_Ext9_62;
 extern uint64_t bp27_ext9_SBFluidSwitcherGestureExclusionCompositeShape_debugView(uint64_t, uint64_t);
-static IMP gOrig_Ext9_76;
-extern uint64_t bp27_ext9_SBEntityRemovalSlideOffscreenSwitcherModifier_animationAttributesForLayoutElement(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext9_77;
+static IMP gOrig_Ext9_63;
 extern void bp27_ext9_SBEntityRemovalSlideOffscreenSwitcherModifier_didMoveToParentModifier(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext9_78;
+static IMP gOrig_Ext9_64;
 extern uint64_t bp27_ext9_SBEntityRemovalSlideOffscreenSwitcherModifier_handleTimerEvent(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext9_79;
-extern double bp27_ext9_SBEntityRemovalSlideOffscreenSwitcherModifier_scaleForIndex(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext9_80;
+static IMP gOrig_Ext9_65;
 extern uint64_t bp27_ext9_SBEntityRemovalSlideOffscreenSwitcherModifier_visibleAppLayouts(uint64_t, uint64_t);
-static IMP gOrig_Ext9_81;
-extern uint64_t bp27_ext9_SBEntityRemovalCrossblurSwitcherModifier_animationAttributesForLayoutElement(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext9_82;
+static IMP gOrig_Ext9_66;
 extern void bp27_ext9_SBEntityRemovalCrossblurSwitcherModifier_didMoveToParentModifier(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext9_83;
-extern Lift27Rect bp27_ext9_SBEntityRemovalCrossblurSwitcherModifier_frameForIndex(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext9_84;
+static IMP gOrig_Ext9_67;
 extern uint64_t bp27_ext9_SBEntityRemovalCrossblurSwitcherModifier_handleTimerEvent(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext9_85;
+static IMP gOrig_Ext9_68;
 extern double bp27_ext9_SBEntityRemovalCrossblurSwitcherModifier_opacityForLayoutRole_inAppLayout_atIndex(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext9_86;
-extern double bp27_ext9_SBEntityRemovalCrossblurSwitcherModifier_scaleForIndex(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext9_87;
+static IMP gOrig_Ext9_69;
 extern uint64_t bp27_ext9_SBEntityRemovalCrossblurSwitcherModifier_transitionDidEnd(uint64_t, uint64_t);
-static IMP gOrig_Ext9_88;
+static IMP gOrig_Ext9_70;
 extern uint64_t bp27_ext9_SBEntityRemovalCrossblurSwitcherModifier_visibleAppLayouts(uint64_t, uint64_t);
-static IMP gOrig_Ext9_89;
+static IMP gOrig_Ext9_71;
 extern uint64_t bp27_ext9_SBContinuousExposeWindowDragDestinationSwitcherModifier_destinationDelegate(uint64_t, uint64_t);
-static IMP gOrig_Ext9_90;
+static IMP gOrig_Ext9_72;
 extern uint64_t bp27_ext9_SBContinuousExposeWindowDragDestinationSwitcherModifier_proposedAppLayout(uint64_t, uint64_t);
-static IMP gOrig_Ext9_91;
+static IMP gOrig_Ext9_73;
 extern uint64_t bp27_ext9_SBContinuousExposeWindowDragDestinationSwitcherModifier_proposedDestination(uint64_t, uint64_t);
-static IMP gOrig_Ext9_92;
+static IMP gOrig_Ext9_74;
 extern uint64_t bp27_ext9_SBContinuousExposeWindowDragDestinationSwitcherModifier_selectedDisplayItem(uint64_t, uint64_t);
-static IMP gOrig_Ext9_93;
+static IMP gOrig_Ext9_75;
 
-static Lift27Rect bp27_Ext9_hook_0(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Ext9_active()) {
-        return bp27_ext9_SBHomeScreenContinuousExposeSwitcherModifier_frameForIndex((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
-    }
-    return gOrig_Ext9_0 ? ((Lift27Rect (*)(id, SEL, uint64_t))gOrig_Ext9_0)(self, _cmd, p0) : (Lift27Rect){0,0,0,0};
-}
-
-static uint64_t bp27_Ext9_hook_1(id self, SEL _cmd) {
+static uint64_t bp27_Ext9_hook_0(id self, SEL _cmd) {
     if (bp27_Ext9_active()) {
         return bp27_ext9_SBHomeScreenContinuousExposeSwitcherModifier_isContainerStatusBarVisible((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
-    return gOrig_Ext9_1 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_1)(self, _cmd) : 0ULL;
+    return gOrig_Ext9_0 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_0)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Ext9_hook_2(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
+static uint64_t bp27_Ext9_hook_1(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Ext9_active()) {
         return bp27_ext9_SBHomeScreenContinuousExposeSwitcherModifier_isLayoutRoleSelectable_inAppLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
     }
-    return gOrig_Ext9_2 ? ((uint64_t (*)(id, SEL, uint64_t, uint64_t))gOrig_Ext9_2)(self, _cmd, p0, p1) : 0ULL;
+    return gOrig_Ext9_1 ? ((uint64_t (*)(id, SEL, uint64_t, uint64_t))gOrig_Ext9_1)(self, _cmd, p0, p1) : 0ULL;
 }
 
-static uint64_t bp27_Ext9_hook_3(id self, SEL _cmd) {
+static uint64_t bp27_Ext9_hook_2(id self, SEL _cmd) {
     if (bp27_Ext9_active()) {
         return bp27_ext9_SBHomeScreenContinuousExposeSwitcherModifier_isScrollEnabled((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
-    return gOrig_Ext9_3 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_3)(self, _cmd) : 0ULL;
+    return gOrig_Ext9_2 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_2)(self, _cmd) : 0ULL;
+}
+
+static uint64_t bp27_Ext9_hook_3(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
+    if (bp27_Ext9_active()) {
+        return bp27_ext9_SBHomeScreenContinuousExposeSwitcherModifier_shadowStyleForLayoutRole_inAppLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
+    }
+    return gOrig_Ext9_3 ? ((uint64_t (*)(id, SEL, uint64_t, uint64_t))gOrig_Ext9_3)(self, _cmd, p0, p1) : 0ULL;
 }
 
 static uint64_t bp27_Ext9_hook_4(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBHomeScreenContinuousExposeSwitcherModifier_shadowStyleForLayoutRole_inAppLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
+        return bp27_ext9_SBHomeScreenContinuousExposeSwitcherModifier_shouldAllowContentViewTouchesForLayoutRole_inAppLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
     }
     return gOrig_Ext9_4 ? ((uint64_t (*)(id, SEL, uint64_t, uint64_t))gOrig_Ext9_4)(self, _cmd, p0, p1) : 0ULL;
 }
 
-static uint64_t bp27_Ext9_hook_5(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
+static double bp27_Ext9_hook_5(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBHomeScreenContinuousExposeSwitcherModifier_shouldAllowContentViewTouchesForLayoutRole_inAppLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
+        return bp27_ext9_SBHomeScreenContinuousExposeSwitcherModifier_titleAndIconOpacityForIndex((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
-    return gOrig_Ext9_5 ? ((uint64_t (*)(id, SEL, uint64_t, uint64_t))gOrig_Ext9_5)(self, _cmd, p0, p1) : 0ULL;
+    return gOrig_Ext9_5 ? ((double (*)(id, SEL, uint64_t))gOrig_Ext9_5)(self, _cmd, p0) : 0.0;
 }
 
 static double bp27_Ext9_hook_6(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBHomeScreenContinuousExposeSwitcherModifier_titleAndIconOpacityForIndex((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        return bp27_ext9_SBHomeScreenContinuousExposeSwitcherModifier_titleOpacityForIndex((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Ext9_6 ? ((double (*)(id, SEL, uint64_t))gOrig_Ext9_6)(self, _cmd, p0) : 0.0;
 }
 
-static double bp27_Ext9_hook_7(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Ext9_active()) {
-        return bp27_ext9_SBHomeScreenContinuousExposeSwitcherModifier_titleOpacityForIndex((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
-    }
-    return gOrig_Ext9_7 ? ((double (*)(id, SEL, uint64_t))gOrig_Ext9_7)(self, _cmd, p0) : 0.0;
-}
-
-static uint64_t bp27_Ext9_hook_8(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
+static uint64_t bp27_Ext9_hook_7(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Ext9_active()) {
         return bp27_ext9_SBHomeScreenContinuousExposeSwitcherModifier_touchBehaviorForLayoutRole_inAppLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
     }
-    return gOrig_Ext9_8 ? ((uint64_t (*)(id, SEL, uint64_t, uint64_t))gOrig_Ext9_8)(self, _cmd, p0, p1) : 0ULL;
+    return gOrig_Ext9_7 ? ((uint64_t (*)(id, SEL, uint64_t, uint64_t))gOrig_Ext9_7)(self, _cmd, p0, p1) : 0ULL;
+}
+
+static uint64_t bp27_Ext9_hook_8(id self, SEL _cmd) {
+    if (bp27_Ext9_active()) {
+        return bp27_ext9_SBHomeGestureToZoomDownSwitcherModifier_completesWhenChildrenComplete((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+    }
+    return gOrig_Ext9_8 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_8)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Ext9_hook_9(id self, SEL _cmd) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBHomeGestureToZoomDownSwitcherModifier_completesWhenChildrenComplete((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext9_SBHomeGestureToZoomDownSwitcherModifier_homeScreenBackdropBlurType((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Ext9_9 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_9)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Ext9_hook_10(id self, SEL _cmd) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBHomeGestureToZoomDownSwitcherModifier_homeScreenBackdropBlurType((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext9_SBHomeGestureToZoomDownSwitcherModifier_isHomeScreenContentRequired((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Ext9_10 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_10)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Ext9_hook_11(id self, SEL _cmd) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBHomeGestureToZoomDownSwitcherModifier_isHomeScreenContentRequired((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext9_SBHomeGestureToZoomDownSwitcherModifier_isSwitcherWindowUserInteractionEnabled((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Ext9_11 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_11)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Ext9_hook_12(id self, SEL _cmd) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBHomeGestureToZoomDownSwitcherModifier_isSwitcherWindowUserInteractionEnabled((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext9_SBHomeGestureToZoomDownSwitcherModifier_isSwitcherWindowVisible((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Ext9_12 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_12)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Ext9_hook_13(id self, SEL _cmd) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBHomeGestureToZoomDownSwitcherModifier_isSwitcherWindowVisible((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext9_SBHomeGestureToZoomDownSwitcherModifier_isWallpaperRequiredForSwitcher((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Ext9_13 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_13)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Ext9_hook_14(id self, SEL _cmd) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBHomeGestureToZoomDownSwitcherModifier_isWallpaperRequiredForSwitcher((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext9_SBHomeGestureToZoomDownSwitcherModifier_wallpaperStyle((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Ext9_14 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_14)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Ext9_hook_15(id self, SEL _cmd) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBHomeGestureToZoomDownSwitcherModifier_wallpaperStyle((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext9_SBHomeToSwitcherSwitcherModifier__dismissForEmptySwitcherResponseName((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Ext9_15 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_15)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Ext9_hook_16(id self, SEL _cmd) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBHomeToSwitcherSwitcherModifier__dismissForEmptySwitcherResponseName((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext9_SBHomeToSwitcherSwitcherModifier_appLayoutToScrollToDuringTransition((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Ext9_16 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_16)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Ext9_hook_17(id self, SEL _cmd) {
-    if (bp27_Ext9_active()) {
-        return bp27_ext9_SBHomeToSwitcherSwitcherModifier_appLayoutToScrollToDuringTransition((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext9_17 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_17)(self, _cmd) : 0ULL;
-}
-
-static double bp27_Ext9_hook_18(id self, SEL _cmd) {
+static double bp27_Ext9_hook_17(id self, SEL _cmd) {
     if (bp27_Ext9_active()) {
         return bp27_ext9_SBHomeToSwitcherSwitcherModifier_containerStatusBarAnimationDuration((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
-    return gOrig_Ext9_18 ? ((double (*)(id, SEL))gOrig_Ext9_18)(self, _cmd) : 0.0;
+    return gOrig_Ext9_17 ? ((double (*)(id, SEL))gOrig_Ext9_17)(self, _cmd) : 0.0;
 }
 
-static uint64_t bp27_Ext9_hook_19(id self, SEL _cmd) {
+static uint64_t bp27_Ext9_hook_18(id self, SEL _cmd) {
     if (bp27_Ext9_active()) {
         return bp27_ext9_SBHomeToSwitcherSwitcherModifier_direction((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
-    return gOrig_Ext9_19 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_19)(self, _cmd) : 0ULL;
+    return gOrig_Ext9_18 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_18)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Ext9_hook_20(id self, SEL _cmd, uint64_t p0) {
+static uint64_t bp27_Ext9_hook_19(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext9_active()) {
         return bp27_ext9_SBHomeToSwitcherSwitcherModifier_handleTimerEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
-    return gOrig_Ext9_20 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext9_20)(self, _cmd, p0) : 0ULL;
+    return gOrig_Ext9_19 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext9_19)(self, _cmd, p0) : 0ULL;
+}
+
+static uint64_t bp27_Ext9_hook_20(id self, SEL _cmd) {
+    if (bp27_Ext9_active()) {
+        return bp27_ext9_SBHomeToSwitcherSwitcherModifier_isEffectivelyHome((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+    }
+    return gOrig_Ext9_20 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_20)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Ext9_hook_21(id self, SEL _cmd) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBHomeToSwitcherSwitcherModifier_isEffectivelyHome((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext9_SBHomeToSwitcherSwitcherModifier_multitaskingModifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Ext9_21 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_21)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Ext9_hook_22(id self, SEL _cmd) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBHomeToSwitcherSwitcherModifier_multitaskingModifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext9_SBHomeToSwitcherSwitcherModifier_transitionWillUpdate((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Ext9_22 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_22)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Ext9_hook_23(id self, SEL _cmd) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBHomeToSwitcherSwitcherModifier_transitionWillBegin((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext9_SBSplitDisplayItemPulseTransitionSwitcherModifier_appLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Ext9_23 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_23)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Ext9_hook_24(id self, SEL _cmd) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBHomeToSwitcherSwitcherModifier_transitionWillUpdate((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext9_SBSplitDisplayItemPulseTransitionSwitcherModifier_completesWhenChildrenComplete((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Ext9_24 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_24)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Ext9_hook_25(id self, SEL _cmd) {
+static uint64_t bp27_Ext9_hook_25(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBSplitDisplayItemPulseTransitionSwitcherModifier_appLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext9_SBSplitDisplayItemPulseTransitionSwitcherModifier_handleTransitionEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
-    return gOrig_Ext9_25 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_25)(self, _cmd) : 0ULL;
+    return gOrig_Ext9_25 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext9_25)(self, _cmd, p0) : 0ULL;
 }
 
-static double bp27_Ext9_hook_26(id self, SEL _cmd, uint64_t p0) {
+static uint64_t bp27_Ext9_hook_26(id self, SEL _cmd) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBSplitDisplayItemPulseTransitionSwitcherModifier_backgroundOpacityForIndex((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        return bp27_ext9_SBSplitDisplayItemPulseTransitionSwitcherModifier_layoutRole((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
-    return gOrig_Ext9_26 ? ((double (*)(id, SEL, uint64_t))gOrig_Ext9_26)(self, _cmd, p0) : 0.0;
+    return gOrig_Ext9_26 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_26)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Ext9_hook_27(id self, SEL _cmd) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBSplitDisplayItemPulseTransitionSwitcherModifier_completesWhenChildrenComplete((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext9_SBSplitDisplayItemPulseTransitionSwitcherModifier_visibleHomeAffordanceLayoutElements((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Ext9_27 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_27)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Ext9_hook_28(id self, SEL _cmd, uint64_t p0) {
+static uint64_t bp27_Ext9_hook_28(id self, SEL _cmd) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBSplitDisplayItemPulseTransitionSwitcherModifier_handleTransitionEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        return bp27_ext9_SBHomeGestureToMixedGridSwitcherSwitcherModifier__dismissForEmptySwitcherResponseName((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
-    return gOrig_Ext9_28 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext9_28)(self, _cmd, p0) : 0ULL;
+    return gOrig_Ext9_28 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_28)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Ext9_hook_29(id self, SEL _cmd) {
+static uint64_t bp27_Ext9_hook_29(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBSplitDisplayItemPulseTransitionSwitcherModifier_layoutRole((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext9_SBHomeGestureToMixedGridSwitcherSwitcherModifier__firstFloatingAppLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
-    return gOrig_Ext9_29 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_29)(self, _cmd) : 0ULL;
+    return gOrig_Ext9_29 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext9_29)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Ext9_hook_30(id self, SEL _cmd) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBSplitDisplayItemPulseTransitionSwitcherModifier_visibleHomeAffordanceLayoutElements((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext9_SBHomeGestureToMixedGridSwitcherSwitcherModifier__newMixedGridModifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Ext9_30 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_30)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Ext9_hook_31(id self, SEL _cmd) {
-    if (bp27_Ext9_active()) {
-        return bp27_ext9_SBHomeGestureToMixedGridSwitcherSwitcherModifier__dismissForEmptySwitcherResponseName((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext9_31 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_31)(self, _cmd) : 0ULL;
-}
-
-static uint64_t bp27_Ext9_hook_32(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Ext9_active()) {
-        return bp27_ext9_SBHomeGestureToMixedGridSwitcherSwitcherModifier__firstFloatingAppLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
-    }
-    return gOrig_Ext9_32 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext9_32)(self, _cmd, p0) : 0ULL;
-}
-
-static uint64_t bp27_Ext9_hook_33(id self, SEL _cmd) {
-    if (bp27_Ext9_active()) {
-        return bp27_ext9_SBHomeGestureToMixedGridSwitcherSwitcherModifier__newMixedGridModifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext9_33 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_33)(self, _cmd) : 0ULL;
-}
-
-static uint64_t bp27_Ext9_hook_34(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Ext9_active()) {
-        return bp27_ext9_SBGestureInitiatedIconZoomAnimationAttributesSwitcherModifier_animationAttributesForLayoutElement((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
-    }
-    return gOrig_Ext9_34 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext9_34)(self, _cmd, p0) : 0ULL;
-}
-
-static uint64_t bp27_Ext9_hook_35(id self, SEL _cmd, uint64_t p0) {
+static uint64_t bp27_Ext9_hook_31(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext9_active()) {
         return bp27_ext9_SBGestureInitiatedIconZoomAnimationAttributesSwitcherModifier_handleTimerEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
-    return gOrig_Ext9_35 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext9_35)(self, _cmd, p0) : 0ULL;
+    return gOrig_Ext9_31 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext9_31)(self, _cmd, p0) : 0ULL;
 }
 
-static double bp27_Ext9_hook_36(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Ext9_active()) {
-        return bp27_ext9_SBGestureInitiatedIconZoomAnimationAttributesSwitcherModifier_scaleForIndex((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
-    }
-    return gOrig_Ext9_36 ? ((double (*)(id, SEL, uint64_t))gOrig_Ext9_36)(self, _cmd, p0) : 0.0;
-}
-
-static uint64_t bp27_Ext9_hook_37(id self, SEL _cmd) {
+static uint64_t bp27_Ext9_hook_32(id self, SEL _cmd) {
     if (bp27_Ext9_active()) {
         return bp27_ext9_SBSwitcherToAppExposeSwitcherModifier__newAppExposeModifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
-    return gOrig_Ext9_37 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_37)(self, _cmd) : 0ULL;
+    return gOrig_Ext9_32 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_32)(self, _cmd) : 0ULL;
 }
 
-static double bp27_Ext9_hook_38(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Ext9_active()) {
-        return bp27_ext9_SBSwitcherToAppExposeSwitcherModifier__offsetForPushingCardsOffscreenAtIndex((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
-    }
-    return gOrig_Ext9_38 ? ((double (*)(id, SEL, uint64_t))gOrig_Ext9_38)(self, _cmd, p0) : 0.0;
-}
-
-static uint64_t bp27_Ext9_hook_39(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Ext9_active()) {
-        return bp27_ext9_SBSwitcherToAppExposeSwitcherModifier_animationAttributesForLayoutElement((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
-    }
-    return gOrig_Ext9_39 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext9_39)(self, _cmd, p0) : 0ULL;
-}
-
-static Lift27Rect bp27_Ext9_hook_40(id self, SEL _cmd, uint64_t p0) {
+static Lift27Rect bp27_Ext9_hook_33(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext9_active()) {
         return bp27_ext9_SBSwitcherToAppExposeSwitcherModifier_frameForIndex((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
-    return gOrig_Ext9_40 ? ((Lift27Rect (*)(id, SEL, uint64_t))gOrig_Ext9_40)(self, _cmd, p0) : (Lift27Rect){0,0,0,0};
+    return gOrig_Ext9_33 ? ((Lift27Rect (*)(id, SEL, uint64_t))gOrig_Ext9_33)(self, _cmd, p0) : (Lift27Rect){0,0,0,0};
 }
 
-static uint64_t bp27_Ext9_hook_41(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Ext9_active()) {
-        return bp27_ext9_SBSwitcherToAppExposeSwitcherModifier_handleTimerEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
-    }
-    return gOrig_Ext9_41 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext9_41)(self, _cmd, p0) : 0ULL;
-}
-
-static uint64_t bp27_Ext9_hook_42(id self, SEL _cmd) {
+static uint64_t bp27_Ext9_hook_34(id self, SEL _cmd) {
     if (bp27_Ext9_active()) {
         return bp27_ext9_SBSwitcherToAppExposeSwitcherModifier_transitionWillBegin((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
-    return gOrig_Ext9_42 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_42)(self, _cmd) : 0ULL;
+    return gOrig_Ext9_34 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_34)(self, _cmd) : 0ULL;
+}
+
+static uint64_t bp27_Ext9_hook_35(id self, SEL _cmd) {
+    if (bp27_Ext9_active()) {
+        return bp27_ext9_SBSwitcherToAppExposeSwitcherModifier_transitionWillUpdate((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+    }
+    return gOrig_Ext9_35 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_35)(self, _cmd) : 0ULL;
+}
+
+static uint64_t bp27_Ext9_hook_36(id self, SEL _cmd) {
+    if (bp27_Ext9_active()) {
+        return bp27_ext9_SBSwitcherToAppExposeSwitcherModifier_visibleAppLayouts((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+    }
+    return gOrig_Ext9_36 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_36)(self, _cmd) : 0ULL;
+}
+
+static double bp27_Ext9_hook_37(id self, SEL _cmd) {
+    if (bp27_Ext9_active()) {
+        return bp27_ext9_SBScrunchGestureSwitcherModifierEvent_absoluteScale((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+    }
+    return gOrig_Ext9_37 ? ((double (*)(id, SEL))gOrig_Ext9_37)(self, _cmd) : 0.0;
+}
+
+static Lift27Point bp27_Ext9_hook_38(id self, SEL _cmd) {
+    if (bp27_Ext9_active()) {
+        return bp27_ext9_SBScrunchGestureSwitcherModifierEvent_centroid((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+    }
+    return gOrig_Ext9_38 ? ((Lift27Point (*)(id, SEL))gOrig_Ext9_38)(self, _cmd) : (Lift27Point){0,0};
+}
+
+static Lift27Point bp27_Ext9_hook_39(id self, SEL _cmd) {
+    if (bp27_Ext9_active()) {
+        return bp27_ext9_SBScrunchGestureSwitcherModifierEvent_translationWithoutScale((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+    }
+    return gOrig_Ext9_39 ? ((Lift27Point (*)(id, SEL))gOrig_Ext9_39)(self, _cmd) : (Lift27Point){0,0};
+}
+
+static uint64_t bp27_Ext9_hook_40(id self, SEL _cmd) {
+    if (bp27_Ext9_active()) {
+        return bp27_ext9_SBScrunchGestureSwitcherModifierEvent_type((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+    }
+    return gOrig_Ext9_40 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_40)(self, _cmd) : 0ULL;
+}
+
+static Lift27Point bp27_Ext9_hook_41(id self, SEL _cmd) {
+    if (bp27_Ext9_active()) {
+        return bp27_ext9_SBScrollSwitcherModifierEvent_contentOffset((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+    }
+    return gOrig_Ext9_41 ? ((Lift27Point (*)(id, SEL))gOrig_Ext9_41)(self, _cmd) : (Lift27Point){0,0};
+}
+
+static uint64_t bp27_Ext9_hook_42(id self, SEL _cmd, uint64_t p0) {
+    if (bp27_Ext9_active()) {
+        return bp27_ext9_SBScrollSwitcherModifierEvent_descriptionBuilderWithMultilinePrefix((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+    }
+    return gOrig_Ext9_42 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext9_42)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Ext9_hook_43(id self, SEL _cmd) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBSwitcherToAppExposeSwitcherModifier_transitionWillUpdate((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext9_SBScrollSwitcherModifierEvent_isUserInitiated((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Ext9_43 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_43)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Ext9_hook_44(id self, SEL _cmd) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBSwitcherToAppExposeSwitcherModifier_visibleAppLayouts((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext9_SBScrollSwitcherModifierEvent_phase((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Ext9_44 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_44)(self, _cmd) : 0ULL;
 }
 
-static double bp27_Ext9_hook_45(id self, SEL _cmd) {
+static uint64_t bp27_Ext9_hook_45(id self, SEL _cmd) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBScrunchGestureSwitcherModifierEvent_absoluteScale((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext9_SBScrollSwitcherModifierEvent_type((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
-    return gOrig_Ext9_45 ? ((double (*)(id, SEL))gOrig_Ext9_45)(self, _cmd) : 0.0;
+    return gOrig_Ext9_45 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_45)(self, _cmd) : 0ULL;
 }
 
-static Lift27Point bp27_Ext9_hook_46(id self, SEL _cmd) {
+static uint64_t bp27_Ext9_hook_46(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBScrunchGestureSwitcherModifierEvent_centroid((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext9_SBRouteToMixedGridSwitcherModifier_handleTransitionEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
-    return gOrig_Ext9_46 ? ((Lift27Point (*)(id, SEL))gOrig_Ext9_46)(self, _cmd) : (Lift27Point){0,0};
+    return gOrig_Ext9_46 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext9_46)(self, _cmd, p0) : 0ULL;
 }
 
-static Lift27Point bp27_Ext9_hook_47(id self, SEL _cmd) {
+static uint64_t bp27_Ext9_hook_47(id self, SEL _cmd) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBScrunchGestureSwitcherModifierEvent_translationWithoutScale((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext9_SBRouteToMixedGridSwitcherModifier_reversesFloatingCardDirection((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
-    return gOrig_Ext9_47 ? ((Lift27Point (*)(id, SEL))gOrig_Ext9_47)(self, _cmd) : (Lift27Point){0,0};
+    return gOrig_Ext9_47 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_47)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Ext9_hook_48(id self, SEL _cmd) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBScrunchGestureSwitcherModifierEvent_type((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext9_SBMixedGridHomeGestureRootSwitcherModifier__newMultitaskingModifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Ext9_48 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_48)(self, _cmd) : 0ULL;
 }
 
-static Lift27Point bp27_Ext9_hook_49(id self, SEL _cmd) {
+static uint64_t bp27_Ext9_hook_49(id self, SEL _cmd) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBScrollSwitcherModifierEvent_contentOffset((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext9_SBMixedGridHomeGestureRootSwitcherModifier_canTransitionWithoutGestureModifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
-    return gOrig_Ext9_49 ? ((Lift27Point (*)(id, SEL))gOrig_Ext9_49)(self, _cmd) : (Lift27Point){0,0};
+    return gOrig_Ext9_49 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_49)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Ext9_hook_50(id self, SEL _cmd, uint64_t p0) {
+static uint64_t bp27_Ext9_hook_50(id self, SEL _cmd) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBScrollSwitcherModifierEvent_descriptionBuilderWithMultilinePrefix((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        return bp27_ext9_SBMixedGridHomeGestureRootSwitcherModifier_completesWhenChildrenComplete((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
-    return gOrig_Ext9_50 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext9_50)(self, _cmd, p0) : 0ULL;
+    return gOrig_Ext9_50 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_50)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Ext9_hook_51(id self, SEL _cmd) {
+static uint64_t bp27_Ext9_hook_51(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBScrollSwitcherModifierEvent_isUserInitiated((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext9_SBMixedGridHomeGestureRootSwitcherModifier_gestureChildModifierForGestureEvent_activeTransitionModifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
     }
-    return gOrig_Ext9_51 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_51)(self, _cmd) : 0ULL;
+    return gOrig_Ext9_51 ? ((uint64_t (*)(id, SEL, uint64_t, uint64_t))gOrig_Ext9_51)(self, _cmd, p0, p1) : 0ULL;
 }
 
 static uint64_t bp27_Ext9_hook_52(id self, SEL _cmd) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBScrollSwitcherModifierEvent_phase((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext9_SBMixedGridHomeGestureRootSwitcherModifier_gestureType((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Ext9_52 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_52)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Ext9_hook_53(id self, SEL _cmd) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBScrollSwitcherModifierEvent_type((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext9_SBMixedGridHomeGestureRootSwitcherModifier_wantsAsynchronousSurfaceRetentionAssertion((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Ext9_53 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_53)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Ext9_hook_54(id self, SEL _cmd, uint64_t p0) {
+static uint64_t bp27_Ext9_hook_54(id self, SEL _cmd) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBRouteToMixedGridSwitcherModifier_handleTransitionEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        return bp27_ext9_SBHomeGrabberRotationView_grabberView((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
-    return gOrig_Ext9_54 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext9_54)(self, _cmd, p0) : 0ULL;
+    return gOrig_Ext9_54 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_54)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Ext9_hook_55(id self, SEL _cmd) {
+static void bp27_Ext9_hook_55(id self, SEL _cmd) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBRouteToMixedGridSwitcherModifier_reversesFloatingCardDirection((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        bp27_ext9_SBHomeGrabberRotationView_layoutSubviews((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
     }
-    return gOrig_Ext9_55 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_55)(self, _cmd) : 0ULL;
+    if (gOrig_Ext9_55) ((void (*)(id, SEL))gOrig_Ext9_55)(self, _cmd);
 }
 
 static uint64_t bp27_Ext9_hook_56(id self, SEL _cmd) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBMixedGridHomeGestureRootSwitcherModifier__newMultitaskingModifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext9_SBHomeGrabberRotationView_orientation((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Ext9_56 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_56)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Ext9_hook_57(id self, SEL _cmd) {
+static uint64_t bp27_Ext9_hook_57(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBMixedGridHomeGestureRootSwitcherModifier_canTransitionWithoutGestureModifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext9_SBInsertionSwitcherModifier_clipsToUnobscuredMarginAtIndex((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
-    return gOrig_Ext9_57 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_57)(self, _cmd) : 0ULL;
+    return gOrig_Ext9_57 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext9_57)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Ext9_hook_58(id self, SEL _cmd) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBMixedGridHomeGestureRootSwitcherModifier_completesWhenChildrenComplete((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext9_SBInsertionSwitcherModifier_phase((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Ext9_58 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_58)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Ext9_hook_59(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
+static Lift27Point bp27_Ext9_hook_59(id self, SEL _cmd) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBMixedGridHomeGestureRootSwitcherModifier_gestureChildModifierForGestureEvent_activeTransitionModifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
+        return bp27_ext9_SBInsertionSwitcherModifier_scrollViewContentOffset((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
-    return gOrig_Ext9_59 ? ((uint64_t (*)(id, SEL, uint64_t, uint64_t))gOrig_Ext9_59)(self, _cmd, p0, p1) : 0ULL;
+    return gOrig_Ext9_59 ? ((Lift27Point (*)(id, SEL))gOrig_Ext9_59)(self, _cmd) : (Lift27Point){0,0};
 }
 
-static uint64_t bp27_Ext9_hook_60(id self, SEL _cmd) {
+static uint64_t bp27_Ext9_hook_60(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBMixedGridHomeGestureRootSwitcherModifier_gestureType((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext9_SBHighlightSwitcherModifier_handleHighlightEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
-    return gOrig_Ext9_60 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_60)(self, _cmd) : 0ULL;
+    return gOrig_Ext9_60 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext9_60)(self, _cmd, p0) : 0ULL;
 }
 
-static uint64_t bp27_Ext9_hook_61(id self, SEL _cmd) {
+static uint64_t bp27_Ext9_hook_61(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBMixedGridHomeGestureRootSwitcherModifier_wantsAsynchronousSurfaceRetentionAssertion((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext9_SBHighlightSwitcherModifier_shouldAccessoryDrawShadowForAppLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
-    return gOrig_Ext9_61 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_61)(self, _cmd) : 0ULL;
+    return gOrig_Ext9_61 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext9_61)(self, _cmd, p0) : 0ULL;
 }
 
-static uint64_t bp27_Ext9_hook_62(id self, SEL _cmd, uint64_t p0) {
+static uint64_t bp27_Ext9_hook_62(id self, SEL _cmd) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBHomeGrabberRotationView__addWrapperViewWithOrientation((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        return bp27_ext9_SBHighlightSwitcherModifier_stylesCornerRadii((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
-    return gOrig_Ext9_62 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext9_62)(self, _cmd, p0) : 0ULL;
+    return gOrig_Ext9_62 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_62)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Ext9_hook_63(id self, SEL _cmd) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBHomeGrabberRotationView_grabberView((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext9_SBFluidSwitcherGestureExclusionCompositeShape_debugView((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Ext9_63 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_63)(self, _cmd) : 0ULL;
 }
 
-static void bp27_Ext9_hook_64(id self, SEL _cmd) {
+static void bp27_Ext9_hook_64(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext9_active()) {
-        bp27_ext9_SBHomeGrabberRotationView_layoutSubviews((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
+        bp27_ext9_SBEntityRemovalSlideOffscreenSwitcherModifier_didMoveToParentModifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
-    if (gOrig_Ext9_64) ((void (*)(id, SEL))gOrig_Ext9_64)(self, _cmd);
+    if (gOrig_Ext9_64) ((void (*)(id, SEL, uint64_t))gOrig_Ext9_64)(self, _cmd, p0);
 }
 
-static uint64_t bp27_Ext9_hook_65(id self, SEL _cmd) {
+static uint64_t bp27_Ext9_hook_65(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBHomeGrabberRotationView_orientation((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext9_SBEntityRemovalSlideOffscreenSwitcherModifier_handleTimerEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
-    return gOrig_Ext9_65 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_65)(self, _cmd) : 0ULL;
+    return gOrig_Ext9_65 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext9_65)(self, _cmd, p0) : 0ULL;
 }
 
-static uint64_t bp27_Ext9_hook_66(id self, SEL _cmd, uint64_t p0) {
+static uint64_t bp27_Ext9_hook_66(id self, SEL _cmd) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBInsertionSwitcherModifier_animationAttributesForLayoutElement((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        return bp27_ext9_SBEntityRemovalSlideOffscreenSwitcherModifier_visibleAppLayouts((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
-    return gOrig_Ext9_66 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext9_66)(self, _cmd, p0) : 0ULL;
+    return gOrig_Ext9_66 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_66)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Ext9_hook_67(id self, SEL _cmd, uint64_t p0) {
+static void bp27_Ext9_hook_67(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBInsertionSwitcherModifier_clipsToUnobscuredMarginAtIndex((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        bp27_ext9_SBEntityRemovalCrossblurSwitcherModifier_didMoveToParentModifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
-    return gOrig_Ext9_67 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext9_67)(self, _cmd, p0) : 0ULL;
+    if (gOrig_Ext9_67) ((void (*)(id, SEL, uint64_t))gOrig_Ext9_67)(self, _cmd, p0);
 }
 
-static double bp27_Ext9_hook_68(id self, SEL _cmd, uint64_t p0, uint64_t p1, uint64_t p2) {
+static uint64_t bp27_Ext9_hook_68(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBInsertionSwitcherModifier_opacityForLayoutRole_inAppLayout_atIndex((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1, p2);
+        return bp27_ext9_SBEntityRemovalCrossblurSwitcherModifier_handleTimerEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
-    return gOrig_Ext9_68 ? ((double (*)(id, SEL, uint64_t, uint64_t, uint64_t))gOrig_Ext9_68)(self, _cmd, p0, p1, p2) : 0.0;
+    return gOrig_Ext9_68 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext9_68)(self, _cmd, p0) : 0ULL;
 }
 
-static uint64_t bp27_Ext9_hook_69(id self, SEL _cmd) {
+static double bp27_Ext9_hook_69(id self, SEL _cmd, uint64_t p0, uint64_t p1, uint64_t p2) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBInsertionSwitcherModifier_phase((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext9_SBEntityRemovalCrossblurSwitcherModifier_opacityForLayoutRole_inAppLayout_atIndex((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1, p2);
     }
-    return gOrig_Ext9_69 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_69)(self, _cmd) : 0ULL;
+    return gOrig_Ext9_69 ? ((double (*)(id, SEL, uint64_t, uint64_t, uint64_t))gOrig_Ext9_69)(self, _cmd, p0, p1, p2) : 0.0;
 }
 
-static Lift27Point bp27_Ext9_hook_70(id self, SEL _cmd) {
+static uint64_t bp27_Ext9_hook_70(id self, SEL _cmd) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBInsertionSwitcherModifier_scrollViewContentOffset((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext9_SBEntityRemovalCrossblurSwitcherModifier_transitionDidEnd((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
-    return gOrig_Ext9_70 ? ((Lift27Point (*)(id, SEL))gOrig_Ext9_70)(self, _cmd) : (Lift27Point){0,0};
+    return gOrig_Ext9_70 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_70)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Ext9_hook_71(id self, SEL _cmd, uint64_t p0) {
+static uint64_t bp27_Ext9_hook_71(id self, SEL _cmd) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBHighlightSwitcherModifier_animationAttributesForLayoutElement((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        return bp27_ext9_SBEntityRemovalCrossblurSwitcherModifier_visibleAppLayouts((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
-    return gOrig_Ext9_71 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext9_71)(self, _cmd, p0) : 0ULL;
+    return gOrig_Ext9_71 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_71)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Ext9_hook_72(id self, SEL _cmd, uint64_t p0) {
+static uint64_t bp27_Ext9_hook_72(id self, SEL _cmd) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBHighlightSwitcherModifier_handleHighlightEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        return bp27_ext9_SBContinuousExposeWindowDragDestinationSwitcherModifier_destinationDelegate((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
-    return gOrig_Ext9_72 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext9_72)(self, _cmd, p0) : 0ULL;
+    return gOrig_Ext9_72 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_72)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Ext9_hook_73(id self, SEL _cmd, uint64_t p0) {
+static uint64_t bp27_Ext9_hook_73(id self, SEL _cmd) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBHighlightSwitcherModifier_shouldAccessoryDrawShadowForAppLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        return bp27_ext9_SBContinuousExposeWindowDragDestinationSwitcherModifier_proposedAppLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
-    return gOrig_Ext9_73 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext9_73)(self, _cmd, p0) : 0ULL;
+    return gOrig_Ext9_73 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_73)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Ext9_hook_74(id self, SEL _cmd) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBHighlightSwitcherModifier_stylesCornerRadii((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext9_SBContinuousExposeWindowDragDestinationSwitcherModifier_proposedDestination((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Ext9_74 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_74)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Ext9_hook_75(id self, SEL _cmd) {
     if (bp27_Ext9_active()) {
-        return bp27_ext9_SBHighlightSwitcherModifier_topMostLayoutElements((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext9_75 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_75)(self, _cmd) : 0ULL;
-}
-
-static uint64_t bp27_Ext9_hook_76(id self, SEL _cmd) {
-    if (bp27_Ext9_active()) {
-        return bp27_ext9_SBFluidSwitcherGestureExclusionCompositeShape_debugView((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext9_76 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_76)(self, _cmd) : 0ULL;
-}
-
-static uint64_t bp27_Ext9_hook_77(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Ext9_active()) {
-        return bp27_ext9_SBEntityRemovalSlideOffscreenSwitcherModifier_animationAttributesForLayoutElement((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
-    }
-    return gOrig_Ext9_77 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext9_77)(self, _cmd, p0) : 0ULL;
-}
-
-static void bp27_Ext9_hook_78(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Ext9_active()) {
-        bp27_ext9_SBEntityRemovalSlideOffscreenSwitcherModifier_didMoveToParentModifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
-    }
-    if (gOrig_Ext9_78) ((void (*)(id, SEL, uint64_t))gOrig_Ext9_78)(self, _cmd, p0);
-}
-
-static uint64_t bp27_Ext9_hook_79(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Ext9_active()) {
-        return bp27_ext9_SBEntityRemovalSlideOffscreenSwitcherModifier_handleTimerEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
-    }
-    return gOrig_Ext9_79 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext9_79)(self, _cmd, p0) : 0ULL;
-}
-
-static double bp27_Ext9_hook_80(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Ext9_active()) {
-        return bp27_ext9_SBEntityRemovalSlideOffscreenSwitcherModifier_scaleForIndex((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
-    }
-    return gOrig_Ext9_80 ? ((double (*)(id, SEL, uint64_t))gOrig_Ext9_80)(self, _cmd, p0) : 0.0;
-}
-
-static uint64_t bp27_Ext9_hook_81(id self, SEL _cmd) {
-    if (bp27_Ext9_active()) {
-        return bp27_ext9_SBEntityRemovalSlideOffscreenSwitcherModifier_visibleAppLayouts((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext9_81 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_81)(self, _cmd) : 0ULL;
-}
-
-static uint64_t bp27_Ext9_hook_82(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Ext9_active()) {
-        return bp27_ext9_SBEntityRemovalCrossblurSwitcherModifier_animationAttributesForLayoutElement((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
-    }
-    return gOrig_Ext9_82 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext9_82)(self, _cmd, p0) : 0ULL;
-}
-
-static void bp27_Ext9_hook_83(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Ext9_active()) {
-        bp27_ext9_SBEntityRemovalCrossblurSwitcherModifier_didMoveToParentModifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
-    }
-    if (gOrig_Ext9_83) ((void (*)(id, SEL, uint64_t))gOrig_Ext9_83)(self, _cmd, p0);
-}
-
-static Lift27Rect bp27_Ext9_hook_84(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Ext9_active()) {
-        return bp27_ext9_SBEntityRemovalCrossblurSwitcherModifier_frameForIndex((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
-    }
-    return gOrig_Ext9_84 ? ((Lift27Rect (*)(id, SEL, uint64_t))gOrig_Ext9_84)(self, _cmd, p0) : (Lift27Rect){0,0,0,0};
-}
-
-static uint64_t bp27_Ext9_hook_85(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Ext9_active()) {
-        return bp27_ext9_SBEntityRemovalCrossblurSwitcherModifier_handleTimerEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
-    }
-    return gOrig_Ext9_85 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext9_85)(self, _cmd, p0) : 0ULL;
-}
-
-static double bp27_Ext9_hook_86(id self, SEL _cmd, uint64_t p0, uint64_t p1, uint64_t p2) {
-    if (bp27_Ext9_active()) {
-        return bp27_ext9_SBEntityRemovalCrossblurSwitcherModifier_opacityForLayoutRole_inAppLayout_atIndex((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1, p2);
-    }
-    return gOrig_Ext9_86 ? ((double (*)(id, SEL, uint64_t, uint64_t, uint64_t))gOrig_Ext9_86)(self, _cmd, p0, p1, p2) : 0.0;
-}
-
-static double bp27_Ext9_hook_87(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Ext9_active()) {
-        return bp27_ext9_SBEntityRemovalCrossblurSwitcherModifier_scaleForIndex((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
-    }
-    return gOrig_Ext9_87 ? ((double (*)(id, SEL, uint64_t))gOrig_Ext9_87)(self, _cmd, p0) : 0.0;
-}
-
-static uint64_t bp27_Ext9_hook_88(id self, SEL _cmd) {
-    if (bp27_Ext9_active()) {
-        return bp27_ext9_SBEntityRemovalCrossblurSwitcherModifier_transitionDidEnd((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext9_88 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_88)(self, _cmd) : 0ULL;
-}
-
-static uint64_t bp27_Ext9_hook_89(id self, SEL _cmd) {
-    if (bp27_Ext9_active()) {
-        return bp27_ext9_SBEntityRemovalCrossblurSwitcherModifier_visibleAppLayouts((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext9_89 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_89)(self, _cmd) : 0ULL;
-}
-
-static uint64_t bp27_Ext9_hook_90(id self, SEL _cmd) {
-    if (bp27_Ext9_active()) {
-        return bp27_ext9_SBContinuousExposeWindowDragDestinationSwitcherModifier_destinationDelegate((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext9_90 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_90)(self, _cmd) : 0ULL;
-}
-
-static uint64_t bp27_Ext9_hook_91(id self, SEL _cmd) {
-    if (bp27_Ext9_active()) {
-        return bp27_ext9_SBContinuousExposeWindowDragDestinationSwitcherModifier_proposedAppLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext9_91 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_91)(self, _cmd) : 0ULL;
-}
-
-static uint64_t bp27_Ext9_hook_92(id self, SEL _cmd) {
-    if (bp27_Ext9_active()) {
-        return bp27_ext9_SBContinuousExposeWindowDragDestinationSwitcherModifier_proposedDestination((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext9_92 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_92)(self, _cmd) : 0ULL;
-}
-
-static uint64_t bp27_Ext9_hook_93(id self, SEL _cmd) {
-    if (bp27_Ext9_active()) {
         return bp27_ext9_SBContinuousExposeWindowDragDestinationSwitcherModifier_selectedDisplayItem((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
-    return gOrig_Ext9_93 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_93)(self, _cmd) : 0ULL;
+    return gOrig_Ext9_75 ? ((uint64_t (*)(id, SEL))gOrig_Ext9_75)(self, _cmd) : 0ULL;
 }
 
 void BP27_RegisterExt9Hooks(void) {
@@ -882,473 +720,383 @@ void BP27_RegisterExt9Hooks(void) {
     int installed = 0;
     {
         Class c = objc_getClass("SBHomeScreenContinuousExposeSwitcherModifier");
-        SEL s = NSSelectorFromString(@"frameForIndex:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_0, "{CGRect={CGPoint=dd}{CGSize=dd}}@:q", &gOrig_Ext9_0); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBHomeScreenContinuousExposeSwitcherModifier");
         SEL s = NSSelectorFromString(@"isContainerStatusBarVisible");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_1, "q@:", &gOrig_Ext9_1); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_0, "q@:", &gOrig_Ext9_0); installed++; }
     }
     {
         Class c = objc_getClass("SBHomeScreenContinuousExposeSwitcherModifier");
         SEL s = NSSelectorFromString(@"isLayoutRoleSelectable:inAppLayout:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_2, "q@:qq", &gOrig_Ext9_2); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_1, "q@:qq", &gOrig_Ext9_1); installed++; }
     }
     {
         Class c = objc_getClass("SBHomeScreenContinuousExposeSwitcherModifier");
         SEL s = NSSelectorFromString(@"isScrollEnabled");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_3, "q@:", &gOrig_Ext9_3); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_2, "q@:", &gOrig_Ext9_2); installed++; }
     }
     {
         Class c = objc_getClass("SBHomeScreenContinuousExposeSwitcherModifier");
         SEL s = NSSelectorFromString(@"shadowStyleForLayoutRole:inAppLayout:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_4, "q@:qq", &gOrig_Ext9_4); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_3, "q@:qq", &gOrig_Ext9_3); installed++; }
     }
     {
         Class c = objc_getClass("SBHomeScreenContinuousExposeSwitcherModifier");
         SEL s = NSSelectorFromString(@"shouldAllowContentViewTouchesForLayoutRole:inAppLayout:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_5, "q@:qq", &gOrig_Ext9_5); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_4, "q@:qq", &gOrig_Ext9_4); installed++; }
     }
     {
         Class c = objc_getClass("SBHomeScreenContinuousExposeSwitcherModifier");
         SEL s = NSSelectorFromString(@"titleAndIconOpacityForIndex:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_6, "d@:q", &gOrig_Ext9_6); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_5, "d@:q", &gOrig_Ext9_5); installed++; }
     }
     {
         Class c = objc_getClass("SBHomeScreenContinuousExposeSwitcherModifier");
         SEL s = NSSelectorFromString(@"titleOpacityForIndex:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_7, "d@:q", &gOrig_Ext9_7); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_6, "d@:q", &gOrig_Ext9_6); installed++; }
     }
     {
         Class c = objc_getClass("SBHomeScreenContinuousExposeSwitcherModifier");
         SEL s = NSSelectorFromString(@"touchBehaviorForLayoutRole:inAppLayout:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_8, "q@:qq", &gOrig_Ext9_8); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_7, "q@:qq", &gOrig_Ext9_7); installed++; }
     }
     {
         Class c = objc_getClass("SBHomeGestureToZoomDownSwitcherModifier");
         SEL s = NSSelectorFromString(@"completesWhenChildrenComplete");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_9, "q@:", &gOrig_Ext9_9); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_8, "q@:", &gOrig_Ext9_8); installed++; }
     }
     {
         Class c = objc_getClass("SBHomeGestureToZoomDownSwitcherModifier");
         SEL s = NSSelectorFromString(@"homeScreenBackdropBlurType");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_10, "q@:", &gOrig_Ext9_10); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_9, "q@:", &gOrig_Ext9_9); installed++; }
     }
     {
         Class c = objc_getClass("SBHomeGestureToZoomDownSwitcherModifier");
         SEL s = NSSelectorFromString(@"isHomeScreenContentRequired");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_11, "q@:", &gOrig_Ext9_11); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_10, "q@:", &gOrig_Ext9_10); installed++; }
     }
     {
         Class c = objc_getClass("SBHomeGestureToZoomDownSwitcherModifier");
         SEL s = NSSelectorFromString(@"isSwitcherWindowUserInteractionEnabled");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_12, "q@:", &gOrig_Ext9_12); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_11, "q@:", &gOrig_Ext9_11); installed++; }
     }
     {
         Class c = objc_getClass("SBHomeGestureToZoomDownSwitcherModifier");
         SEL s = NSSelectorFromString(@"isSwitcherWindowVisible");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_13, "q@:", &gOrig_Ext9_13); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_12, "q@:", &gOrig_Ext9_12); installed++; }
     }
     {
         Class c = objc_getClass("SBHomeGestureToZoomDownSwitcherModifier");
         SEL s = NSSelectorFromString(@"isWallpaperRequiredForSwitcher");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_14, "q@:", &gOrig_Ext9_14); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_13, "q@:", &gOrig_Ext9_13); installed++; }
     }
     {
         Class c = objc_getClass("SBHomeGestureToZoomDownSwitcherModifier");
         SEL s = NSSelectorFromString(@"wallpaperStyle");
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_14, "q@:", &gOrig_Ext9_14); installed++; }
+    }
+    {
+        Class c = objc_getClass("SBHomeToSwitcherSwitcherModifier");
+        SEL s = NSSelectorFromString(@"_dismissForEmptySwitcherResponseName");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_15, "q@:", &gOrig_Ext9_15); installed++; }
     }
     {
         Class c = objc_getClass("SBHomeToSwitcherSwitcherModifier");
-        SEL s = NSSelectorFromString(@"_dismissForEmptySwitcherResponseName");
+        SEL s = NSSelectorFromString(@"appLayoutToScrollToDuringTransition");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_16, "q@:", &gOrig_Ext9_16); installed++; }
     }
     {
         Class c = objc_getClass("SBHomeToSwitcherSwitcherModifier");
-        SEL s = NSSelectorFromString(@"appLayoutToScrollToDuringTransition");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_17, "q@:", &gOrig_Ext9_17); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBHomeToSwitcherSwitcherModifier");
         SEL s = NSSelectorFromString(@"containerStatusBarAnimationDuration");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_18, "d@:", &gOrig_Ext9_18); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_17, "d@:", &gOrig_Ext9_17); installed++; }
     }
     {
         Class c = objc_getClass("SBHomeToSwitcherSwitcherModifier");
         SEL s = NSSelectorFromString(@"direction");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_19, "q@:", &gOrig_Ext9_19); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_18, "q@:", &gOrig_Ext9_18); installed++; }
     }
     {
         Class c = objc_getClass("SBHomeToSwitcherSwitcherModifier");
         SEL s = NSSelectorFromString(@"handleTimerEvent:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_20, "q@:q", &gOrig_Ext9_20); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_19, "q@:q", &gOrig_Ext9_19); installed++; }
     }
     {
         Class c = objc_getClass("SBHomeToSwitcherSwitcherModifier");
         SEL s = NSSelectorFromString(@"isEffectivelyHome");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_21, "q@:", &gOrig_Ext9_21); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_20, "q@:", &gOrig_Ext9_20); installed++; }
     }
     {
         Class c = objc_getClass("SBHomeToSwitcherSwitcherModifier");
         SEL s = NSSelectorFromString(@"multitaskingModifier");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_22, "q@:", &gOrig_Ext9_22); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBHomeToSwitcherSwitcherModifier");
-        SEL s = NSSelectorFromString(@"transitionWillBegin");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_23, "q@:", &gOrig_Ext9_23); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_21, "q@:", &gOrig_Ext9_21); installed++; }
     }
     {
         Class c = objc_getClass("SBHomeToSwitcherSwitcherModifier");
         SEL s = NSSelectorFromString(@"transitionWillUpdate");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_24, "q@:", &gOrig_Ext9_24); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_22, "q@:", &gOrig_Ext9_22); installed++; }
     }
     {
         Class c = objc_getClass("SBSplitDisplayItemPulseTransitionSwitcherModifier");
         SEL s = NSSelectorFromString(@"appLayout");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_25, "q@:", &gOrig_Ext9_25); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBSplitDisplayItemPulseTransitionSwitcherModifier");
-        SEL s = NSSelectorFromString(@"backgroundOpacityForIndex:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_26, "d@:q", &gOrig_Ext9_26); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_23, "q@:", &gOrig_Ext9_23); installed++; }
     }
     {
         Class c = objc_getClass("SBSplitDisplayItemPulseTransitionSwitcherModifier");
         SEL s = NSSelectorFromString(@"completesWhenChildrenComplete");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_27, "q@:", &gOrig_Ext9_27); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_24, "q@:", &gOrig_Ext9_24); installed++; }
     }
     {
         Class c = objc_getClass("SBSplitDisplayItemPulseTransitionSwitcherModifier");
         SEL s = NSSelectorFromString(@"handleTransitionEvent:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_28, "q@:q", &gOrig_Ext9_28); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_25, "q@:q", &gOrig_Ext9_25); installed++; }
     }
     {
         Class c = objc_getClass("SBSplitDisplayItemPulseTransitionSwitcherModifier");
         SEL s = NSSelectorFromString(@"layoutRole");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_29, "q@:", &gOrig_Ext9_29); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_26, "q@:", &gOrig_Ext9_26); installed++; }
     }
     {
         Class c = objc_getClass("SBSplitDisplayItemPulseTransitionSwitcherModifier");
         SEL s = NSSelectorFromString(@"visibleHomeAffordanceLayoutElements");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_30, "q@:", &gOrig_Ext9_30); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_27, "q@:", &gOrig_Ext9_27); installed++; }
     }
     {
         Class c = objc_getClass("SBHomeGestureToMixedGridSwitcherSwitcherModifier");
         SEL s = NSSelectorFromString(@"_dismissForEmptySwitcherResponseName");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_31, "q@:", &gOrig_Ext9_31); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_28, "q@:", &gOrig_Ext9_28); installed++; }
     }
     {
         Class c = objc_getClass("SBHomeGestureToMixedGridSwitcherSwitcherModifier");
         SEL s = NSSelectorFromString(@"_firstFloatingAppLayout:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_32, "q@:q", &gOrig_Ext9_32); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_29, "q@:q", &gOrig_Ext9_29); installed++; }
     }
     {
         Class c = objc_getClass("SBHomeGestureToMixedGridSwitcherSwitcherModifier");
         SEL s = NSSelectorFromString(@"_newMixedGridModifier");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_33, "q@:", &gOrig_Ext9_33); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBGestureInitiatedIconZoomAnimationAttributesSwitcherModifier");
-        SEL s = NSSelectorFromString(@"animationAttributesForLayoutElement:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_34, "q@:q", &gOrig_Ext9_34); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_30, "q@:", &gOrig_Ext9_30); installed++; }
     }
     {
         Class c = objc_getClass("SBGestureInitiatedIconZoomAnimationAttributesSwitcherModifier");
         SEL s = NSSelectorFromString(@"handleTimerEvent:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_35, "q@:q", &gOrig_Ext9_35); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBGestureInitiatedIconZoomAnimationAttributesSwitcherModifier");
-        SEL s = NSSelectorFromString(@"scaleForIndex:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_36, "d@:q", &gOrig_Ext9_36); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_31, "q@:q", &gOrig_Ext9_31); installed++; }
     }
     {
         Class c = objc_getClass("SBSwitcherToAppExposeSwitcherModifier");
         SEL s = NSSelectorFromString(@"_newAppExposeModifier");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_37, "q@:", &gOrig_Ext9_37); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBSwitcherToAppExposeSwitcherModifier");
-        SEL s = NSSelectorFromString(@"_offsetForPushingCardsOffscreenAtIndex:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_38, "d@:q", &gOrig_Ext9_38); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBSwitcherToAppExposeSwitcherModifier");
-        SEL s = NSSelectorFromString(@"animationAttributesForLayoutElement:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_39, "q@:q", &gOrig_Ext9_39); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_32, "q@:", &gOrig_Ext9_32); installed++; }
     }
     {
         Class c = objc_getClass("SBSwitcherToAppExposeSwitcherModifier");
         SEL s = NSSelectorFromString(@"frameForIndex:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_40, "{CGRect={CGPoint=dd}{CGSize=dd}}@:q", &gOrig_Ext9_40); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBSwitcherToAppExposeSwitcherModifier");
-        SEL s = NSSelectorFromString(@"handleTimerEvent:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_41, "q@:q", &gOrig_Ext9_41); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_33, "{CGRect={CGPoint=dd}{CGSize=dd}}@:q", &gOrig_Ext9_33); installed++; }
     }
     {
         Class c = objc_getClass("SBSwitcherToAppExposeSwitcherModifier");
         SEL s = NSSelectorFromString(@"transitionWillBegin");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_42, "q@:", &gOrig_Ext9_42); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_34, "q@:", &gOrig_Ext9_34); installed++; }
     }
     {
         Class c = objc_getClass("SBSwitcherToAppExposeSwitcherModifier");
         SEL s = NSSelectorFromString(@"transitionWillUpdate");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_43, "q@:", &gOrig_Ext9_43); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_35, "q@:", &gOrig_Ext9_35); installed++; }
     }
     {
         Class c = objc_getClass("SBSwitcherToAppExposeSwitcherModifier");
         SEL s = NSSelectorFromString(@"visibleAppLayouts");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_44, "q@:", &gOrig_Ext9_44); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_36, "q@:", &gOrig_Ext9_36); installed++; }
     }
     {
         Class c = objc_getClass("SBScrunchGestureSwitcherModifierEvent");
         SEL s = NSSelectorFromString(@"absoluteScale");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_45, "d@:", &gOrig_Ext9_45); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_37, "d@:", &gOrig_Ext9_37); installed++; }
     }
     {
         Class c = objc_getClass("SBScrunchGestureSwitcherModifierEvent");
         SEL s = NSSelectorFromString(@"centroid");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_46, "{CGPoint=dd}@:", &gOrig_Ext9_46); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_38, "{CGPoint=dd}@:", &gOrig_Ext9_38); installed++; }
     }
     {
         Class c = objc_getClass("SBScrunchGestureSwitcherModifierEvent");
         SEL s = NSSelectorFromString(@"translationWithoutScale");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_47, "{CGPoint=dd}@:", &gOrig_Ext9_47); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_39, "{CGPoint=dd}@:", &gOrig_Ext9_39); installed++; }
     }
     {
         Class c = objc_getClass("SBScrunchGestureSwitcherModifierEvent");
         SEL s = NSSelectorFromString(@"type");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_48, "q@:", &gOrig_Ext9_48); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_40, "q@:", &gOrig_Ext9_40); installed++; }
     }
     {
         Class c = objc_getClass("SBScrollSwitcherModifierEvent");
         SEL s = NSSelectorFromString(@"contentOffset");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_49, "{CGPoint=dd}@:", &gOrig_Ext9_49); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_41, "{CGPoint=dd}@:", &gOrig_Ext9_41); installed++; }
     }
     {
         Class c = objc_getClass("SBScrollSwitcherModifierEvent");
         SEL s = NSSelectorFromString(@"descriptionBuilderWithMultilinePrefix:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_50, "q@:q", &gOrig_Ext9_50); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_42, "q@:q", &gOrig_Ext9_42); installed++; }
     }
     {
         Class c = objc_getClass("SBScrollSwitcherModifierEvent");
         SEL s = NSSelectorFromString(@"isUserInitiated");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_51, "q@:", &gOrig_Ext9_51); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_43, "q@:", &gOrig_Ext9_43); installed++; }
     }
     {
         Class c = objc_getClass("SBScrollSwitcherModifierEvent");
         SEL s = NSSelectorFromString(@"phase");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_52, "q@:", &gOrig_Ext9_52); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_44, "q@:", &gOrig_Ext9_44); installed++; }
     }
     {
         Class c = objc_getClass("SBScrollSwitcherModifierEvent");
         SEL s = NSSelectorFromString(@"type");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_53, "q@:", &gOrig_Ext9_53); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_45, "q@:", &gOrig_Ext9_45); installed++; }
     }
     {
         Class c = objc_getClass("SBRouteToMixedGridSwitcherModifier");
         SEL s = NSSelectorFromString(@"handleTransitionEvent:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_54, "q@:q", &gOrig_Ext9_54); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_46, "q@:q", &gOrig_Ext9_46); installed++; }
     }
     {
         Class c = objc_getClass("SBRouteToMixedGridSwitcherModifier");
         SEL s = NSSelectorFromString(@"reversesFloatingCardDirection");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_55, "q@:", &gOrig_Ext9_55); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_47, "q@:", &gOrig_Ext9_47); installed++; }
     }
     {
         Class c = objc_getClass("SBMixedGridHomeGestureRootSwitcherModifier");
         SEL s = NSSelectorFromString(@"_newMultitaskingModifier");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_56, "q@:", &gOrig_Ext9_56); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_48, "q@:", &gOrig_Ext9_48); installed++; }
     }
     {
         Class c = objc_getClass("SBMixedGridHomeGestureRootSwitcherModifier");
         SEL s = NSSelectorFromString(@"canTransitionWithoutGestureModifier");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_57, "q@:", &gOrig_Ext9_57); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_49, "q@:", &gOrig_Ext9_49); installed++; }
     }
     {
         Class c = objc_getClass("SBMixedGridHomeGestureRootSwitcherModifier");
         SEL s = NSSelectorFromString(@"completesWhenChildrenComplete");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_58, "q@:", &gOrig_Ext9_58); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_50, "q@:", &gOrig_Ext9_50); installed++; }
     }
     {
         Class c = objc_getClass("SBMixedGridHomeGestureRootSwitcherModifier");
         SEL s = NSSelectorFromString(@"gestureChildModifierForGestureEvent:activeTransitionModifier:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_59, "q@:qq", &gOrig_Ext9_59); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_51, "q@:qq", &gOrig_Ext9_51); installed++; }
     }
     {
         Class c = objc_getClass("SBMixedGridHomeGestureRootSwitcherModifier");
         SEL s = NSSelectorFromString(@"gestureType");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_60, "q@:", &gOrig_Ext9_60); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_52, "q@:", &gOrig_Ext9_52); installed++; }
     }
     {
         Class c = objc_getClass("SBMixedGridHomeGestureRootSwitcherModifier");
         SEL s = NSSelectorFromString(@"wantsAsynchronousSurfaceRetentionAssertion");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_61, "q@:", &gOrig_Ext9_61); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBHomeGrabberRotationView");
-        SEL s = NSSelectorFromString(@"_addWrapperViewWithOrientation:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_62, "q@:q", &gOrig_Ext9_62); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_53, "q@:", &gOrig_Ext9_53); installed++; }
     }
     {
         Class c = objc_getClass("SBHomeGrabberRotationView");
         SEL s = NSSelectorFromString(@"grabberView");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_63, "q@:", &gOrig_Ext9_63); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_54, "q@:", &gOrig_Ext9_54); installed++; }
     }
     {
         Class c = objc_getClass("SBHomeGrabberRotationView");
         SEL s = NSSelectorFromString(@"layoutSubviews");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_64, "v@:", &gOrig_Ext9_64); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_55, "v@:", &gOrig_Ext9_55); installed++; }
     }
     {
         Class c = objc_getClass("SBHomeGrabberRotationView");
         SEL s = NSSelectorFromString(@"orientation");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_65, "q@:", &gOrig_Ext9_65); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBInsertionSwitcherModifier");
-        SEL s = NSSelectorFromString(@"animationAttributesForLayoutElement:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_66, "q@:q", &gOrig_Ext9_66); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_56, "q@:", &gOrig_Ext9_56); installed++; }
     }
     {
         Class c = objc_getClass("SBInsertionSwitcherModifier");
         SEL s = NSSelectorFromString(@"clipsToUnobscuredMarginAtIndex:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_67, "q@:q", &gOrig_Ext9_67); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBInsertionSwitcherModifier");
-        SEL s = NSSelectorFromString(@"opacityForLayoutRole:inAppLayout:atIndex:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_68, "d@:qqq", &gOrig_Ext9_68); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_57, "q@:q", &gOrig_Ext9_57); installed++; }
     }
     {
         Class c = objc_getClass("SBInsertionSwitcherModifier");
         SEL s = NSSelectorFromString(@"phase");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_69, "q@:", &gOrig_Ext9_69); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_58, "q@:", &gOrig_Ext9_58); installed++; }
     }
     {
         Class c = objc_getClass("SBInsertionSwitcherModifier");
         SEL s = NSSelectorFromString(@"scrollViewContentOffset");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_70, "{CGPoint=dd}@:", &gOrig_Ext9_70); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBHighlightSwitcherModifier");
-        SEL s = NSSelectorFromString(@"animationAttributesForLayoutElement:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_71, "q@:q", &gOrig_Ext9_71); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_59, "{CGPoint=dd}@:", &gOrig_Ext9_59); installed++; }
     }
     {
         Class c = objc_getClass("SBHighlightSwitcherModifier");
         SEL s = NSSelectorFromString(@"handleHighlightEvent:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_72, "q@:q", &gOrig_Ext9_72); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_60, "q@:q", &gOrig_Ext9_60); installed++; }
     }
     {
         Class c = objc_getClass("SBHighlightSwitcherModifier");
         SEL s = NSSelectorFromString(@"shouldAccessoryDrawShadowForAppLayout:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_73, "q@:q", &gOrig_Ext9_73); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_61, "q@:q", &gOrig_Ext9_61); installed++; }
     }
     {
         Class c = objc_getClass("SBHighlightSwitcherModifier");
         SEL s = NSSelectorFromString(@"stylesCornerRadii");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_74, "q@:", &gOrig_Ext9_74); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBHighlightSwitcherModifier");
-        SEL s = NSSelectorFromString(@"topMostLayoutElements");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_75, "q@:", &gOrig_Ext9_75); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_62, "q@:", &gOrig_Ext9_62); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherGestureExclusionCompositeShape");
         SEL s = NSSelectorFromString(@"debugView");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_76, "q@:", &gOrig_Ext9_76); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBEntityRemovalSlideOffscreenSwitcherModifier");
-        SEL s = NSSelectorFromString(@"animationAttributesForLayoutElement:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_77, "q@:q", &gOrig_Ext9_77); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_63, "q@:", &gOrig_Ext9_63); installed++; }
     }
     {
         Class c = objc_getClass("SBEntityRemovalSlideOffscreenSwitcherModifier");
         SEL s = NSSelectorFromString(@"didMoveToParentModifier:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_78, "v@:q", &gOrig_Ext9_78); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_64, "v@:q", &gOrig_Ext9_64); installed++; }
     }
     {
         Class c = objc_getClass("SBEntityRemovalSlideOffscreenSwitcherModifier");
         SEL s = NSSelectorFromString(@"handleTimerEvent:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_79, "q@:q", &gOrig_Ext9_79); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBEntityRemovalSlideOffscreenSwitcherModifier");
-        SEL s = NSSelectorFromString(@"scaleForIndex:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_80, "d@:q", &gOrig_Ext9_80); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_65, "q@:q", &gOrig_Ext9_65); installed++; }
     }
     {
         Class c = objc_getClass("SBEntityRemovalSlideOffscreenSwitcherModifier");
         SEL s = NSSelectorFromString(@"visibleAppLayouts");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_81, "q@:", &gOrig_Ext9_81); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBEntityRemovalCrossblurSwitcherModifier");
-        SEL s = NSSelectorFromString(@"animationAttributesForLayoutElement:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_82, "q@:q", &gOrig_Ext9_82); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_66, "q@:", &gOrig_Ext9_66); installed++; }
     }
     {
         Class c = objc_getClass("SBEntityRemovalCrossblurSwitcherModifier");
         SEL s = NSSelectorFromString(@"didMoveToParentModifier:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_83, "v@:q", &gOrig_Ext9_83); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBEntityRemovalCrossblurSwitcherModifier");
-        SEL s = NSSelectorFromString(@"frameForIndex:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_84, "{CGRect={CGPoint=dd}{CGSize=dd}}@:q", &gOrig_Ext9_84); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_67, "v@:q", &gOrig_Ext9_67); installed++; }
     }
     {
         Class c = objc_getClass("SBEntityRemovalCrossblurSwitcherModifier");
         SEL s = NSSelectorFromString(@"handleTimerEvent:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_85, "q@:q", &gOrig_Ext9_85); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_68, "q@:q", &gOrig_Ext9_68); installed++; }
     }
     {
         Class c = objc_getClass("SBEntityRemovalCrossblurSwitcherModifier");
         SEL s = NSSelectorFromString(@"opacityForLayoutRole:inAppLayout:atIndex:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_86, "d@:qqq", &gOrig_Ext9_86); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBEntityRemovalCrossblurSwitcherModifier");
-        SEL s = NSSelectorFromString(@"scaleForIndex:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_87, "d@:q", &gOrig_Ext9_87); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_69, "d@:qqq", &gOrig_Ext9_69); installed++; }
     }
     {
         Class c = objc_getClass("SBEntityRemovalCrossblurSwitcherModifier");
         SEL s = NSSelectorFromString(@"transitionDidEnd");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_88, "q@:", &gOrig_Ext9_88); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_70, "q@:", &gOrig_Ext9_70); installed++; }
     }
     {
         Class c = objc_getClass("SBEntityRemovalCrossblurSwitcherModifier");
         SEL s = NSSelectorFromString(@"visibleAppLayouts");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_89, "q@:", &gOrig_Ext9_89); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_71, "q@:", &gOrig_Ext9_71); installed++; }
     }
     {
         Class c = objc_getClass("SBContinuousExposeWindowDragDestinationSwitcherModifier");
         SEL s = NSSelectorFromString(@"destinationDelegate");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_90, "q@:", &gOrig_Ext9_90); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_72, "q@:", &gOrig_Ext9_72); installed++; }
     }
     {
         Class c = objc_getClass("SBContinuousExposeWindowDragDestinationSwitcherModifier");
         SEL s = NSSelectorFromString(@"proposedAppLayout");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_91, "q@:", &gOrig_Ext9_91); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_73, "q@:", &gOrig_Ext9_73); installed++; }
     }
     {
         Class c = objc_getClass("SBContinuousExposeWindowDragDestinationSwitcherModifier");
         SEL s = NSSelectorFromString(@"proposedDestination");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_92, "q@:", &gOrig_Ext9_92); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_74, "q@:", &gOrig_Ext9_74); installed++; }
     }
     {
         Class c = objc_getClass("SBContinuousExposeWindowDragDestinationSwitcherModifier");
         SEL s = NSSelectorFromString(@"selectedDisplayItem");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_93, "q@:", &gOrig_Ext9_93); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext9_hook_75, "q@:", &gOrig_Ext9_75); installed++; }
     }
-    BP27_Log("ext9", @"Ext9 preflight OK (119 lifted, %d live 16.0 hook(s) installed)", installed);
+    BP27_Log("ext9", @"Ext9 preflight OK (100 lifted, %d live 16.0 hook(s) installed)", installed);
 }

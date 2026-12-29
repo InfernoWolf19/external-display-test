@@ -111,28 +111,6 @@
   },
   {
     "cls": "SBFluidSwitcherItemContainer",
-    "sel": "_frameForPageView",
-    "is_class": false,
-    "cname": "bp27_wave4_SBFluidSwitcherItemContainer__frameForPageView",
-    "sig": "x,x",
-    "ret": "rect",
-    "va": "0x22a7c9cf0",
-    "insns": 31,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherItemContainer",
-    "sel": "_frameForScrollView",
-    "is_class": false,
-    "cname": "bp27_wave4_SBFluidSwitcherItemContainer__frameForScrollView",
-    "sig": "x,x",
-    "ret": "rect",
-    "va": "0x22a3c1b3c",
-    "insns": 31,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherItemContainer",
     "sel": "_handlePageViewPressDown:",
     "is_class": false,
     "cname": "bp27_wave4_SBFluidSwitcherItemContainer__handlePageViewPressDown",
@@ -140,17 +118,6 @@
     "ret": "v",
     "va": "0x22a7ca6d0",
     "insns": 1,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherItemContainer",
-    "sel": "_handlePageViewTap:",
-    "is_class": false,
-    "cname": "bp27_wave4_SBFluidSwitcherItemContainer__handlePageViewTap",
-    "sig": "x,x,x",
-    "ret": "v",
-    "va": "0x22a7ca650",
-    "insns": 32,
     "exists_160": true
   },
   {
@@ -206,17 +173,6 @@
     "ret": "v",
     "va": "0x22a24a358",
     "insns": 32,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherItemContainer",
-    "sel": "_returnKeyPressed:",
-    "is_class": false,
-    "cname": "bp27_wave4_SBFluidSwitcherItemContainer__returnKeyPressed",
-    "sig": "x,x,x",
-    "ret": "v",
-    "va": "0x22a7ca4d8",
-    "insns": 34,
     "exists_160": true
   },
   {
@@ -550,28 +506,6 @@
     "exists_160": false
   },
   {
-    "cls": "SBFluidSwitcherItemContainerHeaderView",
-    "sel": "_showsSubtitleGivenSubtitleLabelView:item:",
-    "is_class": false,
-    "cname": "bp27_wave4_SBFluidSwitcherItemContainerHeaderView__showsSubtitleGivenSubtitleLabelView_item",
-    "sig": "x,x,x,x",
-    "ret": "x",
-    "va": "0x22ad54b1c",
-    "insns": 24,
-    "exists_160": false
-  },
-  {
-    "cls": "SBFluidSwitcherItemContainerHeaderView",
-    "sel": "_subtitleAlphaForItem:",
-    "is_class": false,
-    "cname": "bp27_wave4_SBFluidSwitcherItemContainerHeaderView__subtitleAlphaForItem",
-    "sig": "x,x,x",
-    "ret": "d",
-    "va": "0x22ad54bbc",
-    "insns": 16,
-    "exists_160": false
-  },
-  {
     "cls": "SBFluidSwitcherItemContainerFooterView",
     "sel": "_contentSizeCategoryDidChange:",
     "is_class": false,
@@ -591,17 +525,6 @@
     "ret": "x",
     "va": "0x22a6e49c0",
     "insns": 7,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherItemContainerFooterView",
-    "sel": "_makeLabel",
-    "is_class": false,
-    "cname": "bp27_wave4_SBFluidSwitcherItemContainerFooterView__makeLabel",
-    "sig": "x,x",
-    "ret": "x",
-    "va": "0x22a6e44b0",
-    "insns": 58,
     "exists_160": true
   },
   {
@@ -836,17 +759,6 @@
     "exists_160": true
   },
   {
-    "cls": "SBFluidSwitcherGestureManager",
-    "sel": "_shouldBeginTapToBringItemContainerForwardGesture:",
-    "is_class": false,
-    "cname": "bp27_wave4_SBFluidSwitcherGestureManager__shouldBeginTapToBringItemContainerForwardGesture",
-    "sig": "x,x,x",
-    "ret": "x",
-    "va": "0x22ac8b900",
-    "insns": 2,
-    "exists_160": true
-  },
-  {
     "cls": "SBFluidSwitcherGestureWorkspaceTransaction",
     "sel": "_canBeInterrupted",
     "is_class": false,
@@ -870,17 +782,6 @@
   },
   {
     "cls": "SBFluidSwitcherGestureWorkspaceTransaction",
-    "sel": "_didInterruptWithReason:",
-    "is_class": false,
-    "cname": "bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction__didInterruptWithReason",
-    "sig": "x,x,x",
-    "ret": "v",
-    "va": "0x22a5bcd40",
-    "insns": 60,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureWorkspaceTransaction",
     "sel": "_failRunningLayoutStateTransition",
     "is_class": false,
     "cname": "bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction__failRunningLayoutStateTransition",
@@ -888,17 +789,6 @@
     "ret": "v",
     "va": "0x22a31faf8",
     "insns": 54,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureWorkspaceTransaction",
-    "sel": "_sceneUpdateTransactionIsForLiveResize:",
-    "is_class": false,
-    "cname": "bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction__sceneUpdateTransactionIsForLiveResize",
-    "sig": "x,x,x",
-    "ret": "x",
-    "va": "0x22a5bdd40",
-    "insns": 24,
     "exists_160": true
   },
   {
@@ -1068,17 +958,6 @@
   },
   {
     "cls": "SBFluidSwitcherGestureWorkspaceTransaction",
-    "sel": "layoutStateForApplicationTransitionContext:",
-    "is_class": false,
-    "cname": "bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction_layoutStateForApplicationTransitionContext",
-    "sig": "x,x,x",
-    "ret": "x",
-    "va": "0x22a33a93c",
-    "insns": 37,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureWorkspaceTransaction",
     "sel": "selectedAppLayout",
     "is_class": false,
     "cname": "bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction_selectedAppLayout",
@@ -1178,28 +1057,6 @@
   },
   {
     "cls": "SBFluidSwitcherViewController",
-    "sel": "_enqueueOverlayAccessoryViewInReusePool:",
-    "is_class": false,
-    "cname": "bp27_wave4_SBFluidSwitcherViewController__enqueueOverlayAccessoryViewInReusePool",
-    "sig": "x,x,x",
-    "ret": "v",
-    "va": "0x22a54c8c0",
-    "insns": 35,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherViewController",
-    "sel": "_enqueueUnderlayAccessoryViewInReusePool:",
-    "is_class": false,
-    "cname": "bp27_wave4_SBFluidSwitcherViewController__enqueueUnderlayAccessoryViewInReusePool",
-    "sig": "x,x,x",
-    "ret": "v",
-    "va": "0x22a54c94c",
-    "insns": 35,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherViewController",
     "sel": "_floatingDockController",
     "is_class": false,
     "cname": "bp27_wave4_SBFluidSwitcherViewController__floatingDockController",
@@ -1240,28 +1097,6 @@
     "ret": "x",
     "va": "0x22a226964",
     "insns": 19,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherController",
-    "sel": "_interfaceOrientationForLayoutElementIdentifier:",
-    "is_class": false,
-    "cname": "bp27_wave4_SBSwitcherController__interfaceOrientationForLayoutElementIdentifier",
-    "sig": "x,x,x",
-    "ret": "x",
-    "va": "0x22a2057f0",
-    "insns": 31,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherController",
-    "sel": "_liveOverlayForTraitsDelegate:",
-    "is_class": false,
-    "cname": "bp27_wave4_SBSwitcherController__liveOverlayForTraitsDelegate",
-    "sig": "x,x,x",
-    "ret": "x",
-    "va": "0x22a801b74",
-    "insns": 57,
     "exists_160": true
   },
   {

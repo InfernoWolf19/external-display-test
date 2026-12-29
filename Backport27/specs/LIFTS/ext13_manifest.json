@@ -350,21 +350,6 @@
     "exists_160": true
   },
   {
-    "cls": "SBPIPContentViewLayoutContext",
-    "sel": "setCurrentSize:forAspectRatio:",
-    "is_class": false,
-    "cname": "bp27_ext13_SBPIPContentViewLayoutContext_setCurrentSize_forAspectRatio",
-    "sig": "x,x,d,d",
-    "ret": "v",
-    "arg_types": [
-      "double",
-      "double"
-    ],
-    "va": "0x22ac20580",
-    "insns": 2,
-    "exists_160": true
-  },
-  {
     "cls": "SBPIPStashTabSuppressionPolicyProvider",
     "sel": "_tapRecognized:",
     "is_class": false,
@@ -492,32 +477,6 @@
     ],
     "va": "0x22ab624b4",
     "insns": 23,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDeviceApplicationSceneClassicAccessoryView",
-    "sel": "_isZoomed",
-    "is_class": false,
-    "cname": "bp27_ext13_SBDeviceApplicationSceneClassicAccessoryView__isZoomed",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a6c6a20",
-    "insns": 43,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDeviceApplicationSceneClassicAccessoryView",
-    "sel": "_rotateApplicationScene:",
-    "is_class": false,
-    "cname": "bp27_ext13_SBDeviceApplicationSceneClassicAccessoryView__rotateApplicationScene",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a6c73d8",
-    "insns": 51,
     "exists_160": true
   },
   {
@@ -860,20 +819,6 @@
   },
   {
     "cls": "SBSceneLayoutWhitePointAdaptationController",
-    "sel": "_deviceSceneHandlesFromEntities:",
-    "is_class": false,
-    "cname": "bp27_ext13_SBSceneLayoutWhitePointAdaptationController__deviceSceneHandlesFromEntities",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a207b10",
-    "insns": 111,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSceneLayoutWhitePointAdaptationController",
     "sel": "updateWhitePointAdaptationStrengthWithFromApplicationSceneEntities:toApplicationSceneEntities:fromPercentage:toPercentage:animationSettings:interactive:",
     "is_class": false,
     "cname": "bp27_ext13_SBSceneLayoutWhitePointAdaptationController_updateWhitePointAdaptationStrengthWithFromApplicationSceneEntities_toApplicationSceneEntities_fromPercentage_toPercentage_animationSettings_interactive",
@@ -1092,18 +1037,6 @@
   },
   {
     "cls": "SBPIPControllerCoordinator",
-    "sel": "isPresentingPictureInPictureRequiringMedusaKeyboard",
-    "is_class": false,
-    "cname": "bp27_ext13_SBPIPControllerCoordinator_isPresentingPictureInPictureRequiringMedusaKeyboard",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a399e98",
-    "insns": 1,
-    "exists_160": true
-  },
-  {
-    "cls": "SBPIPControllerCoordinator",
     "sel": "shouldStartPictureInPictureForApplicationWithProcessIdentifierEnteringBackground:scenePersistenceIdentifier:pipContentType:",
     "is_class": false,
     "cname": "bp27_ext13_SBPIPControllerCoordinator_shouldStartPictureInPictureForApplicationWithProcessIdentifierEnteringBackground_scenePersistenceIdentifier_pipContentType",
@@ -1215,18 +1148,6 @@
   },
   {
     "cls": "SBDeviceApplicationSceneStatusBarBreadcrumbProvider",
-    "sel": "activateBreadcrumbIfPossible",
-    "is_class": false,
-    "cname": "bp27_ext13_SBDeviceApplicationSceneStatusBarBreadcrumbProvider_activateBreadcrumbIfPossible",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a58bbd4",
-    "insns": 14,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDeviceApplicationSceneStatusBarBreadcrumbProvider",
     "sel": "descriptionWithMultilinePrefix:",
     "is_class": false,
     "cname": "bp27_ext13_SBDeviceApplicationSceneStatusBarBreadcrumbProvider_descriptionWithMultilinePrefix",
@@ -1290,20 +1211,6 @@
     ],
     "va": "0x22a8bea10",
     "insns": 82,
-    "exists_160": true
-  },
-  {
-    "cls": "SBClickGestureRecognizer",
-    "sel": "addShortcutWithPressTypes:",
-    "is_class": false,
-    "cname": "bp27_ext13_SBClickGestureRecognizer_addShortcutWithPressTypes",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a8beb58",
-    "insns": 26,
     "exists_160": true
   },
   {
@@ -1698,21 +1605,6 @@
   },
   {
     "cls": "SBLayoutElement",
-    "sel": "elementWithDescriptor:layoutRole:",
-    "is_class": true,
-    "cname": "bp27_ext13_SBLayoutElement_elementWithDescriptor_layoutRole",
-    "sig": "x,x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id",
-      "long long"
-    ],
-    "va": "0x22a280444",
-    "insns": 52,
-    "exists_160": true
-  },
-  {
-    "cls": "SBLayoutElement",
     "sel": "descriptionWithMultilinePrefix:",
     "is_class": false,
     "cname": "bp27_ext13_SBLayoutElement_descriptionWithMultilinePrefix",
@@ -1864,30 +1756,6 @@
     ],
     "va": "0x22aa6b498",
     "insns": 16,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDeviceApplicationSceneClassicWrapperView",
-    "sel": "_effectiveSceneBounds",
-    "is_class": false,
-    "cname": "bp27_ext13_SBDeviceApplicationSceneClassicWrapperView__effectiveSceneBounds",
-    "sig": "x,x",
-    "ret": "rect",
-    "arg_types": [],
-    "va": "0x22ac4d988",
-    "insns": 35,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDeviceApplicationSceneClassicWrapperView",
-    "sel": "_isProbablyScreenSized",
-    "is_class": false,
-    "cname": "bp27_ext13_SBDeviceApplicationSceneClassicWrapperView__isProbablyScreenSized",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22ac4b044",
-    "insns": 42,
     "exists_160": true
   },
   {
@@ -2044,21 +1912,6 @@
     "arg_types": [],
     "va": "0x22ac4e5ec",
     "insns": 5,
-    "exists_160": true
-  },
-  {
-    "cls": "SBApplicationBlurContentView",
-    "sel": "_addCompletionBlock:forState:",
-    "is_class": false,
-    "cname": "bp27_ext13_SBApplicationBlurContentView__addCompletionBlock_forState",
-    "sig": "x,x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id /* block */",
-      "unsigned long long"
-    ],
-    "va": "0x22a9d2c7c",
-    "insns": 63,
     "exists_160": true
   },
   {
@@ -2229,21 +2082,6 @@
     "arg_types": [],
     "va": "0x22a7dbd8c",
     "insns": 5,
-    "exists_160": true
-  },
-  {
-    "cls": "SBIsolatedSceneOrientationFollowingWrapperViewController",
-    "sel": "didChangeSettingsForParticipant:context:",
-    "is_class": false,
-    "cname": "bp27_ext13_SBIsolatedSceneOrientationFollowingWrapperViewController_didChangeSettingsForParticipant_context",
-    "sig": "x,x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id",
-      "id"
-    ],
-    "va": "0x22a3c3eb4",
-    "insns": 28,
     "exists_160": true
   },
   {

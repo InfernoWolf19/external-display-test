@@ -219,20 +219,6 @@
   },
   {
     "cls": "SBUIStartupToLoginWindowAnimationController",
-    "sel": "initWithTransitionContextProvider:",
-    "is_class": false,
-    "cname": "bp27_ext19_SBUIStartupToLoginWindowAnimationController_initWithTransitionContextProvider",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22ac1fbb4",
-    "insns": 2,
-    "exists_160": true
-  },
-  {
-    "cls": "SBUIStartupToLoginWindowAnimationController",
     "sel": "loginAppDidFinishLaunching:",
     "is_class": false,
     "cname": "bp27_ext19_SBUIStartupToLoginWindowAnimationController_loginAppDidFinishLaunching",
@@ -355,20 +341,6 @@
   },
   {
     "cls": "SBPulseTransitionSwitcherModifier",
-    "sel": "animationAttributesForLayoutElement:",
-    "is_class": false,
-    "cname": "bp27_ext19_SBPulseTransitionSwitcherModifier_animationAttributesForLayoutElement",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a68bd28",
-    "insns": 45,
-    "exists_160": true
-  },
-  {
-    "cls": "SBPulseTransitionSwitcherModifier",
     "sel": "handleTimerEvent:",
     "is_class": false,
     "cname": "bp27_ext19_SBPulseTransitionSwitcherModifier_handleTimerEvent",
@@ -379,34 +351,6 @@
     ],
     "va": "0x22a68bb4c",
     "insns": 60,
-    "exists_160": true
-  },
-  {
-    "cls": "SBPulseTransitionSwitcherModifier",
-    "sel": "scaleForIndex:",
-    "is_class": false,
-    "cname": "bp27_ext19_SBPulseTransitionSwitcherModifier_scaleForIndex",
-    "sig": "x,x,x",
-    "ret": "d",
-    "arg_types": [
-      "unsigned long long"
-    ],
-    "va": "0x22a68bc3c",
-    "insns": 59,
-    "exists_160": true
-  },
-  {
-    "cls": "SBPulseTransitionSwitcherModifier",
-    "sel": "shouldUseAnchorPointToPinLayoutRolesToSpace:",
-    "is_class": false,
-    "cname": "bp27_ext19_SBPulseTransitionSwitcherModifier_shouldUseAnchorPointToPinLayoutRolesToSpace",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "unsigned long long"
-    ],
-    "va": "0x22a68be44",
-    "insns": 41,
     "exists_160": true
   },
   {
@@ -467,20 +411,6 @@
     "arg_types": [],
     "va": "0x22aca6574",
     "insns": 2,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDisplayItemLayoutAttributes",
-    "sel": "descriptionBuilderWithMultilinePrefix:",
-    "is_class": false,
-    "cname": "bp27_ext19_SBDisplayItemLayoutAttributes_descriptionBuilderWithMultilinePrefix",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a7b9b28",
-    "insns": 22,
     "exists_160": true
   },
   {
@@ -630,32 +560,6 @@
   },
   {
     "cls": "SBContinuousExposeIdentifierSlideModifier",
-    "sel": "_beginAnimation",
-    "is_class": false,
-    "cname": "bp27_ext19_SBContinuousExposeIdentifierSlideModifier__beginAnimation",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22abaa4cc",
-    "insns": 69,
-    "exists_160": true
-  },
-  {
-    "cls": "SBContinuousExposeIdentifierSlideModifier",
-    "sel": "animationAttributesForLayoutElement:",
-    "is_class": false,
-    "cname": "bp27_ext19_SBContinuousExposeIdentifierSlideModifier_animationAttributesForLayoutElement",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22abaa050",
-    "insns": 83,
-    "exists_160": true
-  },
-  {
-    "cls": "SBContinuousExposeIdentifierSlideModifier",
     "sel": "continuousExposeIdentifier",
     "is_class": false,
     "cname": "bp27_ext19_SBContinuousExposeIdentifierSlideModifier_continuousExposeIdentifier",
@@ -676,62 +580,6 @@
     "arg_types": [],
     "va": "0x22abaa754",
     "insns": 5,
-    "exists_160": true
-  },
-  {
-    "cls": "SBContinuousExposeIdentifierSlideModifier",
-    "sel": "handleContinuousExposeIdentifiersChangedEvent:",
-    "is_class": false,
-    "cname": "bp27_ext19_SBContinuousExposeIdentifierSlideModifier_handleContinuousExposeIdentifiersChangedEvent",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22abaa19c",
-    "insns": 106,
-    "exists_160": true
-  },
-  {
-    "cls": "SBContinuousExposeIdentifierSlideModifier",
-    "sel": "handleTimerEvent:",
-    "is_class": false,
-    "cname": "bp27_ext19_SBContinuousExposeIdentifierSlideModifier_handleTimerEvent",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22abaa344",
-    "insns": 98,
-    "exists_160": true
-  },
-  {
-    "cls": "SBCenterWindowPagePresentationSwitcherModifier",
-    "sel": "frameForIndex:",
-    "is_class": false,
-    "cname": "bp27_ext19_SBCenterWindowPagePresentationSwitcherModifier_frameForIndex",
-    "sig": "x,x,x",
-    "ret": "rect",
-    "arg_types": [
-      "unsigned long long"
-    ],
-    "va": "0x22ab61914",
-    "insns": 55,
-    "exists_160": true
-  },
-  {
-    "cls": "SBCenterWindowPagePresentationSwitcherModifier",
-    "sel": "scaleForIndex:",
-    "is_class": false,
-    "cname": "bp27_ext19_SBCenterWindowPagePresentationSwitcherModifier_scaleForIndex",
-    "sig": "x,x,x",
-    "ret": "d",
-    "arg_types": [
-      "unsigned long long"
-    ],
-    "va": "0x22ab619f0",
-    "insns": 45,
     "exists_160": true
   },
   {
@@ -850,22 +698,6 @@
     "ret": "x",
     "arg_types": [],
     "va": "0x22ab6a924",
-    "insns": 2,
-    "exists_160": true
-  },
-  {
-    "cls": "SBApplicationSceneHandleRequest",
-    "sel": "defaultRequestForApplication:sceneIdentity:displayIdentity:",
-    "is_class": true,
-    "cname": "bp27_ext19_SBApplicationSceneHandleRequest_defaultRequestForApplication_sceneIdentity_displayIdentity",
-    "sig": "x,x,x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id",
-      "id",
-      "id"
-    ],
-    "va": "0x22a2747e4",
     "insns": 2,
     "exists_160": true
   },
@@ -1174,18 +1006,6 @@
   },
   {
     "cls": "SBPBAppLayoutList",
-    "sel": "dictionaryRepresentation",
-    "is_class": false,
-    "cname": "bp27_ext19_SBPBAppLayoutList_dictionaryRepresentation",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a509bdc",
-    "insns": 100,
-    "exists_160": true
-  },
-  {
-    "cls": "SBPBAppLayoutList",
     "sel": "hash",
     "is_class": false,
     "cname": "bp27_ext19_SBPBAppLayoutList_hash",
@@ -1330,18 +1150,6 @@
     "arg_types": [],
     "va": "0x22a6fc858",
     "insns": 5,
-    "exists_160": true
-  },
-  {
-    "cls": "SBMixedGridToHomeSwitcherModifier",
-    "sel": "transitionWillBegin",
-    "is_class": false,
-    "cname": "bp27_ext19_SBMixedGridToHomeSwitcherModifier_transitionWillBegin",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a6fbcfc",
-    "insns": 142,
     "exists_160": true
   },
   {

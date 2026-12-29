@@ -169,6 +169,8 @@ static SEL gBP27ShimFrom[sizeof(kBP27SelShims) / sizeof(kBP27SelShims[0])];
 static SEL gBP27ShimTo[sizeof(kBP27SelShims) / sizeof(kBP27SelShims[0])];
 static BOOL gBP27ShimsReady;
 
+static CFMutableSetRef gBP27BlockedSelLog;
+
 void lift27_msg_fix(uint64_t *X) {
     if (!X || !X[1]) return;
     if (!gBP27ShimsReady) {
@@ -188,6 +190,24 @@ void lift27_msg_fix(uint64_t *X) {
             memcpy(&next, &gBP27ShimTo[i], sizeof(gBP27ShimTo[i]));
             X[1] = next;
             return;
+        }
+    }
+    // Forwarding-safe runtime guard: if recv neither responds to s nor forwards it,
+    // redirect to nil (X[0] = 0) instead of crashing SpringBoard with NSInvalidArgumentException.
+    if (![recv respondsToSelector:s]) {
+        BOOL canForward = ([recv respondsToSelector:@selector(forwardingTargetForSelector:)] && [recv forwardingTargetForSelector:s] != nil)
+                       || ([recv respondsToSelector:@selector(methodSignatureForSelector:)] && [recv methodSignatureForSelector:s] != nil);
+        if (!canForward) {
+            os_unfair_lock_lock(&gMemoLock);
+            if (!gBP27BlockedSelLog) gBP27BlockedSelLog = CFSetCreateMutable(NULL, 0, NULL);
+            BOOL first = gBP27BlockedSelLog && !CFSetContainsValue(gBP27BlockedSelLog, (const void *)s);
+            if (first && gBP27BlockedSelLog) CFSetAddValue(gBP27BlockedSelLog, (const void *)s);
+            os_unfair_lock_unlock(&gMemoLock);
+            if (first) {
+                BP27_Anomaly("lift", @"blocked unrecognized selector -[%@ %@] (safe nil return)",
+                             NSStringFromClass(object_getClass(recv)) ?: @"?", NSStringFromSelector(s) ?: @"?");
+            }
+            X[0] = 0;
         }
     }
 }

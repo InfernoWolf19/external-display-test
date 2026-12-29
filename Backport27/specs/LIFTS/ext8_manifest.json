@@ -1,20 +1,6 @@
 [
   {
     "cls": "SBRotationSwitcherModifier",
-    "sel": "animationAttributesForLayoutElement:",
-    "is_class": false,
-    "cname": "bp27_ext8_SBRotationSwitcherModifier_animationAttributesForLayoutElement",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a64d470",
-    "insns": 29,
-    "exists_160": true
-  },
-  {
-    "cls": "SBRotationSwitcherModifier",
     "sel": "appLayout",
     "is_class": false,
     "cname": "bp27_ext8_SBRotationSwitcherModifier_appLayout",
@@ -115,34 +101,6 @@
   },
   {
     "cls": "SBPIPRestoreToFullScreenSwitcherModifier",
-    "sel": "animationAttributesForLayoutElement:",
-    "is_class": false,
-    "cname": "bp27_ext8_SBPIPRestoreToFullScreenSwitcherModifier_animationAttributesForLayoutElement",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a87ad00",
-    "insns": 34,
-    "exists_160": true
-  },
-  {
-    "cls": "SBPIPRestoreToFullScreenSwitcherModifier",
-    "sel": "clipsToBoundsAtIndex:",
-    "is_class": false,
-    "cname": "bp27_ext8_SBPIPRestoreToFullScreenSwitcherModifier_clipsToBoundsAtIndex",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "unsigned long long"
-    ],
-    "va": "0x22a87a7c8",
-    "insns": 1,
-    "exists_160": true
-  },
-  {
-    "cls": "SBPIPRestoreToFullScreenSwitcherModifier",
     "sel": "completesWhenChildrenComplete",
     "is_class": false,
     "cname": "bp27_ext8_SBPIPRestoreToFullScreenSwitcherModifier_completesWhenChildrenComplete",
@@ -151,48 +109,6 @@
     "arg_types": [],
     "va": "0x22a87a238",
     "insns": 2,
-    "exists_160": true
-  },
-  {
-    "cls": "SBPIPRestoreToFullScreenSwitcherModifier",
-    "sel": "opacityForLayoutRole:inAppLayout:atIndex:",
-    "is_class": false,
-    "cname": "bp27_ext8_SBPIPRestoreToFullScreenSwitcherModifier_opacityForLayoutRole_inAppLayout_atIndex",
-    "sig": "x,x,x,x,x",
-    "ret": "d",
-    "arg_types": [
-      "long long",
-      "id",
-      "unsigned long long"
-    ],
-    "va": "0x22a87ae18",
-    "insns": 36,
-    "exists_160": true
-  },
-  {
-    "cls": "SBPIPRestoreToFullScreenSwitcherModifier",
-    "sel": "scaleForIndex:",
-    "is_class": false,
-    "cname": "bp27_ext8_SBPIPRestoreToFullScreenSwitcherModifier_scaleForIndex",
-    "sig": "x,x,x",
-    "ret": "d",
-    "arg_types": [
-      "unsigned long long"
-    ],
-    "va": "0x22a87a7cc",
-    "insns": 38,
-    "exists_160": true
-  },
-  {
-    "cls": "SBPIPRestoreToFullScreenSwitcherModifier",
-    "sel": "visibleAppLayouts",
-    "is_class": false,
-    "cname": "bp27_ext8_SBPIPRestoreToFullScreenSwitcherModifier_visibleAppLayouts",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a87a864",
-    "insns": 36,
     "exists_160": true
   },
   {
@@ -376,20 +292,6 @@
     "exists_160": true
   },
   {
-    "cls": "SBAppSwitcherServicePageContentView",
-    "sel": "sizeThatFits:",
-    "is_class": false,
-    "cname": "bp27_ext8_SBAppSwitcherServicePageContentView_sizeThatFits",
-    "sig": "x,x,d,d",
-    "ret": "size",
-    "arg_types": [
-      "struct CGSize { double x0; double x1; }"
-    ],
-    "va": "0x22a8262e8",
-    "insns": 25,
-    "exists_160": true
-  },
-  {
     "cls": "SBRouteToAppExposeSwitcherModifier",
     "sel": "handleTransitionEvent:",
     "is_class": false,
@@ -496,20 +398,6 @@
   },
   {
     "cls": "SBCycleContinuousExposeGroupAppLayoutsSwitcherModifier",
-    "sel": "appLayoutsForContinuousExposeIdentifier:",
-    "is_class": false,
-    "cname": "bp27_ext8_SBCycleContinuousExposeGroupAppLayoutsSwitcherModifier_appLayoutsForContinuousExposeIdentifier",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a6e6108",
-    "insns": 70,
-    "exists_160": true
-  },
-  {
-    "cls": "SBCycleContinuousExposeGroupAppLayoutsSwitcherModifier",
     "sel": "behindAppLayout",
     "is_class": false,
     "cname": "bp27_ext8_SBCycleContinuousExposeGroupAppLayoutsSwitcherModifier_behindAppLayout",
@@ -530,20 +418,6 @@
     "arg_types": [],
     "va": "0x22a6e6900",
     "insns": 5,
-    "exists_160": true
-  },
-  {
-    "cls": "SBCycleContinuousExposeGroupAppLayoutsSwitcherModifier",
-    "sel": "handleContinuousExposeIdentifiersChangedEvent:",
-    "is_class": false,
-    "cname": "bp27_ext8_SBCycleContinuousExposeGroupAppLayoutsSwitcherModifier_handleContinuousExposeIdentifiersChangedEvent",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a6e62d8",
-    "insns": 138,
     "exists_160": true
   },
   {
@@ -671,34 +545,6 @@
   },
   {
     "cls": "SBDeckContinuityToFullScreenSwitcherModifier",
-    "sel": "_isInsertingIndex:",
-    "is_class": false,
-    "cname": "bp27_ext8_SBDeckContinuityToFullScreenSwitcherModifier__isInsertingIndex",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "unsigned long long"
-    ],
-    "va": "0x22a6f4c18",
-    "insns": 28,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDeckContinuityToFullScreenSwitcherModifier",
-    "sel": "animationAttributesForLayoutElement:",
-    "is_class": false,
-    "cname": "bp27_ext8_SBDeckContinuityToFullScreenSwitcherModifier_animationAttributesForLayoutElement",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a6f4284",
-    "insns": 58,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDeckContinuityToFullScreenSwitcherModifier",
     "sel": "transitionWillBegin",
     "is_class": false,
     "cname": "bp27_ext8_SBDeckContinuityToFullScreenSwitcherModifier_transitionWillBegin",
@@ -799,26 +645,6 @@
   },
   {
     "cls": "SBMainDisplayLayoutStateManager",
-    "sel": "defaultSceneIdentifierForBundleIdentifier:targetContentIdentifier:allowCanMatches:preferNewScene:visibleSceneIdentifiers:excludingSceneIdentifiers:sceneSessionRole:",
-    "is_class": false,
-    "cname": "bp27_ext8_SBMainDisplayLayoutStateManager_defaultSceneIdentifierForBundleIdentifier_targetContentIdentifier_allowCanMatches_preferNewScene_visibleSceneIdentifiers_excludingSceneIdentifiers_sceneSessionRole",
-    "sig": "x,x,x,x,x,x,x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id",
-      "id",
-      "_Bool",
-      "_Bool",
-      "id",
-      "id",
-      "id"
-    ],
-    "va": "0x22a93ef40",
-    "insns": 10,
-    "exists_160": true
-  },
-  {
-    "cls": "SBMainDisplayLayoutStateManager",
     "sel": "layoutStateForApplicationTransitionContext:",
     "is_class": false,
     "cname": "bp27_ext8_SBMainDisplayLayoutStateManager_layoutStateForApplicationTransitionContext",
@@ -841,20 +667,6 @@
     "arg_types": [],
     "va": "0x22abdf7ac",
     "insns": 27,
-    "exists_160": true
-  },
-  {
-    "cls": "SBHomeScreenZoomSwitcherModifier",
-    "sel": "animationAttributesForLayoutElement:",
-    "is_class": false,
-    "cname": "bp27_ext8_SBHomeScreenZoomSwitcherModifier_animationAttributesForLayoutElement",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22abdf3c8",
-    "insns": 64,
     "exists_160": true
   },
   {
@@ -1356,20 +1168,6 @@
   },
   {
     "cls": "SBDeckSwitcherViewController",
-    "sel": "orientationForSuggestionViewController:",
-    "is_class": false,
-    "cname": "bp27_ext8_SBDeckSwitcherViewController_orientationForSuggestionViewController",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a33337c",
-    "insns": 16,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDeckSwitcherViewController",
     "sel": "setAppSuggestionController:",
     "is_class": false,
     "cname": "bp27_ext8_SBDeckSwitcherViewController_setAppSuggestionController",
@@ -1523,20 +1321,6 @@
     "arg_types": [],
     "va": "0x22a3c4d00",
     "insns": 2,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSwitcherViewController",
-    "sel": "viewWillAppear:",
-    "is_class": false,
-    "cname": "bp27_ext8_SBSwitcherViewController_viewWillAppear",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "_Bool"
-    ],
-    "va": "0x22a24bc48",
-    "insns": 29,
     "exists_160": true
   },
   {

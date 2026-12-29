@@ -110,6 +110,7 @@ def main():
         "#include <stdint.h>",
         "#include <string.h>",
         "",
+        "static inline uint64_t bp27_sel_u64(SEL s) __attribute__((unused));",
         "static inline uint64_t bp27_sel_u64(SEL s) { uint64_t v = 0; memcpy(&v, &s, sizeof(s)); return v; }",
         "",
         "typedef struct { double x, y; } Lift27Point;",

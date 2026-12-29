@@ -122,39 +122,6 @@
   },
   {
     "cls": "SBPIPContainerViewController",
-    "sel": "_removeBlurFilterFromView:",
-    "is_class": false,
-    "cname": "bp27_wave8_SBPIPContainerViewController__removeBlurFilterFromView",
-    "sig": "x,x,x",
-    "ret": "v",
-    "va": "0x22a8f94bc",
-    "insns": 18,
-    "exists_160": true
-  },
-  {
-    "cls": "SBPIPContainerViewController",
-    "sel": "_updateContentPadding",
-    "is_class": false,
-    "cname": "bp27_wave8_SBPIPContainerViewController__updateContentPadding",
-    "sig": "x,x",
-    "ret": "v",
-    "va": "0x22a8fa1f8",
-    "insns": 25,
-    "exists_160": true
-  },
-  {
-    "cls": "SBPIPContainerViewController",
-    "sel": "addObserver:",
-    "is_class": false,
-    "cname": "bp27_wave8_SBPIPContainerViewController_addObserver",
-    "sig": "x,x,x",
-    "ret": "v",
-    "va": "0x22a8fe328",
-    "insns": 5,
-    "exists_160": true
-  },
-  {
-    "cls": "SBPIPContainerViewController",
     "sel": "animateOutLeftStashTabWithCompletion:",
     "is_class": false,
     "cname": "bp27_wave8_SBPIPContainerViewController_animateOutLeftStashTabWithCompletion",
@@ -217,17 +184,6 @@
     "ret": "x",
     "va": "0x22a8f9cf4",
     "insns": 5,
-    "exists_160": true
-  },
-  {
-    "cls": "SBPIPContainerViewController",
-    "sel": "forcePictureInPictureToFrame:",
-    "is_class": false,
-    "cname": "bp27_wave8_SBPIPContainerViewController_forcePictureInPictureToFrame",
-    "sig": "x,x,d,d,d,d",
-    "ret": "v",
-    "va": "0x22a8fefdc",
-    "insns": 34,
     "exists_160": true
   },
   {
@@ -305,17 +261,6 @@
     "ret": "x",
     "va": "0x22a7ef4c0",
     "insns": 14,
-    "exists_160": true
-  },
-  {
-    "cls": "SBTransientOverlayPresentationManager",
-    "sel": "defaultDisplayConfigurationForTransientOverlayPresentation",
-    "is_class": false,
-    "cname": "bp27_wave8_SBTransientOverlayPresentationManager_defaultDisplayConfigurationForTransientOverlayPresentation",
-    "sig": "x,x",
-    "ret": "x",
-    "va": "0x22a7eedf4",
-    "insns": 19,
     "exists_160": true
   },
   {
@@ -601,17 +546,6 @@
     "sig": "x,x,x,d",
     "ret": "v",
     "va": "0x22a9c2700",
-    "insns": 1,
-    "exists_160": true
-  },
-  {
-    "cls": "SBRemoteTransientOverlayHostViewController",
-    "sel": "setDesiredHardwareButtonEvents:",
-    "is_class": false,
-    "cname": "bp27_wave8_SBRemoteTransientOverlayHostViewController_setDesiredHardwareButtonEvents",
-    "sig": "x,x,x",
-    "ret": "v",
-    "va": "0x22a9c247c",
     "insns": 1,
     "exists_160": true
   }

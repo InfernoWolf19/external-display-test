@@ -26,150 +26,128 @@ static BOOL bp27_Ext17_active(void) {
 
 extern uint64_t bp27_ext17_SBLayoutStateSceneIdentityProvider__identifierForApplication(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext17_0;
-extern uint64_t bp27_ext17_SBLayoutStateSceneIdentityProvider_sceneIdentityForApplication(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext17_1;
-extern uint64_t bp27_ext17_SBLayoutStateSceneIdentityProvider_sceneIdentityForApplication_excludingIdentifiers(uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext17_2;
-extern uint64_t bp27_ext17_SBLayoutStateSceneIdentityProvider_sceneIdentityForApplication_targetContentIdentifier(uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext17_3;
-extern uint64_t bp27_ext17_SBLayoutStateSceneIdentityProvider_sceneIdentityForApplication_targetContentIdentifier_allowCanMatches_preferNewScene_visibleIdentifiers(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext17_4;
-extern uint64_t bp27_ext17_SBLayoutStateSceneIdentityProvider_sceneIdentityForApplication_uniqueIdentifier(uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext17_5;
-extern uint64_t bp27_ext17_SBLayoutStateSceneIdentityProvider_sceneIdentityForApplication_uniqueIdentifier_targetContentIdentifier(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext17_6;
-extern uint64_t bp27_ext17_SBLayoutStateSceneIdentityProvider_sceneIdentityForApplication_uniqueIdentifier_targetContentIdentifier_sceneSessionRole(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext17_7;
 extern Lift27Point bp27_ext17_SBWindowDragInteraction__locationInView(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext17_8;
+static IMP gOrig_Ext17_1;
 extern uint64_t bp27_ext17_SBWindowDragInteraction_bundleIdentifier(uint64_t, uint64_t);
-static IMP gOrig_Ext17_9;
+static IMP gOrig_Ext17_2;
 extern uint64_t bp27_ext17_SBWindowDragInteraction_gestureRecognizer(uint64_t, uint64_t);
-static IMP gOrig_Ext17_10;
+static IMP gOrig_Ext17_3;
 extern uint64_t bp27_ext17_SBWindowDragInteraction_sceneIdentifier(uint64_t, uint64_t);
-static IMP gOrig_Ext17_11;
+static IMP gOrig_Ext17_4;
 extern uint64_t bp27_ext17_SBWindowDragInteraction_sourceViewProvider(uint64_t, uint64_t);
-static IMP gOrig_Ext17_12;
+static IMP gOrig_Ext17_5;
 extern uint64_t bp27_ext17_SBDodgingModifier__handleEvent(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext17_13;
+static IMP gOrig_Ext17_6;
 extern uint64_t bp27_ext17_SBDodgingModifier_handleAnimationCompletionEvent(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext17_14;
+static IMP gOrig_Ext17_7;
 extern uint64_t bp27_ext17_SBDodgingModifier_handleCustomEvent(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext17_15;
+static IMP gOrig_Ext17_8;
 extern uint64_t bp27_ext17_SBDodgingModifier_handleInsertionEvent(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext17_16;
+static IMP gOrig_Ext17_9;
 extern uint64_t bp27_ext17_SBDodgingModifier_handlePreferenceChangeEvent(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext17_17;
+static IMP gOrig_Ext17_10;
 extern uint64_t bp27_ext17_SBDodgingModifier_handleRemovalEvent(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext17_18;
+static IMP gOrig_Ext17_11;
 extern uint64_t bp27_ext17_SBDodgingModifier_handleRotationEvent(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext17_19;
+static IMP gOrig_Ext17_12;
 extern uint64_t bp27_ext17_SBDodgingModifier_loggingCategory(uint64_t, uint64_t);
-static IMP gOrig_Ext17_20;
+static IMP gOrig_Ext17_13;
 extern void bp27_ext17_SBWindowedAccessoryView__forceDetachWindowedAcessoryButtonTapped(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext17_21;
+static IMP gOrig_Ext17_14;
 extern uint64_t bp27_ext17_SBWindowedAccessoryView_backgroundColor(uint64_t, uint64_t);
-static IMP gOrig_Ext17_22;
+static IMP gOrig_Ext17_15;
 extern uint64_t bp27_ext17_SBWindowedAccessoryView_delegate(uint64_t, uint64_t);
-static IMP gOrig_Ext17_23;
+static IMP gOrig_Ext17_16;
 extern uint64_t bp27_ext17_SBWindowedAccessoryView_forceDetachWindowedAcessoryButton(uint64_t, uint64_t);
-static IMP gOrig_Ext17_24;
+static IMP gOrig_Ext17_17;
 extern void bp27_ext17_SBWindowedAccessoryView_layoutSubviews(uint64_t, uint64_t);
-static IMP gOrig_Ext17_25;
+static IMP gOrig_Ext17_18;
 extern uint64_t bp27_ext17_SBSceneOrientationFollowingWindowRootViewController__canShowWhileLocked(uint64_t, uint64_t);
-static IMP gOrig_Ext17_26;
+static IMP gOrig_Ext17_19;
 extern uint64_t bp27_ext17_SBSceneOrientationFollowingWindowRootViewController_hostingViewController(uint64_t, uint64_t);
-static IMP gOrig_Ext17_27;
+static IMP gOrig_Ext17_20;
 extern uint64_t bp27_ext17_SBSceneOrientationFollowingWindowRootViewController_overlayContentView(uint64_t, uint64_t);
-static IMP gOrig_Ext17_28;
+static IMP gOrig_Ext17_21;
 extern uint64_t bp27_ext17_SBSceneOrientationFollowingWindowRootViewController_shouldAutomaticallyForwardAppearanceMethods(uint64_t, uint64_t);
-static IMP gOrig_Ext17_29;
+static IMP gOrig_Ext17_22;
 extern uint64_t bp27_ext17_SBSceneOrientationFollowingWindowRootViewController_supportedInterfaceOrientations(uint64_t, uint64_t);
-static IMP gOrig_Ext17_30;
+static IMP gOrig_Ext17_23;
 extern void bp27_ext17_SBSceneOrientationFollowingWindowRootViewController_viewWillLayoutSubviews(uint64_t, uint64_t);
-static IMP gOrig_Ext17_31;
+static IMP gOrig_Ext17_24;
 extern uint64_t bp27_ext17_SBStartupTransitionController_descriptionWithMultilinePrefix(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext17_32;
+static IMP gOrig_Ext17_25;
 extern uint64_t bp27_ext17_SBStartupTransitionController_succinctDescriptionBuilder(uint64_t, uint64_t);
-static IMP gOrig_Ext17_33;
+static IMP gOrig_Ext17_26;
 extern uint64_t bp27_ext17_SBStatusBarPartVisibilityAssertion_descriptionWithMultilinePrefix(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext17_34;
+static IMP gOrig_Ext17_27;
 extern uint64_t bp27_ext17_SBStatusBarPartVisibilityAssertion_isHidingStatusBarPartWithIdentifier(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext17_35;
+static IMP gOrig_Ext17_28;
 extern uint64_t bp27_ext17_SBStatusBarPartVisibilityAssertion_succinctDescriptionBuilder(uint64_t, uint64_t);
-static IMP gOrig_Ext17_36;
+static IMP gOrig_Ext17_29;
 extern uint64_t bp27_ext17_SBRemovalDodgingModifier_animationBehaviorModeForIdentifier(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext17_37;
+static IMP gOrig_Ext17_30;
 extern uint64_t bp27_ext17_SBRemovalDodgingModifier_completionIdentifier(uint64_t, uint64_t);
-static IMP gOrig_Ext17_38;
+static IMP gOrig_Ext17_31;
 extern uint64_t bp27_ext17_SBRemovalDodgingModifier_handleAnimationCompletionEvent(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext17_39;
+static IMP gOrig_Ext17_32;
 extern uint64_t bp27_ext17_SBRemovalDodgingModifier_handleRemovalEvent(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext17_40;
+static IMP gOrig_Ext17_33;
 extern uint64_t bp27_ext17_SBRemovalDodgingModifier_identifier(uint64_t, uint64_t);
-static IMP gOrig_Ext17_41;
+static IMP gOrig_Ext17_34;
 extern void bp27_ext17_SBKeyboardHomeAffordanceAssertion_invalidate(uint64_t, uint64_t);
-static IMP gOrig_Ext17_42;
+static IMP gOrig_Ext17_35;
 extern uint64_t bp27_ext17_SBRootDodgingLayerModifier__floorModifier(uint64_t, uint64_t);
-static IMP gOrig_Ext17_43;
+static IMP gOrig_Ext17_36;
 extern void bp27_ext17_SBRootDodgingLayerModifier__setup(uint64_t, uint64_t);
-static IMP gOrig_Ext17_44;
+static IMP gOrig_Ext17_37;
 extern void bp27_ext17_SBRootDodgingLayerModifier_didMoveToParentModifier(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext17_45;
+static IMP gOrig_Ext17_38;
 extern uint64_t bp27_ext17_SBRootDodgingLayerModifier_handleInsertionEvent(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext17_46;
+static IMP gOrig_Ext17_39;
 extern uint64_t bp27_ext17_SBRootDodgingLayerModifier_handlePreferenceChangeEvent(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext17_47;
+static IMP gOrig_Ext17_40;
 extern uint64_t bp27_ext17_SBRootDodgingLayerModifier_handleRemovalEvent(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext17_48;
+static IMP gOrig_Ext17_41;
 extern uint64_t bp27_ext17_SBRootDodgingLayerModifier_handleRotationEvent(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext17_49;
+static IMP gOrig_Ext17_42;
 extern uint64_t bp27_ext17_SBRootDodgingLayerModifier_hasPerformedInitialSetup(uint64_t, uint64_t);
-static IMP gOrig_Ext17_50;
+static IMP gOrig_Ext17_43;
 extern uint64_t bp27_ext17_SBHardwareButtonGestureParameters_descriptionBuilderWithMultilinePrefix(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext17_51;
+static IMP gOrig_Ext17_44;
 extern uint64_t bp27_ext17_SBHardwareButtonGestureParameters_descriptionWithMultilinePrefix(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext17_52;
+static IMP gOrig_Ext17_45;
 extern uint64_t bp27_ext17_SBHardwareButtonGestureParameters_succinctDescriptionBuilder(uint64_t, uint64_t);
-static IMP gOrig_Ext17_53;
+static IMP gOrig_Ext17_46;
 extern uint64_t bp27_ext17_SBPreferenceChangeDodgingModifier_animationBehaviorModeForIdentifier(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext17_54;
+static IMP gOrig_Ext17_47;
 extern uint64_t bp27_ext17_SBPreferenceChangeDodgingModifier_handleAnimationCompletionEvent(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext17_55;
+static IMP gOrig_Ext17_48;
 extern uint64_t bp27_ext17_SBPreferenceChangeDodgingModifier_handlePreferenceChangeEvent(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext17_56;
+static IMP gOrig_Ext17_49;
 extern uint64_t bp27_ext17_SBPreferenceChangeDodgingModifier_isResigningLifecycleManagement(uint64_t, uint64_t);
-static IMP gOrig_Ext17_57;
-extern uint64_t bp27_ext17_SBPreferenceChangeDodgingModifier_zOrderedIdentifiers(uint64_t, uint64_t);
-static IMP gOrig_Ext17_58;
+static IMP gOrig_Ext17_50;
 extern void bp27_ext17_SBLogWindowController_hide(uint64_t, uint64_t);
-static IMP gOrig_Ext17_59;
+static IMP gOrig_Ext17_51;
 extern uint64_t bp27_ext17_SBLogWindowController_logTextView(uint64_t, uint64_t);
-static IMP gOrig_Ext17_60;
+static IMP gOrig_Ext17_52;
 extern uint64_t bp27_ext17_SBLogWindowController_logWindow(uint64_t, uint64_t);
-static IMP gOrig_Ext17_61;
+static IMP gOrig_Ext17_53;
 extern void bp27_ext17_SBLogWindowController_show(uint64_t, uint64_t);
-static IMP gOrig_Ext17_62;
-extern double bp27_ext17_SBApplicationSceneViewController__applicationStatusBarAlpha(uint64_t, uint64_t);
-static IMP gOrig_Ext17_63;
+static IMP gOrig_Ext17_54;
 extern uint64_t bp27_ext17_SBApplicationSceneViewController__isApplicationStatusBarHidden(uint64_t, uint64_t);
-static IMP gOrig_Ext17_64;
+static IMP gOrig_Ext17_55;
 extern uint64_t bp27_ext17_SBApplicationSceneViewController__overrideStatusBarSettings(uint64_t, uint64_t);
-static IMP gOrig_Ext17_65;
+static IMP gOrig_Ext17_56;
 extern uint64_t bp27_ext17_SBApplicationSceneViewController_applicationSceneStatusBarDelegate(uint64_t, uint64_t);
-static IMP gOrig_Ext17_66;
+static IMP gOrig_Ext17_57;
 extern uint64_t bp27_ext17_SBApplicationSceneViewController_overrideStatusBarStyle(uint64_t, uint64_t);
-static IMP gOrig_Ext17_67;
+static IMP gOrig_Ext17_58;
 extern double bp27_ext17_SBApplicationSceneViewController_statusBarAlpha(uint64_t, uint64_t);
-static IMP gOrig_Ext17_68;
-extern Lift27Rect bp27_ext17_SBDisplayItemLayoutAttributesCalculator_frameForCenterItemWithConfiguration_interfaceOrientation_bounds(uint64_t, uint64_t, uint64_t, uint64_t, double, double, double, double);
-static IMP gOrig_Ext17_69;
+static IMP gOrig_Ext17_59;
 extern Lift27Rect bp27_ext17_SBDisplayItemLayoutAttributesCalculator_frameForCenterItemWithConfiguration_interfaceOrientation_windowScene(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext17_70;
+static IMP gOrig_Ext17_60;
 extern Lift27Rect bp27_ext17_SBDisplayItemLayoutAttributesCalculator_frameForFloatingAppLayoutInInterfaceOrientation_floatingConfiguration_windowScene(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext17_71;
-extern Lift27Rect bp27_ext17_SBDisplayItemLayoutAttributesCalculator_frameForLayoutRole_inAppLayout_containerOrientation_windowScene(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext17_72;
+static IMP gOrig_Ext17_61;
 
 static uint64_t bp27_Ext17_hook_0(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext17_active()) {
@@ -178,508 +156,431 @@ static uint64_t bp27_Ext17_hook_0(id self, SEL _cmd, uint64_t p0) {
     return gOrig_Ext17_0 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext17_0)(self, _cmd, p0) : 0ULL;
 }
 
-static uint64_t bp27_Ext17_hook_1(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Ext17_active()) {
-        return bp27_ext17_SBLayoutStateSceneIdentityProvider_sceneIdentityForApplication((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
-    }
-    return gOrig_Ext17_1 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext17_1)(self, _cmd, p0) : 0ULL;
-}
-
-static uint64_t bp27_Ext17_hook_2(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
-    if (bp27_Ext17_active()) {
-        return bp27_ext17_SBLayoutStateSceneIdentityProvider_sceneIdentityForApplication_excludingIdentifiers((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
-    }
-    return gOrig_Ext17_2 ? ((uint64_t (*)(id, SEL, uint64_t, uint64_t))gOrig_Ext17_2)(self, _cmd, p0, p1) : 0ULL;
-}
-
-static uint64_t bp27_Ext17_hook_3(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
-    if (bp27_Ext17_active()) {
-        return bp27_ext17_SBLayoutStateSceneIdentityProvider_sceneIdentityForApplication_targetContentIdentifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
-    }
-    return gOrig_Ext17_3 ? ((uint64_t (*)(id, SEL, uint64_t, uint64_t))gOrig_Ext17_3)(self, _cmd, p0, p1) : 0ULL;
-}
-
-static uint64_t bp27_Ext17_hook_4(id self, SEL _cmd, uint64_t p0, uint64_t p1, uint64_t p2, uint64_t p3, uint64_t p4) {
-    if (bp27_Ext17_active()) {
-        return bp27_ext17_SBLayoutStateSceneIdentityProvider_sceneIdentityForApplication_targetContentIdentifier_allowCanMatches_preferNewScene_visibleIdentifiers((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1, p2, p3, p4);
-    }
-    return gOrig_Ext17_4 ? ((uint64_t (*)(id, SEL, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t))gOrig_Ext17_4)(self, _cmd, p0, p1, p2, p3, p4) : 0ULL;
-}
-
-static uint64_t bp27_Ext17_hook_5(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
-    if (bp27_Ext17_active()) {
-        return bp27_ext17_SBLayoutStateSceneIdentityProvider_sceneIdentityForApplication_uniqueIdentifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
-    }
-    return gOrig_Ext17_5 ? ((uint64_t (*)(id, SEL, uint64_t, uint64_t))gOrig_Ext17_5)(self, _cmd, p0, p1) : 0ULL;
-}
-
-static uint64_t bp27_Ext17_hook_6(id self, SEL _cmd, uint64_t p0, uint64_t p1, uint64_t p2) {
-    if (bp27_Ext17_active()) {
-        return bp27_ext17_SBLayoutStateSceneIdentityProvider_sceneIdentityForApplication_uniqueIdentifier_targetContentIdentifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1, p2);
-    }
-    return gOrig_Ext17_6 ? ((uint64_t (*)(id, SEL, uint64_t, uint64_t, uint64_t))gOrig_Ext17_6)(self, _cmd, p0, p1, p2) : 0ULL;
-}
-
-static uint64_t bp27_Ext17_hook_7(id self, SEL _cmd, uint64_t p0, uint64_t p1, uint64_t p2, uint64_t p3) {
-    if (bp27_Ext17_active()) {
-        return bp27_ext17_SBLayoutStateSceneIdentityProvider_sceneIdentityForApplication_uniqueIdentifier_targetContentIdentifier_sceneSessionRole((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1, p2, p3);
-    }
-    return gOrig_Ext17_7 ? ((uint64_t (*)(id, SEL, uint64_t, uint64_t, uint64_t, uint64_t))gOrig_Ext17_7)(self, _cmd, p0, p1, p2, p3) : 0ULL;
-}
-
-static Lift27Point bp27_Ext17_hook_8(id self, SEL _cmd, uint64_t p0) {
+static Lift27Point bp27_Ext17_hook_1(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext17_active()) {
         return bp27_ext17_SBWindowDragInteraction__locationInView((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
-    return gOrig_Ext17_8 ? ((Lift27Point (*)(id, SEL, uint64_t))gOrig_Ext17_8)(self, _cmd, p0) : (Lift27Point){0,0};
+    return gOrig_Ext17_1 ? ((Lift27Point (*)(id, SEL, uint64_t))gOrig_Ext17_1)(self, _cmd, p0) : (Lift27Point){0,0};
 }
 
-static uint64_t bp27_Ext17_hook_9(id self, SEL _cmd) {
+static uint64_t bp27_Ext17_hook_2(id self, SEL _cmd) {
     if (bp27_Ext17_active()) {
         return bp27_ext17_SBWindowDragInteraction_bundleIdentifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
-    return gOrig_Ext17_9 ? ((uint64_t (*)(id, SEL))gOrig_Ext17_9)(self, _cmd) : 0ULL;
+    return gOrig_Ext17_2 ? ((uint64_t (*)(id, SEL))gOrig_Ext17_2)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Ext17_hook_10(id self, SEL _cmd) {
+static uint64_t bp27_Ext17_hook_3(id self, SEL _cmd) {
     if (bp27_Ext17_active()) {
         return bp27_ext17_SBWindowDragInteraction_gestureRecognizer((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
-    return gOrig_Ext17_10 ? ((uint64_t (*)(id, SEL))gOrig_Ext17_10)(self, _cmd) : 0ULL;
+    return gOrig_Ext17_3 ? ((uint64_t (*)(id, SEL))gOrig_Ext17_3)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Ext17_hook_11(id self, SEL _cmd) {
+static uint64_t bp27_Ext17_hook_4(id self, SEL _cmd) {
     if (bp27_Ext17_active()) {
         return bp27_ext17_SBWindowDragInteraction_sceneIdentifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
-    return gOrig_Ext17_11 ? ((uint64_t (*)(id, SEL))gOrig_Ext17_11)(self, _cmd) : 0ULL;
+    return gOrig_Ext17_4 ? ((uint64_t (*)(id, SEL))gOrig_Ext17_4)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Ext17_hook_12(id self, SEL _cmd) {
+static uint64_t bp27_Ext17_hook_5(id self, SEL _cmd) {
     if (bp27_Ext17_active()) {
         return bp27_ext17_SBWindowDragInteraction_sourceViewProvider((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
-    return gOrig_Ext17_12 ? ((uint64_t (*)(id, SEL))gOrig_Ext17_12)(self, _cmd) : 0ULL;
+    return gOrig_Ext17_5 ? ((uint64_t (*)(id, SEL))gOrig_Ext17_5)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Ext17_hook_13(id self, SEL _cmd, uint64_t p0) {
+static uint64_t bp27_Ext17_hook_6(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext17_active()) {
         return bp27_ext17_SBDodgingModifier__handleEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
-    return gOrig_Ext17_13 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext17_13)(self, _cmd, p0) : 0ULL;
+    return gOrig_Ext17_6 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext17_6)(self, _cmd, p0) : 0ULL;
 }
 
-static uint64_t bp27_Ext17_hook_14(id self, SEL _cmd, uint64_t p0) {
+static uint64_t bp27_Ext17_hook_7(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext17_active()) {
         return bp27_ext17_SBDodgingModifier_handleAnimationCompletionEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
-    return gOrig_Ext17_14 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext17_14)(self, _cmd, p0) : 0ULL;
+    return gOrig_Ext17_7 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext17_7)(self, _cmd, p0) : 0ULL;
 }
 
-static uint64_t bp27_Ext17_hook_15(id self, SEL _cmd, uint64_t p0) {
+static uint64_t bp27_Ext17_hook_8(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext17_active()) {
         return bp27_ext17_SBDodgingModifier_handleCustomEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
-    return gOrig_Ext17_15 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext17_15)(self, _cmd, p0) : 0ULL;
+    return gOrig_Ext17_8 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext17_8)(self, _cmd, p0) : 0ULL;
 }
 
-static uint64_t bp27_Ext17_hook_16(id self, SEL _cmd, uint64_t p0) {
+static uint64_t bp27_Ext17_hook_9(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext17_active()) {
         return bp27_ext17_SBDodgingModifier_handleInsertionEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
-    return gOrig_Ext17_16 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext17_16)(self, _cmd, p0) : 0ULL;
+    return gOrig_Ext17_9 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext17_9)(self, _cmd, p0) : 0ULL;
 }
 
-static uint64_t bp27_Ext17_hook_17(id self, SEL _cmd, uint64_t p0) {
+static uint64_t bp27_Ext17_hook_10(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext17_active()) {
         return bp27_ext17_SBDodgingModifier_handlePreferenceChangeEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
-    return gOrig_Ext17_17 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext17_17)(self, _cmd, p0) : 0ULL;
+    return gOrig_Ext17_10 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext17_10)(self, _cmd, p0) : 0ULL;
 }
 
-static uint64_t bp27_Ext17_hook_18(id self, SEL _cmd, uint64_t p0) {
+static uint64_t bp27_Ext17_hook_11(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext17_active()) {
         return bp27_ext17_SBDodgingModifier_handleRemovalEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
-    return gOrig_Ext17_18 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext17_18)(self, _cmd, p0) : 0ULL;
+    return gOrig_Ext17_11 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext17_11)(self, _cmd, p0) : 0ULL;
 }
 
-static uint64_t bp27_Ext17_hook_19(id self, SEL _cmd, uint64_t p0) {
+static uint64_t bp27_Ext17_hook_12(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext17_active()) {
         return bp27_ext17_SBDodgingModifier_handleRotationEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
-    return gOrig_Ext17_19 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext17_19)(self, _cmd, p0) : 0ULL;
+    return gOrig_Ext17_12 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext17_12)(self, _cmd, p0) : 0ULL;
+}
+
+static uint64_t bp27_Ext17_hook_13(id self, SEL _cmd) {
+    if (bp27_Ext17_active()) {
+        return bp27_ext17_SBDodgingModifier_loggingCategory((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+    }
+    return gOrig_Ext17_13 ? ((uint64_t (*)(id, SEL))gOrig_Ext17_13)(self, _cmd) : 0ULL;
+}
+
+static void bp27_Ext17_hook_14(id self, SEL _cmd, uint64_t p0) {
+    if (bp27_Ext17_active()) {
+        bp27_ext17_SBWindowedAccessoryView__forceDetachWindowedAcessoryButtonTapped((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
+    }
+    if (gOrig_Ext17_14) ((void (*)(id, SEL, uint64_t))gOrig_Ext17_14)(self, _cmd, p0);
+}
+
+static uint64_t bp27_Ext17_hook_15(id self, SEL _cmd) {
+    if (bp27_Ext17_active()) {
+        return bp27_ext17_SBWindowedAccessoryView_backgroundColor((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+    }
+    return gOrig_Ext17_15 ? ((uint64_t (*)(id, SEL))gOrig_Ext17_15)(self, _cmd) : 0ULL;
+}
+
+static uint64_t bp27_Ext17_hook_16(id self, SEL _cmd) {
+    if (bp27_Ext17_active()) {
+        return bp27_ext17_SBWindowedAccessoryView_delegate((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+    }
+    return gOrig_Ext17_16 ? ((uint64_t (*)(id, SEL))gOrig_Ext17_16)(self, _cmd) : 0ULL;
+}
+
+static uint64_t bp27_Ext17_hook_17(id self, SEL _cmd) {
+    if (bp27_Ext17_active()) {
+        return bp27_ext17_SBWindowedAccessoryView_forceDetachWindowedAcessoryButton((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+    }
+    return gOrig_Ext17_17 ? ((uint64_t (*)(id, SEL))gOrig_Ext17_17)(self, _cmd) : 0ULL;
+}
+
+static void bp27_Ext17_hook_18(id self, SEL _cmd) {
+    if (bp27_Ext17_active()) {
+        bp27_ext17_SBWindowedAccessoryView_layoutSubviews((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
+    }
+    if (gOrig_Ext17_18) ((void (*)(id, SEL))gOrig_Ext17_18)(self, _cmd);
+}
+
+static uint64_t bp27_Ext17_hook_19(id self, SEL _cmd) {
+    if (bp27_Ext17_active()) {
+        return bp27_ext17_SBSceneOrientationFollowingWindowRootViewController__canShowWhileLocked((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+    }
+    return gOrig_Ext17_19 ? ((uint64_t (*)(id, SEL))gOrig_Ext17_19)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Ext17_hook_20(id self, SEL _cmd) {
     if (bp27_Ext17_active()) {
-        return bp27_ext17_SBDodgingModifier_loggingCategory((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext17_SBSceneOrientationFollowingWindowRootViewController_hostingViewController((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Ext17_20 ? ((uint64_t (*)(id, SEL))gOrig_Ext17_20)(self, _cmd) : 0ULL;
 }
 
-static void bp27_Ext17_hook_21(id self, SEL _cmd, uint64_t p0) {
+static uint64_t bp27_Ext17_hook_21(id self, SEL _cmd) {
     if (bp27_Ext17_active()) {
-        bp27_ext17_SBWindowedAccessoryView__forceDetachWindowedAcessoryButtonTapped((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
+        return bp27_ext17_SBSceneOrientationFollowingWindowRootViewController_overlayContentView((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
-    if (gOrig_Ext17_21) ((void (*)(id, SEL, uint64_t))gOrig_Ext17_21)(self, _cmd, p0);
+    return gOrig_Ext17_21 ? ((uint64_t (*)(id, SEL))gOrig_Ext17_21)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Ext17_hook_22(id self, SEL _cmd) {
     if (bp27_Ext17_active()) {
-        return bp27_ext17_SBWindowedAccessoryView_backgroundColor((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext17_SBSceneOrientationFollowingWindowRootViewController_shouldAutomaticallyForwardAppearanceMethods((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Ext17_22 ? ((uint64_t (*)(id, SEL))gOrig_Ext17_22)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Ext17_hook_23(id self, SEL _cmd) {
     if (bp27_Ext17_active()) {
-        return bp27_ext17_SBWindowedAccessoryView_delegate((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext17_SBSceneOrientationFollowingWindowRootViewController_supportedInterfaceOrientations((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Ext17_23 ? ((uint64_t (*)(id, SEL))gOrig_Ext17_23)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Ext17_hook_24(id self, SEL _cmd) {
+static void bp27_Ext17_hook_24(id self, SEL _cmd) {
     if (bp27_Ext17_active()) {
-        return bp27_ext17_SBWindowedAccessoryView_forceDetachWindowedAcessoryButton((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        bp27_ext17_SBSceneOrientationFollowingWindowRootViewController_viewWillLayoutSubviews((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
     }
-    return gOrig_Ext17_24 ? ((uint64_t (*)(id, SEL))gOrig_Ext17_24)(self, _cmd) : 0ULL;
+    if (gOrig_Ext17_24) ((void (*)(id, SEL))gOrig_Ext17_24)(self, _cmd);
 }
 
-static void bp27_Ext17_hook_25(id self, SEL _cmd) {
+static uint64_t bp27_Ext17_hook_25(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext17_active()) {
-        bp27_ext17_SBWindowedAccessoryView_layoutSubviews((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
+        return bp27_ext17_SBStartupTransitionController_descriptionWithMultilinePrefix((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
-    if (gOrig_Ext17_25) ((void (*)(id, SEL))gOrig_Ext17_25)(self, _cmd);
+    return gOrig_Ext17_25 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext17_25)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Ext17_hook_26(id self, SEL _cmd) {
     if (bp27_Ext17_active()) {
-        return bp27_ext17_SBSceneOrientationFollowingWindowRootViewController__canShowWhileLocked((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext17_SBStartupTransitionController_succinctDescriptionBuilder((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Ext17_26 ? ((uint64_t (*)(id, SEL))gOrig_Ext17_26)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Ext17_hook_27(id self, SEL _cmd) {
+static uint64_t bp27_Ext17_hook_27(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext17_active()) {
-        return bp27_ext17_SBSceneOrientationFollowingWindowRootViewController_hostingViewController((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext17_SBStatusBarPartVisibilityAssertion_descriptionWithMultilinePrefix((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
-    return gOrig_Ext17_27 ? ((uint64_t (*)(id, SEL))gOrig_Ext17_27)(self, _cmd) : 0ULL;
+    return gOrig_Ext17_27 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext17_27)(self, _cmd, p0) : 0ULL;
 }
 
-static uint64_t bp27_Ext17_hook_28(id self, SEL _cmd) {
+static uint64_t bp27_Ext17_hook_28(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext17_active()) {
-        return bp27_ext17_SBSceneOrientationFollowingWindowRootViewController_overlayContentView((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext17_SBStatusBarPartVisibilityAssertion_isHidingStatusBarPartWithIdentifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
-    return gOrig_Ext17_28 ? ((uint64_t (*)(id, SEL))gOrig_Ext17_28)(self, _cmd) : 0ULL;
+    return gOrig_Ext17_28 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext17_28)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Ext17_hook_29(id self, SEL _cmd) {
     if (bp27_Ext17_active()) {
-        return bp27_ext17_SBSceneOrientationFollowingWindowRootViewController_shouldAutomaticallyForwardAppearanceMethods((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext17_SBStatusBarPartVisibilityAssertion_succinctDescriptionBuilder((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Ext17_29 ? ((uint64_t (*)(id, SEL))gOrig_Ext17_29)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Ext17_hook_30(id self, SEL _cmd) {
+static uint64_t bp27_Ext17_hook_30(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext17_active()) {
-        return bp27_ext17_SBSceneOrientationFollowingWindowRootViewController_supportedInterfaceOrientations((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext17_SBRemovalDodgingModifier_animationBehaviorModeForIdentifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
-    return gOrig_Ext17_30 ? ((uint64_t (*)(id, SEL))gOrig_Ext17_30)(self, _cmd) : 0ULL;
+    return gOrig_Ext17_30 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext17_30)(self, _cmd, p0) : 0ULL;
 }
 
-static void bp27_Ext17_hook_31(id self, SEL _cmd) {
+static uint64_t bp27_Ext17_hook_31(id self, SEL _cmd) {
     if (bp27_Ext17_active()) {
-        bp27_ext17_SBSceneOrientationFollowingWindowRootViewController_viewWillLayoutSubviews((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
+        return bp27_ext17_SBRemovalDodgingModifier_completionIdentifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
-    if (gOrig_Ext17_31) ((void (*)(id, SEL))gOrig_Ext17_31)(self, _cmd);
+    return gOrig_Ext17_31 ? ((uint64_t (*)(id, SEL))gOrig_Ext17_31)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Ext17_hook_32(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext17_active()) {
-        return bp27_ext17_SBStartupTransitionController_descriptionWithMultilinePrefix((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        return bp27_ext17_SBRemovalDodgingModifier_handleAnimationCompletionEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Ext17_32 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext17_32)(self, _cmd, p0) : 0ULL;
 }
 
-static uint64_t bp27_Ext17_hook_33(id self, SEL _cmd) {
+static uint64_t bp27_Ext17_hook_33(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext17_active()) {
-        return bp27_ext17_SBStartupTransitionController_succinctDescriptionBuilder((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext17_SBRemovalDodgingModifier_handleRemovalEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
-    return gOrig_Ext17_33 ? ((uint64_t (*)(id, SEL))gOrig_Ext17_33)(self, _cmd) : 0ULL;
+    return gOrig_Ext17_33 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext17_33)(self, _cmd, p0) : 0ULL;
 }
 
-static uint64_t bp27_Ext17_hook_34(id self, SEL _cmd, uint64_t p0) {
+static uint64_t bp27_Ext17_hook_34(id self, SEL _cmd) {
     if (bp27_Ext17_active()) {
-        return bp27_ext17_SBStatusBarPartVisibilityAssertion_descriptionWithMultilinePrefix((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        return bp27_ext17_SBRemovalDodgingModifier_identifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
-    return gOrig_Ext17_34 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext17_34)(self, _cmd, p0) : 0ULL;
+    return gOrig_Ext17_34 ? ((uint64_t (*)(id, SEL))gOrig_Ext17_34)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Ext17_hook_35(id self, SEL _cmd, uint64_t p0) {
+static void bp27_Ext17_hook_35(id self, SEL _cmd) {
     if (bp27_Ext17_active()) {
-        return bp27_ext17_SBStatusBarPartVisibilityAssertion_isHidingStatusBarPartWithIdentifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        bp27_ext17_SBKeyboardHomeAffordanceAssertion_invalidate((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
     }
-    return gOrig_Ext17_35 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext17_35)(self, _cmd, p0) : 0ULL;
+    if (gOrig_Ext17_35) ((void (*)(id, SEL))gOrig_Ext17_35)(self, _cmd);
 }
 
 static uint64_t bp27_Ext17_hook_36(id self, SEL _cmd) {
     if (bp27_Ext17_active()) {
-        return bp27_ext17_SBStatusBarPartVisibilityAssertion_succinctDescriptionBuilder((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext17_SBRootDodgingLayerModifier__floorModifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Ext17_36 ? ((uint64_t (*)(id, SEL))gOrig_Ext17_36)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Ext17_hook_37(id self, SEL _cmd, uint64_t p0) {
+static void bp27_Ext17_hook_37(id self, SEL _cmd) {
     if (bp27_Ext17_active()) {
-        return bp27_ext17_SBRemovalDodgingModifier_animationBehaviorModeForIdentifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        bp27_ext17_SBRootDodgingLayerModifier__setup((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
     }
-    return gOrig_Ext17_37 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext17_37)(self, _cmd, p0) : 0ULL;
+    if (gOrig_Ext17_37) ((void (*)(id, SEL))gOrig_Ext17_37)(self, _cmd);
 }
 
-static uint64_t bp27_Ext17_hook_38(id self, SEL _cmd) {
+static void bp27_Ext17_hook_38(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext17_active()) {
-        return bp27_ext17_SBRemovalDodgingModifier_completionIdentifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        bp27_ext17_SBRootDodgingLayerModifier_didMoveToParentModifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
-    return gOrig_Ext17_38 ? ((uint64_t (*)(id, SEL))gOrig_Ext17_38)(self, _cmd) : 0ULL;
+    if (gOrig_Ext17_38) ((void (*)(id, SEL, uint64_t))gOrig_Ext17_38)(self, _cmd, p0);
 }
 
 static uint64_t bp27_Ext17_hook_39(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext17_active()) {
-        return bp27_ext17_SBRemovalDodgingModifier_handleAnimationCompletionEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        return bp27_ext17_SBRootDodgingLayerModifier_handleInsertionEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Ext17_39 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext17_39)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Ext17_hook_40(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext17_active()) {
-        return bp27_ext17_SBRemovalDodgingModifier_handleRemovalEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        return bp27_ext17_SBRootDodgingLayerModifier_handlePreferenceChangeEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Ext17_40 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext17_40)(self, _cmd, p0) : 0ULL;
 }
 
-static uint64_t bp27_Ext17_hook_41(id self, SEL _cmd) {
+static uint64_t bp27_Ext17_hook_41(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext17_active()) {
-        return bp27_ext17_SBRemovalDodgingModifier_identifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext17_SBRootDodgingLayerModifier_handleRemovalEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
-    return gOrig_Ext17_41 ? ((uint64_t (*)(id, SEL))gOrig_Ext17_41)(self, _cmd) : 0ULL;
+    return gOrig_Ext17_41 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext17_41)(self, _cmd, p0) : 0ULL;
 }
 
-static void bp27_Ext17_hook_42(id self, SEL _cmd) {
+static uint64_t bp27_Ext17_hook_42(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext17_active()) {
-        bp27_ext17_SBKeyboardHomeAffordanceAssertion_invalidate((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
+        return bp27_ext17_SBRootDodgingLayerModifier_handleRotationEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
-    if (gOrig_Ext17_42) ((void (*)(id, SEL))gOrig_Ext17_42)(self, _cmd);
+    return gOrig_Ext17_42 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext17_42)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Ext17_hook_43(id self, SEL _cmd) {
     if (bp27_Ext17_active()) {
-        return bp27_ext17_SBRootDodgingLayerModifier__floorModifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext17_SBRootDodgingLayerModifier_hasPerformedInitialSetup((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Ext17_43 ? ((uint64_t (*)(id, SEL))gOrig_Ext17_43)(self, _cmd) : 0ULL;
 }
 
-static void bp27_Ext17_hook_44(id self, SEL _cmd) {
+static uint64_t bp27_Ext17_hook_44(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext17_active()) {
-        bp27_ext17_SBRootDodgingLayerModifier__setup((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
+        return bp27_ext17_SBHardwareButtonGestureParameters_descriptionBuilderWithMultilinePrefix((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
-    if (gOrig_Ext17_44) ((void (*)(id, SEL))gOrig_Ext17_44)(self, _cmd);
+    return gOrig_Ext17_44 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext17_44)(self, _cmd, p0) : 0ULL;
 }
 
-static void bp27_Ext17_hook_45(id self, SEL _cmd, uint64_t p0) {
+static uint64_t bp27_Ext17_hook_45(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext17_active()) {
-        bp27_ext17_SBRootDodgingLayerModifier_didMoveToParentModifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
+        return bp27_ext17_SBHardwareButtonGestureParameters_descriptionWithMultilinePrefix((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
-    if (gOrig_Ext17_45) ((void (*)(id, SEL, uint64_t))gOrig_Ext17_45)(self, _cmd, p0);
+    return gOrig_Ext17_45 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext17_45)(self, _cmd, p0) : 0ULL;
 }
 
-static uint64_t bp27_Ext17_hook_46(id self, SEL _cmd, uint64_t p0) {
+static uint64_t bp27_Ext17_hook_46(id self, SEL _cmd) {
     if (bp27_Ext17_active()) {
-        return bp27_ext17_SBRootDodgingLayerModifier_handleInsertionEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        return bp27_ext17_SBHardwareButtonGestureParameters_succinctDescriptionBuilder((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
-    return gOrig_Ext17_46 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext17_46)(self, _cmd, p0) : 0ULL;
+    return gOrig_Ext17_46 ? ((uint64_t (*)(id, SEL))gOrig_Ext17_46)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Ext17_hook_47(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext17_active()) {
-        return bp27_ext17_SBRootDodgingLayerModifier_handlePreferenceChangeEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        return bp27_ext17_SBPreferenceChangeDodgingModifier_animationBehaviorModeForIdentifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Ext17_47 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext17_47)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Ext17_hook_48(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext17_active()) {
-        return bp27_ext17_SBRootDodgingLayerModifier_handleRemovalEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        return bp27_ext17_SBPreferenceChangeDodgingModifier_handleAnimationCompletionEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Ext17_48 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext17_48)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Ext17_hook_49(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Ext17_active()) {
-        return bp27_ext17_SBRootDodgingLayerModifier_handleRotationEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        return bp27_ext17_SBPreferenceChangeDodgingModifier_handlePreferenceChangeEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Ext17_49 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext17_49)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Ext17_hook_50(id self, SEL _cmd) {
     if (bp27_Ext17_active()) {
-        return bp27_ext17_SBRootDodgingLayerModifier_hasPerformedInitialSetup((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext17_SBPreferenceChangeDodgingModifier_isResigningLifecycleManagement((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Ext17_50 ? ((uint64_t (*)(id, SEL))gOrig_Ext17_50)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Ext17_hook_51(id self, SEL _cmd, uint64_t p0) {
+static void bp27_Ext17_hook_51(id self, SEL _cmd) {
     if (bp27_Ext17_active()) {
-        return bp27_ext17_SBHardwareButtonGestureParameters_descriptionBuilderWithMultilinePrefix((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        bp27_ext17_SBLogWindowController_hide((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
     }
-    return gOrig_Ext17_51 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext17_51)(self, _cmd, p0) : 0ULL;
+    if (gOrig_Ext17_51) ((void (*)(id, SEL))gOrig_Ext17_51)(self, _cmd);
 }
 
-static uint64_t bp27_Ext17_hook_52(id self, SEL _cmd, uint64_t p0) {
+static uint64_t bp27_Ext17_hook_52(id self, SEL _cmd) {
     if (bp27_Ext17_active()) {
-        return bp27_ext17_SBHardwareButtonGestureParameters_descriptionWithMultilinePrefix((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        return bp27_ext17_SBLogWindowController_logTextView((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
-    return gOrig_Ext17_52 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext17_52)(self, _cmd, p0) : 0ULL;
+    return gOrig_Ext17_52 ? ((uint64_t (*)(id, SEL))gOrig_Ext17_52)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Ext17_hook_53(id self, SEL _cmd) {
     if (bp27_Ext17_active()) {
-        return bp27_ext17_SBHardwareButtonGestureParameters_succinctDescriptionBuilder((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext17_SBLogWindowController_logWindow((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Ext17_53 ? ((uint64_t (*)(id, SEL))gOrig_Ext17_53)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Ext17_hook_54(id self, SEL _cmd, uint64_t p0) {
+static void bp27_Ext17_hook_54(id self, SEL _cmd) {
     if (bp27_Ext17_active()) {
-        return bp27_ext17_SBPreferenceChangeDodgingModifier_animationBehaviorModeForIdentifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        bp27_ext17_SBLogWindowController_show((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
     }
-    return gOrig_Ext17_54 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext17_54)(self, _cmd, p0) : 0ULL;
+    if (gOrig_Ext17_54) ((void (*)(id, SEL))gOrig_Ext17_54)(self, _cmd);
 }
 
-static uint64_t bp27_Ext17_hook_55(id self, SEL _cmd, uint64_t p0) {
+static uint64_t bp27_Ext17_hook_55(id self, SEL _cmd) {
     if (bp27_Ext17_active()) {
-        return bp27_ext17_SBPreferenceChangeDodgingModifier_handleAnimationCompletionEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        return bp27_ext17_SBApplicationSceneViewController__isApplicationStatusBarHidden((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
-    return gOrig_Ext17_55 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext17_55)(self, _cmd, p0) : 0ULL;
+    return gOrig_Ext17_55 ? ((uint64_t (*)(id, SEL))gOrig_Ext17_55)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Ext17_hook_56(id self, SEL _cmd, uint64_t p0) {
+static uint64_t bp27_Ext17_hook_56(id self, SEL _cmd) {
     if (bp27_Ext17_active()) {
-        return bp27_ext17_SBPreferenceChangeDodgingModifier_handlePreferenceChangeEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        return bp27_ext17_SBApplicationSceneViewController__overrideStatusBarSettings((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
-    return gOrig_Ext17_56 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext17_56)(self, _cmd, p0) : 0ULL;
+    return gOrig_Ext17_56 ? ((uint64_t (*)(id, SEL))gOrig_Ext17_56)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Ext17_hook_57(id self, SEL _cmd) {
     if (bp27_Ext17_active()) {
-        return bp27_ext17_SBPreferenceChangeDodgingModifier_isResigningLifecycleManagement((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext17_SBApplicationSceneViewController_applicationSceneStatusBarDelegate((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Ext17_57 ? ((uint64_t (*)(id, SEL))gOrig_Ext17_57)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Ext17_hook_58(id self, SEL _cmd) {
     if (bp27_Ext17_active()) {
-        return bp27_ext17_SBPreferenceChangeDodgingModifier_zOrderedIdentifiers((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext17_SBApplicationSceneViewController_overrideStatusBarStyle((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Ext17_58 ? ((uint64_t (*)(id, SEL))gOrig_Ext17_58)(self, _cmd) : 0ULL;
 }
 
-static void bp27_Ext17_hook_59(id self, SEL _cmd) {
-    if (bp27_Ext17_active()) {
-        bp27_ext17_SBLogWindowController_hide((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
-    }
-    if (gOrig_Ext17_59) ((void (*)(id, SEL))gOrig_Ext17_59)(self, _cmd);
-}
-
-static uint64_t bp27_Ext17_hook_60(id self, SEL _cmd) {
-    if (bp27_Ext17_active()) {
-        return bp27_ext17_SBLogWindowController_logTextView((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext17_60 ? ((uint64_t (*)(id, SEL))gOrig_Ext17_60)(self, _cmd) : 0ULL;
-}
-
-static uint64_t bp27_Ext17_hook_61(id self, SEL _cmd) {
-    if (bp27_Ext17_active()) {
-        return bp27_ext17_SBLogWindowController_logWindow((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext17_61 ? ((uint64_t (*)(id, SEL))gOrig_Ext17_61)(self, _cmd) : 0ULL;
-}
-
-static void bp27_Ext17_hook_62(id self, SEL _cmd) {
-    if (bp27_Ext17_active()) {
-        bp27_ext17_SBLogWindowController_show((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
-    }
-    if (gOrig_Ext17_62) ((void (*)(id, SEL))gOrig_Ext17_62)(self, _cmd);
-}
-
-static double bp27_Ext17_hook_63(id self, SEL _cmd) {
-    if (bp27_Ext17_active()) {
-        return bp27_ext17_SBApplicationSceneViewController__applicationStatusBarAlpha((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext17_63 ? ((double (*)(id, SEL))gOrig_Ext17_63)(self, _cmd) : 0.0;
-}
-
-static uint64_t bp27_Ext17_hook_64(id self, SEL _cmd) {
-    if (bp27_Ext17_active()) {
-        return bp27_ext17_SBApplicationSceneViewController__isApplicationStatusBarHidden((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext17_64 ? ((uint64_t (*)(id, SEL))gOrig_Ext17_64)(self, _cmd) : 0ULL;
-}
-
-static uint64_t bp27_Ext17_hook_65(id self, SEL _cmd) {
-    if (bp27_Ext17_active()) {
-        return bp27_ext17_SBApplicationSceneViewController__overrideStatusBarSettings((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext17_65 ? ((uint64_t (*)(id, SEL))gOrig_Ext17_65)(self, _cmd) : 0ULL;
-}
-
-static uint64_t bp27_Ext17_hook_66(id self, SEL _cmd) {
-    if (bp27_Ext17_active()) {
-        return bp27_ext17_SBApplicationSceneViewController_applicationSceneStatusBarDelegate((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext17_66 ? ((uint64_t (*)(id, SEL))gOrig_Ext17_66)(self, _cmd) : 0ULL;
-}
-
-static uint64_t bp27_Ext17_hook_67(id self, SEL _cmd) {
-    if (bp27_Ext17_active()) {
-        return bp27_ext17_SBApplicationSceneViewController_overrideStatusBarStyle((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext17_67 ? ((uint64_t (*)(id, SEL))gOrig_Ext17_67)(self, _cmd) : 0ULL;
-}
-
-static double bp27_Ext17_hook_68(id self, SEL _cmd) {
+static double bp27_Ext17_hook_59(id self, SEL _cmd) {
     if (bp27_Ext17_active()) {
         return bp27_ext17_SBApplicationSceneViewController_statusBarAlpha((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
-    return gOrig_Ext17_68 ? ((double (*)(id, SEL))gOrig_Ext17_68)(self, _cmd) : 0.0;
+    return gOrig_Ext17_59 ? ((double (*)(id, SEL))gOrig_Ext17_59)(self, _cmd) : 0.0;
 }
 
-static Lift27Rect bp27_Ext17_hook_69(id self, SEL _cmd, uint64_t p0, uint64_t p1, Lift27Rect p2) {
-    if (bp27_Ext17_active()) {
-        return bp27_ext17_SBDisplayItemLayoutAttributesCalculator_frameForCenterItemWithConfiguration_interfaceOrientation_bounds((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1, p2.x, p2.y, p2.w, p2.h);
-    }
-    return gOrig_Ext17_69 ? ((Lift27Rect (*)(id, SEL, uint64_t, uint64_t, Lift27Rect))gOrig_Ext17_69)(self, _cmd, p0, p1, p2) : (Lift27Rect){0,0,0,0};
-}
-
-static Lift27Rect bp27_Ext17_hook_70(id self, SEL _cmd, uint64_t p0, uint64_t p1, uint64_t p2) {
+static Lift27Rect bp27_Ext17_hook_60(id self, SEL _cmd, uint64_t p0, uint64_t p1, uint64_t p2) {
     if (bp27_Ext17_active()) {
         return bp27_ext17_SBDisplayItemLayoutAttributesCalculator_frameForCenterItemWithConfiguration_interfaceOrientation_windowScene((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1, p2);
     }
-    return gOrig_Ext17_70 ? ((Lift27Rect (*)(id, SEL, uint64_t, uint64_t, uint64_t))gOrig_Ext17_70)(self, _cmd, p0, p1, p2) : (Lift27Rect){0,0,0,0};
+    return gOrig_Ext17_60 ? ((Lift27Rect (*)(id, SEL, uint64_t, uint64_t, uint64_t))gOrig_Ext17_60)(self, _cmd, p0, p1, p2) : (Lift27Rect){0,0,0,0};
 }
 
-static Lift27Rect bp27_Ext17_hook_71(id self, SEL _cmd, uint64_t p0, uint64_t p1, uint64_t p2) {
+static Lift27Rect bp27_Ext17_hook_61(id self, SEL _cmd, uint64_t p0, uint64_t p1, uint64_t p2) {
     if (bp27_Ext17_active()) {
         return bp27_ext17_SBDisplayItemLayoutAttributesCalculator_frameForFloatingAppLayoutInInterfaceOrientation_floatingConfiguration_windowScene((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1, p2);
     }
-    return gOrig_Ext17_71 ? ((Lift27Rect (*)(id, SEL, uint64_t, uint64_t, uint64_t))gOrig_Ext17_71)(self, _cmd, p0, p1, p2) : (Lift27Rect){0,0,0,0};
-}
-
-static Lift27Rect bp27_Ext17_hook_72(id self, SEL _cmd, uint64_t p0, uint64_t p1, uint64_t p2, uint64_t p3) {
-    if (bp27_Ext17_active()) {
-        return bp27_ext17_SBDisplayItemLayoutAttributesCalculator_frameForLayoutRole_inAppLayout_containerOrientation_windowScene((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1, p2, p3);
-    }
-    return gOrig_Ext17_72 ? ((Lift27Rect (*)(id, SEL, uint64_t, uint64_t, uint64_t, uint64_t))gOrig_Ext17_72)(self, _cmd, p0, p1, p2, p3) : (Lift27Rect){0,0,0,0};
+    return gOrig_Ext17_61 ? ((Lift27Rect (*)(id, SEL, uint64_t, uint64_t, uint64_t))gOrig_Ext17_61)(self, _cmd, p0, p1, p2) : (Lift27Rect){0,0,0,0};
 }
 
 void BP27_RegisterExt17Hooks(void) {
@@ -697,364 +598,309 @@ void BP27_RegisterExt17Hooks(void) {
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_0, "q@:q", &gOrig_Ext17_0); installed++; }
     }
     {
-        Class c = objc_getClass("SBLayoutStateSceneIdentityProvider");
-        SEL s = NSSelectorFromString(@"sceneIdentityForApplication:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_1, "q@:q", &gOrig_Ext17_1); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBLayoutStateSceneIdentityProvider");
-        SEL s = NSSelectorFromString(@"sceneIdentityForApplication:excludingIdentifiers:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_2, "q@:qq", &gOrig_Ext17_2); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBLayoutStateSceneIdentityProvider");
-        SEL s = NSSelectorFromString(@"sceneIdentityForApplication:targetContentIdentifier:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_3, "q@:qq", &gOrig_Ext17_3); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBLayoutStateSceneIdentityProvider");
-        SEL s = NSSelectorFromString(@"sceneIdentityForApplication:targetContentIdentifier:allowCanMatches:preferNewScene:visibleIdentifiers:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_4, "q@:qqqqq", &gOrig_Ext17_4); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBLayoutStateSceneIdentityProvider");
-        SEL s = NSSelectorFromString(@"sceneIdentityForApplication:uniqueIdentifier:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_5, "q@:qq", &gOrig_Ext17_5); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBLayoutStateSceneIdentityProvider");
-        SEL s = NSSelectorFromString(@"sceneIdentityForApplication:uniqueIdentifier:targetContentIdentifier:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_6, "q@:qqq", &gOrig_Ext17_6); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBLayoutStateSceneIdentityProvider");
-        SEL s = NSSelectorFromString(@"sceneIdentityForApplication:uniqueIdentifier:targetContentIdentifier:sceneSessionRole:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_7, "q@:qqqq", &gOrig_Ext17_7); installed++; }
-    }
-    {
         Class c = objc_getClass("SBWindowDragInteraction");
         SEL s = NSSelectorFromString(@"_locationInView:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_8, "{CGPoint=dd}@:q", &gOrig_Ext17_8); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_1, "{CGPoint=dd}@:q", &gOrig_Ext17_1); installed++; }
     }
     {
         Class c = objc_getClass("SBWindowDragInteraction");
         SEL s = NSSelectorFromString(@"bundleIdentifier");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_9, "q@:", &gOrig_Ext17_9); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_2, "q@:", &gOrig_Ext17_2); installed++; }
     }
     {
         Class c = objc_getClass("SBWindowDragInteraction");
         SEL s = NSSelectorFromString(@"gestureRecognizer");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_10, "q@:", &gOrig_Ext17_10); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_3, "q@:", &gOrig_Ext17_3); installed++; }
     }
     {
         Class c = objc_getClass("SBWindowDragInteraction");
         SEL s = NSSelectorFromString(@"sceneIdentifier");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_11, "q@:", &gOrig_Ext17_11); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_4, "q@:", &gOrig_Ext17_4); installed++; }
     }
     {
         Class c = objc_getClass("SBWindowDragInteraction");
         SEL s = NSSelectorFromString(@"sourceViewProvider");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_12, "q@:", &gOrig_Ext17_12); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_5, "q@:", &gOrig_Ext17_5); installed++; }
     }
     {
         Class c = objc_getClass("SBDodgingModifier");
         SEL s = NSSelectorFromString(@"_handleEvent:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_13, "q@:q", &gOrig_Ext17_13); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_6, "q@:q", &gOrig_Ext17_6); installed++; }
     }
     {
         Class c = objc_getClass("SBDodgingModifier");
         SEL s = NSSelectorFromString(@"handleAnimationCompletionEvent:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_14, "q@:q", &gOrig_Ext17_14); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_7, "q@:q", &gOrig_Ext17_7); installed++; }
     }
     {
         Class c = objc_getClass("SBDodgingModifier");
         SEL s = NSSelectorFromString(@"handleCustomEvent:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_15, "q@:q", &gOrig_Ext17_15); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_8, "q@:q", &gOrig_Ext17_8); installed++; }
     }
     {
         Class c = objc_getClass("SBDodgingModifier");
         SEL s = NSSelectorFromString(@"handleInsertionEvent:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_16, "q@:q", &gOrig_Ext17_16); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_9, "q@:q", &gOrig_Ext17_9); installed++; }
     }
     {
         Class c = objc_getClass("SBDodgingModifier");
         SEL s = NSSelectorFromString(@"handlePreferenceChangeEvent:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_17, "q@:q", &gOrig_Ext17_17); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_10, "q@:q", &gOrig_Ext17_10); installed++; }
     }
     {
         Class c = objc_getClass("SBDodgingModifier");
         SEL s = NSSelectorFromString(@"handleRemovalEvent:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_18, "q@:q", &gOrig_Ext17_18); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_11, "q@:q", &gOrig_Ext17_11); installed++; }
     }
     {
         Class c = objc_getClass("SBDodgingModifier");
         SEL s = NSSelectorFromString(@"handleRotationEvent:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_19, "q@:q", &gOrig_Ext17_19); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_12, "q@:q", &gOrig_Ext17_12); installed++; }
     }
     {
         Class c = objc_getClass("SBDodgingModifier");
         SEL s = NSSelectorFromString(@"loggingCategory");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_20, "q@:", &gOrig_Ext17_20); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_13, "q@:", &gOrig_Ext17_13); installed++; }
     }
     {
         Class c = objc_getClass("SBWindowedAccessoryView");
         SEL s = NSSelectorFromString(@"_forceDetachWindowedAcessoryButtonTapped:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_21, "v@:q", &gOrig_Ext17_21); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_14, "v@:q", &gOrig_Ext17_14); installed++; }
     }
     {
         Class c = objc_getClass("SBWindowedAccessoryView");
         SEL s = NSSelectorFromString(@"backgroundColor");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_22, "q@:", &gOrig_Ext17_22); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_15, "q@:", &gOrig_Ext17_15); installed++; }
     }
     {
         Class c = objc_getClass("SBWindowedAccessoryView");
         SEL s = NSSelectorFromString(@"delegate");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_23, "q@:", &gOrig_Ext17_23); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_16, "q@:", &gOrig_Ext17_16); installed++; }
     }
     {
         Class c = objc_getClass("SBWindowedAccessoryView");
         SEL s = NSSelectorFromString(@"forceDetachWindowedAcessoryButton");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_24, "q@:", &gOrig_Ext17_24); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_17, "q@:", &gOrig_Ext17_17); installed++; }
     }
     {
         Class c = objc_getClass("SBWindowedAccessoryView");
         SEL s = NSSelectorFromString(@"layoutSubviews");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_25, "v@:", &gOrig_Ext17_25); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_18, "v@:", &gOrig_Ext17_18); installed++; }
     }
     {
         Class c = objc_getClass("SBSceneOrientationFollowingWindowRootViewController");
         SEL s = NSSelectorFromString(@"_canShowWhileLocked");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_26, "q@:", &gOrig_Ext17_26); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_19, "q@:", &gOrig_Ext17_19); installed++; }
     }
     {
         Class c = objc_getClass("SBSceneOrientationFollowingWindowRootViewController");
         SEL s = NSSelectorFromString(@"hostingViewController");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_27, "q@:", &gOrig_Ext17_27); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_20, "q@:", &gOrig_Ext17_20); installed++; }
     }
     {
         Class c = objc_getClass("SBSceneOrientationFollowingWindowRootViewController");
         SEL s = NSSelectorFromString(@"overlayContentView");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_28, "q@:", &gOrig_Ext17_28); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_21, "q@:", &gOrig_Ext17_21); installed++; }
     }
     {
         Class c = objc_getClass("SBSceneOrientationFollowingWindowRootViewController");
         SEL s = NSSelectorFromString(@"shouldAutomaticallyForwardAppearanceMethods");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_29, "q@:", &gOrig_Ext17_29); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_22, "q@:", &gOrig_Ext17_22); installed++; }
     }
     {
         Class c = objc_getClass("SBSceneOrientationFollowingWindowRootViewController");
         SEL s = NSSelectorFromString(@"supportedInterfaceOrientations");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_30, "q@:", &gOrig_Ext17_30); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_23, "q@:", &gOrig_Ext17_23); installed++; }
     }
     {
         Class c = objc_getClass("SBSceneOrientationFollowingWindowRootViewController");
         SEL s = NSSelectorFromString(@"viewWillLayoutSubviews");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_31, "v@:", &gOrig_Ext17_31); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_24, "v@:", &gOrig_Ext17_24); installed++; }
     }
     {
         Class c = objc_getClass("SBStartupTransitionController");
         SEL s = NSSelectorFromString(@"descriptionWithMultilinePrefix:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_32, "q@:q", &gOrig_Ext17_32); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_25, "q@:q", &gOrig_Ext17_25); installed++; }
     }
     {
         Class c = objc_getClass("SBStartupTransitionController");
         SEL s = NSSelectorFromString(@"succinctDescriptionBuilder");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_33, "q@:", &gOrig_Ext17_33); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_26, "q@:", &gOrig_Ext17_26); installed++; }
     }
     {
         Class c = objc_getClass("SBStatusBarPartVisibilityAssertion");
         SEL s = NSSelectorFromString(@"descriptionWithMultilinePrefix:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_34, "q@:q", &gOrig_Ext17_34); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_27, "q@:q", &gOrig_Ext17_27); installed++; }
     }
     {
         Class c = objc_getClass("SBStatusBarPartVisibilityAssertion");
         SEL s = NSSelectorFromString(@"isHidingStatusBarPartWithIdentifier:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_35, "q@:q", &gOrig_Ext17_35); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_28, "q@:q", &gOrig_Ext17_28); installed++; }
     }
     {
         Class c = objc_getClass("SBStatusBarPartVisibilityAssertion");
         SEL s = NSSelectorFromString(@"succinctDescriptionBuilder");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_36, "q@:", &gOrig_Ext17_36); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_29, "q@:", &gOrig_Ext17_29); installed++; }
     }
     {
         Class c = objc_getClass("SBRemovalDodgingModifier");
         SEL s = NSSelectorFromString(@"animationBehaviorModeForIdentifier:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_37, "q@:q", &gOrig_Ext17_37); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_30, "q@:q", &gOrig_Ext17_30); installed++; }
     }
     {
         Class c = objc_getClass("SBRemovalDodgingModifier");
         SEL s = NSSelectorFromString(@"completionIdentifier");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_38, "q@:", &gOrig_Ext17_38); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_31, "q@:", &gOrig_Ext17_31); installed++; }
     }
     {
         Class c = objc_getClass("SBRemovalDodgingModifier");
         SEL s = NSSelectorFromString(@"handleAnimationCompletionEvent:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_39, "q@:q", &gOrig_Ext17_39); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_32, "q@:q", &gOrig_Ext17_32); installed++; }
     }
     {
         Class c = objc_getClass("SBRemovalDodgingModifier");
         SEL s = NSSelectorFromString(@"handleRemovalEvent:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_40, "q@:q", &gOrig_Ext17_40); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_33, "q@:q", &gOrig_Ext17_33); installed++; }
     }
     {
         Class c = objc_getClass("SBRemovalDodgingModifier");
         SEL s = NSSelectorFromString(@"identifier");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_41, "q@:", &gOrig_Ext17_41); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_34, "q@:", &gOrig_Ext17_34); installed++; }
     }
     {
         Class c = objc_getClass("SBKeyboardHomeAffordanceAssertion");
         SEL s = NSSelectorFromString(@"invalidate");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_42, "v@:", &gOrig_Ext17_42); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_35, "v@:", &gOrig_Ext17_35); installed++; }
     }
     {
         Class c = objc_getClass("SBRootDodgingLayerModifier");
         SEL s = NSSelectorFromString(@"_floorModifier");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_43, "q@:", &gOrig_Ext17_43); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_36, "q@:", &gOrig_Ext17_36); installed++; }
     }
     {
         Class c = objc_getClass("SBRootDodgingLayerModifier");
         SEL s = NSSelectorFromString(@"_setup");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_44, "v@:", &gOrig_Ext17_44); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_37, "v@:", &gOrig_Ext17_37); installed++; }
     }
     {
         Class c = objc_getClass("SBRootDodgingLayerModifier");
         SEL s = NSSelectorFromString(@"didMoveToParentModifier:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_45, "v@:q", &gOrig_Ext17_45); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_38, "v@:q", &gOrig_Ext17_38); installed++; }
     }
     {
         Class c = objc_getClass("SBRootDodgingLayerModifier");
         SEL s = NSSelectorFromString(@"handleInsertionEvent:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_46, "q@:q", &gOrig_Ext17_46); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_39, "q@:q", &gOrig_Ext17_39); installed++; }
     }
     {
         Class c = objc_getClass("SBRootDodgingLayerModifier");
         SEL s = NSSelectorFromString(@"handlePreferenceChangeEvent:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_47, "q@:q", &gOrig_Ext17_47); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_40, "q@:q", &gOrig_Ext17_40); installed++; }
     }
     {
         Class c = objc_getClass("SBRootDodgingLayerModifier");
         SEL s = NSSelectorFromString(@"handleRemovalEvent:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_48, "q@:q", &gOrig_Ext17_48); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_41, "q@:q", &gOrig_Ext17_41); installed++; }
     }
     {
         Class c = objc_getClass("SBRootDodgingLayerModifier");
         SEL s = NSSelectorFromString(@"handleRotationEvent:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_49, "q@:q", &gOrig_Ext17_49); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_42, "q@:q", &gOrig_Ext17_42); installed++; }
     }
     {
         Class c = objc_getClass("SBRootDodgingLayerModifier");
         SEL s = NSSelectorFromString(@"hasPerformedInitialSetup");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_50, "q@:", &gOrig_Ext17_50); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_43, "q@:", &gOrig_Ext17_43); installed++; }
     }
     {
         Class c = objc_getClass("SBHardwareButtonGestureParameters");
         SEL s = NSSelectorFromString(@"descriptionBuilderWithMultilinePrefix:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_51, "q@:q", &gOrig_Ext17_51); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_44, "q@:q", &gOrig_Ext17_44); installed++; }
     }
     {
         Class c = objc_getClass("SBHardwareButtonGestureParameters");
         SEL s = NSSelectorFromString(@"descriptionWithMultilinePrefix:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_52, "q@:q", &gOrig_Ext17_52); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_45, "q@:q", &gOrig_Ext17_45); installed++; }
     }
     {
         Class c = objc_getClass("SBHardwareButtonGestureParameters");
         SEL s = NSSelectorFromString(@"succinctDescriptionBuilder");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_53, "q@:", &gOrig_Ext17_53); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_46, "q@:", &gOrig_Ext17_46); installed++; }
     }
     {
         Class c = objc_getClass("SBPreferenceChangeDodgingModifier");
         SEL s = NSSelectorFromString(@"animationBehaviorModeForIdentifier:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_54, "q@:q", &gOrig_Ext17_54); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_47, "q@:q", &gOrig_Ext17_47); installed++; }
     }
     {
         Class c = objc_getClass("SBPreferenceChangeDodgingModifier");
         SEL s = NSSelectorFromString(@"handleAnimationCompletionEvent:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_55, "q@:q", &gOrig_Ext17_55); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_48, "q@:q", &gOrig_Ext17_48); installed++; }
     }
     {
         Class c = objc_getClass("SBPreferenceChangeDodgingModifier");
         SEL s = NSSelectorFromString(@"handlePreferenceChangeEvent:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_56, "q@:q", &gOrig_Ext17_56); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_49, "q@:q", &gOrig_Ext17_49); installed++; }
     }
     {
         Class c = objc_getClass("SBPreferenceChangeDodgingModifier");
         SEL s = NSSelectorFromString(@"isResigningLifecycleManagement");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_57, "q@:", &gOrig_Ext17_57); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBPreferenceChangeDodgingModifier");
-        SEL s = NSSelectorFromString(@"zOrderedIdentifiers");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_58, "q@:", &gOrig_Ext17_58); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_50, "q@:", &gOrig_Ext17_50); installed++; }
     }
     {
         Class c = objc_getClass("SBLogWindowController");
         SEL s = NSSelectorFromString(@"hide");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_59, "v@:", &gOrig_Ext17_59); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_51, "v@:", &gOrig_Ext17_51); installed++; }
     }
     {
         Class c = objc_getClass("SBLogWindowController");
         SEL s = NSSelectorFromString(@"logTextView");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_60, "q@:", &gOrig_Ext17_60); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_52, "q@:", &gOrig_Ext17_52); installed++; }
     }
     {
         Class c = objc_getClass("SBLogWindowController");
         SEL s = NSSelectorFromString(@"logWindow");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_61, "q@:", &gOrig_Ext17_61); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_53, "q@:", &gOrig_Ext17_53); installed++; }
     }
     {
         Class c = objc_getClass("SBLogWindowController");
         SEL s = NSSelectorFromString(@"show");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_62, "v@:", &gOrig_Ext17_62); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBApplicationSceneViewController");
-        SEL s = NSSelectorFromString(@"_applicationStatusBarAlpha");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_63, "d@:", &gOrig_Ext17_63); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_54, "v@:", &gOrig_Ext17_54); installed++; }
     }
     {
         Class c = objc_getClass("SBApplicationSceneViewController");
         SEL s = NSSelectorFromString(@"_isApplicationStatusBarHidden");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_64, "q@:", &gOrig_Ext17_64); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_55, "q@:", &gOrig_Ext17_55); installed++; }
     }
     {
         Class c = objc_getClass("SBApplicationSceneViewController");
         SEL s = NSSelectorFromString(@"_overrideStatusBarSettings");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_65, "q@:", &gOrig_Ext17_65); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_56, "q@:", &gOrig_Ext17_56); installed++; }
     }
     {
         Class c = objc_getClass("SBApplicationSceneViewController");
         SEL s = NSSelectorFromString(@"applicationSceneStatusBarDelegate");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_66, "q@:", &gOrig_Ext17_66); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_57, "q@:", &gOrig_Ext17_57); installed++; }
     }
     {
         Class c = objc_getClass("SBApplicationSceneViewController");
         SEL s = NSSelectorFromString(@"overrideStatusBarStyle");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_67, "q@:", &gOrig_Ext17_67); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_58, "q@:", &gOrig_Ext17_58); installed++; }
     }
     {
         Class c = objc_getClass("SBApplicationSceneViewController");
         SEL s = NSSelectorFromString(@"statusBarAlpha");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_68, "d@:", &gOrig_Ext17_68); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBDisplayItemLayoutAttributesCalculator");
-        SEL s = NSSelectorFromString(@"frameForCenterItemWithConfiguration:interfaceOrientation:bounds:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_69, "{CGRect={CGPoint=dd}{CGSize=dd}}@:qq{CGRect={CGPoint=dd}{CGSize=dd}}", &gOrig_Ext17_69); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_59, "d@:", &gOrig_Ext17_59); installed++; }
     }
     {
         Class c = objc_getClass("SBDisplayItemLayoutAttributesCalculator");
         SEL s = NSSelectorFromString(@"frameForCenterItemWithConfiguration:interfaceOrientation:windowScene:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_70, "{CGRect={CGPoint=dd}{CGSize=dd}}@:qqq", &gOrig_Ext17_70); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_60, "{CGRect={CGPoint=dd}{CGSize=dd}}@:qqq", &gOrig_Ext17_60); installed++; }
     }
     {
         Class c = objc_getClass("SBDisplayItemLayoutAttributesCalculator");
         SEL s = NSSelectorFromString(@"frameForFloatingAppLayoutInInterfaceOrientation:floatingConfiguration:windowScene:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_71, "{CGRect={CGPoint=dd}{CGSize=dd}}@:qqq", &gOrig_Ext17_71); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_61, "{CGRect={CGPoint=dd}{CGSize=dd}}@:qqq", &gOrig_Ext17_61); installed++; }
     }
-    {
-        Class c = objc_getClass("SBDisplayItemLayoutAttributesCalculator");
-        SEL s = NSSelectorFromString(@"frameForLayoutRole:inAppLayout:containerOrientation:windowScene:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext17_hook_72, "{CGRect={CGPoint=dd}{CGSize=dd}}@:qqqq", &gOrig_Ext17_72); installed++; }
-    }
-    BP27_Log("ext17", @"Ext17 preflight OK (105 lifted, %d live 16.0 hook(s) installed)", installed);
+    BP27_Log("ext17", @"Ext17 preflight OK (90 lifted, %d live 16.0 hook(s) installed)", installed);
 }

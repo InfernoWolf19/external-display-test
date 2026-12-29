@@ -86,6 +86,10 @@ PAIRS = [
     ("BP27Ext17Lift.gen.c", "ext17_manifest.json"),
     ("BP27Ext18Lift.gen.c", "ext18_manifest.json"),
     ("BP27Ext19Lift.gen.c", "ext19_manifest.json"),
+    ("BP27Ext20Lift.gen.c", "ext20_manifest.json"),
+    ("BP27Ext21Lift.gen.c", "ext21_manifest.json"),
+    ("BP27Ext22Lift.gen.c", "ext22_manifest.json"),
+    ("BP27Ext23Lift.gen.c", "ext23_manifest.json"),
 ]
 
 
@@ -105,6 +109,12 @@ def _extract_bad_cnames(src: str) -> set:
         # Reject raw 27.3.1 ivar offsets (incl. post-CALLSUPER, post-CALLMSG obj, and block closures) + CFG-escaped ADRP.
         if not fn.startswith("bp27_blk_") and (dsa.find_raw_self_offset(fn, body) or dsa.check_adrp_dangling(fn, body)):
             bad.add(fn)
+    missing_sels = dsa.get_missing_160_sels()
+    for m in re.finditer(r"^static const char \*const (bp27_\w+)_sels\[\] = \{ (.*?) \};", src, re.M):
+        fn, items = m.group(1), m.group(2)
+        for sn in re.findall(r'"([^"]+)"', items):
+            if sn in missing_sels:
+                bad.add(fn)
     # Propagate bad block closures (bp27_b2_*) to any parent wrapper referencing them!
     bad_blks = {fn for fn in bad if fn.startswith("bp27_b2_")}
     if bad_blks:

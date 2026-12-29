@@ -512,21 +512,6 @@
   },
   {
     "cls": "SBApplicationSceneUpdateTransaction",
-    "sel": "initWithApplicationSceneEntity:transitionRequest:",
-    "is_class": false,
-    "cname": "bp27_ext15_SBApplicationSceneUpdateTransaction_initWithApplicationSceneEntity_transitionRequest",
-    "sig": "x,x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id",
-      "id"
-    ],
-    "va": "0x22a27ca70",
-    "insns": 2,
-    "exists_160": true
-  },
-  {
-    "cls": "SBApplicationSceneUpdateTransaction",
     "sel": "sceneIdentifier",
     "is_class": false,
     "cname": "bp27_ext15_SBApplicationSceneUpdateTransaction_sceneIdentifier",
@@ -779,20 +764,6 @@
     "arg_types": [],
     "va": "0x22a4a41b4",
     "insns": 5,
-    "exists_160": true
-  },
-  {
-    "cls": "SBUIStartupFromOverlayAnimationController",
-    "sel": "initWithTransitionContextProvider:",
-    "is_class": false,
-    "cname": "bp27_ext15_SBUIStartupFromOverlayAnimationController_initWithTransitionContextProvider",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a4a36d4",
-    "insns": 2,
     "exists_160": true
   },
   {
@@ -1172,21 +1143,6 @@
   },
   {
     "cls": "SBPIPRotationGestureRecognizer",
-    "sel": "touchesBegan:withEvent:",
-    "is_class": false,
-    "cname": "bp27_ext15_SBPIPRotationGestureRecognizer_touchesBegan_withEvent",
-    "sig": "x,x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id",
-      "id"
-    ],
-    "va": "0x22a44b99c",
-    "insns": 96,
-    "exists_160": true
-  },
-  {
-    "cls": "SBPIPRotationGestureRecognizer",
     "sel": "touchesCancelled:withEvent:",
     "is_class": false,
     "cname": "bp27_ext15_SBPIPRotationGestureRecognizer_touchesCancelled_withEvent",
@@ -1337,21 +1293,6 @@
   },
   {
     "cls": "SBPIPPinchGestureRecognizer",
-    "sel": "touchesBegan:withEvent:",
-    "is_class": false,
-    "cname": "bp27_ext15_SBPIPPinchGestureRecognizer_touchesBegan_withEvent",
-    "sig": "x,x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id",
-      "id"
-    ],
-    "va": "0x22aaf5f74",
-    "insns": 96,
-    "exists_160": true
-  },
-  {
-    "cls": "SBPIPPinchGestureRecognizer",
     "sel": "touchesCancelled:withEvent:",
     "is_class": false,
     "cname": "bp27_ext15_SBPIPPinchGestureRecognizer_touchesCancelled_withEvent",
@@ -1469,20 +1410,6 @@
     "arg_types": [],
     "va": "0x22acf3e48",
     "insns": 5,
-    "exists_160": true
-  },
-  {
-    "cls": "SBAsymmetricalCornerRadiusWrapperView",
-    "sel": "initWithFrame:",
-    "is_class": false,
-    "cname": "bp27_ext15_SBAsymmetricalCornerRadiusWrapperView_initWithFrame",
-    "sig": "x,x,d,d,d,d",
-    "ret": "x",
-    "arg_types": [
-      "struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; }"
-    ],
-    "va": "0x22acf3acc",
-    "insns": 61,
     "exists_160": true
   },
   {
@@ -1733,20 +1660,6 @@
     "arg_types": [],
     "va": "0x22a4c7ce8",
     "insns": 4,
-    "exists_160": true
-  },
-  {
-    "cls": "SBUIStartupToUserSetupAppZoomInAnimationController",
-    "sel": "initWithTransitionContextProvider:",
-    "is_class": false,
-    "cname": "bp27_ext15_SBUIStartupToUserSetupAppZoomInAnimationController_initWithTransitionContextProvider",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a4c794c",
-    "insns": 2,
     "exists_160": true
   },
   {

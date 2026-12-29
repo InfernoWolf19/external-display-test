@@ -8,13 +8,14 @@
 #include <stdint.h>
 #include <string.h>
 
+static inline uint64_t bp27_sel_u64(SEL s) { uint64_t v = 0; memcpy(&v, &s, sizeof(s)); return v; }
+
 typedef struct { double x, y; } Lift27Point;
 typedef struct { double w, h; } Lift27Size;
 typedef struct { double x, y, w, h; } Lift27Rect;
 typedef struct { double top, left, bottom, right; } Lift27Insets;
 
 extern BP27WindowingMode BP27_CurrentLiveMode(void);
-static inline uint64_t bp27_sel_u64(SEL s) { uint64_t v = 0; memcpy(&v, &s, sizeof(s)); return v; }
 extern const char *bp27_wave5_preflight_all(void);
 
 static BOOL gWave5Ready;
@@ -159,5 +160,5 @@ void BP27_RegisterWave5(void) {
         SEL s = NSSelectorFromString(@"transientUIHandledTouch:withSystemGestureRecognizer:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Wave5_hook_8, "q@:qq", &gOrig_Wave5_8); installed++; }
     }
-    BP27_Log("wave5", @"Wave5 preflight OK (27 lifted, %d live 16.0 hook(s) installed)", installed);
+    BP27_Log("wave5", @"Wave5 preflight OK (17 lifted, %d live 16.0 hook(s) installed)", installed);
 }

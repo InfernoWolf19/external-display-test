@@ -37,6 +37,10 @@ extern void BP27_RegisterExt16Hooks(void);
 extern void BP27_RegisterExt17Hooks(void);
 extern void BP27_RegisterExt18Hooks(void);
 extern void BP27_RegisterExt19Hooks(void);
+extern void BP27_RegisterExt20Hooks(void);
+extern void BP27_RegisterExt21Hooks(void);
+extern void BP27_RegisterExt22Hooks(void);
+extern void BP27_RegisterExt23Hooks(void);
 extern const char *bp27_wave1_preflight_all(void);
 
 void BP27_RegisterWindowManagerSlice(void) {
@@ -77,6 +81,10 @@ void BP27_RegisterWindowManagerSlice(void) {
     BP27_RegisterExt17Hooks();
     BP27_RegisterExt18Hooks();
     BP27_RegisterExt19Hooks();
+    BP27_RegisterExt20Hooks();
+    BP27_RegisterExt21Hooks();
+    BP27_RegisterExt22Hooks();
+    BP27_RegisterExt23Hooks();
     if (BP27_SwitchEnabled("lift_windowing")) {
         const char *miss = bp27_wave1_preflight_all();
         if (!miss) {

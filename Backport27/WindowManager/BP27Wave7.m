@@ -6,6 +6,10 @@
 #import "WindowManager/BP27WindowingModeCoordinator.h"
 #import <objc/runtime.h>
 #include <stdint.h>
+#include <string.h>
+
+static inline uint64_t bp27_sel_u64(SEL s) __attribute__((unused));
+static inline uint64_t bp27_sel_u64(SEL s) { uint64_t v = 0; memcpy(&v, &s, sizeof(s)); return v; }
 
 typedef struct { double x, y; } Lift27Point;
 typedef struct { double w, h; } Lift27Size;
@@ -31,5 +35,5 @@ void BP27_RegisterWave7(void) {
     }
     gWave7Ready = YES;
     int installed = 0;
-    BP27_Log("wave7", @"Wave7 preflight OK (9 lifted, %d live 16.0 hook(s) installed)", installed);
+    BP27_Log("wave7", @"Wave7 preflight OK (3 lifted, %d live 16.0 hook(s) installed)", installed);
 }

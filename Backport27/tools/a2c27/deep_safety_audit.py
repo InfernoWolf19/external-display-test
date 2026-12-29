@@ -60,6 +60,91 @@ INTERCEPTED_GSYM = {
     "_os_log_type_enabled",
 }
 
+SHIMMED_2731_SELS = {
+    "isOccludedInContinuousExposeStage",
+    "showsSubtitle",  # guarded by [item respondsToSelector:@selector(showsSubtitle)] in BP27SwitcherPhase5.m
+}
+
+MISSING_160_NON_SB_SELS = {
+    "_initWithLayoutElements:interfaceOrientation:interfaceOrientationByLayoutElement:spaceConfiguration:elementIdentifiersToLayoutAttributes:floatingConfiguration:unlockedEnvironmentState:floatingSwitcherVisible:centerConfiguration:centerEntityModal:peekConfig",
+    "bs_set",
+    "flexibleWindowingAutoLayoutSpaceForAppLayout:containerOrientation:floatingDockHeight:screenScale:bounds:isEmbeddedDisplay:prefersStripHidden:prefersDockHidden:leftStatusBarPartIntersectionRegion:rightStatusBarPartIntersectionRegion:windowManagementContext:",
+    "hitTestOutsetSides",
+    "hitTestOutsetTop",
+    "initWithFrame:material:",
+    "safeAreaEdgeInsetResolver",
+    "safeAreaEdgeInsetsForOrientation:",
+    "setFlattenMode:",
+    "setSizingRule:",
+    "shouldDismissInSwitcher",
+    "targetPredicate",
+    "ui_safeAreaSettings",
+    "ui_scrollToTopHost",
+}
+
+_CACHED_MISSING_160_SELS = None
+
+
+def get_missing_160_sels() -> set:
+    """Return all 27.3.1-only SpringBoard selectors absent on 16.0 plus the 14 dsc160-absent non-SB selectors."""
+    global _CACHED_MISSING_160_SELS
+    if _CACHED_MISSING_160_SELS is not None:
+        return _CACHED_MISSING_160_SELS
+
+    def _parse_sels(path: pathlib.Path) -> set:
+        sels = set()
+        if not path.exists():
+            return sels
+        with path.open(errors="ignore") as f:
+            for line in f:
+                s = line.strip()
+                if s.startswith("- ") or s.startswith("+ "):
+                    idx = s.find(")")
+                    if idx != -1:
+                        rest = s[idx + 1 :].rstrip(";").strip()
+                        out, d = [], 0
+                        for ch in rest:
+                            if ch == "(":
+                                d += 1
+                            elif ch == ")":
+                                d -= 1
+                            elif d == 0:
+                                out.append(ch)
+                        rc = "".join(out)
+                        sel = "".join(re.findall(r"([A-Za-z0-9_]+:)", rc)) if ":" in rc else (rc.split()[0] if rc.split() else "")
+                        if sel:
+                            sels.add(sel)
+        return sels
+
+    dumps = ROOT.parent.parent / "analysis" / "dumps"
+    sels16 = set()
+    for df in (dumps / "160").glob("*_objc.txt"):
+        sels16 |= _parse_sels(df)
+    sels27_sb = _parse_sels(dumps / "2731" / "sb_objc.txt")
+    # Also include selectors we ourselves add in handcrafted Backport27/*.m
+    bp27_added = set()
+    for mf in ROOT.rglob("*.m"):
+        pstr = str(mf)
+        if "/Lifted/" in pstr or "/.theos/" in pstr or "/tools/" in pstr or mf.name.endswith("Hooks.m") or re.match(r"^BP27Wave\d+\.m$", mf.name):
+            continue
+        txt = mf.read_text(errors="ignore")
+        for m in re.finditer(r"^[+-]\s*\([^)]+\)\s*(.+?)\s*\{", txt, re.M):
+            rest = m.group(1)
+            out, d = [], 0
+            for ch in rest:
+                if ch == "(":
+                    d += 1
+                elif ch == ")":
+                    d -= 1
+                elif d == 0:
+                    out.append(ch)
+            rc = "".join(out)
+            sel = "".join(re.findall(r"([A-Za-z0-9_]+:)", rc)) if ":" in rc else (rc.split()[0] if rc.split() else "")
+            if sel:
+                bp27_added.add(sel)
+    _CACHED_MISSING_160_SELS = ((sels27_sb - sels16) | MISSING_160_NON_SB_SELS) - SHIMMED_2731_SELS - bp27_added
+    return _CACHED_MISSING_160_SELS
+
 
 def find_raw_self_offset(fn: str, body: str) -> str:
     """Dataflow detector for raw 27.3.1 ivar offsets:
@@ -278,6 +363,7 @@ def check_cfg_sp(fn: str, body: str) -> list:
 
 def main():
     idx16 = bl.load_re_index(bl.CACHE_160)
+    missing_sels_160 = get_missing_160_sels()
     files = sorted(glob.glob(str(ROOT / "WindowManager" / "Lifted" / "*.gen.c")))
     issues = []
     all_gsym = set()
@@ -304,10 +390,16 @@ def main():
         pf_calls = set(re.findall(r"r = (bp27_\w+_preflight)\(\)", src))
         if pf_calls - pf_defs:
             issues.append(f"{name}: undeclared preflights {sorted(pf_calls - pf_defs)[:5]}")
-        # Check *_gsym / *_cls / *_ivs
-        for m in re.finditer(r"^static const char \*const (bp27_\w+)_(gsym|cls|ivs)\[\] = \{ (.*?) \};", src, re.M):
+        # Check *_gsym / *_cls / *_ivs / *_sels
+        for m in re.finditer(r"^static const char \*const (bp27_\w+)_(gsym|cls|ivs|sels)\[\] = \{ (.*?) \};", src, re.M):
             fn, kind, body = m.group(1), m.group(2), m.group(3)
             vals = re.findall(r'"([^"]+)"', body)
+            if kind == "sels":
+                if name not in ("BP27AutoLayoutLift.gen.c", "BP27Wave1Lift.gen.c"):
+                    for v in vals:
+                        if v in missing_sels_160:
+                            issues.append(f"{name}:{fn}: 27.3.1-only sel {v}")
+                continue
             if kind == "gsym":
                 for v in vals:
                     all_gsym.add(v)

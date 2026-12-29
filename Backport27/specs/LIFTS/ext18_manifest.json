@@ -689,18 +689,6 @@
   },
   {
     "cls": "SBPIPContentViewLayoutMetrics",
-    "sel": "pegasusDefaultMetrics",
-    "is_class": true,
-    "cname": "bp27_ext18_SBPIPContentViewLayoutMetrics_pegasusDefaultMetrics",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a4cc2bc",
-    "insns": 72,
-    "exists_160": true
-  },
-  {
-    "cls": "SBPIPContentViewLayoutMetrics",
     "sel": "pegasusDefaultMicroPIPMetrics",
     "is_class": true,
     "cname": "bp27_ext18_SBPIPContentViewLayoutMetrics_pegasusDefaultMicroPIPMetrics",
@@ -723,42 +711,6 @@
     ],
     "va": "0x22a4cc8d8",
     "insns": 32,
-    "exists_160": true
-  },
-  {
-    "cls": "SBPIPContentViewLayoutMetrics",
-    "sel": "pegasusQNBacklinkMetrics",
-    "is_class": true,
-    "cname": "bp27_ext18_SBPIPContentViewLayoutMetrics_pegasusQNBacklinkMetrics",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a4cc7b0",
-    "insns": 74,
-    "exists_160": true
-  },
-  {
-    "cls": "SBPIPContentViewLayoutMetrics",
-    "sel": "pegasusScreenSharingMetrics",
-    "is_class": true,
-    "cname": "bp27_ext18_SBPIPContentViewLayoutMetrics_pegasusScreenSharingMetrics",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a4cc5a8",
-    "insns": 72,
-    "exists_160": true
-  },
-  {
-    "cls": "SBPIPContentViewLayoutMetrics",
-    "sel": "pegasusVideoCallMetrics",
-    "is_class": true,
-    "cname": "bp27_ext18_SBPIPContentViewLayoutMetrics_pegasusVideoCallMetrics",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a4cc488",
-    "insns": 72,
     "exists_160": true
   },
   {
@@ -1187,20 +1139,6 @@
   },
   {
     "cls": "SBDodgingModel",
-    "sel": "modelByModifyingModelWithBlock:",
-    "is_class": false,
-    "cname": "bp27_ext18_SBDodgingModel_modelByModifyingModelWithBlock",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id /* block */"
-    ],
-    "va": "0x22a5247c8",
-    "insns": 24,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDodgingModel",
     "sel": "referenceBounds",
     "is_class": false,
     "cname": "bp27_ext18_SBDodgingModel_referenceBounds",
@@ -1527,20 +1465,6 @@
     ],
     "va": "0x22aba9044",
     "insns": 37,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDodgingResolverViewController",
-    "sel": "_setItemNeedsUpdate:",
-    "is_class": false,
-    "cname": "bp27_ext18_SBDodgingResolverViewController__setItemNeedsUpdate",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22aba8948",
-    "insns": 5,
     "exists_160": true
   },
   {
@@ -1882,21 +1806,6 @@
     ],
     "va": "0x22aba921c",
     "insns": 5,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDodgingResolverViewController",
-    "sel": "setItemNeedsUpdate:animated:",
-    "is_class": false,
-    "cname": "bp27_ext18_SBDodgingResolverViewController_setItemNeedsUpdate_animated",
-    "sig": "x,x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id",
-      "_Bool"
-    ],
-    "va": "0x22aba799c",
-    "insns": 46,
     "exists_160": true
   },
   {
