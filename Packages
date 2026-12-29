@@ -1322,6 +1322,27 @@ Package: com.infernowolf19.backport27
 Name: Backport27
 Description: Faithful backport of iPadOS 27.3.1 (24C101) Extended Display, Stage Manager, and Windowed Mode — plus affected daemons and clients (SpringBoard, backboardd, pointeruid, audio routing, UIKit, AVKit) — to iPadOS 16.0 (20A8372). Reboot userspace after installing.
  .
+ Build 58, commit 46d11e0: Backport27: add audited ext13-ext17 passes (+692 methods, +478 hooks, 123/123 Unicorn)
+Maintainer: infernowolf19
+Author: infernowolf19
+Section: Tweaks
+Depends: mobilesubstrate
+Recommends: preferenceloader
+Conflicts: com.infernowolf19.backport162, com.infernowolf19.backport162bbd, com.infernowolf19.extendeddisplayenabler, com.infernowolf19.stagemanagertoggle, com.infernowolf19.speakerpicker, com.infernowolf19.audiorouteprobe, com.infernowolf19.switcherdismissfix
+Replaces: com.infernowolf19.backport162, com.infernowolf19.backport162bbd, com.infernowolf19.extendeddisplayenabler, com.infernowolf19.stagemanagertoggle, com.infernowolf19.speakerpicker, com.infernowolf19.audiorouteprobe, com.infernowolf19.switcherdismissfix
+Architecture: iphoneos-arm64
+Version: 0.1.0+58.46d11e0
+Installed-Size: 17248
+Filename: debs/com.infernowolf19.backport27_0.1.0+58.46d11e0_iphoneos-arm64.deb
+Size: 3679300
+MD5sum: 459e144e8aba08038fa8352212500a31
+SHA1: df945dd4915d4419722cce4a602333ddd71cba79
+SHA256: 36772d4cc20e69f13c378dd41c3640169cbb5b599dba91939ff36e9d73857b0e
+
+Package: com.infernowolf19.backport27
+Name: Backport27
+Description: Faithful backport of iPadOS 27.3.1 (24C101) Extended Display, Stage Manager, and Windowed Mode — plus affected daemons and clients (SpringBoard, backboardd, pointeruid, audio routing, UIKit, AVKit) — to iPadOS 16.0 (20A8372). Reboot userspace after installing.
+ .
  Build 57, commit f038b0a: Fix 346 raw 27.3.1 self+offset/weak-ivar memory-corruption bugs (-166 unsafe hooks), fold os_log/dso_handle, add ext10-ext12 (+720m/+561 hooks, 156/156 Unicorn), PTR settings
 Maintainer: infernowolf19
 Author: infernowolf19
