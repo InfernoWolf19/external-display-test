@@ -632,6 +632,15 @@
   "subject": "Backport27: hide Stage Manager layout card outside Stage Manager, exact snapguard provider check, and empty-switcher dismiss fix",
   "version": "0.1.0+25.dc2d732"
  },
+ "com.infernowolf19.backport27:0.1.0+26.4d0d99f": {
+  "date": "2026-12-29T00:36:16Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+26.4d0d99f_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 26,
+  "sha": "4d0d99fd5b6fa46b0a579a05206704fdba729afc",
+  "subject": "Backport27: wire Move to Display, live Double-Tap to Zoom, and centered home-icon zoom pivot fix",
+  "version": "0.1.0+26.4d0d99f"
+ },
  "com.infernowolf19.backport27:0.1.0+3.500ac47": {
   "date": "2026-12-28T23:14:21Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+3.500ac47_iphoneos-arm64.deb",
