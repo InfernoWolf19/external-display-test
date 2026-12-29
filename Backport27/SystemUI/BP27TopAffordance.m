@@ -35,6 +35,9 @@ static NSHashTable<UIViewController *> *gLiveAffordances;
 static IMP gOrigViewDidLoad;
 static IMP gOrigUpdateMenu;
 static IMP gOrigSetHidden;
+static IMP gOrigSetOverrideStyle;
+static IMP gOrigSetHighlighted;
+static IMP gOrigDismissAnimated;
 
 static BOOL bp27_should_show_traffic_lights(void) {
     if (!BP27_SwitchEnabled("top_affordance")) return NO;
@@ -108,7 +111,9 @@ static void bp27_sync_traffic_lights(UIViewController *vc) {
         bridge.affordanceVC = vc;
         BP27WindowControlsViewController *controls = [[BP27WindowControlsViewController alloc] initWithElements:BP27WindowControlElementAll];
         controls.delegate = bridge;
-        controls.placement = BP27WindowControlPlacementLeading;
+        controls.placement = ([UIApplication sharedApplication].userInterfaceLayoutDirection == UIUserInterfaceLayoutDirectionRightToLeft)
+            ? BP27WindowControlPlacementTrailing
+            : BP27WindowControlPlacementLeading;
         controls.supportsMoveToDisplay = (BP27_GetObjIvar(vc, "_moveToDisplayAction") != nil);
         wrapper = [[BP27WindowControlsWrapperView alloc] initWithWindowControlsView:controls.view];
         wrapper.translatesAutoresizingMaskIntoConstraints = NO;
@@ -117,8 +122,8 @@ static void bp27_sync_traffic_lights(UIViewController *vc) {
         [NSLayoutConstraint activateConstraints:@[
             [wrapper.leadingAnchor constraintEqualToAnchor:vc.view.leadingAnchor constant:12.0],
             [wrapper.centerYAnchor constraintEqualToAnchor:vc.view.centerYAnchor],
-            [wrapper.widthAnchor constraintEqualToConstant:84.0],
-            [wrapper.heightAnchor constraintEqualToConstant:42.0],
+            [wrapper.widthAnchor constraintEqualToConstant:96.0],
+            [wrapper.heightAnchor constraintEqualToConstant:40.0],
         ]];
         objc_setAssociatedObject(vc, kBP27BridgeKey, bridge, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
         objc_setAssociatedObject(vc, kBP27ControlsVCKey, controls, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
@@ -130,6 +135,7 @@ static void bp27_sync_traffic_lights(UIViewController *vc) {
     BP27WindowControlsViewController *controls = objc_getAssociatedObject(vc, kBP27ControlsVCKey);
     if (controls) {
         controls.supportsMoveToDisplay = (BP27_GetObjIvar(vc, "_moveToDisplayAction") != nil);
+        [controls updateAdaptiveStyle:vc.overrideUserInterfaceStyle adaptive:YES];
     }
 
     // Wire real 27.3.1 SBFlexibleWindowingDoubleTapTopOfWindowToZoomEnabled setting live in BOTH Windowed Apps & Stage Manager.
@@ -205,6 +211,34 @@ static void bp27_ta_setHidden(UIViewController *self, SEL _cmd, BOOL hidden) {
     if (wrapper) {
         wrapper.hidden = hidden || !bp27_should_show_traffic_lights();
     }
+    if (hidden) {
+        BP27WindowControlsViewController *controls = objc_getAssociatedObject(self, kBP27ControlsVCKey);
+        [controls dismissMenuIfPresented];
+    }
+}
+
+static void bp27_ta_setOverrideStyle(UIViewController *self, SEL _cmd, long long style) {
+    ((void (*)(id, SEL, long long))gOrigSetOverrideStyle)(self, _cmd, style);
+    BP27WindowControlsViewController *controls = objc_getAssociatedObject(self, kBP27ControlsVCKey);
+    if (controls) {
+        [controls updateAdaptiveStyle:(UIUserInterfaceStyle)style adaptive:YES];
+    }
+}
+
+static void bp27_ta_setHighlighted(UIViewController *self, SEL _cmd, BOOL highlighted) {
+    ((void (*)(id, SEL, BOOL))gOrigSetHighlighted)(self, _cmd, highlighted);
+    BP27WindowControlsViewController *controls = objc_getAssociatedObject(self, kBP27ControlsVCKey);
+    if (controls) {
+        [controls setHighlightedIfNeeded:highlighted animated:YES];
+    }
+}
+
+static void bp27_ta_dismissAnimated(UIViewController *self, SEL _cmd, BOOL animated) {
+    BP27WindowControlsViewController *controls = objc_getAssociatedObject(self, kBP27ControlsVCKey);
+    if (controls) {
+        [controls dismissMenuIfPresented];
+    }
+    ((void (*)(id, SEL, BOOL))gOrigDismissAnimated)(self, _cmd, animated);
 }
 
 static void bp27_refresh_all_affordances(void) {
@@ -246,11 +280,23 @@ void BP27_RegisterTopAffordanceSlice(void) {
     if (class_getInstanceMethod(cls, hid))
         BP27_ReplaceMethod(cls, hid, (IMP)bp27_ta_setHidden, "v@:B", &gOrigSetHidden);
 
+    SEL sty = @selector(setOverrideUserInterfaceStyle:);
+    if (class_getInstanceMethod(cls, sty))
+        BP27_ReplaceMethod(cls, sty, (IMP)bp27_ta_setOverrideStyle, "v@:q", &gOrigSetOverrideStyle);
+
+    SEL hlt = @selector(setHighlighted:);
+    if (class_getInstanceMethod(cls, hlt))
+        BP27_ReplaceMethod(cls, hlt, (IMP)bp27_ta_setHighlighted, "v@:B", &gOrigSetHighlighted);
+
+    SEL dis = NSSelectorFromString(@"dismissAnimated:");
+    if (class_getInstanceMethod(cls, dis))
+        BP27_ReplaceMethod(cls, dis, (IMP)bp27_ta_dismissAnimated, "v@:B", &gOrigDismissAnimated);
+
     int tok = 0;
     notify_register_dispatch("com.infernowolf19.backport27.windowing_mode_changed", &tok, dispatch_get_main_queue(), ^(int token) {
         (void)token;
         bp27_refresh_all_affordances();
     });
 
-    BP27_Log("topaff", @"registered live SBTopAffordanceViewController slice (auto traffic lights in Windowed Apps)");
+    BP27_Log("topaff", @"registered live SBTopAffordanceViewController slice (6 hooks + 27.3.1 SystemUIWindowingKit controls)");
 }

@@ -1,7 +1,10 @@
-// BP27WindowControls.m - Objective-C reimplementation of iPadOS 27.3.1 traffic-light window controls,
-// long-press tiling menu (halves / thirds / quarters / full screen), and hit-test pass-through wrapper.
+// BP27WindowControls.m - Full Objective-C port of iPadOS 27.3.1 (24C101)
+// SWKWindowControlsViewController backed by BP27WindowControlsView (exact 27.3.1 springs & hover/glyph morphing)
+// and SBWindowControlsWrapperView (pass-through hit-testing).
 
 #import "WindowControls/BP27WindowControls.h"
+
+extern void BP27_LiftRegisterClassAlias(NSString *name27, Class targetCls) __attribute__((weak_import));
 
 // ------------------------------------------------------------------ BP27WindowControlsWrapperView
 
@@ -22,8 +25,8 @@
     [super layoutSubviews];
     if (_windowControlsView) {
         CGSize s = [_windowControlsView sizeThatFits:self.bounds.size];
-        if (s.width <= 0.0 || s.height <= 0.0) s = CGSizeMake(68.0, 26.0);
-        _windowControlsView.frame = CGRectMake(8.0, 8.0, s.width, s.height);
+        if (s.width <= 0.0 || s.height <= 0.0) s = CGSizeMake(72.0, 28.0);
+        _windowControlsView.frame = CGRectMake(6.0, (self.bounds.size.height - s.height) * 0.5, s.width, s.height);
     }
 }
 
@@ -41,122 +44,128 @@
 // ------------------------------------------------------------------ BP27WindowControlsViewController
 
 @interface BP27WindowControlsViewController ()
-@property (nonatomic, strong) UIVisualEffectView *capsuleView;
-@property (nonatomic, strong) UIStackView *stackView;
-@property (nonatomic, strong) UIButton *closeButton;
-@property (nonatomic, strong) UIButton *minimizeButton;
-@property (nonatomic, strong) UIButton *zoomButton;
+@property (nonatomic, strong, readwrite) BP27WindowControlsView *windowControlsView;
 @end
 
 @implementation BP27WindowControlsViewController
 
 - (instancetype)initWithElements:(BP27WindowControlElement)elements {
+    return [self initWithElements:elements placement:BP27WindowControlPlacementLeading delegate:nil];
+}
+
+- (instancetype)initWithElements:(BP27WindowControlElement)elements delegate:(id<BP27WindowControlsViewControllerDelegate>)delegate {
+    return [self initWithElements:elements placement:BP27WindowControlPlacementLeading delegate:delegate];
+}
+
+- (instancetype)initWithElements:(BP27WindowControlElement)elements
+                       placement:(BP27WindowControlPlacement)placement
+                        delegate:(id<BP27WindowControlsViewControllerDelegate>)delegate {
     self = [super initWithNibName:nil bundle:nil];
     if (self) {
         _elements = elements;
+        _placement = placement;
+        _delegate = delegate;
         _cornerOffset = CGPointMake(12.0, 12.0);
-        _placement = BP27WindowControlPlacementLeading;
         _supportsHoverInteractions = YES;
+        if (BP27_LiftRegisterClassAlias) {
+            BP27_LiftRegisterClassAlias(@"SWKWindowControlsViewController", [BP27WindowControlsViewController class]);
+            BP27_LiftRegisterClassAlias(@"SBWindowControlsWrapperView", [BP27WindowControlsWrapperView class]);
+        }
     }
     return self;
 }
 
 - (instancetype)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil {
-    self = [super initWithNibName:nibNameOrNil bundle:nibBundleOrNil];
-    if (self) {
-        _elements = BP27WindowControlElementAll;
-        _cornerOffset = CGPointMake(12.0, 12.0);
-        _placement = BP27WindowControlPlacementLeading;
-        _supportsHoverInteractions = YES;
-    }
-    return self;
-}
-
-- (UIButton *)_dotButtonWithColor:(UIColor *)color accessibilityLabel:(NSString *)label action:(SEL)sel {
-    UIButton *b = [UIButton buttonWithType:UIButtonTypeCustom];
-    b.translatesAutoresizingMaskIntoConstraints = NO;
-    b.backgroundColor = color;
-    b.layer.cornerRadius = 6.5;
-    b.layer.borderWidth = 0.5;
-    b.layer.borderColor = [[UIColor blackColor] colorWithAlphaComponent:0.18].CGColor;
-    b.accessibilityLabel = label;
-    [b.widthAnchor constraintEqualToConstant:13.0].active = YES;
-    [b.heightAnchor constraintEqualToConstant:13.0].active = YES;
-    [b addTarget:self action:sel forControlEvents:UIControlEventTouchUpInside];
-    return b;
+    (void)nibNameOrNil; (void)nibBundleOrNil;
+    return [self initWithElements:BP27WindowControlElementAll placement:BP27WindowControlPlacementLeading delegate:nil];
 }
 
 - (void)loadView {
-    UIVisualEffectView *capsule = [[UIVisualEffectView alloc] initWithEffect:[UIBlurEffect effectWithStyle:UIBlurEffectStyleSystemThinMaterial]];
-    capsule.layer.cornerRadius = 13.0;
-    capsule.layer.masksToBounds = YES;
-    capsule.layer.borderWidth = 0.5;
-    capsule.layer.borderColor = [[UIColor whiteColor] colorWithAlphaComponent:0.25].CGColor;
-    _capsuleView = capsule;
-
-    UIStackView *stack = [[UIStackView alloc] init];
-    stack.axis = UILayoutConstraintAxisHorizontal;
-    stack.spacing = 8.0;
-    stack.alignment = UIStackViewAlignmentCenter;
-    stack.translatesAutoresizingMaskIntoConstraints = NO;
-    _stackView = stack;
-
-    _closeButton = [self _dotButtonWithColor:[UIColor colorWithRed:1.0 green:0.37 blue:0.34 alpha:1.0]
-                          accessibilityLabel:@"Close window"
-                                      action:@selector(_didTapClose)];
-    _minimizeButton = [self _dotButtonWithColor:[UIColor colorWithRed:1.0 green:0.74 blue:0.18 alpha:1.0]
-                             accessibilityLabel:@"Minimize window"
-                                         action:@selector(_didTapMinimize)];
-    _zoomButton = [self _dotButtonWithColor:[UIColor colorWithRed:0.15 green:0.79 blue:0.25 alpha:1.0]
-                         accessibilityLabel:@"Tile or full screen window"
-                                     action:@selector(_didTapZoom)];
-    _zoomButton.menu = [self tilingMenu];
-    _zoomButton.showsMenuAsPrimaryAction = NO;
-
-    [capsule.contentView addSubview:stack];
-    [NSLayoutConstraint activateConstraints:@[
-        [stack.leadingAnchor constraintEqualToAnchor:capsule.contentView.leadingAnchor constant:8.0],
-        [stack.trailingAnchor constraintEqualToAnchor:capsule.contentView.trailingAnchor constant:-8.0],
-        [stack.topAnchor constraintEqualToAnchor:capsule.contentView.topAnchor constant:6.0],
-        [stack.bottomAnchor constraintEqualToAnchor:capsule.contentView.bottomAnchor constant:-6.0],
-    ]];
-
-    self.view = capsule;
-    [self _rebuildButtons];
-}
-
-- (void)_rebuildButtons {
-    if (!_stackView) return;
-    for (UIView *v in [_stackView.arrangedSubviews copy]) {
-        [_stackView removeArrangedSubview:v];
-        [v removeFromSuperview];
-    }
-    if (_elements & BP27WindowControlElementClose)      [_stackView addArrangedSubview:_closeButton];
-    if (_elements & BP27WindowControlElementMinimize)   [_stackView addArrangedSubview:_minimizeButton];
-    if (_elements & BP27WindowControlElementFullScreen) [_stackView addArrangedSubview:_zoomButton];
+    _windowControlsView = [[BP27WindowControlsView alloc] initWithElements:(BP27WCElements)_elements placement:(NSUInteger)_placement];
+    _windowControlsView.cornerOffset = _cornerOffset;
+    _windowControlsView.supportsHoverInteractions = _supportsHoverInteractions;
+    _windowControlsView.delegate = self;
+    self.view = _windowControlsView;
 }
 
 - (void)setElements:(BP27WindowControlElement)elements {
     _elements = elements;
-    [self _rebuildButtons];
+    if (_windowControlsView) _windowControlsView.elements = (BP27WCElements)elements;
 }
 
-- (void)_didTapClose {
+- (void)setPlacement:(BP27WindowControlPlacement)placement {
+    _placement = placement;
+    if (_windowControlsView) _windowControlsView.placement = (NSUInteger)placement;
+}
+
+- (void)setCornerOffset:(CGPoint)cornerOffset {
+    _cornerOffset = cornerOffset;
+    if (_windowControlsView) _windowControlsView.cornerOffset = cornerOffset;
+}
+
+- (void)setSupportsHoverInteractions:(BOOL)supportsHoverInteractions {
+    _supportsHoverInteractions = supportsHoverInteractions;
+    if (_windowControlsView) _windowControlsView.supportsHoverInteractions = supportsHoverInteractions;
+}
+
+- (void)focus {
+    [_windowControlsView setWindowFocused:YES animated:YES];
+}
+
+- (void)unfocus {
+    [_windowControlsView setWindowFocused:NO animated:YES];
+}
+
+- (BOOL)isPresentingMenu {
+    return _windowControlsView.isPresentingMenu;
+}
+
+- (void)dismissMenuIfPresented {
+    [_windowControlsView dismissMenuIfPresented];
+}
+
+- (void)setHighlightedIfNeeded:(BOOL)needed animated:(BOOL)animated {
+    [_windowControlsView setHighlightedIfNeeded:needed animated:animated];
+}
+
+- (void)updateAdaptiveStyle:(UIUserInterfaceStyle)style adaptive:(BOOL)adaptive {
+    [_windowControlsView updateAdaptiveStyle:style adaptive:adaptive];
+}
+
+- (void)transitionMenuBarControlsToPresented:(BOOL)presented animated:(BOOL)animated completion:(void (^)(void))completion {
+    BP27WindowControlsInteractionState target = presented
+        ? BP27WindowControlsInteractionStateExpanded
+        : BP27WindowControlsInteractionStateCollapsed;
+    [_windowControlsView setInteractionState:target animated:animated];
+    if (completion) completion();
+}
+
+#pragma mark - BP27WindowControlsViewDelegate
+
+- (void)windowControlsViewDidTapClose:(BP27WindowControlsView *)view {
+    (void)view;
     if ([_delegate respondsToSelector:@selector(windowControlsViewControllerDidTapClose:)]) {
         [_delegate windowControlsViewControllerDidTapClose:self];
     }
 }
 
-- (void)_didTapMinimize {
+- (void)windowControlsViewDidTapMinimize:(BP27WindowControlsView *)view {
+    (void)view;
     if ([_delegate respondsToSelector:@selector(windowControlsViewControllerDidTapMinimize:)]) {
         [_delegate windowControlsViewControllerDidTapMinimize:self];
     }
 }
 
-- (void)_didTapZoom {
+- (void)windowControlsViewDidTapZoom:(BP27WindowControlsView *)view {
+    (void)view;
     if ([_delegate respondsToSelector:@selector(windowControlsViewController:didSelectTilingZone:)]) {
         [_delegate windowControlsViewController:self didSelectTilingZone:BP27TilingZoneFullScreen];
     }
+}
+
+- (UIMenu *)contextMenuForWindowControlsView:(BP27WindowControlsView *)view {
+    (void)view;
+    return [self tilingMenu];
 }
 
 - (UIAction *)_tileAction:(NSString *)title symbol:(NSString *)symbol zone:(BP27TilingZone)zone {
