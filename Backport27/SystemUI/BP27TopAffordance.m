@@ -500,71 +500,41 @@ static const CGFloat kBP27WCPillHeight    = 22.0;
 
 static void bp27_apply_leading_sb_shift(UIView *sbHostView, BOOL active) {
     if (!sbHostView) return;
-    UIView *modern = nil;
+    BOOL rtl = ([UIApplication sharedApplication].userInterfaceLayoutDirection == UIUserInterfaceLayoutDirectionRightToLeft);
+    CGFloat tx = active ? (rtl ? -58.0 : 58.0) : 0.0;
+    SEL regSel = NSSelectorFromString(@"regionWithIdentifier:");
+    SEL contentSel = @selector(contentView);
     NSMutableArray<UIView *> *queue = [NSMutableArray arrayWithObject:sbHostView];
     NSUInteger visited = 0;
-    while (queue.count > 0 && visited < 256) {
+    NSUInteger found = 0;
+    while (queue.count > 0 && visited < 512) {
         UIView *cur = queue.firstObject;
         [queue removeObjectAtIndex:0];
         visited++;
         if ([NSStringFromClass(cur.class) isEqualToString:@"_UIStatusBar"]) {
-            modern = cur;
-            break;
+            found++;
+            if ([cur respondsToSelector:regSel]) {
+                id leading = ((id (*)(id, SEL, id))objc_msgSend)(cur, regSel, @"leading");
+                if (leading && [leading respondsToSelector:contentSel]) {
+                    UIView *cv = ((id (*)(id, SEL))objc_msgSend)(leading, contentSel);
+                    if ([cv isKindOfClass:[UIView class]] && fabs(cv.transform.tx - tx) > 0.5) {
+                        cv.transform = active ? CGAffineTransformMakeTranslation(tx, 0.0) : CGAffineTransformIdentity;
+                        BP27_Log("topaff", @"shifted _UIStatusBar#%lu (%@) leading tx=%.0f frame=%.0f,%.0f %.0fx%.0f",
+                                 (unsigned long)found, NSStringFromClass(sbHostView.class),
+                                 tx, cv.frame.origin.x, cv.frame.origin.y, cv.frame.size.width, cv.frame.size.height);
+                    }
+                }
+            }
+            continue;
         }
         for (UIView *sub in cur.subviews) [queue addObject:sub];
     }
-    if (!modern) {
+    if (!found) {
         static BOOL sLoggedMiss;
         if (!sLoggedMiss) {
             sLoggedMiss = YES;
             BP27_Log("topaff", @"_UIStatusBar not found inside %@ (visited=%lu)", NSStringFromClass(sbHostView.class), (unsigned long)visited);
         }
-        return;
-    }
-    SEL regSel = NSSelectorFromString(@"regionWithIdentifier:");
-    if (![modern respondsToSelector:regSel]) return;
-    id leading = ((id (*)(id, SEL, id))objc_msgSend)(modern, regSel, @"leading");
-    BOOL rtl = ([UIApplication sharedApplication].userInterfaceLayoutDirection == UIUserInterfaceLayoutDirectionRightToLeft);
-    CGFloat tx = active ? (rtl ? -56.0 : 56.0) : 0.0;
-    if (leading) {
-        // In iOS 16 _UIStatusBar, shift the leading region's containerView/actionView/offset.
-        SEL cvSel = @selector(containerView);
-        if ([leading respondsToSelector:cvSel]) {
-            UIView *cv = ((id (*)(id, SEL))objc_msgSend)(leading, cvSel);
-            if ([cv isKindOfClass:[UIView class]]) {
-                if (fabs(cv.transform.tx - tx) > 0.5) {
-                    cv.transform = active ? CGAffineTransformMakeTranslation(tx, 0.0) : CGAffineTransformIdentity;
-                    BP27_Log("topaff", @"shifted _UIStatusBar leading containerView tx=%.0f", tx);
-                }
-                return;
-            }
-        }
-        SEL contentSel = @selector(contentView);
-        if ([leading respondsToSelector:contentSel]) {
-            UIView *cv = ((id (*)(id, SEL))objc_msgSend)(leading, contentSel);
-            if ([cv isKindOfClass:[UIView class]]) {
-                if (fabs(cv.transform.tx - tx) > 0.5) {
-                    cv.transform = active ? CGAffineTransformMakeTranslation(tx, 0.0) : CGAffineTransformIdentity;
-                    BP27_Log("topaff", @"shifted _UIStatusBar leading contentView tx=%.0f frame=%.0f,%.0f %.0fx%.0f winH=%d sbA=%.2f",
-                             tx, cv.frame.origin.x, cv.frame.origin.y, cv.frame.size.width, cv.frame.size.height,
-                             modern.window.hidden ? 1 : 0, modern.alpha);
-                }
-                return;
-            }
-        }
-        SEL setOffSel = NSSelectorFromString(@"setOffset:");
-        if ([leading respondsToSelector:setOffSel]) {
-            ((void (*)(id, SEL, UIOffset))objc_msgSend)(leading, setOffSel, UIOffsetMake(tx, 0.0));
-            BP27_Log("topaff", @"shifted _UIStatusBar leading offset tx=%.0f", tx);
-            return;
-        }
-    }
-    static BOOL sLoggedRegions;
-    if (!sLoggedRegions) {
-        sLoggedRegions = YES;
-        SEL regsSel = NSSelectorFromString(@"regions");
-        id regs = [modern respondsToSelector:regsSel] ? ((id (*)(id, SEL))objc_msgSend)(modern, regsSel) : nil;
-        BP27_Log("topaff", @"_UIStatusBar leading=%@ regions=%@", NSStringFromClass([leading class]), [regs isKindOfClass:[NSDictionary class]] ? ((NSDictionary *)regs).allKeys : @[]);
     }
 }
 
@@ -613,6 +583,16 @@ static void bp27_refresh_status_bar_avoidance(void) {
         if (gLiveSceneStatusBars) {
             for (UIView *sbv in gLiveSceneStatusBars.allObjects) {
                 if (sbv.subviews.count > 0) bp27_apply_leading_sb_shift(sbv, anyUnderlap);
+            }
+        }
+        // Also walk the active window hosting the full-screen app (scene status bar may live inside it).
+        if (gLiveAffordances) {
+            NSMutableSet<UIView *> *seenWins = [NSMutableSet set];
+            for (UIViewController *vc in gLiveAffordances.allObjects) {
+                if (!vc.isViewLoaded || !vc.view.window) continue;
+                if ([seenWins containsObject:vc.view.window]) continue;
+                [seenWins addObject:vc.view.window];
+                bp27_apply_leading_sb_shift(vc.view.window, anyUnderlap);
             }
         }
         bp27_refresh_overlay_window_visibility();
