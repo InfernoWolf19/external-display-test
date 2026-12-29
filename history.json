@@ -893,6 +893,15 @@
   "subject": "Fix 284 ARM64e ABI return-kind bugs (269 CALLFN + 15 CALLMSG) + quarantine 3 non-HFA struct fns",
   "version": "0.1.0+52.7810037"
  },
+ "com.infernowolf19.backport27:0.1.0+53.7c874e3": {
+  "date": "2026-12-29T05:26:10Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+53.7c874e3_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 53,
+  "sha": "7c874e3c3145a7a9e6c881d72b5314ba831e2e03",
+  "subject": "Backport27 ext2 15-class pass (+794m/+705 hooks), fix nested-struct/ptr-struct/float ABI & LiftRT cache",
+  "version": "0.1.0+53.7c874e3"
+ },
  "com.infernowolf19.backport27:0.1.0+6.b34bed4": {
   "date": "2026-12-28T23:26:54Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+6.b34bed4_iphoneos-arm64.deb",
