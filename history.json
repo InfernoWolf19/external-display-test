@@ -839,6 +839,15 @@
   "subject": "docs(Wave 7): add exact 16.0->27.3.1 backboardd & pointeruid diffs from local binaries",
   "version": "0.1.0+47.100d41b"
  },
+ "com.infernowolf19.backport27:0.1.0+48.390e43e": {
+  "date": "2026-12-29T04:39:49Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+48.390e43e_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 48,
+  "sha": "390e43e63b4030326d550df15706ed71ee8a87a7",
+  "subject": "Backport27 blocks+big+PTR pass: auto-lift +47m/+59 blocks (+5879i), big +2m (+610i), got_cls fix, pointeruid shakeToFind",
+  "version": "0.1.0+48.390e43e"
+ },
  "com.infernowolf19.backport27:0.1.0+5.ba9f4be": {
   "date": "2026-12-28T23:21:49Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+5.ba9f4be_iphoneos-arm64.deb",
