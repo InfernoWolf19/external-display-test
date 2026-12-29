@@ -1322,6 +1322,27 @@ Package: com.infernowolf19.backport27
 Name: Backport27
 Description: Faithful backport of iPadOS 27.3.1 (24C101) Extended Display, Stage Manager, and Windowed Mode — plus affected daemons and clients (SpringBoard, backboardd, pointeruid, audio routing, UIKit, AVKit) — to iPadOS 16.0 (20A8372). Reboot userspace after installing.
  .
+ Build 59, commit 3d0974f: Backport27: deep crash audit (scrub 31 unsafe fns/-12 hooks: post-CALLSUPER/CALLMSG raw ivars, CFG-escaped ADRP, block closures, float ABI) + add ext18-ext19 (+343m/+279 hooks, 36/36 Unicorn)
+Maintainer: infernowolf19
+Author: infernowolf19
+Section: Tweaks
+Depends: mobilesubstrate
+Recommends: preferenceloader
+Conflicts: com.infernowolf19.backport162, com.infernowolf19.backport162bbd, com.infernowolf19.extendeddisplayenabler, com.infernowolf19.stagemanagertoggle, com.infernowolf19.speakerpicker, com.infernowolf19.audiorouteprobe, com.infernowolf19.switcherdismissfix
+Replaces: com.infernowolf19.backport162, com.infernowolf19.backport162bbd, com.infernowolf19.extendeddisplayenabler, com.infernowolf19.stagemanagertoggle, com.infernowolf19.speakerpicker, com.infernowolf19.audiorouteprobe, com.infernowolf19.switcherdismissfix
+Architecture: iphoneos-arm64
+Version: 0.1.0+59.3d0974f
+Installed-Size: 17820
+Filename: debs/com.infernowolf19.backport27_0.1.0+59.3d0974f_iphoneos-arm64.deb
+Size: 3801098
+MD5sum: c6251b4e923579366300de18ece3bd5a
+SHA1: 1fb457a1d66e240515486b9edd7ddc05f3a8c973
+SHA256: bd01d16f85b2d07b16811f3539d4ebbe7983677e85e10ebcbfd7b99f820cf152
+
+Package: com.infernowolf19.backport27
+Name: Backport27
+Description: Faithful backport of iPadOS 27.3.1 (24C101) Extended Display, Stage Manager, and Windowed Mode — plus affected daemons and clients (SpringBoard, backboardd, pointeruid, audio routing, UIKit, AVKit) — to iPadOS 16.0 (20A8372). Reboot userspace after installing.
+ .
  Build 58, commit 46d11e0: Backport27: add audited ext13-ext17 passes (+692 methods, +478 hooks, 123/123 Unicorn)
 Maintainer: infernowolf19
 Author: infernowolf19

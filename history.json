@@ -947,6 +947,15 @@
   "subject": "Backport27: add audited ext13-ext17 passes (+692 methods, +478 hooks, 123/123 Unicorn)",
   "version": "0.1.0+58.46d11e0"
  },
+ "com.infernowolf19.backport27:0.1.0+59.3d0974f": {
+  "date": "2026-12-29T12:00:06Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+59.3d0974f_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 59,
+  "sha": "3d0974f62503e5852e83e1db9c2164b985ab49ce",
+  "subject": "Backport27: deep crash audit (scrub 31 unsafe fns/-12 hooks: post-CALLSUPER/CALLMSG raw ivars, CFG-escaped ADRP, block closures, float ABI) + add ext18-ext19 (+343m/+279 hooks, 36/36 Unicorn)",
+  "version": "0.1.0+59.3d0974f"
+ },
  "com.infernowolf19.backport27:0.1.0+6.b34bed4": {
   "date": "2026-12-28T23:26:54Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+6.b34bed4_iphoneos-arm64.deb",
