@@ -68,8 +68,8 @@ Class delta: `16.0` has `7` classes (`SBTopAffordanceDotView`, `SBTopAffordanceD
 | `SBSwitcherFlexibleWindowingSnapPaddingSettings` (`0x22ac2d958`) | Exact values extracted (`0, 5, 10, 10, 20`) | `VERIFIED` (`BP27FlexibleLayout.m`) |
 | `_snapPositionOfItem:toRect:` (`0x22a675f10`) & `_snapSizeOfItem:toRect:` (`0x22a67690c`) | Lifted 0-unlifted, 0 raw ptrs (`BP27AutoLayoutLift.gen.c`) | `PARTIAL` (lifted & preflighted; standalone Unicorn harness pending) |
 | `_updateCompactedFramesForSpace:` (`0x22a677adc`) | Exact clamp + `switcherPileCompactingFactor` (`0.6`) pull + `screenScale` rounding; lifted 0-unlifted | `VERIFIED` (`BP27AutoLayoutLift.gen.c` + test #9) |
-| `_updateExposeFramesForSpace:` (`0x22a678604`) | Lifted 0-unlifted; `_clusterForExposeWithRects:` 7 stack blocks pending Phase 2 lift | `PARTIAL` (`specs/LIFTS/PHASE1-AUTOLAYOUT.md`) |
-| Live `SBWindowing*` modifier bridge into SpringBoard | Connected via coordinator + adapter (`BP27WindowingAdapter.m`) | `PARTIAL` (adapter wired; full `SBWindowingModifier*` tree lift pending) |
+| `_updateExposeFramesForSpace:` (`0x22a678604`) | **17/17 methods + 8/8 block closures lifted** (`4,985 insns, 0 unlifted, 0 raw ptrs`) | `VERIFIED` (`BP27AutoLayoutLift.gen.c` + `specs/LIFTS/PHASE2-WINDOWING-TREE.md`) |
+| Live `SBWindowing*` modifier tree (all 24 classes) | All 24 classes + `SBDockToStageZoomWindowingModifier` + `BP27WindowingSettings` implemented, aliased & live-wired (`SBSwitcherChamoisSettings` 8 hooks) | `VERIFIED` / `NEEDS DEVICE TEST` (`BP27WindowingTree.{h,m}`, `windowing_tree_test.m` 6/6) |
 | `maximumNumberOfAppsOnStage = 4` (16.0) vs unlimited (27.3.1) | Proven `_SBLayoutRoleMaskAppLayout = 0x3f6` (`7` non-center roles `1,2,5..9` valid in 16.0) | `VERIFIED` / `NEEDS DEVICE TEST` (`BP27SwitcherLiveFixes.m` raises Windowed Apps to `7`) |
 
 ## 7. Extended Display & Supporting Daemons (blocked on external display for live verification)

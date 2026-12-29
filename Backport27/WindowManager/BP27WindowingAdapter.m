@@ -5,11 +5,13 @@
 #import "Compat/BP27Compat.h"
 #import "WindowManager/BP27FlexibleLayout.h"
 #import "WindowManager/BP27WindowingModeCoordinator.h"
+#import "WindowManager/BP27WindowingTree.h"
 #import <objc/message.h>
 #include <notify.h>
 
 static BP27WindowingModeCoordinator *gCoordinator;
 static BP27FlexibleWindowingAutoLayoutController *gLayoutController;
+static BP27WindowingSwitcherPersonality *gPersonality;
 
 BP27WindowingModeCoordinator *BP27_SharedModeCoordinator(void) {
     static dispatch_once_t once;
@@ -27,6 +29,15 @@ BP27FlexibleWindowingAutoLayoutController *BP27_SharedLayoutController(void) {
         gLayoutController = [BP27FlexibleWindowingAutoLayoutController new];
     });
     return gLayoutController;
+}
+
+BP27WindowingSwitcherPersonality *BP27_SharedPersonality(void) {
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        gPersonality = [[BP27WindowingSwitcherPersonality alloc] initWithBounds:CGRectMake(0, 0, 1194, 834) screenScale:2.0];
+        gPersonality.layoutController = BP27_SharedLayoutController();
+    });
+    return gPersonality;
 }
 
 static BOOL bp27_external_display_connected(void) {
@@ -58,7 +69,9 @@ void BP27_RegisterWindowingAdapter(void) {
                  [BP27WindowingModeCoordinator displayNameForMode:m], extConnected ? 1 : 0);
     });
 
+    BP27_RegisterWindowingTreeClasses();
     (void)BP27_SharedLayoutController();
-    BP27_Log("adapter", @"windowing adapter registered (initial live mode=%@)",
+    (void)BP27_SharedPersonality();
+    BP27_Log("adapter", @"windowing adapter + 24-class SBWindowing* tree registered (initial live mode=%@)",
              [BP27WindowingModeCoordinator displayNameForMode:live]);
 }

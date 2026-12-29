@@ -201,8 +201,11 @@ def decode_adrp_val(ins) -> int:
 
 
 def emit_func(ver: str, start: int, end: int, cname: str, sig: list, ret_kind: str = "v",
-              kind_overrides: dict = None, host_mode: bool = False) -> str:
+              kind_overrides: dict = None, host_mode: bool = False,
+              block_map: dict = None, desc_map: dict = None) -> str:
     kind_overrides = kind_overrides or {}
+    block_map = block_map or {}
+    desc_map = desc_map or {}
     code = read_bytes_safe(ver, start, end - start)
     insns = list(MD.disasm(code, start))
     if not insns:
@@ -375,9 +378,17 @@ def emit_func(ver: str, start: int, end: int, cname: str, sig: list, ret_kind: s
             rd = ins.reg_name(ops[0].reg)
             rn = ins.reg_name(ops[1].reg)
             is32 = reg_is_w(rd)
-            # Fold adrp+add -> CFString / C string / class / global symbol
+            # Fold adrp+add -> CFString / C string / class / global symbol / lifted block or descriptor
             if m == "add" and len(ops) == 3 and ops[2].type == A.ARM64_OP_IMM and rn in adrp_base:
                 addr = adrp_base[rn] + ops[2].imm
+                if addr in block_map:
+                    body.append(f"    {wx(rd, f'LIFT27_FNADDR({block_map[addr]})')} /* block invoke */")
+                    adrp_base.pop(rd, None)
+                    continue
+                if addr in desc_map:
+                    body.append(f"    {wx(rd, f'(uint64_t)(uintptr_t)&{desc_map[addr]}')} /* block desc */")
+                    adrp_base.pop(rd, None)
+                    continue
                 sym, sec = a2s_info(ver, addr)
                 if "cfstring" in sec:
                     s = read_cfstr(ver, addr)
@@ -620,7 +631,7 @@ def emit_func(ver: str, start: int, end: int, cname: str, sig: list, ret_kind: s
             body.append(f"    {wx(rd, f'({cond}) ? ({alt}) : ({a})')}")
             adrp_base.pop(rd, None)
             continue
-        if m == "ccmp":
+        if m in ("ccmp", "ccmn"):
             rn = ins.reg_name(ops[0].reg)
             is32 = reg_is_w(rn)
             sz = "32" if is32 else "64"
@@ -629,8 +640,10 @@ def emit_func(ver: str, start: int, end: int, cname: str, sig: list, ret_kind: s
             nzcv = ops[2].imm
             cc = op_s.split(",")[-1].strip()
             cond = CC_EXPR.get(cc, "0")
+            opch = "-" if m == "ccmp" else "+"
+            fn = "lift27_set_nzcv_sub" if m == "ccmp" else "lift27_set_nzcv_add"
             body.append(
-                f"    if ({cond}) {{ uint{sz}_t a_={a}, b_={b}, r_=a_-b_; lift27_set_nzcv_sub{sz}(a_,b_,r_,&N,&Z,&C,&V); }} "
+                f"    if ({cond}) {{ uint{sz}_t a_={a}, b_={b}, r_=a_{opch}b_; {fn}{sz}(a_,b_,r_,&N,&Z,&C,&V); }} "
                 f"else {{ N={(nzcv>>3)&1}; Z={(nzcv>>2)&1}; C={(nzcv>>1)&1}; V={nzcv&1}; }}"
             )
             continue

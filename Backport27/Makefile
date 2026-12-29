@@ -13,7 +13,7 @@ Backport27_FILES = Guard/BPGuard.c
 Backport27_CFLAGS = -Wall -Wextra -Werror
 
 # Core SpringBoard tweak: installed outside DynamicLibraries and loaded solely by BPGuard.c.
-Backport27Core_FILES = Diag/BP27CoreEntry.m Compat/BP27Compat.m Display/BP27DisplayProvider.m Display/BP27ExtendedDisplayController.m Display/BP27KeyboardFocus.m WindowManager/BP27FlexibleLayout.m WindowManager/BP27LiftRT.m WindowManager/Lifted/BP27AutoLayoutLift.gen.c WindowManager/BP27WindowingModeCoordinator.m WindowManager/BP27WindowingAdapter.m WindowManager/BP27SwitcherLiveFixes.m WindowManager/BP27SwitcherAnimations.m WindowManager/BP27WindowManagerSlice.m WindowControls/BP27WindowControls.m WindowControls/BP27MenuBar.m WindowControls/BP27LiveWiring.m SystemUI/BP27TopAffordance.m SystemUI/BP27SystemUI.m
+Backport27Core_FILES = Diag/BP27CoreEntry.m Compat/BP27Compat.m Display/BP27DisplayProvider.m Display/BP27ExtendedDisplayController.m Display/BP27KeyboardFocus.m WindowManager/BP27FlexibleLayout.m WindowManager/BP27LiftRT.m WindowManager/Lifted/BP27AutoLayoutLift.gen.c WindowManager/BP27WindowingTree.m WindowManager/BP27WindowingModeCoordinator.m WindowManager/BP27WindowingAdapter.m WindowManager/BP27SwitcherLiveFixes.m WindowManager/BP27SwitcherAnimations.m WindowManager/BP27WindowManagerSlice.m WindowControls/BP27WindowControls.m WindowControls/BP27MenuBar.m WindowControls/BP27LiveWiring.m SystemUI/BP27TopAffordance.m SystemUI/BP27SystemUI.m
 Backport27Core_CFLAGS = -fobjc-arc -Wall -Werror -Wno-deprecated-declarations -I. -Itools/a2c27
 Backport27Core_FRAMEWORKS = Foundation CoreGraphics UIKit QuartzCore
 Backport27Core_INSTALL_PATH = /usr/lib/Backport27

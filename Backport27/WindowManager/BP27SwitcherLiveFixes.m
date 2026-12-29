@@ -20,12 +20,14 @@
 #import "Compat/BP27Compat.h"
 #import "WindowManager/BP27FlexibleLayout.h"
 #import "WindowManager/BP27WindowingModeCoordinator.h"
+#import "WindowManager/BP27WindowingTree.h"
 #import <UIKit/UIKit.h>
 #import <objc/message.h>
 #import <objc/runtime.h>
 #include <notify.h>
 
 extern BP27FlexibleWindowingAutoLayoutController *BP27_SharedLayoutController(void);
+extern BP27WindowingSwitcherPersonality *BP27_SharedPersonality(void);
 extern const char *bp27_autolayout_preflight_all(void);
 typedef struct { double x, y, w, h; } BP27LiftRect;
 extern BP27LiftRect bp27_al_stageAreaForBoundingBox(uint64_t self_, uint64_t cmd_, uint64_t space_, uint64_t slideOver_,
@@ -37,6 +39,8 @@ static IMP gOrigPreferDockHidden;
 static IMP gOrigAllowTrueMax;
 static IMP gOrigRejectDrops;
 static IMP gOrigMaxAppsOnStage;
+static IMP gOrigPinResizeMargin;
+static IMP gOrigStripHideThreshold;
 static IMP gOrigLayoutAttrs;
 static IMP gOrigModelForPreferred;
 static IMP gOrigChamoisEverEnabled;
@@ -102,6 +106,22 @@ static unsigned long long bp27_maxAppsOnStage(id self, SEL _cmd) {
     return ((unsigned long long (*)(id, SEL))gOrigMaxAppsOnStage)(self, _cmd);
 }
 
+static double bp27_pinResizeMargin(id self, SEL _cmd) {
+    if (BP27_SwitchEnabled("window_manager") && BP27_SwitchEnabled("lift_windowing") &&
+        BP27_CurrentLiveMode() == BP27WindowingModeWindowed) {
+        return [BP27WindowingSettings sharedSettings].fullScreenSnapPadding; // 5.0 pt (27.3.1 SnapPaddingSettings)
+    }
+    return ((double (*)(id, SEL))gOrigPinResizeMargin)(self, _cmd);
+}
+
+static double bp27_stripHideThreshold(id self, SEL _cmd, unsigned long long count, CGRect bounds, id attrs) {
+    if (BP27_SwitchEnabled("window_manager") && BP27_SwitchEnabled("lift_windowing") &&
+        BP27_CurrentLiveMode() == BP27WindowingModeWindowed) {
+        return 0.0; // Never pop strip automatically in Windowed Apps
+    }
+    return ((double (*)(id, SEL, unsigned long long, CGRect, id))gOrigStripHideThreshold)(self, _cmd, count, bounds, attrs);
+}
+
 static id bp27_layoutAttrsForContainerBounds(id self, SEL _cmd,
                                             CGRect bounds, CGRect nativePixelBounds,
                                             long long orientation, double dockHeight,
@@ -111,6 +131,11 @@ static id bp27_layoutAttrsForContainerBounds(id self, SEL _cmd,
     if (BP27_SwitchEnabled("window_manager") && BP27_CurrentLiveMode() == BP27WindowingModeWindowed) {
         prefersStripHidden = YES;
         prefersDockHidden = YES;
+        if (BP27_SwitchEnabled("lift_windowing") && !CGRectIsEmpty(bounds)) {
+            BP27WindowingSwitcherPersonality *p = BP27_SharedPersonality();
+            p.bounds = bounds;
+            if (p.windowingConfiguration) p.windowingConfiguration.containerBounds = bounds;
+        }
     }
     return ((id (*)(id, SEL, CGRect, CGRect, long long, double, double, BOOL, BOOL, BOOL, BOOL))gOrigLayoutAttrs)(
         self, _cmd, bounds, nativePixelBounds, orientation, dockHeight,
@@ -336,6 +361,8 @@ void BP27_RegisterSwitcherLiveFixes(void) {
         SEL sMax = NSSelectorFromString(@"allowTrueMaximizeForAllApps");
         SEL sRej = NSSelectorFromString(@"rejectDropsWhenStageIsFull");
         SEL sMaxApps = NSSelectorFromString(@"maximumNumberOfAppsOnStage");
+        SEL sPin = NSSelectorFromString(@"pinWindowEdgeForResizeMargin");
+        SEL sHideThr = NSSelectorFromString(@"widthThresholdToHideContinuousExposeStripsForStageWithItemCount:bounds:chamoisLayoutAttributes:");
         SEL sLayout = NSSelectorFromString(@"layoutAttributesForContainerBounds:nativeContainerReferencePixelBounds:interfaceOrientation:floatingDockHeight:statusBarHeight:requiresFullScreen:prefersStripHidden:prefersDockHidden:isEmbeddedDisplay:");
 
         if (class_getInstanceMethod(chSettings, sStrip))
@@ -348,11 +375,15 @@ void BP27_RegisterSwitcherLiveFixes(void) {
             BP27_ReplaceMethod(chSettings, sRej, (IMP)bp27_rejectDropsWhenFull, "B@:", &gOrigRejectDrops);
         if (class_getInstanceMethod(chSettings, sMaxApps))
             BP27_ReplaceMethod(chSettings, sMaxApps, (IMP)bp27_maxAppsOnStage, "Q@:", &gOrigMaxAppsOnStage);
+        if (class_getInstanceMethod(chSettings, sPin))
+            BP27_ReplaceMethod(chSettings, sPin, (IMP)bp27_pinResizeMargin, "d@:", &gOrigPinResizeMargin);
+        if (class_getInstanceMethod(chSettings, sHideThr))
+            BP27_ReplaceMethod(chSettings, sHideThr, (IMP)bp27_stripHideThreshold, "d@:Q{CGRect={CGPoint=dd}{CGSize=dd}}@", &gOrigStripHideThreshold);
         if (class_getInstanceMethod(chSettings, sLayout))
             BP27_ReplaceMethod(chSettings, sLayout, (IMP)bp27_layoutAttrsForContainerBounds,
                                "@@:{CGRect={CGPoint=dd}{CGSize=dd}}{CGRect={CGPoint=dd}{CGSize=dd}}qddBBBB",
                                &gOrigLayoutAttrs);
-        BP27_Log("livewm", @"hooked SBSwitcherChamoisSettings (6 live selectors incl. 7-window cap proven from _SBLayoutRoleMaskAppLayout=0x3f6)");
+        BP27_Log("livewm", @"hooked SBSwitcherChamoisSettings (8 live selectors incl. 7-window cap, 27.3.1 snap margin & strip hide threshold)");
     } else {
         BP27_Anomaly("livewm", @"SBSwitcherChamoisSettings missing");
     }
