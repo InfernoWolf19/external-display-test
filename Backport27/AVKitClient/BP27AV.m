@@ -96,6 +96,6 @@ __attribute__((constructor)) static void bp27av_init(void) {
                            (IMP)bp27av_addConnection, &gOrigAddConnection)) {
             installed++;
         }
-        if (installed > 0) os_log_info(gAVLog, "Backport27AV loaded (%d hook(s))", installed);
+        if (installed > 0) os_log(gAVLog, "Backport27AV loaded (%d hook(s))", installed);
     }
 }

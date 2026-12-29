@@ -374,6 +374,6 @@ __attribute__((constructor)) static void bp27uik_init(void) {
         if (!bp27uik_disabled("menu_bar")) {
             bp27uik_register_main_menu_ipc();
         }
-        if (installed > 0) os_log_info(gUIKLog, "Backport27UIK loaded in %{public}s (%d hook(s), MenuBar IPC active)", pn ?: "?", installed);
+        if (installed > 0) os_log(gUIKLog, "Backport27UIK loaded in %{public}s (%d hook(s), MenuBar IPC active)", pn ?: "?", installed);
     }
 }

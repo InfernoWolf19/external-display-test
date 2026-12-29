@@ -133,6 +133,20 @@ id BP27_ApplyLiveAutoLayoutToModel(id model, CGRect containerBounds, id dragging
     bp27_al_updateOwnedRectEdges(selfP, 0ULL, spaceP, cfgP);
     bp27_al_updateCompactedFrames(selfP, 0ULL, spaceP, cfgP);
 
+    // Keep a single non-maximized Stage Manager window clear of the left Recent Apps strip.
+    if (mode == BP27WindowingModeStageManager && !hideStrips && stripVis &&
+        !draggingItem && layoutItems.count == 1 && containerBounds.size.width > 900.0) {
+        BP27AutoLayoutItem *only = layoutItems[0];
+        double stripClear = MAX(cfg.stripWidth + 16.0, 120.0);
+        double maxRight = CGRectGetMaxX(containerBounds) - 12.0;
+        double left = only.position.x - only.size.width * 0.5;
+        if (left < stripClear && only.size.width <= (maxRight - stripClear)) {
+            double shift = stripClear - left;
+            only.position = CGPointMake(only.position.x + shift, only.position.y);
+            space.boundingBox = CGRectOffset(space.boundingBox, shift, 0.0);
+        }
+    }
+
     // 5. Write computed 27.3.1 positions, sizes, occlusion flags & boundingBox back into 16.0's model.
     NSMutableDictionary *centers = [model respondsToSelector:@selector(centersForItems)]
         ? [((NSDictionary *(*)(id, SEL))objc_msgSend)(model, @selector(centersForItems)) mutableCopy] : nil;

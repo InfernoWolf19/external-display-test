@@ -180,9 +180,9 @@ static CGFloat bp27_safe_top_offset(UIView *host) {
     CGFloat safeTop = MAX(host.safeAreaInsets.top, win.safeAreaInsets.top);
     if (safeTop < 24.0) safeTop = 26.0;
     if (inWin.origin.y < safeTop) {
-        return (safeTop - inWin.origin.y) + 4.0;
+        return (safeTop - inWin.origin.y) + 2.0;
     }
-    return 8.0;
+    return 10.0;
 }
 
 static void bp27_attach_wrapper_to_host(UIViewController *vc, BP27WindowControlsWrapperView *wrapper, UIView *host) {
@@ -421,9 +421,12 @@ static void bp27_ta_setOverrideStyle(UIViewController *self, SEL _cmd, long long
 
 static void bp27_ta_setHighlighted(UIViewController *self, SEL _cmd, BOOL highlighted) {
     ((void (*)(id, SEL, BOOL))gOrigSetHighlighted)(self, _cmd, highlighted);
+    // On 16.0, SBTopAffordanceViewController passes highlighted=NO whenever the pill isn't
+    // actively pressed (NOT when the window loses focus). Never dim active traffic lights to grey.
+    (void)highlighted;
     BP27WindowControlsViewController *controls = objc_getAssociatedObject(self, kBP27ControlsVCKey);
-    if (controls) {
-        [controls setHighlightedIfNeeded:highlighted animated:YES];
+    if (controls && !bp27_is_affordance_hidden(self)) {
+        [controls.windowControlsView setWindowFocused:YES animated:NO];
     }
 }
 

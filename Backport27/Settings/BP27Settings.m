@@ -559,10 +559,12 @@ static void bp27s_setShowDock(id self, SEL _cmd, id value, id specifier) {
 }
 
 static id bp27s_specifiers(id self, SEL _cmd) {
-    if ([self isKindOfClass:[UIViewController class]]) {
-        ((UIViewController *)self).title = @"Multitasking & Gestures";
-    }
     id origSpecs = ((id (*)(id, SEL))gOrigSpecifiers)(self, _cmd);
+    if ([self isKindOfClass:[UIViewController class]]) {
+        UIViewController *vc = (UIViewController *)self;
+        vc.title = @"Multitasking & Gestures";
+        vc.navigationItem.title = @"Multitasking & Gestures";
+    }
     if (!bp27s_on("native_settings") || ![origSpecs isKindOfClass:[NSArray class]]) {
         return origSpecs;
     }
@@ -624,6 +626,11 @@ static id bp27s_specifiers(id self, SEL _cmd) {
     Ivar iv = class_getInstanceVariable([self class], "_specifiers");
     if (!iv) iv = class_getInstanceVariable(class_getSuperclass([self class]), "_specifiers");
     if (iv) object_setIvar(self, iv, combined);
+    if ([self isKindOfClass:[UIViewController class]]) {
+        UIViewController *vc = (UIViewController *)self;
+        vc.title = @"Multitasking & Gestures";
+        vc.navigationItem.title = @"Multitasking & Gestures";
+    }
     return combined;
 }
 

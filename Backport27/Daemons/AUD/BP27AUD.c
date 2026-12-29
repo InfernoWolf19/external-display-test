@@ -452,7 +452,7 @@ static void try_install(intptr_t slide) {
         MSHookFunction(bp27aud_sign(kT_Allow.addr + (uintptr_t)slide), (void *)hook_allow, (void **)&gOrigAllow);
     }
     gInstalled = true;
-    os_log_info(gAudLog, "Backport27AUD installed in mediaserverd (20A8372)");
+    os_log(gAudLog, "Backport27AUD installed in mediaserverd (20A8372): pick+route+allow active");
 }
 
 static void on_image_added(const struct mach_header *mh, intptr_t slide) {

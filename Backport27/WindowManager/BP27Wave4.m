@@ -5,6 +5,7 @@
 #import "Compat/BP27Compat.h"
 #import "WindowManager/BP27WindowingModeCoordinator.h"
 #import <objc/runtime.h>
+#import <objc/message.h>
 #include <stdint.h>
 #include <math.h>
 static inline BOOL bp27_finite1(double a) __attribute__((unused));
@@ -632,10 +633,18 @@ static uint64_t bp27_Wave4_hook_53(id self, SEL _cmd, uint64_t p0) {
 }
 
 static void bp27_Wave4_hook_54(id self, SEL _cmd) {
-    if (bp27_Wave4_active()) {
-        bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction__failRunningLayoutStateTransition((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
-    }
+    // 16.0 lacks -[SBFluidSwitcherGestureWorkspaceTransaction switcherController] and
+    // -[SBSwitcherController switcherCoordinator] has no setLiveContentOverlayUpdatesSuspended:;
+    // call 16.0 original then unsuspend directly on self.switcherViewController.
     if (gOrig_Wave4_54) ((void (*)(id, SEL))gOrig_Wave4_54)(self, _cmd);
+    SEL sVC = NSSelectorFromString(@"switcherViewController");
+    if (bp27_Wave4_active() && [self respondsToSelector:sVC]) {
+        id svc = ((id (*)(id, SEL))objc_msgSend)(self, sVC);
+        SEL uns = NSSelectorFromString(@"setLiveContentOverlayUpdatesSuspended:");
+        if (svc && [svc respondsToSelector:uns]) {
+            ((void (*)(id, SEL, BOOL))objc_msgSend)(svc, uns, NO);
+        }
+    }
 }
 
 static void bp27_Wave4_hook_55(id self, SEL _cmd, uint64_t p0) {

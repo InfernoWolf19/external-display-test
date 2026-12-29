@@ -109,7 +109,7 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
 }
 
 - (instancetype)initWithVariant:(BP27WindowControlVariant)variant {
-    self = [super initWithFrame:CGRectMake(0, 0, 14, 14)];
+    self = [super initWithFrame:CGRectMake(0, 0, 9, 9)];
     if (self) {
         _variant = variant;
         _enabled = YES;
@@ -123,7 +123,7 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
         _circleView = [[UIView alloc] initWithFrame:self.bounds];
         _circleView.userInteractionEnabled = NO;
         _circleView.backgroundColor = bp27_dot_color(variant, YES, NO);
-        _circleView.layer.cornerRadius = 7.0;
+        _circleView.layer.cornerRadius = 4.5;
         _circleView.layer.borderWidth = 0.5;
         _circleView.layer.borderColor = [[UIColor blackColor] colorWithAlphaComponent:0.18].CGColor;
         [self addSubview:_circleView];
@@ -136,8 +136,8 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
         _glyphView.userInteractionEnabled = NO;
         [self addSubview:_glyphView];
 
-        _widthConstraint = [self.widthAnchor constraintEqualToConstant:14.0];
-        _heightConstraint = [self.heightAnchor constraintEqualToConstant:14.0];
+        _widthConstraint = [self.widthAnchor constraintEqualToConstant:9.0];
+        _heightConstraint = [self.heightAnchor constraintEqualToConstant:9.0];
         [NSLayoutConstraint activateConstraints:@[_widthConstraint, _heightConstraint]];
 
         UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(_handleTap:)];
@@ -192,7 +192,7 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
     [super layoutSubviews];
     _circleView.frame = self.bounds;
     _circleView.layer.cornerRadius = self.bounds.size.height * 0.5;
-    _glyphView.frame = CGRectInset(self.bounds, 2.5, 2.5);
+    _glyphView.frame = CGRectInset(self.bounds, 2.0, 2.0);
 }
 
 - (void)setWindowFocused:(BOOL)focused {
@@ -214,7 +214,7 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
     BOOL show = _enabled && (expanded || _hoverActive || _pressActive);
     CGFloat dot = (_interactionState == BP27WindowControlsInteractionStateActive) ? 20.0
                 : (_interactionState == BP27WindowControlsInteractionStateHover)  ? 16.0
-                : 10.0;
+                : 9.0;
     BP27WindowControlsPrototypeSettings *st = [BP27WindowControlsPrototypeSettings sharedSettings];
     CGFloat targetAlpha = show ? 1.0 : 0.0;
     UIColor *targetColor = bp27_dot_color(_variant, _enabled, dim && !expanded);
@@ -323,12 +323,12 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
         _stackView.axis = UILayoutConstraintAxisHorizontal;
         _stackView.alignment = UIStackViewAlignmentCenter;
         _stackView.distribution = UIStackViewDistributionEqualSpacing;
-        _stackView.spacing = 4.0;
+        _stackView.spacing = 3.0;
         _stackView.translatesAutoresizingMaskIntoConstraints = NO;
         [_containerView.contentView addSubview:_stackView];
 
-        _stackLeading = [_stackView.leadingAnchor constraintEqualToAnchor:_containerView.contentView.leadingAnchor constant:5.0];
-        _stackTrailing = [_stackView.trailingAnchor constraintEqualToAnchor:_containerView.contentView.trailingAnchor constant:-5.0];
+        _stackLeading = [_stackView.leadingAnchor constraintEqualToAnchor:_containerView.contentView.leadingAnchor constant:4.0];
+        _stackTrailing = [_stackView.trailingAnchor constraintEqualToAnchor:_containerView.contentView.trailingAnchor constant:-4.0];
         [NSLayoutConstraint activateConstraints:@[
             _stackLeading,
             _stackTrailing,
@@ -463,7 +463,9 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
     [super layoutSubviews];
     CGSize sz = [self sizeThatFits:self.bounds.size];
     CGFloat x = (_placement == 1) ? MAX(0.0, self.bounds.size.width - sz.width) : 0.0;
-    _containerView.frame = CGRectMake(x, (self.bounds.size.height - sz.height) * 0.5, sz.width, sz.height);
+    // Top-anchor inside the 48pt wrapper so compact 22pt pills don't float +13pt too low
+    // onto app toolbars (e.g. Safari's sidebar toggle button).
+    _containerView.frame = CGRectMake(x, 0.0, sz.width, sz.height);
     _containerView.layer.cornerRadius = sz.height * 0.5;
 }
 
@@ -493,10 +495,10 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
     BP27WindowControlsPrototypeSettings *st = [BP27WindowControlsPrototypeSettings sharedSettings];
     CGFloat padX = (state == BP27WindowControlsInteractionStateActive) ? 14.0
                  : (state == BP27WindowControlsInteractionStateHover)  ? 10.0
-                 : 5.0;
+                 : 4.0;
     CGFloat spacing = (state == BP27WindowControlsInteractionStateActive) ? 10.0
                     : (state == BP27WindowControlsInteractionStateHover)  ? 8.0
-                    : 4.0;
+                    : 3.0;
     BOOL useTapSpring = (state == BP27WindowControlsInteractionStateActive || _presentingMenu);
     double resp = useTapSpring ? st.tapMorphResponse : st.hoverMorphResponse;
     double damp = useTapSpring ? st.tapMorphDampingRatio : st.hoverMorphDampingRatio;
@@ -605,9 +607,9 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
     }
     [_containerView.layer removeAllAnimations];
     _containerView.transform = CGAffineTransformIdentity;
-    _stackLeading.constant = 5.0;
-    _stackTrailing.constant = -5.0;
-    _stackView.spacing = 4.0;
+    _stackLeading.constant = 4.0;
+    _stackTrailing.constant = -4.0;
+    _stackView.spacing = 3.0;
     [self setNeedsLayout];
 }
 

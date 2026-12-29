@@ -52,6 +52,10 @@ static IMP gOrigTransWillBegin;
 static IMP gOrigTransDidEnd;
 static IMP gOrigHandleTimer;
 static IMP gOrigIconZoomAnchor;
+static IMP gOrigWindowDeleteDidEnd;
+static IMP gOrigContainerPrepareReuse;
+static IMP gOrigHomeGestureLayoutSettings;
+static IMP gOrigHomeToGridOpacity;
 static NSHashTable *gLiveEmptyTransitions;
 static id gLastEmptyDismissEvent;
 
@@ -132,8 +136,10 @@ static double bp27_stripHideThreshold(id self, SEL _cmd, unsigned long long coun
         if (mode == BP27WindowingModeWindowed) return 0.0; // Never pop strip in Windowed Apps
         if (mode == BP27WindowingModeStageManager &&
             !CFPreferencesGetAppBooleanValue(CFSTR("SBChamoisHideStrips"), CFSTR("com.apple.springboard"), NULL)) {
-            // Keep Stage Manager Recent Apps strip visible even on 11" portrait (834pt) when user has Show Recent Apps ON.
-            return 0.0;
+            // Threshold semantics (16.0 0x1c64138a0): strip hides when stageWidth >= threshold.
+            // Returning 0.0 forced the strip to ALWAYS hide! Return bounds.size.width - 2.0 so
+            // any stage-sized window keeps Recent Apps visible while maximized full-screen hides it.
+            return MAX(0.0, bounds.size.width - 2.0);
         }
     }
     return ((double (*)(id, SEL, unsigned long long, CGRect, id))gOrigStripHideThreshold)(self, _cmd, count, bounds, attrs);
@@ -145,8 +151,8 @@ static id bp27_layoutAttrsForContainerBounds(id self, SEL _cmd,
                                             double statusBarHeight, BOOL requiresFullScreen,
                                             BOOL prefersStripHidden, BOOL prefersDockHidden,
                                             BOOL isEmbeddedDisplay) {
+    BP27WindowingMode mode = BP27_CurrentLiveMode();
     if (BP27_SwitchEnabled("window_manager")) {
-        BP27WindowingMode mode = BP27_CurrentLiveMode();
         if (mode == BP27WindowingModeWindowed) {
             prefersStripHidden = YES;
             prefersDockHidden = YES;
@@ -155,9 +161,54 @@ static id bp27_layoutAttrsForContainerBounds(id self, SEL _cmd,
             prefersDockHidden = CFPreferencesGetAppBooleanValue(CFSTR("SBChamoisHideDock"), CFSTR("com.apple.springboard"), NULL);
         }
     }
-    return ((id (*)(id, SEL, CGRect, CGRect, long long, double, double, BOOL, BOOL, BOOL, BOOL))gOrigLayoutAttrs)(
+    id attrs = ((id (*)(id, SEL, CGRect, CGRect, long long, double, double, BOOL, BOOL, BOOL, BOOL))gOrigLayoutAttrs)(
         self, _cmd, bounds, nativePixelBounds, orientation, dockHeight,
         statusBarHeight, requiresFullScreen, prefersStripHidden, prefersDockHidden, isEmbeddedDisplay);
+    // Fix 16.0 defaultWindowSize bug (AUDIT-REOPEN-0.6.7 / 16.2+ & 27.3.1 behavior):
+    // Stock 16.0 returns an almost full-screen defaultWindowSize, covering the Recent Apps strip
+    // and Dock in Stage Manager and hiding overlapping window chrome in Windowed Apps.
+    if (attrs && BP27_SwitchEnabled("window_manager") && !requiresFullScreen &&
+        mode != BP27WindowingModeOff && bounds.size.width > 400.0 && bounds.size.height > 400.0 &&
+        [attrs respondsToSelector:@selector(defaultWindowSize)] &&
+        [attrs respondsToSelector:@selector(setDefaultWindowSize:)]) {
+        CGSize minDef = [attrs respondsToSelector:@selector(minimumDefaultWindowSize)]
+            ? ((CGSize (*)(id, SEL))objc_msgSend)(attrs, @selector(minimumDefaultWindowSize))
+            : CGSizeMake(320.0, 400.0);
+        CGSize target = CGSizeZero;
+        double topPad = MAX(statusBarHeight, 24.0) + 12.0;
+        if (mode == BP27WindowingModeStageManager) {
+            // Leave room beside Recent Apps strip (when shown) and above Dock (when shown).
+            double stripPad = prefersStripHidden ? 24.0 : 148.0;
+            double botPad = prefersDockHidden ? 24.0 : MAX(dockHeight + 18.0, 108.0);
+            target = CGSizeMake(floor(bounds.size.width - stripPad - 24.0),
+                                floor(bounds.size.height - topPad - botPad));
+        } else if (mode == BP27WindowingModeWindowed) {
+            // Centered free-form overlapping window (~88% x 84% of container, strip/dock hidden).
+            target = CGSizeMake(floor(bounds.size.width * 0.88),
+                                floor(bounds.size.height * 0.84));
+        }
+        if (isfinite(target.width) && isfinite(target.height) && target.width > 0.0 && target.height > 0.0) {
+            target.width = MIN(bounds.size.width - 16.0, MAX(minDef.width, target.width));
+            target.height = MIN(bounds.size.height - topPad, MAX(minDef.height, target.height));
+            CGSize cur = ((CGSize (*)(id, SEL))objc_msgSend)(attrs, @selector(defaultWindowSize));
+            if (target.width < cur.width - 8.0 || target.height < cur.height - 8.0) {
+                ((void (*)(id, SEL, CGSize))objc_msgSend)(attrs, @selector(setDefaultWindowSize:), target);
+                static NSString *sLastDefSig;
+                NSString *defSig = [NSString stringWithFormat:@"%ld|%.0fx%.0f|%d|%d|%.0fx%.0f",
+                                    (long)mode, bounds.size.width, bounds.size.height,
+                                    prefersStripHidden ? 1 : 0, prefersDockHidden ? 1 : 0,
+                                    target.width, target.height];
+                if (![defSig isEqualToString:sLastDefSig]) {
+                    sLastDefSig = defSig;
+                    BP27_Log("livewm", @"defaultWindowSize %.0fx%.0f -> %.0fx%.0f (mode=%ld bounds=%.0fx%.0f hs=%d hd=%d)",
+                             cur.width, cur.height, target.width, target.height,
+                             (long)mode, bounds.size.width, bounds.size.height,
+                             prefersStripHidden ? 1 : 0, prefersDockHidden ? 1 : 0);
+                }
+            }
+        }
+    }
+    return attrs;
 }
 
 // Cached stage-area bridge: avoids allocating BP27WindowingConfig + calling lifted 16 KB stack code
@@ -371,6 +422,120 @@ static CGPoint bp27_iconZoomAnchorForIndex(id self, SEL _cmd, NSUInteger index) 
     return CGPointMake(ax, ay);
 }
 
+// Fixes 16.0 stuck whole-window blur after Close + reopen (AUDIT-BLUR-0.6.3):
+// 16.0 SBWindowDeleteSwitcherModifier emits SBBlurItemContainerSwitcherEventResponse(shouldBlur=YES)
+// in transitionWillUpdate, but lacks -transitionDidEnd to emit shouldBlur=NO (added in 16.2+/27.3.1).
+static id bp27_windowDeleteTransitionDidEnd(id self, SEL _cmd) {
+    id resp = nil;
+    if (gOrigWindowDeleteDidEnd) {
+        resp = ((id (*)(id, SEL))gOrigWindowDeleteDidEnd)(self, _cmd);
+    } else {
+        struct objc_super sup = { self, class_getSuperclass(object_getClass(self)) };
+        resp = ((id (*)(struct objc_super *, SEL))objc_msgSendSuper)(&sup, _cmd);
+    }
+    if (!BP27_SwitchEnabled("window_manager")) return resp;
+    id appLayout = BP27_GetObjIvar(self, "_centerWindowAppLayout");
+    Class blurCls = objc_getClass("SBBlurItemContainerSwitcherEventResponse");
+    Class chainCls = objc_getClass("SBSwitcherModifierEventResponse");
+    SEL initSel = NSSelectorFromString(@"initWithAppLayout:shouldBlur:animationUpdateMode:");
+    SEL appendSel = NSSelectorFromString(@"responseByAppendingResponse:toResponse:");
+    if (appLayout && blurCls && chainCls && [chainCls respondsToSelector:appendSel]) {
+        id unblur = [blurCls alloc];
+        if ([unblur respondsToSelector:initSel]) {
+            unblur = ((id (*)(id, SEL, id, BOOL, long long))objc_msgSend)(unblur, initSel, appLayout, NO, 2LL);
+            if (unblur) {
+                resp = ((id (*)(id, SEL, id, id))objc_msgSend)(chainCls, appendSel, unblur, resp);
+                BP27_DebugLog("livewm", @"emitted SBWindowDeleteSwitcherModifier transitionDidEnd unblur for %@", appLayout);
+            }
+        }
+    }
+    return resp;
+}
+
+// Safety net for AUDIT-BLUR-0.6.3: recycled SBFluidSwitcherItemContainer must not retain
+// a stale gaussianBlur CAFilter, shouldRasterize=YES, or orphaned zoom maskView.
+static void bp27_containerPrepareForReuse(id self, SEL _cmd) {
+    if (gOrigContainerPrepareReuse) {
+        ((void (*)(id, SEL))gOrigContainerPrepareReuse)(self, _cmd);
+    }
+    if (!BP27_SwitchEnabled("window_manager") || ![self isKindOfClass:[UIView class]]) return;
+    UIView *v = (UIView *)self;
+    NSArray *filters = v.layer.filters;
+    if (filters.count > 0) {
+        for (id f in filters) {
+            NSString *name = [f respondsToSelector:@selector(name)] ? ((id (*)(id, SEL))objc_msgSend)(f, @selector(name)) : nil;
+            if ([name isKindOfClass:[NSString class]] && [name isEqualToString:@"gaussianBlur"]) {
+                v.layer.filters = nil;
+                v.layer.shouldRasterize = NO;
+                break;
+            }
+        }
+    }
+    if (v.maskView) {
+        v.maskView = nil;
+    }
+}
+
+// Fixes 16.0 abrupt frame-1 jump when closing via home swipe (CLOSE-SMOOTH-0.7.5):
+// Copies trackingResponse/trackingDampingRatio from default layoutSettings when the fresh
+// settings object returned during a mode-3 gesture has trackingResponse == 0.
+static id bp27_homeGestureLayoutSettings(id self, SEL _cmd, id appLayout, id settings) {
+    id res = ((id (*)(id, SEL, id, id))gOrigHomeGestureLayoutSettings)(self, _cmd, appLayout, settings);
+    if (!BP27_SwitchEnabled("window_manager") || !BP27_SwitchEnabled("switcher_animations")) return res;
+    if (!res || res == settings || !settings) return res;
+    Ivar ivStart = class_getInstanceVariable(object_getClass(self), "_startingEnvironmentMode");
+    if (!ivStart) ivStart = class_getInstanceVariable(objc_getClass("SBHomeGestureSwitcherModifier"), "_startingEnvironmentMode");
+    if (!ivStart) return res;
+    ptrdiff_t offS = ivar_getOffset(ivStart);
+    long long startMode = *(const long long *)((const uint8_t *)(__bridge const void *)self + offS);
+    if (startMode != 3) return res;
+    unsigned long long phase = [self respondsToSelector:@selector(gesturePhase)]
+        ? ((unsigned long long (*)(id, SEL))objc_msgSend)(self, @selector(gesturePhase))
+        : 0ULL;
+    if (phase != 1 && phase != 2) return res;
+    SEL getTR = NSSelectorFromString(@"trackingResponse");
+    SEL setTR = NSSelectorFromString(@"setTrackingResponse:");
+    SEL getTD = NSSelectorFromString(@"trackingDampingRatio");
+    SEL setTD = NSSelectorFromString(@"setTrackingDampingRatio:");
+    if ([res respondsToSelector:getTR] && [res respondsToSelector:setTR] &&
+        [settings respondsToSelector:getTR]) {
+        double curTR = ((double (*)(id, SEL))objc_msgSend)(res, getTR);
+        double defTR = ((double (*)(id, SEL))objc_msgSend)(settings, getTR);
+        if (curTR == 0.0 && isfinite(defTR) && defTR > 0.0) {
+            ((void (*)(id, SEL, double))objc_msgSend)(res, setTR, defTR);
+            if ([res respondsToSelector:setTD] && [settings respondsToSelector:getTD]) {
+                double defTD = ((double (*)(id, SEL))objc_msgSend)(settings, getTD);
+                if (isfinite(defTD) && defTD > 0.0) {
+                    ((void (*)(id, SEL, double))objc_msgSend)(res, setTD, defTD);
+                }
+            }
+        }
+    }
+    return res;
+}
+
+// Fixes 16.0 leftover app card flash on left edge after dismissing App Switcher (AUDIT-HOMEFLASH-0.6.8):
+// Hide cards during SBHomeToGridSwitcherModifier direction=0 (switcher->home) when effectively home
+// with SBAppSwitcherContinuousExposeSwitcherModifier.
+static double bp27_homeToGridOpacity(id self, SEL _cmd, long long role, id appLayout, NSUInteger index) {
+    if (BP27_SwitchEnabled("window_manager") && BP27_SwitchEnabled("switcher_animations") &&
+        BP27_CurrentLiveMode() != BP27WindowingModeOff) {
+        SEL dirSel = @selector(direction);
+        SEL effSel = NSSelectorFromString(@"isEffectivelyHome");
+        SEL mulSel = NSSelectorFromString(@"multitaskingModifier");
+        if ([self respondsToSelector:dirSel] && [self respondsToSelector:effSel] && [self respondsToSelector:mulSel]) {
+            long long dir = ((long long (*)(id, SEL))objc_msgSend)(self, dirSel);
+            BOOL effHome = ((BOOL (*)(id, SEL))objc_msgSend)(self, effSel);
+            id multi = ((id (*)(id, SEL))objc_msgSend)(self, mulSel);
+            Class ceMulti = objc_getClass("SBAppSwitcherContinuousExposeSwitcherModifier");
+            if (dir == 0 && effHome && ceMulti && [multi isKindOfClass:ceMulti]) {
+                return 0.0;
+            }
+        }
+    }
+    return ((double (*)(id, SEL, long long, id, NSUInteger))gOrigHomeToGridOpacity)(self, _cmd, role, appLayout, index);
+}
+
 void BP27_RegisterSwitcherLiveFixes(void) {
     if (BP27_SwitchEnabled("lift_autolayout")) {
         const char *miss = bp27_autolayout_preflight_all();
@@ -478,6 +643,53 @@ void BP27_RegisterSwitcherLiveFixes(void) {
         if (class_getInstanceMethod(iconZoom, sAnchor)) {
             BP27_ReplaceMethod(iconZoom, sAnchor, (IMP)bp27_iconZoomAnchorForIndex, "{CGPoint=dd}@:Q", &gOrigIconZoomAnchor);
             BP27_Log("livewm", @"hooked SBFullScreenToHomeIconZoomSwitcherModifier anchorPointForIndex: (centered zoom pivot fix)");
+        }
+    }
+
+    Class winDel = objc_getClass("SBWindowDeleteSwitcherModifier");
+    if (winDel) {
+        SEL sEnd = @selector(transitionDidEnd);
+        unsigned int mCount = 0;
+        Method *mlist = class_copyMethodList(winDel, &mCount);
+        BOOL ownImpl = NO;
+        if (mlist) {
+            for (unsigned int i = 0; i < mCount; i++) {
+                if (sel_isEqual(method_getName(mlist[i]), sEnd)) { ownImpl = YES; break; }
+            }
+            free(mlist);
+        }
+        if (ownImpl) {
+            BP27_ReplaceMethod(winDel, sEnd, (IMP)bp27_windowDeleteTransitionDidEnd, "@@:", &gOrigWindowDeleteDidEnd);
+        } else {
+            class_addMethod(winDel, sEnd, (IMP)bp27_windowDeleteTransitionDidEnd, "@@:");
+        }
+        BP27_Log("livewm", @"hooked SBWindowDeleteSwitcherModifier transitionDidEnd (close+reopen blur leak fix)");
+    }
+
+    Class icCls = objc_getClass("SBFluidSwitcherItemContainer");
+    if (icCls) {
+        SEL sReuse = @selector(prepareForReuse);
+        if (class_getInstanceMethod(icCls, sReuse)) {
+            BP27_ReplaceMethod(icCls, sReuse, (IMP)bp27_containerPrepareForReuse, "v@:", &gOrigContainerPrepareReuse);
+            BP27_Log("livewm", @"hooked SBFluidSwitcherItemContainer prepareForReuse (stale gaussianBlur/mask cleanup)");
+        }
+    }
+
+    Class hgMod = objc_getClass("SBHomeGestureSwitcherModifier");
+    if (hgMod) {
+        SEL sLS = NSSelectorFromString(@"_layoutSettingsForAppLayout:layoutSettings:");
+        if (class_getInstanceMethod(hgMod, sLS)) {
+            BP27_ReplaceMethod(hgMod, sLS, (IMP)bp27_homeGestureLayoutSettings, "@@:@@", &gOrigHomeGestureLayoutSettings);
+            BP27_Log("livewm", @"hooked SBHomeGestureSwitcherModifier _layoutSettingsForAppLayout: (smooth close tracking hand-off)");
+        }
+    }
+
+    Class h2g = objc_getClass("SBHomeToGridSwitcherModifier");
+    if (h2g) {
+        SEL sOp = NSSelectorFromString(@"opacityForLayoutRole:inAppLayout:atIndex:");
+        if (class_getInstanceMethod(h2g, sOp)) {
+            BP27_ReplaceMethod(h2g, sOp, (IMP)bp27_homeToGridOpacity, "d@:q@Q", &gOrigHomeToGridOpacity);
+            BP27_Log("livewm", @"hooked SBHomeToGridSwitcherModifier opacityForLayoutRole: (dismiss card flash fix)");
         }
     }
 

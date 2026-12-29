@@ -349,6 +349,6 @@ __attribute__((constructor)) static void bp27ptr_init(void) {
                 installed++;
             }
         }
-        os_log_info(gPTRLog, "Backport27PTR loaded (20A8372): %d hook(s) installed", installed);
+        os_log(gPTRLog, "Backport27PTR loaded (20A8372): %d hook(s) installed", installed);
     }
 }
