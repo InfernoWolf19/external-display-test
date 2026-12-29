@@ -106,8 +106,24 @@ void BP27_RegisterKeyboardFocus(void) {
                        (IMP)bp27_hook_setPolicy, "B@:@", &gOrigSetKeyboardFocusPolicy);
 }
 
+extern void BP27_RegisterDisplayScaleAliases(void);
+extern void BP27_RegisterPerDisplayChrome(void);
+extern void BP27_LiftRegisterClassAlias(NSString *name27, Class targetCls) __attribute__((weak_import));
+
 void BP27_RegisterDisplaySlice(void) {
     BP27_RegisterDisplayProvider();
     BP27_RegisterExtendedDisplayController();
     BP27_RegisterKeyboardFocus();
+    BP27_RegisterDisplayScaleAliases();
+    BP27_RegisterPerDisplayChrome();
+    if (BP27_LiftRegisterClassAlias) {
+        Class kfCls = objc_getClass("SBWorkspaceKeyboardFocusController");
+        if (kfCls) {
+            BP27_LiftRegisterClassAlias(@"SBKeyboardFocusCoordinator", kfCls);
+            BP27_LiftRegisterClassAlias(@"SBKeyboardFocusSceneController", kfCls);
+            BP27_LiftRegisterClassAlias(@"SBKeyboardFocusCoalition", kfCls);
+            BP27_LiftRegisterClassAlias(@"SBKeyboardFocusResolutionPipeline", kfCls);
+            BP27_LiftRegisterClassAlias(@"SBKeyboardFocusPolicyEnforcerPipeline", kfCls);
+        }
+    }
 }

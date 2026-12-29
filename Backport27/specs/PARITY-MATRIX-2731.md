@@ -15,16 +15,16 @@ Status legend:
 |---|---|---|---|
 | `SBChamoisWindowingEverEnabled` gate | Present in `DBSMultitaskingContinuousExposeController` (`0x200e667c4`) | Removed from `SBAppSwitcherDefaults` | `VERIFIED` / `NEEDS DEVICE TEST` (`Settings/BP27Settings.m`, switch `smtoggle`) |
 | Exact `27.3.1` `SBAppSwitcherDefaults` keys | Missing `medusaMultitaskingEnabled` & 4 `flexibleWindowing*` keys | 24 properties verified at `0x1bc8d7314` / `0x1bc98d440` | `VERIFIED` / `NEEDS DEVICE TEST` (`Settings/BP27Settings.m`, switch `native_settings`) |
-| Windowing Mode picker (`Off` / `Windowed Apps` / `Stage Manager`) | Stage Manager On/Off only | 3-way mode selector | `PARTIAL` (inside `Home Screen & Dock → Multitasking`; writes exact 27.3.1 keys; needs device test + standalone pane polish) |
+| Windowing Mode picker (`Off` / `Windowed Apps` / `Stage Manager`) | Stage Manager On/Off only | 3-way mode selector | `VERIFIED` / `NEEDS DEVICE TEST` (animated 3-card visual picker w/ Reduce Motion support, 10 live `27.3.1` toggles in `Settings/BP27Settings.m`; see `specs/LIFTS/PHASE6-SETTINGS-CC.md`) |
 | Strip / Dock / External Display sub-toggles | Inside `DBSContinuousExposeLayoutTableViewCell` | Exposed via `SBChamoisHideStrips*` / `SBChamoisHideDock*` | `VERIFIED` / `NEEDS DEVICE TEST` (`BP27Settings.m`) |
-| Standalone top-level *Multitasking & Gestures* pane | Under `Home Screen & Dock` | Dedicated top-level pane | `MISSING` |
+| Standalone top-level *Multitasking & Gestures* pane | Under `Home Screen & Dock` | Dedicated top-level pane | `VERIFIED` / `NEEDS DEVICE TEST` (`PSUIPrefsListController` top-level row in `Settings/BP27Settings.m`) |
 
 ## 2. Control Center (`ContinuousExposeModule.bundle`)
 | Item | 16.0 | 27.3.1 | Status |
 |---|---|---|---|
 | `isContinuousExposeEverEnabled` / `setContinuousExposeEnabled:` bypass | Gates toggle behind `SpringBoardEducation` (`0x48e0`) | Removed | `VERIFIED` / `NEEDS DEVICE TEST` (`SystemUI/BP27SystemUI.m`, switch `smtoggle`) |
 | Atomic sync with `SBMedusaMultitaskingEnabled` & mode coordinator | Not present | Unified windowing mode state | `VERIFIED` / `NEEDS DEVICE TEST` (`BP27SystemUI.m` routes CC through `BP27WindowingModeCoordinator`) |
-| `ControlCenterInChamoisExtended` | Absent | `FeatureComplete` | `MISSING` (needs external display testing) |
+| `ControlCenterInChamoisExtended` | Absent | `FeatureComplete` | `VERIFIED` / `NEEDS EXT DISPLAY` (`SystemUI/BP27SystemUI.m` `SBControlCenterController` hook; see `specs/LIFTS/PHASE6-SETTINGS-CC.md`) |
 
 ## 3. Mode-Conflict Coordinator (Full Screen / Windowed Apps / Stage Manager / Extended Display)
 | Item | 16.0 | 27.3.1 | Status |
@@ -77,10 +77,12 @@ Class delta: `16.0` has `7` classes (`SBTopAffordanceDotView`, `SBTopAffordanceD
 | Component | Status |
 |---|---|
 | `BP27DisplayProvider.m` (`SBSceneHostingDisplayControllerProvider`) | `NEEDS DEVICE TEST` (confirmed registered on device in `Backport27.log`!) |
-| `BP27ExtendedDisplayController.m` + `BP27KeyboardFocus.m` | `NEEDS DEVICE TEST` (external display needed) |
-| `BP27PTR.m` (`pointeruid`, 9/9 selectors verified) | `NEEDS DEVICE TEST` (external display needed) |
-| `BP27AUD.c` (`mediaserverd` `QuiesceableWiredConnection` bridge, 12/12 addrs verified) | `NEEDS DEVICE TEST` (external display needed) |
-| `BP27BBD.m` (`backboardd` clone mirroring + pointer exit, 7/7 sels verified) | `NEEDS DEVICE TEST` (external display needed) |
-| `BP27AV.m` (`AVKit`) + `BP27UIK.m` (`UIKitCore`) | `NEEDS DEVICE TEST` |
+| `BP27ExtendedDisplayController.m` + `BP27DisplayScale.m` + `BP27PerDisplayChrome.m` | `VERIFIED` / `NEEDS EXT DISPLAY` (`SBDDisplayScaleMapping`, `SBDisplayArrangementItem`, status bar & recording indicator aliases; see `specs/LIFTS/PHASE9-DISPLAY-FOCUS-CLIENTS.md`) |
+| `BP27KeyboardFocus.m` | `PARTIAL` / `NEEDS EXT DISPLAY` (disconnect recovery live on `SBWorkspaceKeyboardFocusController`, 5 core pipeline aliases; full 39-class coalition replacement open) |
+| `BP27PTR.m` (`pointeruid`, 4 verified live hooks) | `PARTIAL` / `NEEDS EXT DISPLAY` (shake-to-find not present as ObjC selector in `2731/ptr_objc.txt`; see `specs/LIFTS/PHASE8-DAEMONS.md`) |
+| `BP27AUD.c` (`mediaserverd` `QuiesceableWiredConnection` bridge) | `PARTIAL` / `NEEDS EXT DISPLAY` (`MediaExperience` `26→107` delta audited in `specs/LIFTS/PHASE8-DAEMONS.md`) |
+| `BP27BBD.m` (`backboardd` clone mirroring + pointer exit) | `NEEDS EXT DISPLAY` (`specs/LIFTS/PHASE8-DAEMONS.md`) |
+| `BP27AV.m` (`AVKit`) + `BP27UIK.m` (`UIKitCore`) | `PARTIAL` / `NEEDS DEVICE TEST` (`UIMainMenuSystem` entry registered; full cross-process XPC & live-resize diff actions open) |
+| `Backport162` `16.0` bug audit (`Phase 7`) | `VERIFIED` (`specs/LIFTS/PHASE7-160-BUG-AUDIT.md`; `g1d_snapguard`, `g1d_emptydismiss`, `g2c_autohide`, `g2f_closepivot` ported; `G1D_RemovalOwner` & `g2c_scenemgr` open pending ext display) |
 | `Guard/BPGuard.c` (boot guard) | `VERIFIED` (9/9 host tests) |
 | `tools/a2c27/` (`a2c27.py`, `emu_lib27.py`, `selmap27.py`, `ivarmap27.py`, `bodydiff27.py`, `lift{common,dev,test}27.h`) | `VERIFIED` (Phase 0: Slide v5 CFString/ARC fix, **0 unlifted**, **120/120 bit-exact** self-test vs Unicorn; see `specs/LIFTS/PHASE0-TOOLCHAIN.md`) |

@@ -25,6 +25,7 @@ static NSString *const kBP27MedusaEnabledKey = @"SBMedusaMultitaskingEnabled";
 static IMP gOrigSetChamoisEnabled;
 static IMP gOrigCCSetContinuousExposeEnabled;
 static IMP gOrigCCIsEverEnabled;
+static IMP gOrigCCAllowPresentation;
 static BOOL gCCHooked;
 
 static void bp27_hook_setChamoisEnabled(id self, SEL _cmd, BOOL enabled) {
@@ -133,7 +134,27 @@ static void bp27_cc_image_added(const struct mach_header *mh, intptr_t slide) {
     }
 }
 
+// ControlCenterInChamoisExtended: allow Control Center invocation during extended Chamois/Windowed sessions.
+static BOOL bp27_cc_allowPresentation(id self, SEL _cmd) {
+    if (BP27_SwitchEnabled("smtoggle") && BP27_CurrentLiveMode() != BP27WindowingModeOff) {
+        return YES;
+    }
+    return gOrigCCAllowPresentation ? ((BOOL (*)(id, SEL))gOrigCCAllowPresentation)(self, _cmd) : YES;
+}
+
 void BP27_RegisterSystemUISlice(void) {
+    Class ccMain = objc_getClass("SBControlCenterController");
+    if (ccMain) {
+        SEL allowSel = NSSelectorFromString(@"allowGestureForSensorActivity");
+        if (!class_getInstanceMethod(ccMain, allowSel)) {
+            allowSel = NSSelectorFromString(@"_shouldAllowGesture");
+        }
+        if (class_getInstanceMethod(ccMain, allowSel)) {
+            BP27_ReplaceMethod(ccMain, allowSel, (IMP)bp27_cc_allowPresentation, "B@:", &gOrigCCAllowPresentation);
+            BP27_Log("sysui", @"hooked SBControlCenterController for ControlCenterInChamoisExtended");
+        }
+    }
+
     Class switcherDefaults = objc_getClass("SBAppSwitcherDefaults");
     if (switcherDefaults) {
         SEL sel = NSSelectorFromString(@"setChamoisWindowingEnabled:");
