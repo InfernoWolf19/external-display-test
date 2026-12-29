@@ -245,40 +245,6 @@
     "exists_160": true
   },
   {
-    "cls": "SBSwitcherController",
-    "sel": "updateOrientationForTraitsDelegate:withUpdateReasons:suggestedAnimator:actuationContext:",
-    "is_class": false,
-    "cname": "bp27_blkwrap_SBSwitcherController_updateOrientationForTraitsDelegate_withUpdateReasons_suggestedAnimator_actuationContext",
-    "sig": "x,x,x,x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id",
-      "long long",
-      "id",
-      "id"
-    ],
-    "va": "0x22a8014dc",
-    "insns": 91,
-    "blocks": 1,
-    "exists_160": true
-  },
-  {
-    "cls": "SBPIPController",
-    "sel": "_moveContext:toWindowScene:",
-    "is_class": false,
-    "cname": "bp27_blkwrap_SBPIPController__moveContext_toWindowScene",
-    "sig": "x,x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id",
-      "id"
-    ],
-    "va": "0x22acf7c84",
-    "insns": 48,
-    "blocks": 1,
-    "exists_160": true
-  },
-  {
     "cls": "SBPIPController",
     "sel": "_setAlpha:forWindowsOnWindowScene:",
     "is_class": false,

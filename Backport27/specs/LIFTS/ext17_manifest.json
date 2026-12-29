@@ -640,20 +640,6 @@
   },
   {
     "cls": "SBRemoteTransientOverlayDismissalRequest",
-    "sel": "initWithViewController:",
-    "is_class": false,
-    "cname": "bp27_ext17_SBRemoteTransientOverlayDismissalRequest_initWithViewController",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a514618",
-    "insns": 31,
-    "exists_160": true
-  },
-  {
-    "cls": "SBRemoteTransientOverlayDismissalRequest",
     "sel": "setCompletionHandler:",
     "is_class": false,
     "cname": "bp27_ext17_SBRemoteTransientOverlayDismissalRequest_setCompletionHandler",
@@ -862,20 +848,6 @@
   },
   {
     "cls": "SBKeyboardHomeAffordanceAssertion",
-    "sel": "initWithGestureWindow:",
-    "is_class": false,
-    "cname": "bp27_ext17_SBKeyboardHomeAffordanceAssertion_initWithGestureWindow",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a3055f0",
-    "insns": 36,
-    "exists_160": true
-  },
-  {
-    "cls": "SBKeyboardHomeAffordanceAssertion",
     "sel": "invalidate",
     "is_class": false,
     "cname": "bp27_ext17_SBKeyboardHomeAffordanceAssertion_invalidate",
@@ -1018,20 +990,6 @@
     ],
     "va": "0x22ab960b0",
     "insns": 5,
-    "exists_160": true
-  },
-  {
-    "cls": "SBHardwareButtonGestureParameters",
-    "sel": "copyWithZone:",
-    "is_class": false,
-    "cname": "bp27_ext17_SBHardwareButtonGestureParameters_copyWithZone",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "struct _NSZone *"
-    ],
-    "va": "0x22a5b6fe4",
-    "insns": 23,
     "exists_160": true
   },
   {

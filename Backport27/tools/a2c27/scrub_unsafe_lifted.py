@@ -52,6 +52,9 @@ FORCE_QUARANTINE = {
     # Raw 27.3.1 weak-ivar offset after [super init] / inside block wrapper.
     "bp27_blkwrap_SBFluidSwitcherViewController_beginHidingAppLayout_forReason",
     "bp27_ext10_SBTraitsSceneParticipantDelegate_initWithSceneHandle",
+    # 16.0 returns 32-bit float (s0), while lifted wrapper returns double (d0).
+    "bp27_ext14_SBDisplayBrightnessController_brightnessLevel",
+    "bp27_ext15_SBKeyboardBrightnessController_brightnessLevel",
 }
 
 PAIRS = [
@@ -81,6 +84,8 @@ PAIRS = [
     ("BP27Ext15Lift.gen.c", "ext15_manifest.json"),
     ("BP27Ext16Lift.gen.c", "ext16_manifest.json"),
     ("BP27Ext17Lift.gen.c", "ext17_manifest.json"),
+    ("BP27Ext18Lift.gen.c", "ext18_manifest.json"),
+    ("BP27Ext19Lift.gen.c", "ext19_manifest.json"),
 ]
 
 
@@ -90,14 +95,22 @@ import deep_safety_audit as dsa
 
 def _extract_bad_cnames(src: str) -> set:
     bad = set()
+    bodies = {}
     for m in re.finditer(r"^(?:uint64_t|void|double|Lift27\w+) (bp27_\w+)\(.*?\n\}", src, re.M | re.S):
         fn, body = m.group(1), m.group(0)
+        bodies[fn] = body
         if fn in FORCE_QUARANTINE or "/* const_addr" in body:
             bad.add(fn)
             continue
-        # Reject deep self-copy raw 27.3.1 ivar offsets (LD/ST AND add-addr for weak/strong helpers).
-        if not fn.startswith(("bp27_b2_", "bp27_blk_")) and dsa.find_raw_self_offset(fn, body):
+        # Reject raw 27.3.1 ivar offsets (incl. post-CALLSUPER, post-CALLMSG obj, and block closures) + CFG-escaped ADRP.
+        if not fn.startswith("bp27_blk_") and (dsa.find_raw_self_offset(fn, body) or dsa.check_adrp_dangling(fn, body)):
             bad.add(fn)
+    # Propagate bad block closures (bp27_b2_*) to any parent wrapper referencing them!
+    bad_blks = {fn for fn in bad if fn.startswith("bp27_b2_")}
+    if bad_blks:
+        for fn, body in bodies.items():
+            if any(f"LIFT27_FNADDR({b})" in body for b in bad_blks):
+                bad.add(fn)
     for m in re.finditer(r"^static const char \*const (bp27_\w+)_gsym\[\] = \{ (.*?) \};", src, re.M):
         fn, items = m.group(1), m.group(2)
         for gn in re.findall(r'"([^"]+)"', items):

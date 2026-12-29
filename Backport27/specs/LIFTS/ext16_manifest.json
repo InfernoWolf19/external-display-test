@@ -132,20 +132,6 @@
   },
   {
     "cls": "SBSceneLayoutCoordinateSpace",
-    "sel": "initWithParentCoordinateSpace:",
-    "is_class": false,
-    "cname": "bp27_ext16_SBSceneLayoutCoordinateSpace_initWithParentCoordinateSpace",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a1ffcc8",
-    "insns": 29,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSceneLayoutCoordinateSpace",
     "sel": "succinctDescriptionBuilder",
     "is_class": false,
     "cname": "bp27_ext16_SBSceneLayoutCoordinateSpace_succinctDescriptionBuilder",
@@ -554,20 +540,6 @@
     "arg_types": [],
     "va": "0x22a3adf44",
     "insns": 19,
-    "exists_160": true
-  },
-  {
-    "cls": "SBLayoutStateTransitionContext",
-    "sel": "initWithWorkspaceTransaction:",
-    "is_class": false,
-    "cname": "bp27_ext16_SBLayoutStateTransitionContext_initWithWorkspaceTransaction",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a8b1bfc",
-    "insns": 55,
     "exists_160": true
   },
   {
@@ -1093,37 +1065,6 @@
     "exists_160": true
   },
   {
-    "cls": "SBWindowLevelAssertion",
-    "sel": "initWithPriority:windowLevel:reason:invalidationHandler:",
-    "is_class": false,
-    "cname": "bp27_ext16_SBWindowLevelAssertion_initWithPriority_windowLevel_reason_invalidationHandler",
-    "sig": "x,x,x,d,x,x",
-    "ret": "x",
-    "arg_types": [
-      "long long",
-      "double",
-      "id",
-      "id /* block */"
-    ],
-    "va": "0x22a6272f4",
-    "insns": 45,
-    "exists_160": true
-  },
-  {
-    "cls": "SBBlurViewCoordinator",
-    "sel": "initWithElementViewControllers:",
-    "is_class": false,
-    "cname": "bp27_ext16_SBBlurViewCoordinator_initWithElementViewControllers",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22ad39a68",
-    "insns": 36,
-    "exists_160": true
-  },
-  {
     "cls": "SBUIAnimationControllerActivatingAndDeactivatingAppTransitionContextProvider",
     "sel": "transitionContextProviderWithToApplicationSceneEntity:fromApplicationSceneEntity:",
     "is_class": true,
@@ -1136,21 +1077,6 @@
     ],
     "va": "0x22a859cf8",
     "insns": 29,
-    "exists_160": true
-  },
-  {
-    "cls": "SBUIAnimationControllerActivatingAndDeactivatingAppTransitionContextProvider",
-    "sel": "initWithToApplicationSceneEntity:fromApplicationSceneEntity:",
-    "is_class": false,
-    "cname": "bp27_ext16_SBUIAnimationControllerActivatingAndDeactivatingAppTransitionContextProvider_initWithToApplicationSceneEntity_fromApplicationSceneEntity",
-    "sig": "x,x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id",
-      "id"
-    ],
-    "va": "0x22a859d6c",
-    "insns": 38,
     "exists_160": true
   },
   {
@@ -1270,20 +1196,6 @@
     ],
     "va": "0x22aa3a9ac",
     "insns": 1,
-    "exists_160": true
-  },
-  {
-    "cls": "SBTransientOverlayPresentationRequest",
-    "sel": "initWithViewController:",
-    "is_class": false,
-    "cname": "bp27_ext16_SBTransientOverlayPresentationRequest_initWithViewController",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22aa3a92c",
-    "insns": 32,
     "exists_160": true
   },
   {

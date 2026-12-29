@@ -62,54 +62,119 @@ INTERCEPTED_GSYM = {
 
 
 def find_raw_self_offset(fn: str, body: str) -> str:
-    """Dataflow detector for raw 27.3.1 self+offset ivar access: catches BOTH LD/ST(self+N)
-    AND add-address (X[d] = (uint64_t)(X[self] + (NLL)) used by objc_loadWeakRetained/storeWeak/storeStrong/etc.)."""
-    if fn.startswith(("bp27_b2_", "bp27_blk_")):
+    """Dataflow detector for raw 27.3.1 ivar offsets:
+    1) LD/ST or add-addr (X[d] = X[self] + NLL) on self (including X[0] returned by CALLSUPER!).
+    2) LD/ST or add-addr on freshly returned ObjC objects (X[0] returned by CALLMSG(x)).
+    3) Any non-stack, non-GSYM LD/ST(X[r] + >=64) (catches raw ivars on weakSelf inside block closures!)."""
+    if fn.startswith("bp27_blk_"):
         return ""
-    weak_syms = {"_objc_loadWeakRetained", "_objc_storeWeak", "_objc_storeStrong", "_objc_initWeak", "_objc_destroyWeak", "_objc_copyWeak"}
-    self_regs = {"0"}
+    is_blk = fn.startswith("bp27_b2_")
+    self_regs = set() if is_blk else {"0"}
+    obj_regs = set()
+    stk_regs = {"29", "31"}
+    gsym_regs = set()
     lines = body.splitlines()
-    for i, ln in enumerate(lines):
+    for ln in lines:
         s = ln.strip()
         if "X[0] = a0;" in s:
-            self_regs = {"0"}
+            if not is_blk:
+                self_regs = {"0"}
             continue
         mc = re.match(r"^X\[(\d+)\]\s*=\s*\(uint64_t\)\(X\[(\d+)\]\);$", s)
         if mc:
-            if mc.group(2) in self_regs:
-                self_regs.add(mc.group(1))
+            dst, src = mc.group(1), mc.group(2)
+            for st in (self_regs, obj_regs, stk_regs, gsym_regs):
+                if src in st:
+                    st.add(dst)
+                else:
+                    st.discard(dst)
+            continue
+        # Check LD/ST(X[r] + NLL)
+        for m in re.finditer(r"(?:LD|ST)(?:8|16|32|64|S8|S16|S32|F32|F64)\(\(?X\[(\d+)\]\s*\+\s*\(([1-9]\d*)LL\)\)?", s):
+            r, off = m.group(1), int(m.group(2))
+            if r in self_regs and off >= 8:
+                return f"[self] {s}"
+            if r in obj_regs and off >= 8:
+                return f"[obj] {s}"
+            if r not in stk_regs and r not in gsym_regs and off >= 64:
+                return f"[raw>=64] {s}"
+        # Check add-address X[d] = X[src] + NLL
+        ma = re.match(r"^X\[(\d+)\]\s*=\s*\(uint64_t\)\(X\[(\d+)\]\s*\+\s*\((-?\d+)LL\)\);$", s)
+        if ma:
+            dst, src, off = ma.group(1), ma.group(2), int(ma.group(3))
+            if src in self_regs and off >= 8:
+                return f"[self-addr] {s}"
+            if src in obj_regs and off >= 8:
+                return f"[obj-addr] {s}"
+            if src in stk_regs:
+                stk_regs.add(dst)
+                self_regs.discard(dst); obj_regs.discard(dst); gsym_regs.discard(dst)
+            elif src in gsym_regs:
+                gsym_regs.add(dst)
+                self_regs.discard(dst); obj_regs.discard(dst); stk_regs.discard(dst)
             else:
-                self_regs.discard(mc.group(1))
+                self_regs.discard(dst); obj_regs.discard(dst); stk_regs.discard(dst); gsym_regs.discard(dst)
             continue
-        for r in self_regs:
-            if re.search(rf"(?:LD|ST)\d+\(\(?(?:X\[{r}\]\s*\+\s*\([1-9]\d*LL\))", s):
-                return s
-        ma = re.match(r"^X\[(\d+)\]\s*=\s*\(uint64_t\)\(X\[(\d+)\]\s*\+\s*\([1-9]\d*LL\)\);$", s)
-        if ma and ma.group(2) in self_regs:
-            return s
-        if any(k in s for k in ("CALLMSG(", "CALLSUPER(", "CALLFN(", "RT_")):
-            for r in list(self_regs):
-                if int(r) < 19:
-                    self_regs.discard(r)
+        if "CALLSUPER(" in s:
+            for r in range(0, 19):
+                rs = str(r)
+                self_regs.discard(rs); obj_regs.discard(rs); stk_regs.discard(rs); gsym_regs.discard(rs)
+            if not is_blk:
+                self_regs.add("0")
             continue
-        md = re.match(r"^X\[(\d+)\]\s*=", s)
+        if "CALLMSG(x)" in s:
+            for r in range(0, 19):
+                rs = str(r)
+                self_regs.discard(rs); obj_regs.discard(rs); stk_regs.discard(rs); gsym_regs.discard(rs)
+            obj_regs.add("0")
+            continue
+        if any(k in s for k in ("CALLMSG(", "CALLFN(", "CALLLOCAL(", "CALLPTR(")):
+            for r in range(0, 19):
+                rs = str(r)
+                self_regs.discard(rs); obj_regs.discard(rs); stk_regs.discard(rs); gsym_regs.discard(rs)
+            continue
+        if "RT_RETAIN(((void *)X[" in s:
+            mr = re.search(r"RT_RETAIN\(\(\(void \*\)X\[(\d+)\]\)\)", s)
+            if mr:
+                src = mr.group(1)
+                for st in (self_regs, obj_regs, stk_regs, gsym_regs):
+                    if src in st:
+                        st.add("0")
+                    else:
+                        st.discard("0")
+            continue
+        if "RT_" in s:
+            for r in range(0, 19):
+                rs = str(r)
+                self_regs.discard(rs); obj_regs.discard(rs); stk_regs.discard(rs); gsym_regs.discard(rs)
+            continue
+        md = re.match(r"^X\[(\d+)\]\s*=\s*(.*)$", s)
         if md:
-            self_regs.discard(md.group(1))
-    # Also verify no weak/strong runtime helper receives non-IVOFF, non-stack base + offset.
-    del weak_syms
+            dst, rhs = md.group(1), md.group(2)
+            self_regs.discard(dst); obj_regs.discard(dst)
+            if dst not in ("29", "31"):
+                stk_regs.discard(dst)
+            if "GSYM(" in rhs:
+                gsym_regs.add(dst)
+            else:
+                gsym_regs.discard(dst)
     return ""
 
 
 def check_adrp_dangling(fn: str, body: str) -> list:
     errs = []
-    # Track registers set by /* adrp xN */ and check if consumed before overwritten.
+    # Pass 1: intra-block check + collect any adrp reg that escapes a basic block live (e.g. across a branch/epilogue).
     adrp_regs = set()
+    escaped_adrp = set()
     lines = body.splitlines()
-    for i, ln in enumerate(lines):
-        # Reset conservatively at labels / unconditional jumps
-        if re.match(r"^L_[0-9a-f]+:", ln) or ln.strip() == "}":
+    for ln in lines:
+        s = ln.strip()
+        if re.match(r"^L_[0-9a-f]+:", s) or s == "}":
+            escaped_adrp |= adrp_regs
             adrp_regs.clear()
             continue
+        if "goto " in s:
+            escaped_adrp |= adrp_regs
         ma = re.search(r"X\[(\d+)\]\s*=\s*\(uint64_t\)\(0x[12][0-9a-f]{8}ULL\);\s*/\* adrp x\d+ \*/", ln)
         if ma:
             adrp_regs.add(ma.group(1))
@@ -117,21 +182,35 @@ def check_adrp_dangling(fn: str, body: str) -> list:
         if not adrp_regs:
             continue
         for r in list(adrp_regs):
-            # If the line assigns X[r] = <expr> NOT reading X[r] in <expr>, it safely overwrites the adrp!
             m_lhs = re.search(rf"\bX\[{r}\]\s*=\s*(.+);", ln)
             if m_lhs:
                 rhs = m_lhs.group(1)
                 if re.search(rf"\bX\[{r}\]\b", rhs):
-                    errs.append(f"{fn}: dangling adrp X[{r}] read on LHS+RHS: {ln.strip()[:80]}")
+                    errs.append(f"{fn}: dangling adrp X[{r}] read on LHS+RHS: {s[:80]}")
                 adrp_regs.discard(r)
             elif re.search(rf"\bX\[{r}\]\b", ln):
-                errs.append(f"{fn}: dangling adrp X[{r}] read: {ln.strip()[:80]}")
+                errs.append(f"{fn}: dangling adrp X[{r}] read: {s[:80]}")
                 adrp_regs.discard(r)
         if any(tok in ln for tok in ("CALLMSG", "CALLSUPER", "CALLFN", "CALLPTR")):
             for r in list(adrp_regs):
                 if r in ("0", "1", "2", "3", "4", "5", "6", "7"):
-                    errs.append(f"{fn}: dangling adrp arg reg X[{r}] live at call: {ln.strip()[:80]}")
+                    errs.append(f"{fn}: dangling adrp arg reg X[{r}] live at call: {s[:80]}")
             adrp_regs.clear()
+    # Pass 2: if any adrp reg escaped a basic block live, check if any basic block reads LD/ST(X[r]+off) before redefining X[r].
+    if escaped_adrp:
+        redef = set()
+        for ln in lines:
+            s = ln.strip()
+            if re.match(r"^L_[0-9a-f]+:", s):
+                redef.clear()
+                continue
+            for m in re.finditer(r"(?:LD|ST)(?:8|16|32|64|S8|S16|S32|F32|F64)\(\(?X\[(\d+)\](?:\s*\+\s*\(([1-9]\d*)LL\))?\)?", s):
+                r = m.group(1)
+                if r in escaped_adrp and r not in redef:
+                    errs.append(f"{fn}: CFG-escaped adrp X[{r}] dereferenced: {s[:80]}")
+            m_lhs = re.match(r"^X\[(\d+)\]\s*=", s)
+            if m_lhs:
+                redef.add(m_lhs.group(1))
     return errs
 
 
@@ -263,8 +342,8 @@ def main():
             for ln in body.splitlines():
                 if ("CALLMSG(" in ln or "CALLSUPER(" in ln) and "SEL(" not in ln and "X[1]" not in body[:body.find(ln)]:
                     issues.append(f"{name}:{fn}: CALLMSG/SUPER without SEL: {ln.strip()[:70]}")
-            # 5. Check raw 27.3.1 ivar offset (LD/ST AND add-addr; skip Wave1 unhooked BP27WindowingStrip & block invokes)
-            if name != "BP27Wave1Lift.gen.c" and not fn.startswith(("bp27_b2_", "bp27_blk_")):
+            # 5. Check raw 27.3.1 ivar offset (LD/ST AND add-addr, incl. post-CALLSUPER, post-CALLMSG obj, and block closures; skip Wave1 unhooked BP27WindowingStrip & AutoLayout bp27_blk_).
+            if name != "BP27Wave1Lift.gen.c" and not fn.startswith("bp27_blk_"):
                 # Ignore unreachable trailing dead block inside bp27_al_boundingBoxForSpace
                 check_body = body.split("STACKFAIL();")[0] if fn == "bp27_al_boundingBoxForSpace" else body
                 hit = find_raw_self_offset(fn, check_body)

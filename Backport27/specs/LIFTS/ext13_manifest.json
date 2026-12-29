@@ -13,21 +13,6 @@
   },
   {
     "cls": "SBDeviceApplicationSceneOverlayViewProvider",
-    "sel": "initWithSceneHandle:delegate:",
-    "is_class": false,
-    "cname": "bp27_ext13_SBDeviceApplicationSceneOverlayViewProvider_initWithSceneHandle_delegate",
-    "sig": "x,x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id",
-      "id"
-    ],
-    "va": "0x22a20fe4c",
-    "insns": 38,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDeviceApplicationSceneOverlayViewProvider",
     "sel": "initialTraitsParticipantForOverlayContainer",
     "is_class": false,
     "cname": "bp27_ext13_SBDeviceApplicationSceneOverlayViewProvider_initialTraitsParticipantForOverlayContainer",
@@ -352,22 +337,6 @@
   },
   {
     "cls": "SBPIPContentViewLayoutContext",
-    "sel": "initWithPlatformMetrics:contentSize:defaults:",
-    "is_class": false,
-    "cname": "bp27_ext13_SBPIPContentViewLayoutContext_initWithPlatformMetrics_contentSize_defaults",
-    "sig": "x,x,x,d,d,x",
-    "ret": "x",
-    "arg_types": [
-      "id",
-      "struct CGSize { double x0; double x1; }",
-      "id"
-    ],
-    "va": "0x22ac204a4",
-    "insns": 55,
-    "exists_160": true
-  },
-  {
-    "cls": "SBPIPContentViewLayoutContext",
     "sel": "setContentTypeIdentifier:",
     "is_class": false,
     "cname": "bp27_ext13_SBPIPContentViewLayoutContext_setContentTypeIdentifier",
@@ -625,20 +594,6 @@
     ],
     "va": "0x22a6c82c4",
     "insns": 5,
-    "exists_160": true
-  },
-  {
-    "cls": "SBRemoteTransientOverlayPresentationRequest",
-    "sel": "initWithViewController:",
-    "is_class": false,
-    "cname": "bp27_ext13_SBRemoteTransientOverlayPresentationRequest_initWithViewController",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a4c8f9c",
-    "insns": 33,
     "exists_160": true
   },
   {
@@ -915,25 +870,6 @@
     ],
     "va": "0x22a207b10",
     "insns": 111,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSceneLayoutWhitePointAdaptationController",
-    "sel": "_updateWhitePointAdaptationStrengthWithWorkspaceTransitionRequest:fromPercentage:toPercentage:animationSettings:cancelled:interactive:",
-    "is_class": false,
-    "cname": "bp27_ext13_SBSceneLayoutWhitePointAdaptationController__updateWhitePointAdaptationStrengthWithWorkspaceTransitionRequest_fromPercentage_toPercentage_animationSettings_cancelled_interactive",
-    "sig": "x,x,x,d,d,x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id",
-      "double",
-      "double",
-      "id",
-      "_Bool",
-      "_Bool"
-    ],
-    "va": "0x22a72241c",
-    "insns": 124,
     "exists_160": true
   },
   {

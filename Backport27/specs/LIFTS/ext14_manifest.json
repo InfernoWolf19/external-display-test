@@ -105,18 +105,6 @@
   },
   {
     "cls": "SBDisplayBrightnessController",
-    "sel": "brightnessLevel",
-    "is_class": false,
-    "cname": "bp27_ext14_SBDisplayBrightnessController_brightnessLevel",
-    "sig": "x,x",
-    "ret": "d",
-    "arg_types": [],
-    "va": "0x22a711fd8",
-    "insns": 1,
-    "exists_160": true
-  },
-  {
-    "cls": "SBDisplayBrightnessController",
     "sel": "brightnessRouteType",
     "is_class": false,
     "cname": "bp27_ext14_SBDisplayBrightnessController_brightnessRouteType",
@@ -874,22 +862,6 @@
   },
   {
     "cls": "SBSceneViewStatusBarAssertion",
-    "sel": "initWithStatusBarSettings:nubViewHidden:atLevel:",
-    "is_class": false,
-    "cname": "bp27_ext14_SBSceneViewStatusBarAssertion_initWithStatusBarSettings_nubViewHidden_atLevel",
-    "sig": "x,x,x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id",
-      "long long",
-      "unsigned long long"
-    ],
-    "va": "0x22a271550",
-    "insns": 34,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSceneViewStatusBarAssertion",
     "sel": "invalidate",
     "is_class": false,
     "cname": "bp27_ext14_SBSceneViewStatusBarAssertion_invalidate",
@@ -1443,20 +1415,6 @@
     ],
     "va": "0x22a7d784c",
     "insns": 35,
-    "exists_160": true
-  },
-  {
-    "cls": "SBLayoutStateTransitionCoordinator",
-    "sel": "initWithWindowScene:",
-    "is_class": false,
-    "cname": "bp27_ext14_SBLayoutStateTransitionCoordinator_initWithWindowScene",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a7d77c8",
-    "insns": 33,
     "exists_160": true
   },
   {

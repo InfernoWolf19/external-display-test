@@ -170,20 +170,6 @@
   },
   {
     "cls": "SBFluidSwitcherGestureManager",
-    "sel": "_shouldBeginDeckInSwitcherPanGesture:",
-    "is_class": false,
-    "cname": "bp27_ext12_SBFluidSwitcherGestureManager__shouldBeginDeckInSwitcherPanGesture",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22ac8b170",
-    "insns": 84,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureManager",
     "sel": "succinctDescriptionBuilder",
     "is_class": false,
     "cname": "bp27_ext12_SBFluidSwitcherGestureManager_succinctDescriptionBuilder",

@@ -8,13 +8,14 @@
 #include <stdint.h>
 #include <string.h>
 
+static inline uint64_t bp27_sel_u64(SEL s) { uint64_t v = 0; memcpy(&v, &s, sizeof(s)); return v; }
+
 typedef struct { double x, y; } Lift27Point;
 typedef struct { double w, h; } Lift27Size;
 typedef struct { double x, y, w, h; } Lift27Rect;
 typedef struct { double top, left, bottom, right; } Lift27Insets;
 
 extern BP27WindowingMode BP27_CurrentLiveMode(void);
-static inline uint64_t bp27_sel_u64(SEL s) { uint64_t v = 0; memcpy(&v, &s, sizeof(s)); return v; }
 extern const char *bp27_blocks_preflight_all(void);
 
 static BOOL gBlocksReady;
@@ -40,45 +41,41 @@ static IMP gOrig_Blocks_6;
 extern uint64_t bp27_blkwrap_SBFluidSwitcherViewController_appLayoutsContainedWithinAppLayout(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Blocks_7;
 extern uint64_t bp27_blkwrap_SBFluidSwitcherViewController_canSelectContainer_numberOfTaps(uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Blocks_9;
+static IMP gOrig_Blocks_8;
 extern uint64_t bp27_blkwrap_SBFluidSwitcherViewController_liveOverlayForSceneHandle(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Blocks_10;
+static IMP gOrig_Blocks_9;
 extern uint64_t bp27_blkwrap_SBFluidSwitcherViewController_liveOverlayForSceneIdentityToken(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Blocks_11;
+static IMP gOrig_Blocks_10;
 extern void bp27_blkwrap_SBFluidSwitcherViewController_noteModelDidMutateForInsertionOfAppLayouts_atIndexes_willAnimate(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Blocks_12;
+static IMP gOrig_Blocks_11;
 extern void bp27_blkwrap_SBFluidSwitcherViewController_prepareAnimatedInsertionOfAppLayouts_atIndexes(uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Blocks_13;
+static IMP gOrig_Blocks_12;
 extern uint64_t bp27_blkwrap_SBSwitcherController__appLayoutForScene(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Blocks_14;
+static IMP gOrig_Blocks_13;
 extern uint64_t bp27_blkwrap_SBSwitcherController_activeAndVisibleSceneIdentifiersForApplication(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Blocks_15;
-extern void bp27_blkwrap_SBSwitcherController_updateOrientationForTraitsDelegate_withUpdateReasons_suggestedAnimator_actuationContext(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Blocks_16;
-extern void bp27_blkwrap_SBPIPController__moveContext_toWindowScene(uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Blocks_17;
+static IMP gOrig_Blocks_14;
 extern void bp27_blkwrap_SBPIPController__setAlpha_forWindowsOnWindowScene(uint64_t, uint64_t, double, uint64_t);
-static IMP gOrig_Blocks_18;
+static IMP gOrig_Blocks_15;
 extern void bp27_blkwrap_SBPIPController__setContainersStashed_forWindowScene(uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Blocks_19;
+static IMP gOrig_Blocks_16;
 extern void bp27_blkwrap_SBPIPController__setHidden_forWindowsOnWindowScene(uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Blocks_20;
+static IMP gOrig_Blocks_17;
 extern uint64_t bp27_blkwrap_SBPIPController__shouldStashForTransitionContext_onWindowScene(uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Blocks_21;
+static IMP gOrig_Blocks_18;
 extern void bp27_blkwrap_SBPIPController_bringTetheredContentToFrontOnWindowScene(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Blocks_23;
+static IMP gOrig_Blocks_19;
 extern uint64_t bp27_blkwrap_SBPIPController_containerViewControllersOnWindowScene(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Blocks_24;
+static IMP gOrig_Blocks_20;
 extern void bp27_blkwrap_SBPIPController_hideContainersExcludingContainerForContentViewControllerAndTetheredOnes_animated(uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Blocks_25;
+static IMP gOrig_Blocks_21;
 extern void bp27_blkwrap_SBPIPContainerViewController__updateDisplayLayoutElementReferenceFrame(uint64_t, uint64_t);
-static IMP gOrig_Blocks_26;
+static IMP gOrig_Blocks_22;
 extern void bp27_blkwrap_SBPIPContainerViewController_viewDidAppear(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Blocks_27;
+static IMP gOrig_Blocks_23;
 extern void bp27_blkwrap_SBPIPContainerViewController_viewWillTransitionToSize_withTransitionCoordinator(uint64_t, uint64_t, double, double, uint64_t);
-static IMP gOrig_Blocks_28;
+static IMP gOrig_Blocks_24;
 extern void bp27_blkwrap_SBRemoteTransientOverlayHostViewController_viewServiceDidTerminateWithError(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Blocks_29;
+static IMP gOrig_Blocks_25;
 
 static uint64_t bp27_Blocks_hook_0(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Blocks_active()) {
@@ -136,146 +133,130 @@ static uint64_t bp27_Blocks_hook_7(id self, SEL _cmd, uint64_t p0) {
     return gOrig_Blocks_7 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Blocks_7)(self, _cmd, p0) : 0ULL;
 }
 
-
-static uint64_t bp27_Blocks_hook_9(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
+static uint64_t bp27_Blocks_hook_8(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Blocks_active()) {
         return bp27_blkwrap_SBFluidSwitcherViewController_canSelectContainer_numberOfTaps((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
     }
-    return gOrig_Blocks_9 ? ((uint64_t (*)(id, SEL, uint64_t, uint64_t))gOrig_Blocks_9)(self, _cmd, p0, p1) : 0ULL;
+    return gOrig_Blocks_8 ? ((uint64_t (*)(id, SEL, uint64_t, uint64_t))gOrig_Blocks_8)(self, _cmd, p0, p1) : 0ULL;
+}
+
+static uint64_t bp27_Blocks_hook_9(id self, SEL _cmd, uint64_t p0) {
+    if (bp27_Blocks_active()) {
+        return bp27_blkwrap_SBFluidSwitcherViewController_liveOverlayForSceneHandle((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+    }
+    return gOrig_Blocks_9 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Blocks_9)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Blocks_hook_10(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Blocks_active()) {
-        return bp27_blkwrap_SBFluidSwitcherViewController_liveOverlayForSceneHandle((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        return bp27_blkwrap_SBFluidSwitcherViewController_liveOverlayForSceneIdentityToken((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Blocks_10 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Blocks_10)(self, _cmd, p0) : 0ULL;
 }
 
-static uint64_t bp27_Blocks_hook_11(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Blocks_active()) {
-        return bp27_blkwrap_SBFluidSwitcherViewController_liveOverlayForSceneIdentityToken((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
-    }
-    return gOrig_Blocks_11 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Blocks_11)(self, _cmd, p0) : 0ULL;
-}
-
-static void bp27_Blocks_hook_12(id self, SEL _cmd, uint64_t p0, uint64_t p1, uint64_t p2) {
+static void bp27_Blocks_hook_11(id self, SEL _cmd, uint64_t p0, uint64_t p1, uint64_t p2) {
     if (bp27_Blocks_active()) {
         bp27_blkwrap_SBFluidSwitcherViewController_noteModelDidMutateForInsertionOfAppLayouts_atIndexes_willAnimate((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1, p2); return;
     }
-    if (gOrig_Blocks_12) ((void (*)(id, SEL, uint64_t, uint64_t, uint64_t))gOrig_Blocks_12)(self, _cmd, p0, p1, p2);
+    if (gOrig_Blocks_11) ((void (*)(id, SEL, uint64_t, uint64_t, uint64_t))gOrig_Blocks_11)(self, _cmd, p0, p1, p2);
 }
 
-static void bp27_Blocks_hook_13(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
+static void bp27_Blocks_hook_12(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Blocks_active()) {
         bp27_blkwrap_SBFluidSwitcherViewController_prepareAnimatedInsertionOfAppLayouts_atIndexes((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
     }
-    if (gOrig_Blocks_13) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Blocks_13)(self, _cmd, p0, p1);
+    if (gOrig_Blocks_12) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Blocks_12)(self, _cmd, p0, p1);
+}
+
+static uint64_t bp27_Blocks_hook_13(id self, SEL _cmd, uint64_t p0) {
+    if (bp27_Blocks_active()) {
+        return bp27_blkwrap_SBSwitcherController__appLayoutForScene((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+    }
+    return gOrig_Blocks_13 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Blocks_13)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Blocks_hook_14(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Blocks_active()) {
-        return bp27_blkwrap_SBSwitcherController__appLayoutForScene((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        return bp27_blkwrap_SBSwitcherController_activeAndVisibleSceneIdentifiersForApplication((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Blocks_14 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Blocks_14)(self, _cmd, p0) : 0ULL;
 }
 
-static uint64_t bp27_Blocks_hook_15(id self, SEL _cmd, uint64_t p0) {
+static void bp27_Blocks_hook_15(id self, SEL _cmd, double p0, uint64_t p1) {
     if (bp27_Blocks_active()) {
-        return bp27_blkwrap_SBSwitcherController_activeAndVisibleSceneIdentifiersForApplication((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+        bp27_blkwrap_SBPIPController__setAlpha_forWindowsOnWindowScene((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
     }
-    return gOrig_Blocks_15 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Blocks_15)(self, _cmd, p0) : 0ULL;
+    if (gOrig_Blocks_15) ((void (*)(id, SEL, double, uint64_t))gOrig_Blocks_15)(self, _cmd, p0, p1);
 }
 
-static void bp27_Blocks_hook_16(id self, SEL _cmd, uint64_t p0, uint64_t p1, uint64_t p2, uint64_t p3) {
+static void bp27_Blocks_hook_16(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Blocks_active()) {
-        bp27_blkwrap_SBSwitcherController_updateOrientationForTraitsDelegate_withUpdateReasons_suggestedAnimator_actuationContext((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1, p2, p3); return;
+        bp27_blkwrap_SBPIPController__setContainersStashed_forWindowScene((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
     }
-    if (gOrig_Blocks_16) ((void (*)(id, SEL, uint64_t, uint64_t, uint64_t, uint64_t))gOrig_Blocks_16)(self, _cmd, p0, p1, p2, p3);
+    if (gOrig_Blocks_16) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Blocks_16)(self, _cmd, p0, p1);
 }
 
 static void bp27_Blocks_hook_17(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Blocks_active()) {
-        bp27_blkwrap_SBPIPController__moveContext_toWindowScene((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
+        bp27_blkwrap_SBPIPController__setHidden_forWindowsOnWindowScene((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
     }
     if (gOrig_Blocks_17) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Blocks_17)(self, _cmd, p0, p1);
 }
 
-static void bp27_Blocks_hook_18(id self, SEL _cmd, double p0, uint64_t p1) {
-    if (bp27_Blocks_active()) {
-        bp27_blkwrap_SBPIPController__setAlpha_forWindowsOnWindowScene((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
-    }
-    if (gOrig_Blocks_18) ((void (*)(id, SEL, double, uint64_t))gOrig_Blocks_18)(self, _cmd, p0, p1);
-}
-
-static void bp27_Blocks_hook_19(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
-    if (bp27_Blocks_active()) {
-        bp27_blkwrap_SBPIPController__setContainersStashed_forWindowScene((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
-    }
-    if (gOrig_Blocks_19) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Blocks_19)(self, _cmd, p0, p1);
-}
-
-static void bp27_Blocks_hook_20(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
-    if (bp27_Blocks_active()) {
-        bp27_blkwrap_SBPIPController__setHidden_forWindowsOnWindowScene((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
-    }
-    if (gOrig_Blocks_20) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Blocks_20)(self, _cmd, p0, p1);
-}
-
-static uint64_t bp27_Blocks_hook_21(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
+static uint64_t bp27_Blocks_hook_18(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Blocks_active()) {
         return bp27_blkwrap_SBPIPController__shouldStashForTransitionContext_onWindowScene((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
     }
-    return gOrig_Blocks_21 ? ((uint64_t (*)(id, SEL, uint64_t, uint64_t))gOrig_Blocks_21)(self, _cmd, p0, p1) : 0ULL;
+    return gOrig_Blocks_18 ? ((uint64_t (*)(id, SEL, uint64_t, uint64_t))gOrig_Blocks_18)(self, _cmd, p0, p1) : 0ULL;
 }
 
+static void bp27_Blocks_hook_19(id self, SEL _cmd, uint64_t p0) {
+    if (bp27_Blocks_active()) {
+        bp27_blkwrap_SBPIPController_bringTetheredContentToFrontOnWindowScene((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
+    }
+    if (gOrig_Blocks_19) ((void (*)(id, SEL, uint64_t))gOrig_Blocks_19)(self, _cmd, p0);
+}
+
+static uint64_t bp27_Blocks_hook_20(id self, SEL _cmd, uint64_t p0) {
+    if (bp27_Blocks_active()) {
+        return bp27_blkwrap_SBPIPController_containerViewControllersOnWindowScene((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
+    }
+    return gOrig_Blocks_20 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Blocks_20)(self, _cmd, p0) : 0ULL;
+}
+
+static void bp27_Blocks_hook_21(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
+    if (bp27_Blocks_active()) {
+        bp27_blkwrap_SBPIPController_hideContainersExcludingContainerForContentViewControllerAndTetheredOnes_animated((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
+    }
+    if (gOrig_Blocks_21) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Blocks_21)(self, _cmd, p0, p1);
+}
+
+static void bp27_Blocks_hook_22(id self, SEL _cmd) {
+    if (bp27_Blocks_active()) {
+        bp27_blkwrap_SBPIPContainerViewController__updateDisplayLayoutElementReferenceFrame((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
+    }
+    if (gOrig_Blocks_22) ((void (*)(id, SEL))gOrig_Blocks_22)(self, _cmd);
+}
 
 static void bp27_Blocks_hook_23(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Blocks_active()) {
-        bp27_blkwrap_SBPIPController_bringTetheredContentToFrontOnWindowScene((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
+        bp27_blkwrap_SBPIPContainerViewController_viewDidAppear((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Blocks_23) ((void (*)(id, SEL, uint64_t))gOrig_Blocks_23)(self, _cmd, p0);
 }
 
-static uint64_t bp27_Blocks_hook_24(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Blocks_active()) {
-        return bp27_blkwrap_SBPIPController_containerViewControllersOnWindowScene((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
-    }
-    return gOrig_Blocks_24 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Blocks_24)(self, _cmd, p0) : 0ULL;
-}
-
-static void bp27_Blocks_hook_25(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
-    if (bp27_Blocks_active()) {
-        bp27_blkwrap_SBPIPController_hideContainersExcludingContainerForContentViewControllerAndTetheredOnes_animated((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
-    }
-    if (gOrig_Blocks_25) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Blocks_25)(self, _cmd, p0, p1);
-}
-
-static void bp27_Blocks_hook_26(id self, SEL _cmd) {
-    if (bp27_Blocks_active()) {
-        bp27_blkwrap_SBPIPContainerViewController__updateDisplayLayoutElementReferenceFrame((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
-    }
-    if (gOrig_Blocks_26) ((void (*)(id, SEL))gOrig_Blocks_26)(self, _cmd);
-}
-
-static void bp27_Blocks_hook_27(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Blocks_active()) {
-        bp27_blkwrap_SBPIPContainerViewController_viewDidAppear((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
-    }
-    if (gOrig_Blocks_27) ((void (*)(id, SEL, uint64_t))gOrig_Blocks_27)(self, _cmd, p0);
-}
-
-static void bp27_Blocks_hook_28(id self, SEL _cmd, Lift27Size p0, uint64_t p1) {
+static void bp27_Blocks_hook_24(id self, SEL _cmd, Lift27Size p0, uint64_t p1) {
     if (bp27_Blocks_active()) {
         bp27_blkwrap_SBPIPContainerViewController_viewWillTransitionToSize_withTransitionCoordinator((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0.w, p0.h, p1); return;
     }
-    if (gOrig_Blocks_28) ((void (*)(id, SEL, Lift27Size, uint64_t))gOrig_Blocks_28)(self, _cmd, p0, p1);
+    if (gOrig_Blocks_24) ((void (*)(id, SEL, Lift27Size, uint64_t))gOrig_Blocks_24)(self, _cmd, p0, p1);
 }
 
-static void bp27_Blocks_hook_29(id self, SEL _cmd, uint64_t p0) {
+static void bp27_Blocks_hook_25(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Blocks_active()) {
         bp27_blkwrap_SBRemoteTransientOverlayHostViewController_viewServiceDidTerminateWithError((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
-    if (gOrig_Blocks_29) ((void (*)(id, SEL, uint64_t))gOrig_Blocks_29)(self, _cmd, p0);
+    if (gOrig_Blocks_25) ((void (*)(id, SEL, uint64_t))gOrig_Blocks_25)(self, _cmd, p0);
 }
 
 void BP27_RegisterBlockHooks(void) {
@@ -330,102 +311,92 @@ void BP27_RegisterBlockHooks(void) {
     {
         Class c = objc_getClass("SBFluidSwitcherViewController");
         SEL s = NSSelectorFromString(@"canSelectContainer:numberOfTaps:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Blocks_hook_9, "q@:qq", &gOrig_Blocks_9); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Blocks_hook_8, "q@:qq", &gOrig_Blocks_8); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherViewController");
         SEL s = NSSelectorFromString(@"liveOverlayForSceneHandle:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Blocks_hook_10, "q@:q", &gOrig_Blocks_10); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Blocks_hook_9, "q@:q", &gOrig_Blocks_9); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherViewController");
         SEL s = NSSelectorFromString(@"liveOverlayForSceneIdentityToken:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Blocks_hook_11, "q@:q", &gOrig_Blocks_11); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Blocks_hook_10, "q@:q", &gOrig_Blocks_10); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherViewController");
         SEL s = NSSelectorFromString(@"noteModelDidMutateForInsertionOfAppLayouts:atIndexes:willAnimate:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Blocks_hook_12, "v@:qqq", &gOrig_Blocks_12); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Blocks_hook_11, "v@:qqq", &gOrig_Blocks_11); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherViewController");
         SEL s = NSSelectorFromString(@"prepareAnimatedInsertionOfAppLayouts:atIndexes:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Blocks_hook_13, "v@:qq", &gOrig_Blocks_13); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Blocks_hook_12, "v@:qq", &gOrig_Blocks_12); installed++; }
     }
     {
         Class c = objc_getClass("SBSwitcherController");
         SEL s = NSSelectorFromString(@"_appLayoutForScene:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Blocks_hook_14, "q@:q", &gOrig_Blocks_14); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Blocks_hook_13, "q@:q", &gOrig_Blocks_13); installed++; }
     }
     {
         Class c = objc_getClass("SBSwitcherController");
         SEL s = NSSelectorFromString(@"activeAndVisibleSceneIdentifiersForApplication:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Blocks_hook_15, "q@:q", &gOrig_Blocks_15); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBSwitcherController");
-        SEL s = NSSelectorFromString(@"updateOrientationForTraitsDelegate:withUpdateReasons:suggestedAnimator:actuationContext:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Blocks_hook_16, "v@:qqqq", &gOrig_Blocks_16); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBPIPController");
-        SEL s = NSSelectorFromString(@"_moveContext:toWindowScene:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Blocks_hook_17, "v@:qq", &gOrig_Blocks_17); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Blocks_hook_14, "q@:q", &gOrig_Blocks_14); installed++; }
     }
     {
         Class c = objc_getClass("SBPIPController");
         SEL s = NSSelectorFromString(@"_setAlpha:forWindowsOnWindowScene:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Blocks_hook_18, "v@:dq", &gOrig_Blocks_18); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Blocks_hook_15, "v@:dq", &gOrig_Blocks_15); installed++; }
     }
     {
         Class c = objc_getClass("SBPIPController");
         SEL s = NSSelectorFromString(@"_setContainersStashed:forWindowScene:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Blocks_hook_19, "v@:qq", &gOrig_Blocks_19); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Blocks_hook_16, "v@:qq", &gOrig_Blocks_16); installed++; }
     }
     {
         Class c = objc_getClass("SBPIPController");
         SEL s = NSSelectorFromString(@"_setHidden:forWindowsOnWindowScene:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Blocks_hook_20, "v@:qq", &gOrig_Blocks_20); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Blocks_hook_17, "v@:qq", &gOrig_Blocks_17); installed++; }
     }
     {
         Class c = objc_getClass("SBPIPController");
         SEL s = NSSelectorFromString(@"_shouldStashForTransitionContext:onWindowScene:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Blocks_hook_21, "q@:qq", &gOrig_Blocks_21); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Blocks_hook_18, "q@:qq", &gOrig_Blocks_18); installed++; }
     }
     {
         Class c = objc_getClass("SBPIPController");
         SEL s = NSSelectorFromString(@"bringTetheredContentToFrontOnWindowScene:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Blocks_hook_23, "v@:q", &gOrig_Blocks_23); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Blocks_hook_19, "v@:q", &gOrig_Blocks_19); installed++; }
     }
     {
         Class c = objc_getClass("SBPIPController");
         SEL s = NSSelectorFromString(@"containerViewControllersOnWindowScene:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Blocks_hook_24, "q@:q", &gOrig_Blocks_24); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Blocks_hook_20, "q@:q", &gOrig_Blocks_20); installed++; }
     }
     {
         Class c = objc_getClass("SBPIPController");
         SEL s = NSSelectorFromString(@"hideContainersExcludingContainerForContentViewControllerAndTetheredOnes:animated:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Blocks_hook_25, "v@:qq", &gOrig_Blocks_25); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Blocks_hook_21, "v@:qq", &gOrig_Blocks_21); installed++; }
     }
     {
         Class c = objc_getClass("SBPIPContainerViewController");
         SEL s = NSSelectorFromString(@"_updateDisplayLayoutElementReferenceFrame");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Blocks_hook_26, "v@:", &gOrig_Blocks_26); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Blocks_hook_22, "v@:", &gOrig_Blocks_22); installed++; }
     }
     {
         Class c = objc_getClass("SBPIPContainerViewController");
         SEL s = NSSelectorFromString(@"viewDidAppear:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Blocks_hook_27, "v@:q", &gOrig_Blocks_27); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Blocks_hook_23, "v@:q", &gOrig_Blocks_23); installed++; }
     }
     {
         Class c = objc_getClass("SBPIPContainerViewController");
         SEL s = NSSelectorFromString(@"viewWillTransitionToSize:withTransitionCoordinator:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Blocks_hook_28, "v@:{CGSize=dd}q", &gOrig_Blocks_28); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Blocks_hook_24, "v@:{CGSize=dd}q", &gOrig_Blocks_24); installed++; }
     }
     {
         Class c = objc_getClass("SBRemoteTransientOverlayHostViewController");
         SEL s = NSSelectorFromString(@"viewServiceDidTerminateWithError:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Blocks_hook_29, "v@:q", &gOrig_Blocks_29); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Blocks_hook_25, "v@:q", &gOrig_Blocks_25); installed++; }
     }
-    BP27_Log("blocks", @"Blocks preflight OK (38 lifted, %d live 16.0 hook(s) installed)", installed);
+    BP27_Log("blocks", @"Blocks preflight OK (34 lifted, %d live 16.0 hook(s) installed)", installed);
 }

@@ -232,6 +232,21 @@ EXACT_FN_RET = {
     "__os_feature_enabled_impl": "x",
     "_objc_sync_enter": "x",
     "_objc_sync_exit": "x",
+    # ext18-ext19 verified AAPCS64 return kinds
+    "_CFPreferencesCopyValue": "x",
+    "_CFPreferencesSetValue": "v",
+    "_CFPreferencesSynchronize": "x",
+    "_PBDataWriterWriteSubmessage": "v",
+    "_SBPBAppLayoutListReadFrom": "x",
+    "_SBPBAppLayoutReadFrom": "x",
+    "_SBPBDisplayItemReadFrom": "x",
+    "_SBSSystemNotesPresentationModeDescription": "x",
+    "_SBSystemNotesMaximumWindowSize": "size",
+    "_UIRoundToScale": "d",
+    "__CFPreferencesFlushCachesForIdentifier": "v",
+    "__SBPIPContentViewPaddingWhileStashed": "d",
+    "_clock_gettime_nsec_np": "x",
+    "_objc_getProperty": "x",
 }
 
 

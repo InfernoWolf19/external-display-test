@@ -40,20 +40,18 @@ extern double bp27_ext12_SBFluidSwitcherItemContainer_shadowAlpha(uint64_t, uint
 static IMP gOrig_Ext12_6;
 extern void bp27_ext12_SBFluidSwitcherGestureWorkspaceTransaction__finishWithGesture(uint64_t, uint64_t, uint64_t);
 static IMP gOrig_Ext12_7;
-extern uint64_t bp27_ext12_SBFluidSwitcherGestureManager__shouldBeginDeckInSwitcherPanGesture(uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext12_8;
 extern uint64_t bp27_ext12_SBFluidSwitcherGestureManager_succinctDescriptionBuilder(uint64_t, uint64_t);
-static IMP gOrig_Ext12_9;
+static IMP gOrig_Ext12_8;
 extern void bp27_ext12_SBFluidSwitcherViewController__resetItemContainerShadowPathDisplayLink(uint64_t, uint64_t);
-static IMP gOrig_Ext12_10;
+static IMP gOrig_Ext12_9;
 extern void bp27_ext12_SBFluidSwitcherViewController__setupLiveContentOverlayForAppLayout_itemContainer_overlay(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
-static IMP gOrig_Ext12_11;
+static IMP gOrig_Ext12_10;
 extern uint64_t bp27_ext12_SBFluidSwitcherViewController_appLayouts(uint64_t, uint64_t);
-static IMP gOrig_Ext12_12;
+static IMP gOrig_Ext12_11;
 extern uint64_t bp27_ext12_SBFluidSwitcherViewController_succinctDescriptionBuilder(uint64_t, uint64_t);
-static IMP gOrig_Ext12_13;
+static IMP gOrig_Ext12_12;
 extern void bp27_ext12_SBFluidSwitcherViewController_viewDidLoad(uint64_t, uint64_t);
-static IMP gOrig_Ext12_14;
+static IMP gOrig_Ext12_13;
 
 static void bp27_Ext12_hook_0(id self, SEL _cmd, uint64_t p0, Lift27Rect p1) {
     if (bp27_Ext12_active()) {
@@ -111,53 +109,46 @@ static void bp27_Ext12_hook_7(id self, SEL _cmd, uint64_t p0) {
     if (gOrig_Ext12_7) ((void (*)(id, SEL, uint64_t))gOrig_Ext12_7)(self, _cmd, p0);
 }
 
-static uint64_t bp27_Ext12_hook_8(id self, SEL _cmd, uint64_t p0) {
-    if (bp27_Ext12_active()) {
-        return bp27_ext12_SBFluidSwitcherGestureManager__shouldBeginDeckInSwitcherPanGesture((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
-    }
-    return gOrig_Ext12_8 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Ext12_8)(self, _cmd, p0) : 0ULL;
-}
-
-static uint64_t bp27_Ext12_hook_9(id self, SEL _cmd) {
+static uint64_t bp27_Ext12_hook_8(id self, SEL _cmd) {
     if (bp27_Ext12_active()) {
         return bp27_ext12_SBFluidSwitcherGestureManager_succinctDescriptionBuilder((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
-    return gOrig_Ext12_9 ? ((uint64_t (*)(id, SEL))gOrig_Ext12_9)(self, _cmd) : 0ULL;
+    return gOrig_Ext12_8 ? ((uint64_t (*)(id, SEL))gOrig_Ext12_8)(self, _cmd) : 0ULL;
 }
 
-static void bp27_Ext12_hook_10(id self, SEL _cmd) {
+static void bp27_Ext12_hook_9(id self, SEL _cmd) {
     if (bp27_Ext12_active()) {
         bp27_ext12_SBFluidSwitcherViewController__resetItemContainerShadowPathDisplayLink((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
     }
-    if (gOrig_Ext12_10) ((void (*)(id, SEL))gOrig_Ext12_10)(self, _cmd);
+    if (gOrig_Ext12_9) ((void (*)(id, SEL))gOrig_Ext12_9)(self, _cmd);
 }
 
-static void bp27_Ext12_hook_11(id self, SEL _cmd, uint64_t p0, uint64_t p1, uint64_t p2) {
+static void bp27_Ext12_hook_10(id self, SEL _cmd, uint64_t p0, uint64_t p1, uint64_t p2) {
     if (bp27_Ext12_active()) {
         bp27_ext12_SBFluidSwitcherViewController__setupLiveContentOverlayForAppLayout_itemContainer_overlay((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1, p2); return;
     }
-    if (gOrig_Ext12_11) ((void (*)(id, SEL, uint64_t, uint64_t, uint64_t))gOrig_Ext12_11)(self, _cmd, p0, p1, p2);
+    if (gOrig_Ext12_10) ((void (*)(id, SEL, uint64_t, uint64_t, uint64_t))gOrig_Ext12_10)(self, _cmd, p0, p1, p2);
+}
+
+static uint64_t bp27_Ext12_hook_11(id self, SEL _cmd) {
+    if (bp27_Ext12_active()) {
+        return bp27_ext12_SBFluidSwitcherViewController_appLayouts((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+    }
+    return gOrig_Ext12_11 ? ((uint64_t (*)(id, SEL))gOrig_Ext12_11)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Ext12_hook_12(id self, SEL _cmd) {
     if (bp27_Ext12_active()) {
-        return bp27_ext12_SBFluidSwitcherViewController_appLayouts((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
+        return bp27_ext12_SBFluidSwitcherViewController_succinctDescriptionBuilder((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Ext12_12 ? ((uint64_t (*)(id, SEL))gOrig_Ext12_12)(self, _cmd) : 0ULL;
 }
 
-static uint64_t bp27_Ext12_hook_13(id self, SEL _cmd) {
-    if (bp27_Ext12_active()) {
-        return bp27_ext12_SBFluidSwitcherViewController_succinctDescriptionBuilder((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
-    }
-    return gOrig_Ext12_13 ? ((uint64_t (*)(id, SEL))gOrig_Ext12_13)(self, _cmd) : 0ULL;
-}
-
-static void bp27_Ext12_hook_14(id self, SEL _cmd) {
+static void bp27_Ext12_hook_13(id self, SEL _cmd) {
     if (bp27_Ext12_active()) {
         bp27_ext12_SBFluidSwitcherViewController_viewDidLoad((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
     }
-    if (gOrig_Ext12_14) ((void (*)(id, SEL))gOrig_Ext12_14)(self, _cmd);
+    if (gOrig_Ext12_13) ((void (*)(id, SEL))gOrig_Ext12_13)(self, _cmd);
 }
 
 void BP27_RegisterExt12Hooks(void) {
@@ -211,38 +202,33 @@ void BP27_RegisterExt12Hooks(void) {
     }
     {
         Class c = objc_getClass("SBFluidSwitcherGestureManager");
-        SEL s = NSSelectorFromString(@"_shouldBeginDeckInSwitcherPanGesture:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext12_hook_8, "q@:q", &gOrig_Ext12_8); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBFluidSwitcherGestureManager");
         SEL s = NSSelectorFromString(@"succinctDescriptionBuilder");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext12_hook_9, "q@:", &gOrig_Ext12_9); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext12_hook_8, "q@:", &gOrig_Ext12_8); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherViewController");
         SEL s = NSSelectorFromString(@"_resetItemContainerShadowPathDisplayLink");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext12_hook_10, "v@:", &gOrig_Ext12_10); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext12_hook_9, "v@:", &gOrig_Ext12_9); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherViewController");
         SEL s = NSSelectorFromString(@"_setupLiveContentOverlayForAppLayout:itemContainer:overlay:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext12_hook_11, "v@:qqq", &gOrig_Ext12_11); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext12_hook_10, "v@:qqq", &gOrig_Ext12_10); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherViewController");
         SEL s = NSSelectorFromString(@"appLayouts");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext12_hook_12, "q@:", &gOrig_Ext12_12); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext12_hook_11, "q@:", &gOrig_Ext12_11); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherViewController");
         SEL s = NSSelectorFromString(@"succinctDescriptionBuilder");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext12_hook_13, "q@:", &gOrig_Ext12_13); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext12_hook_12, "q@:", &gOrig_Ext12_12); installed++; }
     }
     {
         Class c = objc_getClass("SBFluidSwitcherViewController");
         SEL s = NSSelectorFromString(@"viewDidLoad");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext12_hook_14, "v@:", &gOrig_Ext12_14); installed++; }
+        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext12_hook_13, "v@:", &gOrig_Ext12_13); installed++; }
     }
-    BP27_Log("ext12", @"Ext12 preflight OK (21 lifted, %d live 16.0 hook(s) installed)", installed);
+    BP27_Log("ext12", @"Ext12 preflight OK (20 lifted, %d live 16.0 hook(s) installed)", installed);
 }

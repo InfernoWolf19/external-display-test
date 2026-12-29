@@ -219,18 +219,6 @@
   },
   {
     "cls": "SBKeyboardBrightnessController",
-    "sel": "brightnessLevel",
-    "is_class": false,
-    "cname": "bp27_ext15_SBKeyboardBrightnessController_brightnessLevel",
-    "sig": "x,x",
-    "ret": "d",
-    "arg_types": [],
-    "va": "0x22a5c5e80",
-    "insns": 1,
-    "exists_160": true
-  },
-  {
-    "cls": "SBKeyboardBrightnessController",
     "sel": "brightnessRouteType",
     "is_class": false,
     "cname": "bp27_ext15_SBKeyboardBrightnessController_brightnessRouteType",
@@ -452,58 +440,6 @@
     ],
     "va": "0x22aaaed6c",
     "insns": 2,
-    "exists_160": true
-  },
-  {
-    "cls": "SBTransientOverlayDismissalRequest",
-    "sel": "dismissalRequestForAllViewControllers",
-    "is_class": true,
-    "cname": "bp27_ext15_SBTransientOverlayDismissalRequest_dismissalRequestForAllViewControllers",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a947314",
-    "insns": 14,
-    "exists_160": true
-  },
-  {
-    "cls": "SBTransientOverlayDismissalRequest",
-    "sel": "dismissalRequestForAllViewControllersInWindowScene:",
-    "is_class": true,
-    "cname": "bp27_ext15_SBTransientOverlayDismissalRequest_dismissalRequestForAllViewControllersInWindowScene",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a94734c",
-    "insns": 26,
-    "exists_160": true
-  },
-  {
-    "cls": "SBTransientOverlayDismissalRequest",
-    "sel": "dismissalRequestForViewController:",
-    "is_class": true,
-    "cname": "bp27_ext15_SBTransientOverlayDismissalRequest_dismissalRequestForViewController",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a9473b4",
-    "insns": 29,
-    "exists_160": true
-  },
-  {
-    "cls": "SBTransientOverlayDismissalRequest",
-    "sel": "_init",
-    "is_class": false,
-    "cname": "bp27_ext15_SBTransientOverlayDismissalRequest__init",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a947428",
-    "insns": 17,
     "exists_160": true
   },
   {
@@ -798,21 +734,6 @@
     "exists_160": true
   },
   {
-    "cls": "SBSwitcherKeyboardSuppressionMode",
-    "sel": "_initWithAppLayouts:suppressionType:",
-    "is_class": false,
-    "cname": "bp27_ext15_SBSwitcherKeyboardSuppressionMode__initWithAppLayouts_suppressionType",
-    "sig": "x,x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id",
-      "long long"
-    ],
-    "va": "0x22aa1cb18",
-    "insns": 31,
-    "exists_160": true
-  },
-  {
     "cls": "SBUIStartupFromOverlayAnimationController",
     "sel": "_cleanupAnimation",
     "is_class": false,
@@ -944,22 +865,6 @@
   },
   {
     "cls": "SBViewSnapshotProvider",
-    "sel": "initWithWindowScene:view:orientation:",
-    "is_class": false,
-    "cname": "bp27_ext15_SBViewSnapshotProvider_initWithWindowScene_view_orientation",
-    "sig": "x,x,x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id",
-      "id",
-      "long long"
-    ],
-    "va": "0x22a85c534",
-    "insns": 41,
-    "exists_160": true
-  },
-  {
-    "cls": "SBViewSnapshotProvider",
     "sel": "setCompletionBlock:",
     "is_class": false,
     "cname": "bp27_ext15_SBViewSnapshotProvider_setCompletionBlock",
@@ -998,60 +903,6 @@
     ],
     "va": "0x22ac5c050",
     "insns": 2,
-    "exists_160": true
-  },
-  {
-    "cls": "SBPlatterHomeGestureManager",
-    "sel": "_allParticipants",
-    "is_class": false,
-    "cname": "bp27_ext15_SBPlatterHomeGestureManager__allParticipants",
-    "sig": "x,x",
-    "ret": "x",
-    "arg_types": [],
-    "va": "0x22a2f55d0",
-    "insns": 87,
-    "exists_160": true
-  },
-  {
-    "cls": "SBPlatterHomeGestureManager",
-    "sel": "_participantForHomeGestureContext:",
-    "is_class": false,
-    "cname": "bp27_ext15_SBPlatterHomeGestureManager__participantForHomeGestureContext",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a2f5ae8",
-    "insns": 100,
-    "exists_160": true
-  },
-  {
-    "cls": "SBPlatterHomeGestureManager",
-    "sel": "_removeHomeGestureContextForParticipant:",
-    "is_class": false,
-    "cname": "bp27_ext15_SBPlatterHomeGestureManager__removeHomeGestureContextForParticipant",
-    "sig": "x,x,x",
-    "ret": "v",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a38a3cc",
-    "insns": 38,
-    "exists_160": true
-  },
-  {
-    "cls": "SBPlatterHomeGestureManager",
-    "sel": "initWithDelegate:",
-    "is_class": false,
-    "cname": "bp27_ext15_SBPlatterHomeGestureManager_initWithDelegate",
-    "sig": "x,x,x",
-    "ret": "x",
-    "arg_types": [
-      "id"
-    ],
-    "va": "0x22a4d3a70",
-    "insns": 26,
     "exists_160": true
   },
   {

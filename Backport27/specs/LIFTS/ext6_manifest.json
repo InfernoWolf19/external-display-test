@@ -794,22 +794,6 @@
   },
   {
     "cls": "SBSplitDisplayItemSwitcherModifier",
-    "sel": "frameForLayoutRole:inAppLayout:withBounds:",
-    "is_class": false,
-    "cname": "bp27_ext6_SBSplitDisplayItemSwitcherModifier_frameForLayoutRole_inAppLayout_withBounds",
-    "sig": "x,x,x,x,d,d,d,d",
-    "ret": "rect",
-    "arg_types": [
-      "long long",
-      "id",
-      "struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; }"
-    ],
-    "va": "0x22a689fec",
-    "insns": 169,
-    "exists_160": true
-  },
-  {
-    "cls": "SBSplitDisplayItemSwitcherModifier",
     "sel": "handleEvent:",
     "is_class": false,
     "cname": "bp27_ext6_SBSplitDisplayItemSwitcherModifier_handleEvent",

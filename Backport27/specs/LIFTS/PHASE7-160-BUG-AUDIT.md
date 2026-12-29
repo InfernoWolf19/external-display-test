@@ -13,7 +13,6 @@ Strict `27.3.1` (`24C101`) port rule: `Backport162/` stays strictly read-only. N
 | `g2e_closesmooth` | Home-swipe close jumps abruptly at start | `OPEN` | Wave 2C |
 | `g2f_closepivot` | Home-icon zoom shrinks asymmetrically around `(0.5, 0.5)` | `LIVE-HOOKED` (interim guard in `BP27SwitcherLiveFixes.m`) | Replace with Wave 2C (`SBFullScreen*SwitcherModifier` lift) |
 | `g2f_closecrop` | Card not cropped to icon-shaped box during close zoom | `OPEN` | Wave 2C |
-| `g2g_hoverexit` | Stuck resize arrows when pointer moves between displays | `OPEN` | Wave 7C (`pointeruid` + `backboardd` + Wave 4/7) |
 | `g2h_maskshadow` | Drop shadow pops around icon zoom | `OPEN` | Wave 2C / Wave 4A |
 | `SMT` (`smtoggle`) | `SBChamoisWindowingEverEnabled` education gate blocks Settings & CC toggle | `LIVE-HOOKED` (`BP27SystemUI.m`, `BP27Settings.m`, `BP27SwitcherLiveFixes.m`) | Complete (needs device test) |
 | `EDE` | External display enablement | `LIVE-HOOKED / NEEDS EXT DISPLAY` (`BP27DisplayProvider.m`, `BP27ExtendedDisplayController.m`, `BP27DisplayScale.m`) | `SpringBoardDisplay` 1:1 port wired; needs ext monitor |
