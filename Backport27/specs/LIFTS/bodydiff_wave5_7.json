@@ -1,0 +1,2961 @@
+[
+  {
+    "class": "SBTopAffordanceViewController",
+    "present_160": true,
+    "present_2731": true,
+    "count_160": 85,
+    "count_2731": 50,
+    "same_sig": [
+      "-.cxx_destruct",
+      "-_dismissIfNeededWithLocation:window:",
+      "-_lockScreenUIDidLock:",
+      "-_updateStyleForOverrideUserInterfaceStyle",
+      "-affordancePresenceController:didChangeToPresence:",
+      "-autoHides",
+      "-dealloc",
+      "-delegate",
+      "-dismissAnimated:",
+      "-initWithDeviceApplicationSceneHandle:",
+      "-isExpanded",
+      "-isHidden",
+      "-isHighlighted",
+      "-loadView",
+      "-setAutoHides:",
+      "-setDelegate:",
+      "-setHidden:",
+      "-setHidden:forReason:animated:",
+      "-setHighlighted:",
+      "-setOverrideUserInterfaceStyle:",
+      "-shouldAutorotate",
+      "-traitCollectionDidChange:",
+      "-transientUI:wasIndirectPannedToDismissFromGestureRecognizer:",
+      "-transientUIHandledTouch:withSystemGestureRecognizer:",
+      "-viewDidLoad"
+    ],
+    "sig_changed": [],
+    "only_2731": [
+      {
+        "sel": "-_handleWindowControlsHover:",
+        "sig": "- (void)_handleWindowControlsHover:(id)hover",
+        "va": null
+      },
+      {
+        "sel": "-_safeAreaEdgeInsetsForSettings:",
+        "sig": "- (struct UIEdgeInsets { double x0; double x1; double x2; double x3; })_safeAreaEdgeInsetsForSettings:(id)settings",
+        "va": null
+      },
+      {
+        "sel": "-_setWindowControlsLayout:",
+        "sig": "- (void)_setWindowControlsLayout:(struct SBWindowControlsLayout { long long x0; _Bool x1; struct CGPoint { double x0; double x1; } x2; })layout",
+        "va": null
+      },
+      {
+        "sel": "-_updateWindowControlsLayoutAnimated:previousLayout:",
+        "sig": "- (void)_updateWindowControlsLayoutAnimated:(_Bool)animated previousLayout:(struct SBWindowControlsLayout { long long x0; _Bool x1; struct CGPoint { double x0; double x1; } x2; })layout",
+        "va": null
+      },
+      {
+        "sel": "-_updateWindowControlsViewFrame",
+        "sig": "- (void)_updateWindowControlsViewFrame",
+        "va": null
+      },
+      {
+        "sel": "-_updateWindowControlsViewFrameHidden:",
+        "sig": "- (void)_updateWindowControlsViewFrameHidden:(_Bool)hidden",
+        "va": null
+      },
+      {
+        "sel": "-_windowControlsAccessibilityIdentifier",
+        "sig": "- (id)_windowControlsAccessibilityIdentifier",
+        "va": null
+      },
+      {
+        "sel": "-activeAppearance",
+        "sig": "- (long long)activeAppearance",
+        "va": null
+      },
+      {
+        "sel": "-gestureRecognizer:shouldRecognizeSimultaneouslyWithGestureRecognizer:",
+        "sig": "- (_Bool)gestureRecognizer:(id)recognizer shouldRecognizeSimultaneouslyWithGestureRecognizer:(id)recognizer",
+        "va": null
+      },
+      {
+        "sel": "-sceneHandle:clientConnectedForScene:",
+        "sig": "- (void)sceneHandle:(id)handle clientConnectedForScene:(id)scene",
+        "va": null
+      },
+      {
+        "sel": "-sceneHandle:didUpdateSettingsWithDiff:previousSettings:",
+        "sig": "- (void)sceneHandle:(id)handle didUpdateSettingsWithDiff:(id)diff previousSettings:(id)settings",
+        "va": null
+      },
+      {
+        "sel": "-setActiveAppearance:",
+        "sig": "- (void)setActiveAppearance:(long long)appearance",
+        "va": null
+      },
+      {
+        "sel": "-updateTopAffordanceContextMenuWithOptions:selectedActionType:layout:hidden:interfaceOrientation:",
+        "sig": "- (void)updateTopAffordanceContextMenuWithOptions:(long long)options selectedActionType:(long long)type layout:(struct SBWindowControlsLayout { long long x0; _Bool x1; struct CGPoint { double x0; double x1; } x2; })layout hidden:(_Bool)hidden interfaceOrientation:(long long)orientation",
+        "va": null
+      },
+      {
+        "sel": "-updateWindowControlsAdaptiveStyle:adaptive:",
+        "sig": "- (void)updateWindowControlsAdaptiveStyle:(long long)style adaptive:(_Bool)adaptive",
+        "va": null
+      },
+      {
+        "sel": "-updateWindowControlsLayout:",
+        "sig": "- (void)updateWindowControlsLayout:(struct SBWindowControlsLayout { long long x0; _Bool x1; struct CGPoint { double x0; double x1; } x2; })layout",
+        "va": null
+      },
+      {
+        "sel": "-viewWillLayoutSubviews",
+        "sig": "- (void)viewWillLayoutSubviews",
+        "va": null
+      },
+      {
+        "sel": "-windowControlsView",
+        "sig": "- (id)windowControlsView",
+        "va": null
+      },
+      {
+        "sel": "-windowControlsViewController:didRequestAction:",
+        "sig": "- (void)windowControlsViewController:(id)controller didRequestAction:(unsigned long long)action",
+        "va": null
+      },
+      {
+        "sel": "-windowControlsViewController:didRequestArrangeWithConfiguration:",
+        "sig": "- (void)windowControlsViewController:(id)controller didRequestArrangeWithConfiguration:(unsigned long long)configuration",
+        "va": null
+      },
+      {
+        "sel": "-windowControlsViewController:didRequestMoveToDisplay:",
+        "sig": "- (void)windowControlsViewController:(id)controller didRequestMoveToDisplay:(unsigned long long)display",
+        "va": null
+      },
+      {
+        "sel": "-windowControlsViewController:didRequestSlideOverAction:",
+        "sig": "- (void)windowControlsViewController:(id)controller didRequestSlideOverAction:(unsigned long long)action",
+        "va": null
+      },
+      {
+        "sel": "-windowControlsViewController:didRequestTileToPosition:",
+        "sig": "- (void)windowControlsViewController:(id)controller didRequestTileToPosition:(unsigned long long)position",
+        "va": null
+      },
+      {
+        "sel": "-windowControlsViewControllerDidRequestAddAnotherWindow:",
+        "sig": "- (void)windowControlsViewControllerDidRequestAddAnotherWindow:(id)window",
+        "va": null
+      },
+      {
+        "sel": "-windowControlsViewControllerWillCollapse:",
+        "sig": "- (void)windowControlsViewControllerWillCollapse:(id)collapse",
+        "va": null
+      },
+      {
+        "sel": "-windowControlsViewControllerWillExpand:",
+        "sig": "- (void)windowControlsViewControllerWillExpand:(id)expand",
+        "va": null
+      }
+    ],
+    "only_160": [
+      {
+        "sel": "+collapsedHitTestWidth",
+        "sig": "+ (double)collapsedHitTestWidth",
+        "va": null
+      },
+      {
+        "sel": "+imageForAction:interfaceOrientation:",
+        "sig": "+ (id)imageForAction:(long long)action interfaceOrientation:(long long)orientation",
+        "va": null
+      },
+      {
+        "sel": "+landscapeImageNameForAction:",
+        "sig": "+ (id)landscapeImageNameForAction:(long long)action",
+        "va": null
+      },
+      {
+        "sel": "+portraitImageNameForAction:",
+        "sig": "+ (id)portraitImageNameForAction:(long long)action",
+        "va": null
+      },
+      {
+        "sel": "+symbolConfiguration",
+        "sig": "+ (id)symbolConfiguration",
+        "va": null
+      },
+      {
+        "sel": "-_animateWithSettings:mode:animations:",
+        "sig": "- (void)_animateWithSettings:(id)settings mode:(long long)mode animations:(id /* block */)animations",
+        "va": null
+      },
+      {
+        "sel": "-_animationSettingsForTopAffordanceMode:",
+        "sig": "- (id)_animationSettingsForTopAffordanceMode:(long long)mode",
+        "va": null
+      },
+      {
+        "sel": "-_applicationIsInOrCanMoveToSplitViewFromLayoutRole:",
+        "sig": "- (_Bool)_applicationIsInOrCanMoveToSplitViewFromLayoutRole:(long long)role",
+        "va": null
+      },
+      {
+        "sel": "-_applicationSupportsAnyAffordanceActions",
+        "sig": "- (_Bool)_applicationSupportsAnyAffordanceActions",
+        "va": null
+      },
+      {
+        "sel": "-_applicationSupportsMedusa",
+        "sig": "- (_Bool)_applicationSupportsMedusa",
+        "va": null
+      },
+      {
+        "sel": "-_defaultCenterYOffset",
+        "sig": "- (double)_defaultCenterYOffset",
+        "va": null
+      },
+      {
+        "sel": "-_emitAnalyticsEventForMenuInteraction:",
+        "sig": "- (void)_emitAnalyticsEventForMenuInteraction:(long long)interaction",
+        "va": null
+      },
+      {
+        "sel": "-_hasLoadedPillSubviews",
+        "sig": "- (_Bool)_hasLoadedPillSubviews",
+        "va": null
+      },
+      {
+        "sel": "-_isChamoisWindowingUIEnabled",
+        "sig": "- (_Bool)_isChamoisWindowingUIEnabled",
+        "va": null
+      },
+      {
+        "sel": "-_loadPillBackgroundAndContentViews",
+        "sig": "- (void)_loadPillBackgroundAndContentViews",
+        "va": null
+      },
+      {
+        "sel": "-_loadPillMessageView",
+        "sig": "- (void)_loadPillMessageView",
+        "va": null
+      },
+      {
+        "sel": "-_loadPillSubviewsIfNeeded",
+        "sig": "- (void)_loadPillSubviewsIfNeeded",
+        "va": null
+      },
+      {
+        "sel": "-_localizedMenuTitleForKey:",
+        "sig": "- (id)_localizedMenuTitleForKey:(id)key",
+        "va": null
+      },
+      {
+        "sel": "-_makeDotsView",
+        "sig": "- (id)_makeDotsView",
+        "va": null
+      },
+      {
+        "sel": "-_makePillBackgroundContainerView",
+        "sig": "- (id)_makePillBackgroundContainerView",
+        "va": null
+      },
+      {
+        "sel": "-_makePillBackgroundViewCaptureOnly:",
+        "sig": "- (id)_makePillBackgroundViewCaptureOnly:(_Bool)only",
+        "va": null
+      },
+      {
+        "sel": "-_makePillContentsView",
+        "sig": "- (id)_makePillContentsView",
+        "va": null
+      },
+      {
+        "sel": "-_makePillShadowView",
+        "sig": "- (id)_makePillShadowView",
+        "va": null
+      },
+      {
+        "sel": "-_primaryApplicationSupportsMedusa",
+        "sig": "- (_Bool)_primaryApplicationSupportsMedusa",
+        "va": null
+      },
+      {
+        "sel": "-_setSystemPointerInteractionEnabled:",
+        "sig": "- (void)_setSystemPointerInteractionEnabled:(_Bool)enabled",
+        "va": null
+      },
+      {
+        "sel": "-_setTopAffordanceMode:animated:",
+        "sig": "- (void)_setTopAffordanceMode:(long long)mode animated:(_Bool)animated",
+        "va": null
+      },
+      {
+        "sel": "-_shouldEnableMoveToDisplayMenu",
+        "sig": "- (_Bool)_shouldEnableMoveToDisplayMenu",
+        "va": null
+      },
+      {
+        "sel": "-_updateDotsForTopAffordanceMode:animated:",
+        "sig": "- (void)_updateDotsForTopAffordanceMode:(long long)mode animated:(_Bool)animated",
+        "va": null
+      },
+      {
+        "sel": "-_updatePillContentsIfNeededForCurrentTopAffordanceMode:previousTopAffordanceMode:",
+        "sig": "- (void)_updatePillContentsIfNeededForCurrentTopAffordanceMode:(long long)mode previousTopAffordanceMode:(long long)mode",
+        "va": null
+      },
+      {
+        "sel": "-_updatePillForTopAffordanceMode:animated:",
+        "sig": "- (void)_updatePillForTopAffordanceMode:(long long)mode animated:(_Bool)animated",
+        "va": null
+      },
+      {
+        "sel": "-addToSetAction",
+        "sig": "- (id)addToSetAction",
+        "va": null
+      },
+      {
+        "sel": "-additionalTopInset",
+        "sig": "- (double)additionalTopInset",
+        "va": null
+      },
+      {
+        "sel": "-captureOnlyPillBackgroundView",
+        "sig": "- (id)captureOnlyPillBackgroundView",
+        "va": null
+      },
+      {
+        "sel": "-closeAction",
+        "sig": "- (id)closeAction",
+        "va": null
+      },
+      {
+        "sel": "-dotsView",
+        "sig": "- (id)dotsView",
+        "va": null
+      },
+      {
+        "sel": "-fullScreenAction",
+        "sig": "- (id)fullScreenAction",
+        "va": null
+      },
+      {
+        "sel": "-leftSplitAction",
+        "sig": "- (id)leftSplitAction",
+        "va": null
+      },
+      {
+        "sel": "-maximizationAction",
+        "sig": "- (id)maximizationAction",
+        "va": null
+      },
+      {
+        "sel": "-menu",
+        "sig": "- (id)menu",
+        "va": null
+      },
+      {
+        "sel": "-moveToDisplayAction",
+        "sig": "- (id)moveToDisplayAction",
+        "va": null
+      },
+      {
+        "sel": "-pillBackgroundContainerView",
+        "sig": "- (id)pillBackgroundContainerView",
+        "va": null
+      },
+      {
+        "sel": "-pillBackgroundView",
+        "sig": "- (id)pillBackgroundView",
+        "va": null
+      },
+      {
+        "sel": "-pillContentsView",
+        "sig": "- (id)pillContentsView",
+        "va": null
+      },
+      {
+        "sel": "-pillShadowView",
+        "sig": "- (id)pillShadowView",
+        "va": null
+      },
+      {
+        "sel": "-presentTransientMessageWithImage:title:subtitle:duration:animated:",
+        "sig": "- (void)presentTransientMessageWithImage:(id)image title:(id)title subtitle:(id)subtitle duration:(double)duration animated:(_Bool)animated",
+        "va": null
+      },
+      {
+        "sel": "-removeFromSetAction",
+        "sig": "- (id)removeFromSetAction",
+        "va": null
+      },
+      {
+        "sel": "-rightSplitAction",
+        "sig": "- (id)rightSplitAction",
+        "va": null
+      },
+      {
+        "sel": "-sceneHandle",
+        "sig": "- (id)sceneHandle",
+        "va": null
+      },
+      {
+        "sel": "-setAdditionalTopInset:",
+        "sig": "- (void)setAdditionalTopInset:(double)inset",
+        "va": null
+      },
+      {
+        "sel": "-setStyleSettings:",
+        "sig": "- (void)setStyleSettings:(id)settings",
+        "va": null
+      },
+      {
+        "sel": "-setTopAffordanceMode:",
+        "sig": "- (void)setTopAffordanceMode:(long long)mode",
+        "va": null
+      },
+      {
+        "sel": "-setTopAffordanceMode:animated:",
+        "sig": "- (void)setTopAffordanceMode:(long long)mode animated:(_Bool)animated",
+        "va": null
+      },
+      {
+        "sel": "-slideOverAction",
+        "sig": "- (id)slideOverAction",
+        "va": null
+      },
+      {
+        "sel": "-splitViewAction",
+        "sig": "- (id)splitViewAction",
+        "va": null
+      },
+      {
+        "sel": "-splitViewMenu",
+        "sig": "- (id)splitViewMenu",
+        "va": null
+      },
+      {
+        "sel": "-styleSettings",
+        "sig": "- (id)styleSettings",
+        "va": null
+      },
+      {
+        "sel": "-topAffordanceDotsViewWillDismissMenu:",
+        "sig": "- (void)topAffordanceDotsViewWillDismissMenu:(id)menu",
+        "va": null
+      },
+      {
+        "sel": "-topAffordanceDotsViewWillPresentMenu:",
+        "sig": "- (void)topAffordanceDotsViewWillPresentMenu:(id)menu",
+        "va": null
+      },
+      {
+        "sel": "-topAffordanceMode",
+        "sig": "- (long long)topAffordanceMode",
+        "va": null
+      },
+      {
+        "sel": "-updateContextMenuWithLayoutRole:spaceConfiguration:floatingConfiguration:interfaceOrientation:isZoomed:",
+        "sig": "- (void)updateContextMenuWithLayoutRole:(long long)role spaceConfiguration:(long long)configuration floatingConfiguration:(long long)configuration interfaceOrientation:(long long)orientation isZoomed:(_Bool)zoomed",
+        "va": null
+      }
+    ]
+  },
+  {
+    "class": "SBWindowControlsWrapperView",
+    "present_160": false,
+    "present_2731": true,
+    "count_160": 0,
+    "count_2731": 4,
+    "same_sig": [],
+    "sig_changed": [],
+    "only_2731": [
+      {
+        "sel": "-.cxx_destruct",
+        "sig": "- (void).cxx_destruct",
+        "va": null
+      },
+      {
+        "sel": "-initWithWindowControlsView:",
+        "sig": "- (id)initWithWindowControlsView:(id)view",
+        "va": null
+      },
+      {
+        "sel": "-layoutSubviews",
+        "sig": "- (void)layoutSubviews",
+        "va": null
+      },
+      {
+        "sel": "-pointInside:withEvent:",
+        "sig": "- (_Bool)pointInside:(struct CGPoint { double x0; double x1; })inside withEvent:(id)event",
+        "va": null
+      }
+    ],
+    "only_160": []
+  },
+  {
+    "class": "SBMenuBarManager",
+    "present_160": false,
+    "present_2731": true,
+    "count_160": 0,
+    "count_2731": 172,
+    "same_sig": [],
+    "sig_changed": [],
+    "only_2731": [
+      {
+        "sel": "-.cxx_destruct",
+        "sig": "- (void).cxx_destruct",
+        "va": null
+      },
+      {
+        "sel": "-_acquireHideAppStatusBarAssertionIfNeeded",
+        "sig": "- (void)_acquireHideAppStatusBarAssertionIfNeeded",
+        "va": null
+      },
+      {
+        "sel": "-_acquireHideSystemStatusBarAssertionIfNeeded",
+        "sig": "- (void)_acquireHideSystemStatusBarAssertionIfNeeded",
+        "va": null
+      },
+      {
+        "sel": "-_addWindowControlsToPersistentMenuBarIfNecessaryWithCompletion:",
+        "sig": "- (void)_addWindowControlsToPersistentMenuBarIfNecessaryWithCompletion:(id /* block */)completion",
+        "va": null
+      },
+      {
+        "sel": "-_animationBlockForRestoringLeadingStatusBarRegionUnderWindowControls",
+        "sig": "- (id /* block */)_animationBlockForRestoringLeadingStatusBarRegionUnderWindowControls",
+        "va": null
+      },
+      {
+        "sel": "-_applicationNameForOverlayStatusBar",
+        "sig": "- (id)_applicationNameForOverlayStatusBar",
+        "va": null
+      },
+      {
+        "sel": "-_cancelDismissPeekedMenuBarTimer",
+        "sig": "- (void)_cancelDismissPeekedMenuBarTimer",
+        "va": null
+      },
+      {
+        "sel": "-_cancelMenuRevealTimer",
+        "sig": "- (void)_cancelMenuRevealTimer",
+        "va": null
+      },
+      {
+        "sel": "-_cleanupMenuBarActivationViewForAppStatusBar:",
+        "sig": "- (void)_cleanupMenuBarActivationViewForAppStatusBar:(_Bool)bar",
+        "va": null
+      },
+      {
+        "sel": "-_createWindowControlsViewControllerIfNecessary",
+        "sig": "- (void)_createWindowControlsViewControllerIfNecessary",
+        "va": null
+      },
+      {
+        "sel": "-_createWindowIfNeeded",
+        "sig": "- (void)_createWindowIfNeeded",
+        "va": null
+      },
+      {
+        "sel": "-_dismissMenuBarAnimated:clearStatusBarAssertions:",
+        "sig": "- (void)_dismissMenuBarAnimated:(_Bool)animated clearStatusBarAssertions:(_Bool)assertions",
+        "va": null
+      },
+      {
+        "sel": "-_dismissMenuBarAnimated:clearStatusBarAssertions:withCompletion:",
+        "sig": "- (void)_dismissMenuBarAnimated:(_Bool)animated clearStatusBarAssertions:(_Bool)assertions withCompletion:(id /* block */)completion",
+        "va": null
+      },
+      {
+        "sel": "-_handleAdjustPresentedMenuHoverGesture:",
+        "sig": "- (void)_handleAdjustPresentedMenuHoverGesture:(id)gesture",
+        "va": null
+      },
+      {
+        "sel": "-_handleContentSizeCategoryDidChange:",
+        "sig": "- (void)_handleContentSizeCategoryDidChange:(id)change",
+        "va": null
+      },
+      {
+        "sel": "-_handleCoverSheetDidDismiss:",
+        "sig": "- (void)_handleCoverSheetDidDismiss:(id)dismiss",
+        "va": null
+      },
+      {
+        "sel": "-_handleCoverSheetDidPresent:",
+        "sig": "- (void)_handleCoverSheetDidPresent:(id)present",
+        "va": null
+      },
+      {
+        "sel": "-_handleDismissMenuBarHoverGesture:",
+        "sig": "- (void)_handleDismissMenuBarHoverGesture:(id)gesture",
+        "va": null
+      },
+      {
+        "sel": "-_handleGuidedAccessActivationChanged:",
+        "sig": "- (void)_handleGuidedAccessActivationChanged:(id)changed",
+        "va": null
+      },
+      {
+        "sel": "-_handleMenuBarActivationLongPressGesture:",
+        "sig": "- (void)_handleMenuBarActivationLongPressGesture:(id)gesture",
+        "va": null
+      },
+      {
+        "sel": "-_handleMenuBarActivationPanGesture:",
+        "sig": "- (void)_handleMenuBarActivationPanGesture:(id)gesture",
+        "va": null
+      },
+      {
+        "sel": "-_handleMenuBarActivationTapGesture:",
+        "sig": "- (void)_handleMenuBarActivationTapGesture:(id)gesture",
+        "va": null
+      },
+      {
+        "sel": "-_handleShowMenuBarHoverGesture:",
+        "sig": "- (void)_handleShowMenuBarHoverGesture:(id)gesture",
+        "va": null
+      },
+      {
+        "sel": "-_hitTestInMenuBarContentWithPoint:gestureWindow:",
+        "sig": "- (_Bool)_hitTestInMenuBarContentWithPoint:(struct CGPoint { double x0; double x1; })point gestureWindow:(id)window",
+        "va": null
+      },
+      {
+        "sel": "-_hitTestInMenuBarWindowWithPoint:gestureWindow:",
+        "sig": "- (_Bool)_hitTestInMenuBarWindowWithPoint:(struct CGPoint { double x0; double x1; })point gestureWindow:(id)window",
+        "va": null
+      },
+      {
+        "sel": "-_isAppStatusBarPartLightWithResolvedStyle:appStyleAttributes:",
+        "sig": "- (_Bool)_isAppStatusBarPartLightWithResolvedStyle:(long long)style appStyleAttributes:(id)attributes",
+        "va": null
+      },
+      {
+        "sel": "-_isForegroundColorLight:",
+        "sig": "- (_Bool)_isForegroundColorLight:(id)light",
+        "va": null
+      },
+      {
+        "sel": "-_isMenuBarGenerallyDisabled",
+        "sig": "- (_Bool)_isMenuBarGenerallyDisabled",
+        "va": null
+      },
+      {
+        "sel": "-_isPointerOverMenuBarRegion",
+        "sig": "- (_Bool)_isPointerOverMenuBarRegion",
+        "va": null
+      },
+      {
+        "sel": "-_isTopScreenEdgeProtectedForScene:",
+        "sig": "- (_Bool)_isTopScreenEdgeProtectedForScene:(id)scene",
+        "va": null
+      },
+      {
+        "sel": "-_menuBarPrefersPersistentDisplay",
+        "sig": "- (_Bool)_menuBarPrefersPersistentDisplay",
+        "va": null
+      },
+      {
+        "sel": "-_menuBarProvidingAppExists",
+        "sig": "- (_Bool)_menuBarProvidingAppExists",
+        "va": null
+      },
+      {
+        "sel": "-_notifyObserversOfVisibilityChange",
+        "sig": "- (void)_notifyObserversOfVisibilityChange",
+        "va": null
+      },
+      {
+        "sel": "-_removeWindowControlsFromPersistentMenuBarIfNecessary",
+        "sig": "- (void)_removeWindowControlsFromPersistentMenuBarIfNecessary",
+        "va": null
+      },
+      {
+        "sel": "-_scheduleDismissPeekedMenuBarTimerIfNecessary",
+        "sig": "- (void)_scheduleDismissPeekedMenuBarTimerIfNecessary",
+        "va": null
+      },
+      {
+        "sel": "-_scheduleMenuRevealTimer",
+        "sig": "- (void)_scheduleMenuRevealTimer",
+        "va": null
+      },
+      {
+        "sel": "-_setMenuBarVisible:animated:userInitiated:clearStatusBarAssertionsForDismissal:",
+        "sig": "- (void)_setMenuBarVisible:(_Bool)visible animated:(_Bool)animated userInitiated:(_Bool)initiated clearStatusBarAssertionsForDismissal:(_Bool)dismissal",
+        "va": null
+      },
+      {
+        "sel": "-_setupTransitionHelperStatusBarIfNeededForTransitioningToPresented:",
+        "sig": "- (void)_setupTransitionHelperStatusBarIfNeededForTransitioningToPresented:(_Bool)presented",
+        "va": null
+      },
+      {
+        "sel": "-_setupWindowControlsWrapperView",
+        "sig": "- (void)_setupWindowControlsWrapperView",
+        "va": null
+      },
+      {
+        "sel": "-_updateHideSystemStatusBarAssertionForCurrentContext",
+        "sig": "- (void)_updateHideSystemStatusBarAssertionForCurrentContext",
+        "va": null
+      },
+      {
+        "sel": "-_updateMenuBarActivationViewVisibilityForMenuBarAvailability:",
+        "sig": "- (void)_updateMenuBarActivationViewVisibilityForMenuBarAvailability:(_Bool)availability",
+        "va": null
+      },
+      {
+        "sel": "-_updateMenuBarActivationViewsWithApplicationName:",
+        "sig": "- (void)_updateMenuBarActivationViewsWithApplicationName:(id)name",
+        "va": null
+      },
+      {
+        "sel": "-_updateMenuBarVisibilityWithRequestedVisibility:preserveMenuBarIfInteractionOngoing:",
+        "sig": "- (void)_updateMenuBarVisibilityWithRequestedVisibility:(_Bool)visibility preserveMenuBarIfInteractionOngoing:(_Bool)ongoing",
+        "va": null
+      },
+      {
+        "sel": "-_updatePersistentMenuBarStyleIfNecessary",
+        "sig": "- (void)_updatePersistentMenuBarStyleIfNecessary",
+        "va": null
+      },
+      {
+        "sel": "-addObserver:",
+        "sig": "- (void)addObserver:(id)observer",
+        "va": null
+      },
+      {
+        "sel": "-adjustPresentedMenuHoverGestureRecognizer",
+        "sig": "- (id)adjustPresentedMenuHoverGestureRecognizer",
+        "va": null
+      },
+      {
+        "sel": "-appNameMenuBarProvider",
+        "sig": "- (id)appNameMenuBarProvider",
+        "va": null
+      },
+      {
+        "sel": "-appNameStatusBarOverlayData",
+        "sig": "- (id)appNameStatusBarOverlayData",
+        "va": null
+      },
+      {
+        "sel": "-appStatusBarLongPressActivationGesture",
+        "sig": "- (id)appStatusBarLongPressActivationGesture",
+        "va": null
+      },
+      {
+        "sel": "-appStatusBarPanActivationGesture",
+        "sig": "- (id)appStatusBarPanActivationGesture",
+        "va": null
+      },
+      {
+        "sel": "-appStatusBarTapActivationGesture",
+        "sig": "- (id)appStatusBarTapActivationGesture",
+        "va": null
+      },
+      {
+        "sel": "-appStatusBarThatContainsActivationView",
+        "sig": "- (id)appStatusBarThatContainsActivationView",
+        "va": null
+      },
+      {
+        "sel": "-availableWidthForWindowControlsView",
+        "sig": "- (double)availableWidthForWindowControlsView",
+        "va": null
+      },
+      {
+        "sel": "-cancelMenuBarRevealForHeldModifierKey",
+        "sig": "- (void)cancelMenuBarRevealForHeldModifierKey",
+        "va": null
+      },
+      {
+        "sel": "-containerHeight",
+        "sig": "- (double)containerHeight",
+        "va": null
+      },
+      {
+        "sel": "-containerHeightForMenuBarViewController:",
+        "sig": "- (double)containerHeightForMenuBarViewController:(id)controller",
+        "va": null
+      },
+      {
+        "sel": "-contentHeightForMenuBarViewController:",
+        "sig": "- (double)contentHeightForMenuBarViewController:(id)controller",
+        "va": null
+      },
+      {
+        "sel": "-currentMenuBarApplicationName",
+        "sig": "- (id)currentMenuBarApplicationName",
+        "va": null
+      },
+      {
+        "sel": "-currentMenuBarRecipientSceneHandle",
+        "sig": "- (id)currentMenuBarRecipientSceneHandle",
+        "va": null
+      },
+      {
+        "sel": "-demoLayoutAttributesForDisplayItem:",
+        "sig": "- (id)demoLayoutAttributesForDisplayItem:(id)item",
+        "va": null
+      },
+      {
+        "sel": "-dismissPeekedMenuTimer",
+        "sig": "- (id)dismissPeekedMenuTimer",
+        "va": null
+      },
+      {
+        "sel": "-dismissWindowControlsMenuForMainMenuPresentation",
+        "sig": "- (void)dismissWindowControlsMenuForMainMenuPresentation",
+        "va": null
+      },
+      {
+        "sel": "-flashMainMenuIfPossible:",
+        "sig": "- (void)flashMainMenuIfPossible:(id)possible",
+        "va": null
+      },
+      {
+        "sel": "-gestureDefaults",
+        "sig": "- (id)gestureDefaults",
+        "va": null
+      },
+      {
+        "sel": "-gestureRecognizer:shouldReceiveTouch:",
+        "sig": "- (_Bool)gestureRecognizer:(id)recognizer shouldReceiveTouch:(id)touch",
+        "va": null
+      },
+      {
+        "sel": "-guidedAccessSystemGestureDisableAssertion",
+        "sig": "- (id)guidedAccessSystemGestureDisableAssertion",
+        "va": null
+      },
+      {
+        "sel": "-heldModifierKeyRevealTimer",
+        "sig": "- (id)heldModifierKeyRevealTimer",
+        "va": null
+      },
+      {
+        "sel": "-hideAppStatusBarAssertion",
+        "sig": "- (id)hideAppStatusBarAssertion",
+        "va": null
+      },
+      {
+        "sel": "-hostKeyboardShortcutsForMainMenu:",
+        "sig": "- (id)hostKeyboardShortcutsForMainMenu:(id)menu",
+        "va": null
+      },
+      {
+        "sel": "-initWithWindowScene:applicationController:",
+        "sig": "- (id)initWithWindowScene:(id)scene applicationController:(id)controller",
+        "va": null
+      },
+      {
+        "sel": "-isMenuBarBecomingVisible",
+        "sig": "- (_Bool)isMenuBarBecomingVisible",
+        "va": null
+      },
+      {
+        "sel": "-isMenuBarDismissing",
+        "sig": "- (_Bool)isMenuBarDismissing",
+        "va": null
+      },
+      {
+        "sel": "-isMenuBarPeeking",
+        "sig": "- (_Bool)isMenuBarPeeking",
+        "va": null
+      },
+      {
+        "sel": "-isMenuBarSupported",
+        "sig": "- (_Bool)isMenuBarSupported",
+        "va": null
+      },
+      {
+        "sel": "-isMenuBarVisible",
+        "sig": "- (_Bool)isMenuBarVisible",
+        "va": null
+      },
+      {
+        "sel": "-isPointInsideMenuBarContent:fromCoordinateSpace:",
+        "sig": "- (_Bool)isPointInsideMenuBarContent:(struct CGPoint { double x0; double x1; })content fromCoordinateSpace:(id)space",
+        "va": null
+      },
+      {
+        "sel": "-leadingItemSpacingForMenuBarViewController:",
+        "sig": "- (double)leadingItemSpacingForMenuBarViewController:(id)controller",
+        "va": null
+      },
+      {
+        "sel": "-mainMenuDidInvalidate:",
+        "sig": "- (void)mainMenuDidInvalidate:(id)invalidate",
+        "va": null
+      },
+      {
+        "sel": "-mainMenuProvider:didReceiveCommandInvocationNotification:",
+        "sig": "- (void)mainMenuProvider:(id)provider didReceiveCommandInvocationNotification:(id)notification",
+        "va": null
+      },
+      {
+        "sel": "-maximumContentWidthForMenuBarViewController:",
+        "sig": "- (double)maximumContentWidthForMenuBarViewController:(id)controller",
+        "va": null
+      },
+      {
+        "sel": "-menuBarActivationViewInAppStatusBar",
+        "sig": "- (id)menuBarActivationViewInAppStatusBar",
+        "va": null
+      },
+      {
+        "sel": "-menuBarActivationViewInSystemStatusBar",
+        "sig": "- (id)menuBarActivationViewInSystemStatusBar",
+        "va": null
+      },
+      {
+        "sel": "-menuBarDemoMenuProvider",
+        "sig": "- (id)menuBarDemoMenuProvider",
+        "va": null
+      },
+      {
+        "sel": "-menuBarDemoMenuProvider:applyDemoDisplayItemLayoutAttributesToScene:",
+        "sig": "- (void)menuBarDemoMenuProvider:(id)provider applyDemoDisplayItemLayoutAttributesToScene:(id)scene",
+        "va": null
+      },
+      {
+        "sel": "-menuBarDemoMenuProvider:displayItemLayoutAttributesForScene:",
+        "sig": "- (id)menuBarDemoMenuProvider:(id)provider displayItemLayoutAttributesForScene:(id)scene",
+        "va": null
+      },
+      {
+        "sel": "-menuBarDemoMenuProvider:minimizeSceneForDemo:",
+        "sig": "- (void)menuBarDemoMenuProvider:(id)provider minimizeSceneForDemo:(id)demo",
+        "va": null
+      },
+      {
+        "sel": "-menuBarSceneProvider",
+        "sig": "- (id)menuBarSceneProvider",
+        "va": null
+      },
+      {
+        "sel": "-menuBarSettings",
+        "sig": "- (id)menuBarSettings",
+        "va": null
+      },
+      {
+        "sel": "-menuBarStatusBar",
+        "sig": "- (id)menuBarStatusBar",
+        "va": null
+      },
+      {
+        "sel": "-menuBarUsesStatusBarCenterRegion",
+        "sig": "- (_Bool)menuBarUsesStatusBarCenterRegion",
+        "va": null
+      },
+      {
+        "sel": "-menuBarViewController",
+        "sig": "- (id)menuBarViewController",
+        "va": null
+      },
+      {
+        "sel": "-menuBarViewForStatusBar:",
+        "sig": "- (id)menuBarViewForStatusBar:(id)bar",
+        "va": null
+      },
+      {
+        "sel": "-menuBarWasRevealedFromPointer",
+        "sig": "- (_Bool)menuBarWasRevealedFromPointer",
+        "va": null
+      },
+      {
+        "sel": "-menuBarWindow",
+        "sig": "- (id)menuBarWindow",
+        "va": null
+      },
+      {
+        "sel": "-menuWillPresentForViewController:",
+        "sig": "- (void)menuWillPresentForViewController:(id)controller",
+        "va": null
+      },
+      {
+        "sel": "-observers",
+        "sig": "- (id)observers",
+        "va": null
+      },
+      {
+        "sel": "-oldStatusBarTranslatesAutoresizingMaskValue",
+        "sig": "- (_Bool)oldStatusBarTranslatesAutoresizingMaskValue",
+        "va": null
+      },
+      {
+        "sel": "-openHelpMenu",
+        "sig": "- (void)openHelpMenu",
+        "va": null
+      },
+      {
+        "sel": "-overrideClientNameForMainMenu:",
+        "sig": "- (id)overrideClientNameForMainMenu:(id)menu",
+        "va": null
+      },
+      {
+        "sel": "-overrideDisplayNameForMenuBarProvidingScene:",
+        "sig": "- (id)overrideDisplayNameForMenuBarProvidingScene:(id)scene",
+        "va": null
+      },
+      {
+        "sel": "-peekMenuBar",
+        "sig": "- (void)peekMenuBar",
+        "va": null
+      },
+      {
+        "sel": "-persistentMenuBarLeadingStyle",
+        "sig": "- (long long)persistentMenuBarLeadingStyle",
+        "va": null
+      },
+      {
+        "sel": "-pointerClientController",
+        "sig": "- (id)pointerClientController",
+        "va": null
+      },
+      {
+        "sel": "-pointerDismissMenuBarHoverGestureRecognizer",
+        "sig": "- (id)pointerDismissMenuBarHoverGestureRecognizer",
+        "va": null
+      },
+      {
+        "sel": "-pointerMenuRevealDelayTimer",
+        "sig": "- (id)pointerMenuRevealDelayTimer",
+        "va": null
+      },
+      {
+        "sel": "-pointerShowMenuBarHoverGestureRecognizer",
+        "sig": "- (id)pointerShowMenuBarHoverGestureRecognizer",
+        "va": null
+      },
+      {
+        "sel": "-presentGestureRecognizer",
+        "sig": "- (id)presentGestureRecognizer",
+        "va": null
+      },
+      {
+        "sel": "-removeObserver:",
+        "sig": "- (void)removeObserver:(id)observer",
+        "va": null
+      },
+      {
+        "sel": "-requestMenuBarVisibility:",
+        "sig": "- (void)requestMenuBarVisibility:(_Bool)visibility",
+        "va": null
+      },
+      {
+        "sel": "-sceneDidInvalidate:withContext:",
+        "sig": "- (void)sceneDidInvalidate:(id)invalidate withContext:(id)context",
+        "va": null
+      },
+      {
+        "sel": "-sceneMainMenuProvider",
+        "sig": "- (id)sceneMainMenuProvider",
+        "va": null
+      },
+      {
+        "sel": "-scheduleMenuBarRevealForHeldModifierKey",
+        "sig": "- (void)scheduleMenuBarRevealForHeldModifierKey",
+        "va": null
+      },
+      {
+        "sel": "-setAdjustPresentedMenuHoverGestureRecognizer:",
+        "sig": "- (void)setAdjustPresentedMenuHoverGestureRecognizer:(id)recognizer",
+        "va": null
+      },
+      {
+        "sel": "-setAppStatusBarLongPressActivationGesture:",
+        "sig": "- (void)setAppStatusBarLongPressActivationGesture:(id)gesture",
+        "va": null
+      },
+      {
+        "sel": "-setAppStatusBarPanActivationGesture:",
+        "sig": "- (void)setAppStatusBarPanActivationGesture:(id)gesture",
+        "va": null
+      },
+      {
+        "sel": "-setAppStatusBarTapActivationGesture:",
+        "sig": "- (void)setAppStatusBarTapActivationGesture:(id)gesture",
+        "va": null
+      },
+      {
+        "sel": "-setAppStatusBarThatContainsActivationView:",
+        "sig": "- (void)setAppStatusBarThatContainsActivationView:(id)view",
+        "va": null
+      },
+      {
+        "sel": "-setCurrentMenuBarApplicationName:",
+        "sig": "- (void)setCurrentMenuBarApplicationName:(id)name",
+        "va": null
+      },
+      {
+        "sel": "-setCurrentMenuBarRecipientSceneHandle:",
+        "sig": "- (void)setCurrentMenuBarRecipientSceneHandle:(id)handle",
+        "va": null
+      },
+      {
+        "sel": "-setDismissPeekedMenuTimer:",
+        "sig": "- (void)setDismissPeekedMenuTimer:(id)timer",
+        "va": null
+      },
+      {
+        "sel": "-setGestureDefaults:",
+        "sig": "- (void)setGestureDefaults:(id)defaults",
+        "va": null
+      },
+      {
+        "sel": "-setGuidedAccessSystemGestureDisableAssertion:",
+        "sig": "- (void)setGuidedAccessSystemGestureDisableAssertion:(id)assertion",
+        "va": null
+      },
+      {
+        "sel": "-setHeldModifierKeyRevealTimer:",
+        "sig": "- (void)setHeldModifierKeyRevealTimer:(id)timer",
+        "va": null
+      },
+      {
+        "sel": "-setHideAppStatusBarAssertion:",
+        "sig": "- (void)setHideAppStatusBarAssertion:(id)assertion",
+        "va": null
+      },
+      {
+        "sel": "-setMenuBarActivationViewInAppStatusBar:",
+        "sig": "- (void)setMenuBarActivationViewInAppStatusBar:(id)bar",
+        "va": null
+      },
+      {
+        "sel": "-setMenuBarActivationViewInSystemStatusBar:",
+        "sig": "- (void)setMenuBarActivationViewInSystemStatusBar:(id)bar",
+        "va": null
+      },
+      {
+        "sel": "-setMenuBarBecomingVisible:",
+        "sig": "- (void)setMenuBarBecomingVisible:(_Bool)visible",
+        "va": null
+      },
+      {
+        "sel": "-setMenuBarDemoMenuProvider:",
+        "sig": "- (void)setMenuBarDemoMenuProvider:(id)provider",
+        "va": null
+      },
+      {
+        "sel": "-setMenuBarDismissing:",
+        "sig": "- (void)setMenuBarDismissing:(_Bool)dismissing",
+        "va": null
+      },
+      {
+        "sel": "-setMenuBarPeeking:",
+        "sig": "- (void)setMenuBarPeeking:(_Bool)peeking",
+        "va": null
+      },
+      {
+        "sel": "-setMenuBarSceneProvider:",
+        "sig": "- (void)setMenuBarSceneProvider:(id)provider",
+        "va": null
+      },
+      {
+        "sel": "-setMenuBarSettings:",
+        "sig": "- (void)setMenuBarSettings:(id)settings",
+        "va": null
+      },
+      {
+        "sel": "-setMenuBarStatusBar:",
+        "sig": "- (void)setMenuBarStatusBar:(id)bar",
+        "va": null
+      },
+      {
+        "sel": "-setMenuBarViewController:",
+        "sig": "- (void)setMenuBarViewController:(id)controller",
+        "va": null
+      },
+      {
+        "sel": "-setMenuBarVisible:",
+        "sig": "- (void)setMenuBarVisible:(_Bool)visible",
+        "va": null
+      },
+      {
+        "sel": "-setMenuBarWasRevealedFromPointer:",
+        "sig": "- (void)setMenuBarWasRevealedFromPointer:(_Bool)pointer",
+        "va": null
+      },
+      {
+        "sel": "-setMenuBarWindow:",
+        "sig": "- (void)setMenuBarWindow:(id)window",
+        "va": null
+      },
+      {
+        "sel": "-setObservers:",
+        "sig": "- (void)setObservers:(id)observers",
+        "va": null
+      },
+      {
+        "sel": "-setOldStatusBarTranslatesAutoresizingMaskValue:",
+        "sig": "- (void)setOldStatusBarTranslatesAutoresizingMaskValue:(_Bool)value",
+        "va": null
+      },
+      {
+        "sel": "-setPersistentMenuBarLeadingStyle:",
+        "sig": "- (void)setPersistentMenuBarLeadingStyle:(long long)style",
+        "va": null
+      },
+      {
+        "sel": "-setPointerClientController:",
+        "sig": "- (void)setPointerClientController:(id)controller",
+        "va": null
+      },
+      {
+        "sel": "-setPointerDismissMenuBarHoverGestureRecognizer:",
+        "sig": "- (void)setPointerDismissMenuBarHoverGestureRecognizer:(id)recognizer",
+        "va": null
+      },
+      {
+        "sel": "-setPointerMenuRevealDelayTimer:",
+        "sig": "- (void)setPointerMenuRevealDelayTimer:(id)timer",
+        "va": null
+      },
+      {
+        "sel": "-setPointerShowMenuBarHoverGestureRecognizer:",
+        "sig": "- (void)setPointerShowMenuBarHoverGestureRecognizer:(id)recognizer",
+        "va": null
+      },
+      {
+        "sel": "-setSceneMainMenuProvider:",
+        "sig": "- (void)setSceneMainMenuProvider:(id)provider",
+        "va": null
+      },
+      {
+        "sel": "-setStatusBarHideAssertion:",
+        "sig": "- (void)setStatusBarHideAssertion:(id)assertion",
+        "va": null
+      },
+      {
+        "sel": "-setSystemStatusBarLongPressActivationGesture:",
+        "sig": "- (void)setSystemStatusBarLongPressActivationGesture:(id)gesture",
+        "va": null
+      },
+      {
+        "sel": "-setSystemStatusBarPanActivationGesture:",
+        "sig": "- (void)setSystemStatusBarPanActivationGesture:(id)gesture",
+        "va": null
+      },
+      {
+        "sel": "-setSystemStatusBarTapActivationGesture:",
+        "sig": "- (void)setSystemStatusBarTapActivationGesture:(id)gesture",
+        "va": null
+      },
+      {
+        "sel": "-setTransitionOnlyHelperStatusBar:",
+        "sig": "- (void)setTransitionOnlyHelperStatusBar:(id)bar",
+        "va": null
+      },
+      {
+        "sel": "-setWindowScene:",
+        "sig": "- (void)setWindowScene:(id)scene",
+        "va": null
+      },
+      {
+        "sel": "-shouldAllowCoverSheetPresentationGestureAtLocation:isTouchGesture:",
+        "sig": "- (_Bool)shouldAllowCoverSheetPresentationGestureAtLocation:(struct CGPoint { double x0; double x1; })location isTouchGesture:(_Bool)gesture",
+        "va": null
+      },
+      {
+        "sel": "-shouldDisableMenusForAppRestrictionForViewController:",
+        "sig": "- (_Bool)shouldDisableMenusForAppRestrictionForViewController:(id)controller",
+        "va": null
+      },
+      {
+        "sel": "-statusBarHideAssertion",
+        "sig": "- (id)statusBarHideAssertion",
+        "va": null
+      },
+      {
+        "sel": "-statusBarPartForMenuBarWithDesiredVisibility:atLevel:",
+        "sig": "- (unsigned long long)statusBarPartForMenuBarWithDesiredVisibility:(_Bool)visibility atLevel:(unsigned long long)level",
+        "va": null
+      },
+      {
+        "sel": "-systemHideMenuWithOptions:clientName:",
+        "sig": "- (id)systemHideMenuWithOptions:(unsigned long long)options clientName:(id)name",
+        "va": null
+      },
+      {
+        "sel": "-systemStatusBarLongPressActivationGesture",
+        "sig": "- (id)systemStatusBarLongPressActivationGesture",
+        "va": null
+      },
+      {
+        "sel": "-systemStatusBarPanActivationGesture",
+        "sig": "- (id)systemStatusBarPanActivationGesture",
+        "va": null
+      },
+      {
+        "sel": "-systemStatusBarTapActivationGesture",
+        "sig": "- (id)systemStatusBarTapActivationGesture",
+        "va": null
+      },
+      {
+        "sel": "-systemWindowArrangementMenuWithOptions:",
+        "sig": "- (id)systemWindowArrangementMenuWithOptions:(unsigned long long)options",
+        "va": null
+      },
+      {
+        "sel": "-toggleMenuBarVisibilityForSystemKeyboardShortcut",
+        "sig": "- (void)toggleMenuBarVisibilityForSystemKeyboardShortcut",
+        "va": null
+      },
+      {
+        "sel": "-transientUIHandledTouch:withSystemGestureRecognizer:",
+        "sig": "- (_Bool)transientUIHandledTouch:(id)touch withSystemGestureRecognizer:(id)recognizer",
+        "va": null
+      },
+      {
+        "sel": "-transitionOnlyHelperStatusBar",
+        "sig": "- (id)transitionOnlyHelperStatusBar",
+        "va": null
+      },
+      {
+        "sel": "-updateMenuBarEnablementForAppRestrictionChange",
+        "sig": "- (void)updateMenuBarEnablementForAppRestrictionChange",
+        "va": null
+      },
+      {
+        "sel": "-updateMenuBarVisibility",
+        "sig": "- (void)updateMenuBarVisibility",
+        "va": null
+      },
+      {
+        "sel": "-updateMenuBarVisibilityPreserveIfInteractionOngoing:",
+        "sig": "- (void)updateMenuBarVisibilityPreserveIfInteractionOngoing:(_Bool)ongoing",
+        "va": null
+      },
+      {
+        "sel": "-viewForSystemGestureRecognizer:",
+        "sig": "- (id)viewForSystemGestureRecognizer:(id)recognizer",
+        "va": null
+      },
+      {
+        "sel": "-windowControlsViewController",
+        "sig": "- (id)windowControlsViewController",
+        "va": null
+      },
+      {
+        "sel": "-windowControlsWillBeginPresentingMenuForSceneProvider:",
+        "sig": "- (void)windowControlsWillBeginPresentingMenuForSceneProvider:(id)provider",
+        "va": null
+      },
+      {
+        "sel": "-windowControlsWrapperView",
+        "sig": "- (id)windowControlsWrapperView",
+        "va": null
+      },
+      {
+        "sel": "-windowScene",
+        "sig": "- (id)windowScene",
+        "va": null
+      },
+      {
+        "sel": "-windowSceneDidDisconnect:",
+        "sig": "- (void)windowSceneDidDisconnect:(id)disconnect",
+        "va": null
+      }
+    ],
+    "only_160": []
+  },
+  {
+    "class": "SBMenuBarViewController",
+    "present_160": false,
+    "present_2731": true,
+    "count_160": 0,
+    "count_2731": 119,
+    "same_sig": [],
+    "sig_changed": [],
+    "only_2731": [
+      {
+        "sel": "-.cxx_destruct",
+        "sig": "- (void).cxx_destruct",
+        "va": null
+      },
+      {
+        "sel": "-_addOverflowMenuToContainerIfNeededForcingViewLayout:",
+        "sig": "- (_Bool)_addOverflowMenuToContainerIfNeededForcingViewLayout:(_Bool)layout",
+        "va": null
+      },
+      {
+        "sel": "-_adjustPresentedMenuForGestureOverViewInContainer:forPanGesture:isDirectTouch:",
+        "sig": "- (void)_adjustPresentedMenuForGestureOverViewInContainer:(id)container forPanGesture:(_Bool)gesture isDirectTouch:(_Bool)touch",
+        "va": null
+      },
+      {
+        "sel": "-_applyStyleAttributes:",
+        "sig": "- (void)_applyStyleAttributes:(id)attributes",
+        "va": null
+      },
+      {
+        "sel": "-_baseContentOriginOffset",
+        "sig": "- (double)_baseContentOriginOffset",
+        "va": null
+      },
+      {
+        "sel": "-_cancelEndSessionTimer",
+        "sig": "- (void)_cancelEndSessionTimer",
+        "va": null
+      },
+      {
+        "sel": "-_clearSessionState",
+        "sig": "- (void)_clearSessionState",
+        "va": null
+      },
+      {
+        "sel": "-_collapsedContentOriginOffset",
+        "sig": "- (double)_collapsedContentOriginOffset",
+        "va": null
+      },
+      {
+        "sel": "-_createHelpMenuProviderIfNeeded",
+        "sig": "- (void)_createHelpMenuProviderIfNeeded",
+        "va": null
+      },
+      {
+        "sel": "-_createMainMenuViewForUIMainMenu:type:",
+        "sig": "- (id)_createMainMenuViewForUIMainMenu:(id)menu type:(long long)type",
+        "va": null
+      },
+      {
+        "sel": "-_createVariableBlurView",
+        "sig": "- (void)_createVariableBlurView",
+        "va": null
+      },
+      {
+        "sel": "-_expandedContentOriginOffset",
+        "sig": "- (double)_expandedContentOriginOffset",
+        "va": null
+      },
+      {
+        "sel": "-_loadAllMainMenusWithCompletion:",
+        "sig": "- (void)_loadAllMainMenusWithCompletion:(id /* block */)completion",
+        "va": null
+      },
+      {
+        "sel": "-_mainMenuViewPassingTest:",
+        "sig": "- (id)_mainMenuViewPassingTest:(id /* block */)test",
+        "va": null
+      },
+      {
+        "sel": "-_movePresentedMenuViewToPreviouslyPresented",
+        "sig": "- (void)_movePresentedMenuViewToPreviouslyPresented",
+        "va": null
+      },
+      {
+        "sel": "-_navigateToNextMenuHeaderForArrowKeyPress:",
+        "sig": "- (void)_navigateToNextMenuHeaderForArrowKeyPress:(id)press",
+        "va": null
+      },
+      {
+        "sel": "-_performMainMenuCommandInvocationRequestForCommand:withSystemAuthenticationServiceMessage:session:",
+        "sig": "- (void)_performMainMenuCommandInvocationRequestForCommand:(id)command withSystemAuthenticationServiceMessage:(id)message session:(id)session",
+        "va": null
+      },
+      {
+        "sel": "-_possiblyFlashMenuViewPassingTest:",
+        "sig": "- (void)_possiblyFlashMenuViewPassingTest:(id /* block */)test",
+        "va": null
+      },
+      {
+        "sel": "-_presentMenuViewNonInteractively:forPointerHover:forKeyPress:",
+        "sig": "- (void)_presentMenuViewNonInteractively:(id)interactively forPointerHover:(_Bool)hover forKeyPress:(_Bool)press",
+        "va": null
+      },
+      {
+        "sel": "-_restoreKeyboardFocusToMenuProvidingScene",
+        "sig": "- (void)_restoreKeyboardFocusToMenuProvidingScene",
+        "va": null
+      },
+      {
+        "sel": "-_runCommandFromContext:",
+        "sig": "- (void)_runCommandFromContext:(id)context",
+        "va": null
+      },
+      {
+        "sel": "-_scheduleEndSessionTimer",
+        "sig": "- (void)_scheduleEndSessionTimer",
+        "va": null
+      },
+      {
+        "sel": "-_setMenuViewEnabled:withProvidingAppRestricted:",
+        "sig": "- (void)_setMenuViewEnabled:(id)enabled withProvidingAppRestricted:(_Bool)restricted",
+        "va": null
+      },
+      {
+        "sel": "-_systemHelpMenus",
+        "sig": "- (id)_systemHelpMenus",
+        "va": null
+      },
+      {
+        "sel": "-_uiDeferredMenuElementForMainMenuDeferredElement:parentState:",
+        "sig": "- (id)_uiDeferredMenuElementForMainMenuDeferredElement:(id)element parentState:(id)state",
+        "va": null
+      },
+      {
+        "sel": "-_uiMenuElementForChildMainMenuElement:parentMenuState:",
+        "sig": "- (id)_uiMenuElementForChildMainMenuElement:(id)element parentMenuState:(id)state",
+        "va": null
+      },
+      {
+        "sel": "-_uiMenuElementsForMainMenuElements:parentMenuState:",
+        "sig": "- (id)_uiMenuElementsForMainMenuElements:(id)elements parentMenuState:(id)state",
+        "va": null
+      },
+      {
+        "sel": "-_uiMenuForMainMenu:menuState:",
+        "sig": "- (id)_uiMenuForMainMenu:(id)menu menuState:(id)state",
+        "va": null
+      },
+      {
+        "sel": "-_uiMenuLeafForMainMenuCommand:parentMenuState:",
+        "sig": "- (id)_uiMenuLeafForMainMenuCommand:(id)command parentMenuState:(id)state",
+        "va": null
+      },
+      {
+        "sel": "-_updateWindowControlsPosition",
+        "sig": "- (void)_updateWindowControlsPosition",
+        "va": null
+      },
+      {
+        "sel": "-_windowControlsAvoidanceOffset",
+        "sig": "- (double)_windowControlsAvoidanceOffset",
+        "va": null
+      },
+      {
+        "sel": "-addAlongsidePresentationAnimations:",
+        "sig": "- (void)addAlongsidePresentationAnimations:(id /* block */)animations",
+        "va": null
+      },
+      {
+        "sel": "-addPresentationCompletionBlock:",
+        "sig": "- (void)addPresentationCompletionBlock:(id /* block */)block",
+        "va": null
+      },
+      {
+        "sel": "-addWindowControlsAlongsideAnimations:completion:",
+        "sig": "- (void)addWindowControlsAlongsideAnimations:(id /* block */)animations completion:(id /* block */)completion",
+        "va": null
+      },
+      {
+        "sel": "-additionalKeyboardShortcutActionsForSession",
+        "sig": "- (id)additionalKeyboardShortcutActionsForSession",
+        "va": null
+      },
+      {
+        "sel": "-adjustPresentedMenuForInteractionOverView:",
+        "sig": "- (void)adjustPresentedMenuForInteractionOverView:(id)view",
+        "va": null
+      },
+      {
+        "sel": "-appKeyboardShortcutActionsForSession",
+        "sig": "- (id)appKeyboardShortcutActionsForSession",
+        "va": null
+      },
+      {
+        "sel": "-backgroundEffectContainerView",
+        "sig": "- (id)backgroundEffectContainerView",
+        "va": null
+      },
+      {
+        "sel": "-baseMainMenu",
+        "sig": "- (id)baseMainMenu",
+        "va": null
+      },
+      {
+        "sel": "-beginSceneFocusSystemActivationAssertionForMainMenuView:",
+        "sig": "- (id)beginSceneFocusSystemActivationAssertionForMainMenuView:(id)view",
+        "va": null
+      },
+      {
+        "sel": "-clientName",
+        "sig": "- (id)clientName",
+        "va": null
+      },
+      {
+        "sel": "-contextMenuContainerView",
+        "sig": "- (id)contextMenuContainerView",
+        "va": null
+      },
+      {
+        "sel": "-currentStyleAttributes",
+        "sig": "- (id)currentStyleAttributes",
+        "va": null
+      },
+      {
+        "sel": "-dataSourceForOpenApplicationWindowsContextMenuProvider:",
+        "sig": "- (id)dataSourceForOpenApplicationWindowsContextMenuProvider:(id)provider",
+        "va": null
+      },
+      {
+        "sel": "-dealloc",
+        "sig": "- (void)dealloc",
+        "va": null
+      },
+      {
+        "sel": "-delegate",
+        "sig": "- (id)delegate",
+        "va": null
+      },
+      {
+        "sel": "-didPresentContextMenuForMainMenuView:forDirectTouchPan:",
+        "sig": "- (void)didPresentContextMenuForMainMenuView:(id)view forDirectTouchPan:(_Bool)pan",
+        "va": null
+      },
+      {
+        "sel": "-dismissAnimated:fadeAppMenu:alongsideAnimations:completion:",
+        "sig": "- (void)dismissAnimated:(_Bool)animated fadeAppMenu:(_Bool)menu alongsideAnimations:(id /* block */)animations completion:(id /* block */)completion",
+        "va": null
+      },
+      {
+        "sel": "-dismissPresentedMenu",
+        "sig": "- (void)dismissPresentedMenu",
+        "va": null
+      },
+      {
+        "sel": "-endActiveSessionTimer",
+        "sig": "- (id)endActiveSessionTimer",
+        "va": null
+      },
+      {
+        "sel": "-flashMainMenuIfPossible:",
+        "sig": "- (void)flashMainMenuIfPossible:(id)possible",
+        "va": null
+      },
+      {
+        "sel": "-focusSystemController",
+        "sig": "- (id)focusSystemController",
+        "va": null
+      },
+      {
+        "sel": "-gestureRecognizer:shouldRecognizeSimultaneouslyWithGestureRecognizer:",
+        "sig": "- (_Bool)gestureRecognizer:(id)recognizer shouldRecognizeSimultaneouslyWithGestureRecognizer:(id)recognizer",
+        "va": null
+      },
+      {
+        "sel": "-gradientView",
+        "sig": "- (id)gradientView",
+        "va": null
+      },
+      {
+        "sel": "-handleDirectTouchPanOrLongPressReleased:",
+        "sig": "- (void)handleDirectTouchPanOrLongPressReleased:(id)released",
+        "va": null
+      },
+      {
+        "sel": "-handleMenuPanOrLongPressGesture:isDirectTouch:",
+        "sig": "- (void)handleMenuPanOrLongPressGesture:(id)gesture isDirectTouch:(_Bool)touch",
+        "va": null
+      },
+      {
+        "sel": "-hostKeyboardShortcutsForMainMenu:",
+        "sig": "- (id)hostKeyboardShortcutsForMainMenu:(id)menu",
+        "va": null
+      },
+      {
+        "sel": "-initWithScene:delegate:applicationController:animateInitialPresentation:loadCompletion:",
+        "sig": "- (id)initWithScene:(id)scene delegate:(id)delegate applicationController:(id)controller animateInitialPresentation:(_Bool)presentation loadCompletion:(id /* block */)completion",
+        "va": null
+      },
+      {
+        "sel": "-isShowingMenu",
+        "sig": "- (_Bool)isShowingMenu",
+        "va": null
+      },
+      {
+        "sel": "-leftArrowNavigationAction",
+        "sig": "- (id)leftArrowNavigationAction",
+        "va": null
+      },
+      {
+        "sel": "-loadMenuElementsForMainMenus:handler:",
+        "sig": "- (void)loadMenuElementsForMainMenus:(id)menus handler:(id /* block */)handler",
+        "va": null
+      },
+      {
+        "sel": "-loadView",
+        "sig": "- (void)loadView",
+        "va": null
+      },
+      {
+        "sel": "-mainMenuDidInvalidate:",
+        "sig": "- (void)mainMenuDidInvalidate:(id)invalidate",
+        "va": null
+      },
+      {
+        "sel": "-mainMenuProvider",
+        "sig": "- (id)mainMenuProvider",
+        "va": null
+      },
+      {
+        "sel": "-mainMenuProvider:didReceiveCommandInvocationNotification:",
+        "sig": "- (void)mainMenuProvider:(id)provider didReceiveCommandInvocationNotification:(id)notification",
+        "va": null
+      },
+      {
+        "sel": "-menuBarContentIsLight",
+        "sig": "- (_Bool)menuBarContentIsLight",
+        "va": null
+      },
+      {
+        "sel": "-menuBarHelpMenuProvider",
+        "sig": "- (id)menuBarHelpMenuProvider",
+        "va": null
+      },
+      {
+        "sel": "-menuBarHelpMenuProvider:handleOpenApplicationTipWithURL:",
+        "sig": "- (void)menuBarHelpMenuProvider:(id)provider handleOpenApplicationTipWithURL:(id)url",
+        "va": null
+      },
+      {
+        "sel": "-menuBarHelpMenuProviderDemoMenuProvider:",
+        "sig": "- (id)menuBarHelpMenuProviderDemoMenuProvider:(id)provider",
+        "va": null
+      },
+      {
+        "sel": "-menuBarHelpMenuProviderTargetScene:",
+        "sig": "- (id)menuBarHelpMenuProviderTargetScene:(id)scene",
+        "va": null
+      },
+      {
+        "sel": "-menuBarView",
+        "sig": "- (id)menuBarView",
+        "va": null
+      },
+      {
+        "sel": "-menuHeaderContainerView",
+        "sig": "- (id)menuHeaderContainerView",
+        "va": null
+      },
+      {
+        "sel": "-menuPresentationViewForMainMenuView:",
+        "sig": "- (id)menuPresentationViewForMainMenuView:(id)view",
+        "va": null
+      },
+      {
+        "sel": "-menuProvidingScene",
+        "sig": "- (id)menuProvidingScene",
+        "va": null
+      },
+      {
+        "sel": "-menuSessionIsActiveForPointer",
+        "sig": "- (_Bool)menuSessionIsActiveForPointer",
+        "va": null
+      },
+      {
+        "sel": "-noteSearchUsedInMenuBarHelpMenuProvider:",
+        "sig": "- (void)noteSearchUsedInMenuBarHelpMenuProvider:(id)provider",
+        "va": null
+      },
+      {
+        "sel": "-openApplicationMenu",
+        "sig": "- (void)openApplicationMenu",
+        "va": null
+      },
+      {
+        "sel": "-openApplicationWindowsContextMenuProvider:canProvideContextMenuSectionsForBundleIdentifier:",
+        "sig": "- (_Bool)openApplicationWindowsContextMenuProvider:(id)provider canProvideContextMenuSectionsForBundleIdentifier:(id)identifier",
+        "va": null
+      },
+      {
+        "sel": "-openHelpMenu",
+        "sig": "- (void)openHelpMenu",
+        "va": null
+      },
+      {
+        "sel": "-overrideClientNameForMainMenu:",
+        "sig": "- (id)overrideClientNameForMainMenu:(id)menu",
+        "va": null
+      },
+      {
+        "sel": "-presentedMainMenuView",
+        "sig": "- (id)presentedMainMenuView",
+        "va": null
+      },
+      {
+        "sel": "-previouslyPresentedMenu",
+        "sig": "- (id)previouslyPresentedMenu",
+        "va": null
+      },
+      {
+        "sel": "-recentDocumentsMenuProvider",
+        "sig": "- (id)recentDocumentsMenuProvider",
+        "va": null
+      },
+      {
+        "sel": "-removeWindowControlsAlongsideAnimations:completion:",
+        "sig": "- (void)removeWindowControlsAlongsideAnimations:(id /* block */)animations completion:(id /* block */)completion",
+        "va": null
+      },
+      {
+        "sel": "-rightArrowNavigationAction",
+        "sig": "- (id)rightArrowNavigationAction",
+        "va": null
+      },
+      {
+        "sel": "-session",
+        "sig": "- (id)session",
+        "va": null
+      },
+      {
+        "sel": "-setAppKeyboardShortcutActionsForSession:",
+        "sig": "- (void)setAppKeyboardShortcutActionsForSession:(id)session",
+        "va": null
+      },
+      {
+        "sel": "-setBackgroundEffectContainerView:",
+        "sig": "- (void)setBackgroundEffectContainerView:(id)view",
+        "va": null
+      },
+      {
+        "sel": "-setBaseMainMenu:",
+        "sig": "- (void)setBaseMainMenu:(id)menu",
+        "va": null
+      },
+      {
+        "sel": "-setClientName:",
+        "sig": "- (void)setClientName:(id)name",
+        "va": null
+      },
+      {
+        "sel": "-setContextMenuContainerView:",
+        "sig": "- (void)setContextMenuContainerView:(id)view",
+        "va": null
+      },
+      {
+        "sel": "-setCurrentStyleAttributes:",
+        "sig": "- (void)setCurrentStyleAttributes:(id)attributes",
+        "va": null
+      },
+      {
+        "sel": "-setEndActiveSessionTimer:",
+        "sig": "- (void)setEndActiveSessionTimer:(id)timer",
+        "va": null
+      },
+      {
+        "sel": "-setGradientView:",
+        "sig": "- (void)setGradientView:(id)view",
+        "va": null
+      },
+      {
+        "sel": "-setLeftArrowNavigationAction:",
+        "sig": "- (void)setLeftArrowNavigationAction:(id)action",
+        "va": null
+      },
+      {
+        "sel": "-setMenuBarContentIsLight:",
+        "sig": "- (void)setMenuBarContentIsLight:(_Bool)light",
+        "va": null
+      },
+      {
+        "sel": "-setMenuBarHelpMenuProvider:",
+        "sig": "- (void)setMenuBarHelpMenuProvider:(id)provider",
+        "va": null
+      },
+      {
+        "sel": "-setMenuBarView:",
+        "sig": "- (void)setMenuBarView:(id)view",
+        "va": null
+      },
+      {
+        "sel": "-setMenuHeaderContainerView:",
+        "sig": "- (void)setMenuHeaderContainerView:(id)view",
+        "va": null
+      },
+      {
+        "sel": "-setMenuSessionIsActiveForPointer:",
+        "sig": "- (void)setMenuSessionIsActiveForPointer:(_Bool)pointer",
+        "va": null
+      },
+      {
+        "sel": "-setPresentedMainMenuView:",
+        "sig": "- (void)setPresentedMainMenuView:(id)view",
+        "va": null
+      },
+      {
+        "sel": "-setPreviouslyPresentedMenu:",
+        "sig": "- (void)setPreviouslyPresentedMenu:(id)menu",
+        "va": null
+      },
+      {
+        "sel": "-setRecentDocumentsMenuProvider:",
+        "sig": "- (void)setRecentDocumentsMenuProvider:(id)provider",
+        "va": null
+      },
+      {
+        "sel": "-setRightArrowNavigationAction:",
+        "sig": "- (void)setRightArrowNavigationAction:(id)action",
+        "va": null
+      },
+      {
+        "sel": "-setUncategorizedMenuState:",
+        "sig": "- (void)setUncategorizedMenuState:(id)state",
+        "va": null
+      },
+      {
+        "sel": "-setVariableBlurNeeded:",
+        "sig": "- (void)setVariableBlurNeeded:(_Bool)needed",
+        "va": null
+      },
+      {
+        "sel": "-setVariableBlurView:",
+        "sig": "- (void)setVariableBlurView:(id)view",
+        "va": null
+      },
+      {
+        "sel": "-testInvalidation",
+        "sig": "- (void)testInvalidation",
+        "va": null
+      },
+      {
+        "sel": "-uncategorizedMenuState",
+        "sig": "- (id)uncategorizedMenuState",
+        "va": null
+      },
+      {
+        "sel": "-updateMenuEnablementForAppRestrictionChange",
+        "sig": "- (void)updateMenuEnablementForAppRestrictionChange",
+        "va": null
+      },
+      {
+        "sel": "-variableBlurNeeded",
+        "sig": "- (_Bool)variableBlurNeeded",
+        "va": null
+      },
+      {
+        "sel": "-variableBlurView",
+        "sig": "- (id)variableBlurView",
+        "va": null
+      },
+      {
+        "sel": "-viewDidAppear:",
+        "sig": "- (void)viewDidAppear:(_Bool)appear",
+        "va": null
+      },
+      {
+        "sel": "-viewDidDisappear:",
+        "sig": "- (void)viewDidDisappear:(_Bool)disappear",
+        "va": null
+      },
+      {
+        "sel": "-viewIsAppearing:",
+        "sig": "- (void)viewIsAppearing:(_Bool)appearing",
+        "va": null
+      },
+      {
+        "sel": "-willDismissContextMenuForMainMenuView:forPointerClick:",
+        "sig": "- (void)willDismissContextMenuForMainMenuView:(id)view forPointerClick:(_Bool)click",
+        "va": null
+      },
+      {
+        "sel": "-willLoadMenuElementsForMainMenuView:",
+        "sig": "- (void)willLoadMenuElementsForMainMenuView:(id)view",
+        "va": null
+      },
+      {
+        "sel": "-willPresentContextMenuForMainMenuView:forPointerClick:",
+        "sig": "- (void)willPresentContextMenuForMainMenuView:(id)view forPointerClick:(_Bool)click",
+        "va": null
+      },
+      {
+        "sel": "-yOffsetForPresentedMenuForMainMenuView:",
+        "sig": "- (double)yOffsetForPresentedMenuForMainMenuView:(id)view",
+        "va": null
+      }
+    ],
+    "only_160": []
+  },
+  {
+    "class": "SBExtendedDisplayController",
+    "present_160": false,
+    "present_2731": true,
+    "count_160": 0,
+    "count_2731": 19,
+    "same_sig": [],
+    "sig_changed": [],
+    "only_2731": [
+      {
+        "sel": "-.cxx_destruct",
+        "sig": "- (void).cxx_destruct",
+        "va": null
+      },
+      {
+        "sel": "-_areAllRequiredHardwareAvailable",
+        "sig": "- (_Bool)_areAllRequiredHardwareAvailable",
+        "va": null
+      },
+      {
+        "sel": "-_hardwareAvailabilityChanged",
+        "sig": "- (void)_hardwareAvailabilityChanged",
+        "va": null
+      },
+      {
+        "sel": "-_reevaluateMirroringEnablement",
+        "sig": "- (void)_reevaluateMirroringEnablement",
+        "va": null
+      },
+      {
+        "sel": "-_setEmbeddedBacklightOn:",
+        "sig": "- (void)_setEmbeddedBacklightOn:(_Bool)on",
+        "va": null
+      },
+      {
+        "sel": "-_setupDisplayArrangementObserver",
+        "sig": "- (void)_setupDisplayArrangementObserver",
+        "va": null
+      },
+      {
+        "sel": "-_setupMirroringEnabledObserver",
+        "sig": "- (void)_setupMirroringEnabledObserver",
+        "va": null
+      },
+      {
+        "sel": "-_shouldIgnoreEmbeddedBacklightChangingSource:",
+        "sig": "- (_Bool)_shouldIgnoreEmbeddedBacklightChangingSource:(long long)source",
+        "va": null
+      },
+      {
+        "sel": "-_updateDisplayPreferences",
+        "sig": "- (void)_updateDisplayPreferences",
+        "va": null
+      },
+      {
+        "sel": "-backlightCoordinator:didUpdateAggregateBacklightState:fromSource:",
+        "sig": "- (void)backlightCoordinator:(id)coordinator didUpdateAggregateBacklightState:(long long)state fromSource:(long long)source",
+        "va": null
+      },
+      {
+        "sel": "-backlightCoordinator:willUpdateAggregateBacklightState:fromSource:",
+        "sig": "- (void)backlightCoordinator:(id)coordinator willUpdateAggregateBacklightState:(long long)state fromSource:(long long)source",
+        "va": null
+      },
+      {
+        "sel": "-connectedKeyboardSetDidChange:",
+        "sig": "- (void)connectedKeyboardSetDidChange:(id)change",
+        "va": null
+      },
+      {
+        "sel": "-initWithBacklightCoordinator:",
+        "sig": "- (id)initWithBacklightCoordinator:(id)coordinator",
+        "va": null
+      },
+      {
+        "sel": "-lockStateProvider:didUpdateIsUILocked:",
+        "sig": "- (void)lockStateProvider:(id)provider didUpdateIsUILocked:(_Bool)uilocked",
+        "va": null
+      },
+      {
+        "sel": "-mousePointerManager:hardwarePointingDeviceAttachedDidChange:",
+        "sig": "- (void)mousePointerManager:(id)manager hardwarePointingDeviceAttachedDidChange:(_Bool)change",
+        "va": null
+      },
+      {
+        "sel": "-setWindowScene:",
+        "sig": "- (void)setWindowScene:(id)scene",
+        "va": null
+      },
+      {
+        "sel": "-windowScene",
+        "sig": "- (id)windowScene",
+        "va": null
+      },
+      {
+        "sel": "-windowSceneDidConnect:",
+        "sig": "- (void)windowSceneDidConnect:(id)connect",
+        "va": null
+      },
+      {
+        "sel": "-windowSceneDidDisconnect:",
+        "sig": "- (void)windowSceneDidDisconnect:(id)disconnect",
+        "va": null
+      }
+    ],
+    "only_160": []
+  },
+  {
+    "class": "SBExternalDisplayService",
+    "present_160": true,
+    "present_2731": true,
+    "count_160": 19,
+    "count_2731": 21,
+    "same_sig": [
+      "-.cxx_destruct",
+      "-addObserver:",
+      "-dealloc",
+      "-removeObserver:"
+    ],
+    "sig_changed": [],
+    "only_2731": [
+      {
+        "sel": "-_createLayoutPublisherForRootDisplayIdentityIfNeeded:displayConfiguration:",
+        "sig": "- (void)_createLayoutPublisherForRootDisplayIdentityIfNeeded:(id)needed displayConfiguration:(id)configuration",
+        "va": null
+      },
+      {
+        "sel": "-_extendedModeDisplayConfigurationForHardwareIdentifier:error:",
+        "sig": "- (id)_extendedModeDisplayConfigurationForHardwareIdentifier:(id)identifier error:(out id *)error",
+        "va": null
+      },
+      {
+        "sel": "-_invalidateLayoutPublisherForRootDisplayIdentity:",
+        "sig": "- (void)_invalidateLayoutPublisherForRootDisplayIdentity:(id)identity",
+        "va": null
+      },
+      {
+        "sel": "-_notifyOfPropertyChangesForDisplayConfiguration:requestingClient:",
+        "sig": "- (void)_notifyOfPropertyChangesForDisplayConfiguration:(id)configuration requestingClient:(id)client",
+        "va": null
+      },
+      {
+        "sel": "-activate",
+        "sig": "- (void)activate",
+        "va": null
+      },
+      {
+        "sel": "-client:getConnectedDisplayInfoWithCompletion:",
+        "sig": "- (void)client:(id)client getConnectedDisplayInfoWithCompletion:(id /* block */)completion",
+        "va": null
+      },
+      {
+        "sel": "-client:setDisplayArrangement:forDisplay:",
+        "sig": "- (void)client:(id)client setDisplayArrangement:(id)arrangement forDisplay:(id)display",
+        "va": null
+      },
+      {
+        "sel": "-client:setDisplayMirroringEnabled:forDisplay:",
+        "sig": "- (void)client:(id)client setDisplayMirroringEnabled:(id)enabled forDisplay:(id)display",
+        "va": null
+      },
+      {
+        "sel": "-client:setDisplayModeSettings:forDisplay:options:completionHandler:",
+        "sig": "- (void)client:(id)client setDisplayModeSettings:(id)settings forDisplay:(id)display options:(id)options completionHandler:(id /* block */)handler",
+        "va": null
+      },
+      {
+        "sel": "-didConnectParticipant:",
+        "sig": "- (void)didConnectParticipant:(id)participant",
+        "va": null
+      },
+      {
+        "sel": "-didUpdateParticipant:",
+        "sig": "- (void)didUpdateParticipant:(id)participant",
+        "va": null
+      },
+      {
+        "sel": "-init",
+        "sig": "- (id)init",
+        "va": null
+      },
+      {
+        "sel": "-initWithServiceListenerFactory:connectedDisplayInfoFactory:layoutPublisherFactory:defaults:",
+        "sig": "- (id)initWithServiceListenerFactory:(id)factory connectedDisplayInfoFactory:(id)factory layoutPublisherFactory:(id)factory defaults:(id)defaults",
+        "va": null
+      },
+      {
+        "sel": "-layoutPublisherForRootDisplayIdentity:",
+        "sig": "- (id)layoutPublisherForRootDisplayIdentity:(id)identity",
+        "va": null
+      },
+      {
+        "sel": "-preferredArrangementOfDisplay:relativeTo:",
+        "sig": "- (id)preferredArrangementOfDisplay:(id)display relativeTo:(id)to",
+        "va": null
+      },
+      {
+        "sel": "-publisher:didUpdateLayout:withTransition:",
+        "sig": "- (void)publisher:(id)publisher didUpdateLayout:(id)layout withTransition:(id)transition",
+        "va": null
+      },
+      {
+        "sel": "-willDisconnectParticipant:",
+        "sig": "- (void)willDisconnectParticipant:(id)participant",
+        "va": null
+      }
+    ],
+    "only_160": [
+      {
+        "sel": "-_displayInfoForDisplayIdentity:configuration:",
+        "sig": "- (id)_displayInfoForDisplayIdentity:(id)identity configuration:(id)configuration",
+        "va": null
+      },
+      {
+        "sel": "-_effectiveSettingsForDisplay:error:",
+        "sig": "- (id)_effectiveSettingsForDisplay:(id)display error:(out id *)error",
+        "va": null
+      },
+      {
+        "sel": "-_extendedModeDisplayIdentityForHardwareIdentifier:error:",
+        "sig": "- (id)_extendedModeDisplayIdentityForHardwareIdentifier:(id)identifier error:(out id *)error",
+        "va": null
+      },
+      {
+        "sel": "-_handleDisconnectForServiceConnection:",
+        "sig": "- (void)_handleDisconnectForServiceConnection:(id)connection",
+        "va": null
+      },
+      {
+        "sel": "-_notifyOfPropertyChangesForDisplayIdentity:requestingProcess:",
+        "sig": "- (void)_notifyOfPropertyChangesForDisplayIdentity:(id)identity requestingProcess:(id)process",
+        "va": null
+      },
+      {
+        "sel": "-_supportedScalesForDisplay:error:",
+        "sig": "- (unsigned long long)_supportedScalesForDisplay:(id)display error:(out id *)error",
+        "va": null
+      },
+      {
+        "sel": "-displayManager:didConnectIdentity:withConfiguration:",
+        "sig": "- (void)displayManager:(id)manager didConnectIdentity:(id)identity withConfiguration:(id)configuration",
+        "va": null
+      },
+      {
+        "sel": "-displayManager:willDisconnectIdentity:",
+        "sig": "- (void)displayManager:(id)manager willDisconnectIdentity:(id)identity",
+        "va": null
+      },
+      {
+        "sel": "-getConnectedDisplayInfoWithCompletion:",
+        "sig": "- (oneway void)getConnectedDisplayInfoWithCompletion:(id /* block */)completion",
+        "va": null
+      },
+      {
+        "sel": "-initWithDisplayManager:",
+        "sig": "- (id)initWithDisplayManager:(id)manager",
+        "va": null
+      },
+      {
+        "sel": "-listener:didReceiveConnection:withContext:",
+        "sig": "- (void)listener:(id)listener didReceiveConnection:(id)connection withContext:(id)context",
+        "va": null
+      },
+      {
+        "sel": "-preferredArrangementOfDisplay:",
+        "sig": "- (id)preferredArrangementOfDisplay:(id)display",
+        "va": null
+      },
+      {
+        "sel": "-setDisplayArrangement:forDisplay:",
+        "sig": "- (oneway void)setDisplayArrangement:(id)arrangement forDisplay:(id)display",
+        "va": null
+      },
+      {
+        "sel": "-setDisplayMirroringEnabled:forDisplay:",
+        "sig": "- (oneway void)setDisplayMirroringEnabled:(id)enabled forDisplay:(id)display",
+        "va": null
+      },
+      {
+        "sel": "-setDisplayModeSettings:forDisplay:options:completionHandler:",
+        "sig": "- (oneway void)setDisplayModeSettings:(id)settings forDisplay:(id)display options:(id)options completionHandler:(id /* block */)handler",
+        "va": null
+      }
+    ]
+  },
+  {
+    "class": "SBKeyboardFocusCoordinator",
+    "present_160": false,
+    "present_2731": true,
+    "count_160": 0,
+    "count_2731": 132,
+    "same_sig": [],
+    "sig_changed": [],
+    "only_2731": [
+      {
+        "sel": "-.cxx_destruct",
+        "sig": "- (void).cxx_destruct",
+        "va": null
+      },
+      {
+        "sel": "-_addFocusLockRuleDeferringFromPredicate:forWindowScene:toTarget:keyboardTarget:lockReason:reason:",
+        "sig": "- (id)_addFocusLockRuleDeferringFromPredicate:(id)predicate forWindowScene:(id)scene toTarget:(id)target keyboardTarget:(id)target lockReason:(id)reason reason:(id)reason",
+        "va": null
+      },
+      {
+        "sel": "-_callUserFocusSceneRequestCompletionBlocksIfNeeded",
+        "sig": "- (void)_callUserFocusSceneRequestCompletionBlocksIfNeeded",
+        "va": null
+      },
+      {
+        "sel": "-_currentActiveWindowScene",
+        "sig": "- (id)_currentActiveWindowScene",
+        "va": null
+      },
+      {
+        "sel": "-_deferringGraph_activeWindowSceneDidChangeTo:reason:",
+        "sig": "- (void)_deferringGraph_activeWindowSceneDidChangeTo:(id)to reason:(long long)reason",
+        "va": null
+      },
+      {
+        "sel": "-_deferringGraph_applyAdditionalEnvironments",
+        "sig": "- (void)_deferringGraph_applyAdditionalEnvironments",
+        "va": null
+      },
+      {
+        "sel": "-_deferringGraph_applyPendingActiveWindowSceneChange",
+        "sig": "- (void)_deferringGraph_applyPendingActiveWindowSceneChange",
+        "va": null
+      },
+      {
+        "sel": "-_deferringGraph_applyPendingActiveWindowSceneChangeAfterCancelledSwap:",
+        "sig": "- (void)_deferringGraph_applyPendingActiveWindowSceneChangeAfterCancelledSwap:(_Bool)swap",
+        "va": null
+      },
+      {
+        "sel": "-_deferringGraph_changeSelectionToTarget:ignoreModalities:reason:",
+        "sig": "- (void)_deferringGraph_changeSelectionToTarget:(id)target ignoreModalities:(_Bool)modalities reason:(id)reason",
+        "va": null
+      },
+      {
+        "sel": "-_deferringGraph_deferFromSBWindowScene:toTarget:lockReason:",
+        "sig": "- (id)_deferringGraph_deferFromSBWindowScene:(id)scene toTarget:(id)target lockReason:(id)reason",
+        "va": null
+      },
+      {
+        "sel": "-_deferringGraph_focusTargetToRequestForActiveWindowScene:reason:",
+        "sig": "- (id)_deferringGraph_focusTargetToRequestForActiveWindowScene:(id)scene reason:(long long)reason",
+        "va": null
+      },
+      {
+        "sel": "-_deferringGraph_focusTargetToRequestForActiveWindowScene:reason:ignoreModalities:",
+        "sig": "- (id)_deferringGraph_focusTargetToRequestForActiveWindowScene:(id)scene reason:(long long)reason ignoreModalities:(out _Bool *)modalities",
+        "va": null
+      },
+      {
+        "sel": "-_deferringGraph_lastFocusedAppSceneTargetForWindowScene:",
+        "sig": "- (id)_deferringGraph_lastFocusedAppSceneTargetForWindowScene:(id)scene",
+        "va": null
+      },
+      {
+        "sel": "-_deferringGraph_requestFocusForActiveWindowScene:reason:",
+        "sig": "- (void)_deferringGraph_requestFocusForActiveWindowScene:(id)scene reason:(long long)reason",
+        "va": null
+      },
+      {
+        "sel": "-_deferringGraph_springBoardFocusLockOnWindowScene:target:",
+        "sig": "- (id)_deferringGraph_springBoardFocusLockOnWindowScene:(id)scene target:(out id *)target",
+        "va": null
+      },
+      {
+        "sel": "-_deferringGraph_userFocusRequestForScene:reason:completion:",
+        "sig": "- (void)_deferringGraph_userFocusRequestForScene:(id)scene reason:(id)reason completion:(id /* block */)completion",
+        "va": null
+      },
+      {
+        "sel": "-_deferringGraph_windowSceneShowingPrimaryContent",
+        "sig": "- (id)_deferringGraph_windowSceneShowingPrimaryContent",
+        "va": null
+      },
+      {
+        "sel": "-_displayContentModeForWindowScene:",
+        "sig": "- (long long)_displayContentModeForWindowScene:(id)scene",
+        "va": null
+      },
+      {
+        "sel": "-_displayContentModeSwapPhase",
+        "sig": "- (long long)_displayContentModeSwapPhase",
+        "va": null
+      },
+      {
+        "sel": "-_fetchFBScene:sbWindowScene:forSceneTokenString:",
+        "sig": "- (void)_fetchFBScene:(id *)fbscene sbWindowScene:(id *)scene forSceneTokenString:(id)string",
+        "va": null
+      },
+      {
+        "sel": "-_fixupFocusSceneRequest:",
+        "sig": "- (id)_fixupFocusSceneRequest:(id)request",
+        "va": null
+      },
+      {
+        "sel": "-_handleFocusSceneChange:fromArbiter:request:waitForSecretSceneHost:",
+        "sig": "- (void)_handleFocusSceneChange:(id)change fromArbiter:(id)arbiter request:(id)request waitForSecretSceneHost:(_Bool)host",
+        "va": null
+      },
+      {
+        "sel": "-_handleSceneFocusChange_denyRequestForOverlayUI:",
+        "sig": "- (_Bool)_handleSceneFocusChange_denyRequestForOverlayUI:(id)ui",
+        "va": null
+      },
+      {
+        "sel": "-_handleSceneFocusChange_reasonToAvoidFocusingAppSceneIdentityToken:",
+        "sig": "- (id)_handleSceneFocusChange_reasonToAvoidFocusingAppSceneIdentityToken:(id)token",
+        "va": null
+      },
+      {
+        "sel": "-_isAcceptableVisibilityBasedHostScene:forSBWindowScene:",
+        "sig": "- (_Bool)_isAcceptableVisibilityBasedHostScene:(id)scene forSBWindowScene:(id)scene",
+        "va": null
+      },
+      {
+        "sel": "-_isDisplayContentModeSwapInFlight",
+        "sig": "- (_Bool)_isDisplayContentModeSwapInFlight",
+        "va": null
+      },
+      {
+        "sel": "-_isFocusRequestReasonBlocked:",
+        "sig": "- (_Bool)_isFocusRequestReasonBlocked:(id)blocked",
+        "va": null
+      },
+      {
+        "sel": "-_keyboardArbiter_deferFromSBWindowScene:toTarget:lockReason:",
+        "sig": "- (id)_keyboardArbiter_deferFromSBWindowScene:(id)scene toTarget:(id)target lockReason:(id)reason",
+        "va": null
+      },
+      {
+        "sel": "-_keyboardArbiter_userFocusRequestForScene:reason:completion:",
+        "sig": "- (void)_keyboardArbiter_userFocusRequestForScene:(id)scene reason:(id)reason completion:(id /* block */)completion",
+        "va": null
+      },
+      {
+        "sel": "-_notifyObserversDidAddDeferringRuleForTarget:",
+        "sig": "- (void)_notifyObserversDidAddDeferringRuleForTarget:(id)target",
+        "va": null
+      },
+      {
+        "sel": "-_notifyObserversExternalSceneDidAcquireFocus:",
+        "sig": "- (void)_notifyObserversExternalSceneDidAcquireFocus:(id)focus",
+        "va": null
+      },
+      {
+        "sel": "-_notifyObserversFocusedWindowSceneChangedFrom:to:",
+        "sig": "- (void)_notifyObserversFocusedWindowSceneChangedFrom:(id)from to:(id)to",
+        "va": null
+      },
+      {
+        "sel": "-_observer:deliveryChainDidUpdate:",
+        "sig": "- (void)_observer:(id)_observer deliveryChainDidUpdate:(id)update",
+        "va": null
+      },
+      {
+        "sel": "-_pendingActiveWindowScene",
+        "sig": "- (id)_pendingActiveWindowScene",
+        "va": null
+      },
+      {
+        "sel": "-_reevaluateFocusLockDeferringRules",
+        "sig": "- (void)_reevaluateFocusLockDeferringRules",
+        "va": null
+      },
+      {
+        "sel": "-_removeSceneFromRecents:reason:",
+        "sig": "- (void)_removeSceneFromRecents:(id)recents reason:(id)reason",
+        "va": null
+      },
+      {
+        "sel": "-_sbWindowSceneHostingFBSSceneIdentityToken:ultimateHostTarget:",
+        "sig": "- (id)_sbWindowSceneHostingFBSSceneIdentityToken:(id)token ultimateHostTarget:(out id *)target",
+        "va": null
+      },
+      {
+        "sel": "-_sbWindowSceneHostingFBSSceneIdentityTokenString:",
+        "sig": "- (id)_sbWindowSceneHostingFBSSceneIdentityTokenString:(id)string",
+        "va": null
+      },
+      {
+        "sel": "-_sceneControllerForSBWindowScene:",
+        "sig": "- (id)_sceneControllerForSBWindowScene:(id)scene",
+        "va": null
+      },
+      {
+        "sel": "-_sceneControllerForScene:",
+        "sig": "- (id)_sceneControllerForScene:(id)scene",
+        "va": null
+      },
+      {
+        "sel": "-_sceneControllerHostingSceneIdentityToken:ultimateHostTarget:isSecretScene:",
+        "sig": "- (id)_sceneControllerHostingSceneIdentityToken:(id)token ultimateHostTarget:(out id *)target isSecretScene:(out _Bool *)scene",
+        "va": null
+      },
+      {
+        "sel": "-_setAppSceneTokenWithFocus:",
+        "sig": "- (void)_setAppSceneTokenWithFocus:(id)focus",
+        "va": null
+      },
+      {
+        "sel": "-_setEnforcedKeyboardFocusPolicy:",
+        "sig": "- (_Bool)_setEnforcedKeyboardFocusPolicy:(id)policy",
+        "va": null
+      },
+      {
+        "sel": "-_setLastFocusedSceneToken:forWindowScene:",
+        "sig": "- (void)_setLastFocusedSceneToken:(id)token forWindowScene:(id)scene",
+        "va": null
+      },
+      {
+        "sel": "-_setNeedsArbitrationForReason:",
+        "sig": "- (void)_setNeedsArbitrationForReason:(id)reason",
+        "va": null
+      },
+      {
+        "sel": "-_shouldDropWindowFocusRequestDuringDisplayContentModeSwapForReason:",
+        "sig": "- (_Bool)_shouldDropWindowFocusRequestDuringDisplayContentModeSwapForReason:(id)reason",
+        "va": null
+      },
+      {
+        "sel": "-_talkToKeyboardArbiterAdvisor:",
+        "sig": "- (_Bool)_talkToKeyboardArbiterAdvisor:(id /* block */)advisor",
+        "va": null
+      },
+      {
+        "sel": "-_updateCoalitionForSceneControllersAddedOrRemoved",
+        "sig": "- (void)_updateCoalitionForSceneControllersAddedOrRemoved",
+        "va": null
+      },
+      {
+        "sel": "-_windowDidBecomeKey:",
+        "sig": "- (void)_windowDidBecomeKey:(id)key",
+        "va": null
+      },
+      {
+        "sel": "-accessibilityKeyboardFocusTargetOverrides",
+        "sig": "- (id)accessibilityKeyboardFocusTargetOverrides",
+        "va": null
+      },
+      {
+        "sel": "-accessibilityOverrideTarget",
+        "sig": "- (id)accessibilityOverrideTarget",
+        "va": null
+      },
+      {
+        "sel": "-addKeyboardFocusObserver:",
+        "sig": "- (id)addKeyboardFocusObserver:(id)observer",
+        "va": null
+      },
+      {
+        "sel": "-additionalDeferringEnvironmentsForFocusTarget:",
+        "sig": "- (id)additionalDeferringEnvironmentsForFocusTarget:(id)target",
+        "va": null
+      },
+      {
+        "sel": "-appFocusRedirectionForProposedTarget:",
+        "sig": "- (id)appFocusRedirectionForProposedTarget:(id)target",
+        "va": null
+      },
+      {
+        "sel": "-appFocusRedirections",
+        "sig": "- (id)appFocusRedirections",
+        "va": null
+      },
+      {
+        "sel": "-appendDescriptionToStream:",
+        "sig": "- (void)appendDescriptionToStream:(id)stream",
+        "va": null
+      },
+      {
+        "sel": "-bufferEventsForSpringBoardScene:reason:",
+        "sig": "- (id)bufferEventsForSpringBoardScene:(id)scene reason:(id)reason",
+        "va": null
+      },
+      {
+        "sel": "-coalition",
+        "sig": "- (id)coalition",
+        "va": null
+      },
+      {
+        "sel": "-coalition_suppressKeyboardFocusEvaluationAssertion",
+        "sig": "- (id)coalition_suppressKeyboardFocusEvaluationAssertion",
+        "va": null
+      },
+      {
+        "sel": "-deferAdditionalEnvironments:whenTargetHasKeyboardFocus:",
+        "sig": "- (id)deferAdditionalEnvironments:(id)environments whenTargetHasKeyboardFocus:(id)focus",
+        "va": null
+      },
+      {
+        "sel": "-deferFromSBWindowScene:toTarget:lockReason:",
+        "sig": "- (id)deferFromSBWindowScene:(id)scene toTarget:(id)target lockReason:(id)reason",
+        "va": null
+      },
+      {
+        "sel": "-displayContentModeCoordinator:handleDisplayContentModeTransition:",
+        "sig": "- (void)displayContentModeCoordinator:(id)coordinator handleDisplayContentModeTransition:(id)transition",
+        "va": null
+      },
+      {
+        "sel": "-displayContentModeCoordinator:handleSwapTransitionFromPrimaryWindowScene:toPrimaryWindowScene:withContinuationLockProvider:",
+        "sig": "- (void)displayContentModeCoordinator:(id)coordinator handleSwapTransitionFromPrimaryWindowScene:(id)scene toPrimaryWindowScene:(id)scene withContinuationLockProvider:(id)provider",
+        "va": null
+      },
+      {
+        "sel": "-enforcedPolicy",
+        "sig": "- (id)enforcedPolicy",
+        "va": null
+      },
+      {
+        "sel": "-establishConstraint:onTarget:reason:",
+        "sig": "- (id)establishConstraint:(id)constraint onTarget:(id)target reason:(id)reason",
+        "va": null
+      },
+      {
+        "sel": "-eventDeferringManagerSystemShellBehavior:isRemoteRuleOwningElement:andContainingWindow:visibleComparedToLocalTargetWindow:",
+        "sig": "- (long long)eventDeferringManagerSystemShellBehavior:(id)behavior isRemoteRuleOwningElement:(id)element andContainingWindow:(id)window visibleComparedToLocalTargetWindow:(id)window",
+        "va": null
+      },
+      {
+        "sel": "-eventDeferringManagerSystemShellBehavior:shouldSuppressRemoteRuleForOwningElement:inEnvironment:",
+        "sig": "- (_Bool)eventDeferringManagerSystemShellBehavior:(id)behavior shouldSuppressRemoteRuleForOwningElement:(id)element inEnvironment:(id)environment",
+        "va": null
+      },
+      {
+        "sel": "-eventDeferringManagerSystemShellBehaviorWantsLocalCompatibilityRules",
+        "sig": "- (_Bool)eventDeferringManagerSystemShellBehaviorWantsLocalCompatibilityRules",
+        "va": null
+      },
+      {
+        "sel": "-externalSceneIdentities",
+        "sig": "- (id)externalSceneIdentities",
+        "va": null
+      },
+      {
+        "sel": "-externalSceneWithFocus",
+        "sig": "- (id)externalSceneWithFocus",
+        "va": null
+      },
+      {
+        "sel": "-focusLockSpringBoardWindowScene:forAccessibilityReason:",
+        "sig": "- (id)focusLockSpringBoardWindowScene:(id)scene forAccessibilityReason:(id)reason",
+        "va": null
+      },
+      {
+        "sel": "-focusServiceAdditionalEnvironmentRequests",
+        "sig": "- (id)focusServiceAdditionalEnvironmentRequests",
+        "va": null
+      },
+      {
+        "sel": "-hasExternalSceneWithFocus",
+        "sig": "- (_Bool)hasExternalSceneWithFocus",
+        "va": null
+      },
+      {
+        "sel": "-initWithPolicyEnforcer:sceneControllerFactory:coalitionFactory:sceneProvider:sceneManager:uiKitDependencyProvider:visibilityGraphNavigator:",
+        "sig": "- (id)initWithPolicyEnforcer:(id)enforcer sceneControllerFactory:(id)factory coalitionFactory:(id)factory sceneProvider:(id)provider sceneManager:(id)manager uiKitDependencyProvider:(id)provider visibilityGraphNavigator:(id)navigator",
+        "va": null
+      },
+      {
+        "sel": "-initWithSceneManager:",
+        "sig": "- (id)initWithSceneManager:(id)manager",
+        "va": null
+      },
+      {
+        "sel": "-inputUISceneController",
+        "sig": "- (id)inputUISceneController",
+        "va": null
+      },
+      {
+        "sel": "-isHandlingKeyboardArbiterSuggestion",
+        "sig": "- (_Bool)isHandlingKeyboardArbiterSuggestion",
+        "va": null
+      },
+      {
+        "sel": "-keyboardArbiterAdvisor:request:sceneFocusChange:",
+        "sig": "- (void)keyboardArbiterAdvisor:(id)advisor request:(id)request sceneFocusChange:(id)change",
+        "va": null
+      },
+      {
+        "sel": "-keyboardFocusCoalitionDidUpdateEnforcedPolicy:",
+        "sig": "- (void)keyboardFocusCoalitionDidUpdateEnforcedPolicy:(id)policy",
+        "va": null
+      },
+      {
+        "sel": "-multiDisplayUserInteractionCoordinator:updatedActiveWindowScene:reason:",
+        "sig": "- (void)multiDisplayUserInteractionCoordinator:(id)coordinator updatedActiveWindowScene:(id)scene reason:(long long)reason",
+        "va": null
+      },
+      {
+        "sel": "-noteSceneKeyboardShouldBeJailed:",
+        "sig": "- (void)noteSceneKeyboardShouldBeJailed:(id)jailed",
+        "va": null
+      },
+      {
+        "sel": "-observer:deliveryChainDidUpdate:",
+        "sig": "- (void)observer:(id)observer deliveryChainDidUpdate:(id)update",
+        "va": null
+      },
+      {
+        "sel": "-observers",
+        "sig": "- (id)observers",
+        "va": null
+      },
+      {
+        "sel": "-overlayUISceneRequestingFocus",
+        "sig": "- (id)overlayUISceneRequestingFocus",
+        "va": null
+      },
+      {
+        "sel": "-presentingKeyboardProcessIdentifier",
+        "sig": "- (int)presentingKeyboardProcessIdentifier",
+        "va": null
+      },
+      {
+        "sel": "-preventFocusForSceneAssertion",
+        "sig": "- (id)preventFocusForSceneAssertion",
+        "va": null
+      },
+      {
+        "sel": "-preventFocusForSceneWithIdentityToken:reason:",
+        "sig": "- (id)preventFocusForSceneWithIdentityToken:(id)token reason:(id)reason",
+        "va": null
+      },
+      {
+        "sel": "-recentlyUsedScenes",
+        "sig": "- (id)recentlyUsedScenes",
+        "va": null
+      },
+      {
+        "sel": "-redirectFocusForReason:fromProcessIdentifier:fromSceneIdentityToken:toProcessIdentifier:toSceneIdentityToken:inContainingWindow:",
+        "sig": "- (id)redirectFocusForReason:(id)reason fromProcessIdentifier:(int)identifier fromSceneIdentityToken:(id)token toProcessIdentifier:(int)identifier toSceneIdentityToken:(id)token inContainingWindow:(id)window",
+        "va": null
+      },
+      {
+        "sel": "-removeKeyboardFocusFromScene:",
+        "sig": "- (void)removeKeyboardFocusFromScene:(id)scene",
+        "va": null
+      },
+      {
+        "sel": "-requestArbitrationForReason:",
+        "sig": "- (void)requestArbitrationForReason:(id)reason",
+        "va": null
+      },
+      {
+        "sel": "-requestArbitrationForSBWindowScene:forReason:",
+        "sig": "- (void)requestArbitrationForSBWindowScene:(id)scene forReason:(id)reason",
+        "va": null
+      },
+      {
+        "sel": "-requestKeyboardFocusOverrideSceneIdentityTokenStringRepresentation:forAccessibilityReason:",
+        "sig": "- (id)requestKeyboardFocusOverrideSceneIdentityTokenStringRepresentation:(id)representation forAccessibilityReason:(id)reason",
+        "va": null
+      },
+      {
+        "sel": "-sceneIdentityTokensWithShouldPreventFocus",
+        "sig": "- (id)sceneIdentityTokensWithShouldPreventFocus",
+        "va": null
+      },
+      {
+        "sel": "-sceneManager:didAddExternalForegroundApplicationSceneHandle:",
+        "sig": "- (void)sceneManager:(id)manager didAddExternalForegroundApplicationSceneHandle:(id)handle",
+        "va": null
+      },
+      {
+        "sel": "-sceneManager:didRemoveExternalForegroundApplicationSceneHandle:",
+        "sig": "- (void)sceneManager:(id)manager didRemoveExternalForegroundApplicationSceneHandle:(id)handle",
+        "va": null
+      },
+      {
+        "sel": "-sceneManager:willRemoveExternalForegroundApplicationSceneHandle:withReason:",
+        "sig": "- (void)sceneManager:(id)manager willRemoveExternalForegroundApplicationSceneHandle:(id)handle withReason:(long long)reason",
+        "va": null
+      },
+      {
+        "sel": "-sceneWithFocusIncludingSpringBoard",
+        "sig": "- (id)sceneWithFocusIncludingSpringBoard",
+        "va": null
+      },
+      {
+        "sel": "-setAccessibilityKeyboardFocusTargetOverrides:",
+        "sig": "- (void)setAccessibilityKeyboardFocusTargetOverrides:(id)overrides",
+        "va": null
+      },
+      {
+        "sel": "-setAppFocusRedirections:",
+        "sig": "- (void)setAppFocusRedirections:(id)redirections",
+        "va": null
+      },
+      {
+        "sel": "-setCoalition:",
+        "sig": "- (void)setCoalition:(id)coalition",
+        "va": null
+      },
+      {
+        "sel": "-setCoalition_suppressKeyboardFocusEvaluationAssertion:",
+        "sig": "- (void)setCoalition_suppressKeyboardFocusEvaluationAssertion:(id)assertion",
+        "va": null
+      },
+      {
+        "sel": "-setEnforcedPolicy:",
+        "sig": "- (void)setEnforcedPolicy:(id)policy",
+        "va": null
+      },
+      {
+        "sel": "-setExternalSceneIdentities:",
+        "sig": "- (void)setExternalSceneIdentities:(id)identities",
+        "va": null
+      },
+      {
+        "sel": "-setExternalSceneWithFocus:",
+        "sig": "- (void)setExternalSceneWithFocus:(id)focus",
+        "va": null
+      },
+      {
+        "sel": "-setFocusServiceAdditionalEnvironmentRequests:",
+        "sig": "- (void)setFocusServiceAdditionalEnvironmentRequests:(id)requests",
+        "va": null
+      },
+      {
+        "sel": "-setHandlingKeyboardArbiterSuggestion:",
+        "sig": "- (void)setHandlingKeyboardArbiterSuggestion:(_Bool)suggestion",
+        "va": null
+      },
+      {
+        "sel": "-setObservers:",
+        "sig": "- (void)setObservers:(id)observers",
+        "va": null
+      },
+      {
+        "sel": "-setOverlayUISceneRequestingFocus:",
+        "sig": "- (void)setOverlayUISceneRequestingFocus:(id)focus",
+        "va": null
+      },
+      {
+        "sel": "-setPreventFocusForSceneAssertion:",
+        "sig": "- (void)setPreventFocusForSceneAssertion:(id)assertion",
+        "va": null
+      },
+      {
+        "sel": "-setRecentlyUsedScenes:",
+        "sig": "- (void)setRecentlyUsedScenes:(id)scenes",
+        "va": null
+      },
+      {
+        "sel": "-setSceneWithFocusIncludingSpringBoard:",
+        "sig": "- (void)setSceneWithFocusIncludingSpringBoard:(id)board",
+        "va": null
+      },
+      {
+        "sel": "-setSuppressKeyboardFocusEvaluationAssertion:",
+        "sig": "- (void)setSuppressKeyboardFocusEvaluationAssertion:(id)assertion",
+        "va": null
+      },
+      {
+        "sel": "-setUserFocusRequestRuleUpdateCompletionHandlers:",
+        "sig": "- (void)setUserFocusRequestRuleUpdateCompletionHandlers:(id)handlers",
+        "va": null
+      },
+      {
+        "sel": "-setWindowSceneWithFocus:",
+        "sig": "- (void)setWindowSceneWithFocus:(id)focus",
+        "va": null
+      },
+      {
+        "sel": "-setWindowWithFocus:",
+        "sig": "- (void)setWindowWithFocus:(id)focus",
+        "va": null
+      },
+      {
+        "sel": "-shouldAllowInteractionTrackingKeyboardFocusUpdateForWindow:",
+        "sig": "- (_Bool)shouldAllowInteractionTrackingKeyboardFocusUpdateForWindow:(id)window",
+        "va": null
+      },
+      {
+        "sel": "-shouldPreventFocusForSceneWithIdentityToken:",
+        "sig": "- (_Bool)shouldPreventFocusForSceneWithIdentityToken:(id)token",
+        "va": null
+      },
+      {
+        "sel": "-suppressKeyboardFocusEvaluationAssertion",
+        "sig": "- (id)suppressKeyboardFocusEvaluationAssertion",
+        "va": null
+      },
+      {
+        "sel": "-suppressKeyboardFocusEvaluationForReason:",
+        "sig": "- (id)suppressKeyboardFocusEvaluationForReason:(id)reason",
+        "va": null
+      },
+      {
+        "sel": "-systemUISceneRequestingFocus",
+        "sig": "- (id)systemUISceneRequestingFocus",
+        "va": null
+      },
+      {
+        "sel": "-userFocusRequestForScene:reason:completion:",
+        "sig": "- (void)userFocusRequestForScene:(id)scene reason:(id)reason completion:(id /* block */)completion",
+        "va": null
+      },
+      {
+        "sel": "-userFocusRequestForScene:requestReason:completion:",
+        "sig": "- (void)userFocusRequestForScene:(id)scene requestReason:(id)reason completion:(id /* block */)completion",
+        "va": null
+      },
+      {
+        "sel": "-userFocusRequestForTarget:requestReason:completion:",
+        "sig": "- (void)userFocusRequestForTarget:(id)target requestReason:(id)reason completion:(id /* block */)completion",
+        "va": null
+      },
+      {
+        "sel": "-userFocusRequestForWindow:requestReason:completion:",
+        "sig": "- (void)userFocusRequestForWindow:(id)window requestReason:(id)reason completion:(id /* block */)completion",
+        "va": null
+      },
+      {
+        "sel": "-userFocusRequestGeneration",
+        "sig": "- (unsigned long long)userFocusRequestGeneration",
+        "va": null
+      },
+      {
+        "sel": "-userFocusRequestRuleUpdateCompletionHandlers",
+        "sig": "- (id)userFocusRequestRuleUpdateCompletionHandlers",
+        "va": null
+      },
+      {
+        "sel": "-windowSceneDidConnect:",
+        "sig": "- (void)windowSceneDidConnect:(id)connect",
+        "va": null
+      },
+      {
+        "sel": "-windowSceneDidDisconnect:",
+        "sig": "- (void)windowSceneDidDisconnect:(id)disconnect",
+        "va": null
+      },
+      {
+        "sel": "-windowSceneIdentifierHostingFocusedAppScene",
+        "sig": "- (id)windowSceneIdentifierHostingFocusedAppScene",
+        "va": null
+      },
+      {
+        "sel": "-windowSceneWithFocus",
+        "sig": "- (id)windowSceneWithFocus",
+        "va": null
+      },
+      {
+        "sel": "-windowWithFocus",
+        "sig": "- (id)windowWithFocus",
+        "va": null
+      }
+    ],
+    "only_160": []
+  },
+  {
+    "class": "SBKeyboardFocusResolutionPipeline",
+    "present_160": false,
+    "present_2731": true,
+    "count_160": 0,
+    "count_2731": 3,
+    "same_sig": [],
+    "sig_changed": [],
+    "only_2731": [
+      {
+        "sel": "-.cxx_destruct",
+        "sig": "- (void).cxx_destruct",
+        "va": null
+      },
+      {
+        "sel": "-generateKeyboardFocusPolicy:resolutionContext:",
+        "sig": "- (void)generateKeyboardFocusPolicy:(id)policy resolutionContext:(id)context",
+        "va": null
+      },
+      {
+        "sel": "-initWithResolutionStages:",
+        "sig": "- (id)initWithResolutionStages:(id)stages",
+        "va": null
+      }
+    ],
+    "only_160": []
+  }
+]
