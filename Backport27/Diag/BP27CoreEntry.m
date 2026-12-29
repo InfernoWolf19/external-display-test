@@ -7,6 +7,8 @@
 #import "WindowControls/BP27WindowControls.h"
 #include <sys/sysctl.h>
 
+extern void BP27_RegisterTopAffordanceSlice(void);
+
 __attribute__((constructor)) static void bp27_core_init(void) {
     @autoreleasepool {
         BP27_InitPaths();
@@ -29,6 +31,7 @@ __attribute__((constructor)) static void bp27_core_init(void) {
         BP27_RegisterWindowManagerSlice();
         BP27_RegisterWindowControlsAndMenuBarSlice();
         BP27_RegisterLiveWiring();
+        BP27_RegisterTopAffordanceSlice();
         BP27_RegisterSystemUISlice();
     }
 }

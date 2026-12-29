@@ -8,12 +8,15 @@
 
 #import "Compat/BP27Compat.h"
 #import "WindowControls/BP27WindowControls.h"
+#import "WindowManager/BP27WindowingModeCoordinator.h"
 #import <objc/message.h>
 #import <objc/runtime.h>
 #include <dlfcn.h>
 #include <mach-o/dyld.h>
 #include <notify.h>
 #include <string.h>
+
+extern BP27WindowingModeCoordinator *BP27_SharedModeCoordinator(void);
 
 static NSString *const kBP27ChamoisEnabledKey = @"SBChamoisWindowingEnabled";
 static NSString *const kBP27MedusaEnabledKey = @"SBMedusaMultitaskingEnabled";
@@ -42,8 +45,9 @@ static BOOL bp27_cc_isEverEnabled(id self, SEL _cmd) {
     return NO;
 }
 
-// Directly writes SBChamoisWindowingEnabled (and keeps 27.3.1's SBMedusaMultitaskingEnabled in sync when enabling),
-// never touching SBChamoisWindowingEverEnabled and never triggering com.apple.SpringBoardEducation.
+// Routes CC toggle through BP27WindowingModeCoordinator so turning Stage Manager ON always sets
+// medusa=YES+chamois=YES (bypassing EverEnabled / SpringBoardEducation), and turning it OFF
+// restores the user's previous non-stage mode (Windowed Apps or Off) cleanly without conflicts.
 static void bp27_cc_setContinuousExposeEnabled(id self, SEL _cmd, BOOL enabled) {
     if (!BP27_SwitchEnabled("smtoggle")) {
         ((void (*)(id, SEL, BOOL))gOrigCCSetContinuousExposeEnabled)(self, _cmd, enabled);
@@ -59,11 +63,19 @@ static void bp27_cc_setContinuousExposeEnabled(id self, SEL _cmd, BOOL enabled) 
         ((void (*)(id, SEL, BOOL))gOrigCCSetContinuousExposeEnabled)(self, _cmd, enabled);
         return;
     }
-    if (enabled) {
-        [defaults setBool:YES forKey:kBP27MedusaEnabledKey];
+    BP27WindowingModeCoordinator *coord = BP27_SharedModeCoordinator();
+    BOOL didApply = NO;
+    BP27ModeResolution res = [coord toggleStageManagerEnabled:enabled externalDisplayConnected:NO didApply:&didApply];
+    if (didApply) {
+        [defaults setBool:res.medusaMultitaskingEnabled forKey:kBP27MedusaEnabledKey];
+        [defaults setBool:res.chamoisWindowingEnabled forKey:kBP27ChamoisEnabledKey];
+        notify_post("com.infernowolf19.backport27.windowing_mode_changed");
     }
-    [defaults setBool:enabled forKey:kBP27ChamoisEnabledKey];
-    BP27_DebugLog("sysui", @"CC toggle wrote %@=%d (education gate bypassed)", kBP27ChamoisEnabledKey, enabled ? 1 : 0);
+    BP27_DebugLog("sysui", @"CC toggle(%d) -> mode=%@ (medusa=%d chamois=%d, education bypassed)",
+                  enabled ? 1 : 0,
+                  [BP27WindowingModeCoordinator displayNameForMode:res.mode],
+                  res.medusaMultitaskingEnabled ? 1 : 0,
+                  res.chamoisWindowingEnabled ? 1 : 0);
 }
 
 static void bp27_install_cc_hooks_if_ready(void) {

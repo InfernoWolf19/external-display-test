@@ -42,6 +42,11 @@ static const char *const kModeChangedDarwin = "com.infernowolf19.backport27.wind
 // Exact keys verified from iPadOS 27.3.1 (24C101) SBAppSwitcherDefaults _bindAndRegisterDefaults.
 static CFStringRef const kKeyChamoisEnabled = CFSTR("SBChamoisWindowingEnabled");
 static CFStringRef const kKeyMedusaEnabled = CFSTR("SBMedusaMultitaskingEnabled");
+static CFStringRef const kKeyPrevNonStage = CFSTR("BP27PreviousNonStageWindowingMode");
+static NSString *const kKeyHideStrips = @"SBChamoisHideStrips";
+static NSString *const kKeyHideDock = @"SBChamoisHideDock";
+static NSString *const kKeyHideStripsExt = @"SBChamoisHideStripsExternal";
+static NSString *const kKeyHideDockExt = @"SBChamoisHideDockExternal";
 static NSString *const kKeyDoubleTapZoom = @"SBFlexibleWindowingDoubleTapTopOfWindowToZoomEnabled";
 static NSString *const kKeyRestoreWindows = @"SBFlexibleWindowingManualStageCreationShouldRestorePreviousOpenWindows";
 static NSString *const kKeyAutoStageExternal = @"SBFlexibleWindowingAutomaticStageCreationEnabledExternal";
@@ -100,12 +105,23 @@ static void bp27s_set_pref_bool(CFStringRef key, BOOL value) {
 
 static BP27WindowingMode bp27s_current_mode(void) {
     BOOL chamois = bp27s_pref_bool(kKeyChamoisEnabled, NO);
+    BOOL medusa = bp27s_pref_bool(kKeyMedusaEnabled, NO);
+    if (chamois && !medusa) {
+        // Canonical conflict repair: matches BP27WindowingModeCoordinator resolveFromMedusa:chamois:
+        bp27s_set_pref_bool(kKeyMedusaEnabled, YES);
+        return BP27WindowingModeStageManager;
+    }
     if (chamois) return BP27WindowingModeStageManager;
-    BOOL medusa = bp27s_pref_bool(kKeyMedusaEnabled, YES);
     return medusa ? BP27WindowingModeWindowed : BP27WindowingModeOff;
 }
 
 static void bp27s_apply_mode(BP27WindowingMode mode) {
+    BP27WindowingMode fromMode = bp27s_current_mode();
+    if (mode != BP27WindowingModeStageManager) {
+        CFPreferencesSetAppValue(kKeyPrevNonStage, (__bridge CFNumberRef)@(mode), kSBDomain);
+    } else if (fromMode != BP27WindowingModeStageManager) {
+        CFPreferencesSetAppValue(kKeyPrevNonStage, (__bridge CFNumberRef)@(fromMode), kSBDomain);
+    }
     BOOL medusa = (mode != BP27WindowingModeOff);
     BOOL chamois = (mode == BP27WindowingModeStageManager);
     bp27s_set_pref_bool(kKeyMedusaEnabled, medusa);
@@ -234,6 +250,25 @@ static NSArray *bp27s_build_extra_specifiers(id controller) {
             [extra addObject:s2];
             [extra addObject:s3];
             [extra addObject:s4];
+        }
+    }
+
+    id dispGroup = bp27s_group_specifier(
+        @"Strip & Dock Visibility (iPadOS 27.3.1)",
+        @"BP27_VIS_GROUP",
+        @"Controls Recent Apps strip and Dock auto-hide on built-in and external displays.",
+        NO);
+    if (dispGroup) {
+        id v1 = bp27s_switch_specifier(@"Hide Recent Apps (Built-In)", kKeyHideStrips, NO, controller);
+        id v2 = bp27s_switch_specifier(@"Hide Dock (Built-In)", kKeyHideDock, NO, controller);
+        id v3 = bp27s_switch_specifier(@"Hide Recent Apps (External)", kKeyHideStripsExt, NO, controller);
+        id v4 = bp27s_switch_specifier(@"Hide Dock (External)", kKeyHideDockExt, NO, controller);
+        if (v1 && v2 && v3 && v4) {
+            [extra addObject:dispGroup];
+            [extra addObject:v1];
+            [extra addObject:v2];
+            [extra addObject:v3];
+            [extra addObject:v4];
         }
     }
 

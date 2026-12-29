@@ -5,6 +5,7 @@
 #import "WindowManager/BP27FlexibleLayout.h"
 
 extern void BP27_RegisterSwitcherAnimations(void);
+extern void BP27_RegisterWindowingAdapter(void);
 
 void BP27_RegisterWindowManagerSlice(void) {
     if (!BP27_SwitchEnabled("window_manager")) {
@@ -12,5 +13,6 @@ void BP27_RegisterWindowManagerSlice(void) {
         return;
     }
     BP27_RegisterSwitcherAnimations();
-    BP27_Log("wm", @"Slice 4 FlexibleWindowing layout engine + 27.3.1 switcher animations registered");
+    BP27_RegisterWindowingAdapter();
+    BP27_Log("wm", @"Slice 4 FlexibleWindowing layout engine + coordinator + 27.3.1 switcher animations registered");
 }

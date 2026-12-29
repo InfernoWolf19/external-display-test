@@ -24,6 +24,10 @@ jobs:
             Backport27/WindowManager/BP27FlexibleLayout.m Backport27/tools/flexible_layout_test.m \
             -o "$RUNNER_TEMP/bp27_layout_test"
           "$RUNNER_TEMP/bp27_layout_test"
+          clang -fobjc-arc -Wall -Wextra -Werror -framework Foundation -IBackport27 \
+            Backport27/WindowManager/BP27WindowingModeCoordinator.m Backport27/tools/mode_coordinator_test.m \
+            -o "$RUNNER_TEMP/bp27_mode_test"
+          "$RUNNER_TEMP/bp27_mode_test"
       - name: Install Theos and ldid
         run: |
           brew install ldid dpkg

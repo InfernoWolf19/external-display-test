@@ -74,6 +74,16 @@
 			<key>default</key>
 			<true/>
 			<key>key</key>
+			<string>top_affordance</string>
+			<key>label</key>
+			<string>Top-Affordance Mode Sync</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>key</key>
 			<string>window_manager</string>
 			<key>label</key>
 			<string>Flexible Windowing Engine</string>
