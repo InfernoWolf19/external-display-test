@@ -479,15 +479,6 @@
   "subject": "DELTA-SWEEP Pass 9: the 2239 SpringBoard methods that exist only in 16.2 (1577 relevant): verdicts PORTED / NEEDED / CHAIN / UNREACHED / NOCALLER with the caller scan",
   "version": "0.7.9+415.85c4342"
  },
- "com.infernowolf19.backport27:0.1.0+12.64d3cd7": {
-  "date": "2026-12-28T23:50:41Z",
-  "file": "debs/com.infernowolf19.backport27_0.1.0+12.64d3cd7_iphoneos-arm64.deb",
-  "package": "com.infernowolf19.backport27",
-  "run": 12,
-  "sha": "64d3cd764e67d2c1c1ae496c3c727b19b99ec382",
-  "subject": "Backport27: add a2c27 DSC 27.3.1 decoder/stub resolver and Unicorn-proven _isDockVisible",
-  "version": "0.1.0+12.64d3cd7"
- },
  "com.infernowolf19.backport27:0.1.0+13.b761375": {
   "date": "2026-12-28T23:54:33Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+13.b761375_iphoneos-arm64.deb",
@@ -1018,5 +1009,14 @@
   "sha": "ad3bd9f8e0cc2cf1b7b60501450936cca033e01f",
   "subject": "Eliminate 2->1 Home blur flash, add CE slide distance & full-width double-tap zoom",
   "version": "0.1.0+72.ad3bd9f"
+ },
+ "com.infernowolf19.backport27:0.1.0+73.981a887": {
+  "date": "2026-12-29T20:54:23Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+73.981a887_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 73,
+  "sha": "981a887546752cd25c0a1095dabbcd51abc1b68d",
+  "subject": "Apply 27.3.1 controls offsets, SB avoidance hook, uncenter tiled/Windowed, minimize blur & snap sel",
+  "version": "0.1.0+73.981a887"
  }
 }
