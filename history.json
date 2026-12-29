@@ -884,6 +884,15 @@
   "subject": "Backport27 extended 15-class pass: +982 audited 27.3.1 methods (+11079i, 111/111 Unicorn, +435 live hooks)",
   "version": "0.1.0+51.0d1cc97"
  },
+ "com.infernowolf19.backport27:0.1.0+52.7810037": {
+  "date": "2026-12-29T05:02:41Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+52.7810037_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 52,
+  "sha": "7810037f836981fd06769ff2226dd6367f7d1e53",
+  "subject": "Fix 284 ARM64e ABI return-kind bugs (269 CALLFN + 15 CALLMSG) + quarantine 3 non-HFA struct fns",
+  "version": "0.1.0+52.7810037"
+ },
  "com.infernowolf19.backport27:0.1.0+6.b34bed4": {
   "date": "2026-12-28T23:26:54Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+6.b34bed4_iphoneos-arm64.deb",
