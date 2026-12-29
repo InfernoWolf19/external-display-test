@@ -479,15 +479,6 @@
   "subject": "DELTA-SWEEP Pass 9: the 2239 SpringBoard methods that exist only in 16.2 (1577 relevant): verdicts PORTED / NEEDED / CHAIN / UNREACHED / NOCALLER with the caller scan",
   "version": "0.7.9+415.85c4342"
  },
- "com.infernowolf19.backport27:0.1.0+16.b8d12ae": {
-  "date": "2026-12-29T00:11:53Z",
-  "file": "debs/com.infernowolf19.backport27_0.1.0+16.b8d12ae_iphoneos-arm64.deb",
-  "package": "com.infernowolf19.backport27",
-  "run": 16,
-  "sha": "b8d12ae42340da9de27d21072f0a2bd71335bfe3",
-  "subject": "Backport27: exact union occupied area, multi-window occlusion, Slide-Over rule, and lifter27 scaffold",
-  "version": "0.1.0+16.b8d12ae"
- },
  "com.infernowolf19.backport27:0.1.0+17.9d85a90": {
   "date": "2026-12-29T00:14:05Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+17.9d85a90_iphoneos-arm64.deb",
@@ -1018,5 +1009,14 @@
   "sha": "0fdbdb2c3bf8f72b812d38316cbd0dcb4bf36d69",
   "subject": "Enable Portrait single-window tiling pinning, route double-tap zoom via delegate handleActionType:9, log statusBar leading frame",
   "version": "0.1.0+76.0fdbdb2"
+ },
+ "com.infernowolf19.backport27:0.1.0+77.9ffa917": {
+  "date": "2026-12-29T21:19:23Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+77.9ffa917_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 77,
+  "sha": "9ffa9178950da738687af60cf896756a53f9097d",
+  "subject": "Shift _UIStatusBar leading region across active app window and all scene status bars",
+  "version": "0.1.0+77.9ffa917"
  }
 }
