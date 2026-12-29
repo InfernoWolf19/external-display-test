@@ -57,6 +57,8 @@ static IMP gOrigIconZoomAnchor;
 static IMP gOrigIconZoomBlur;
 static Class gIconZoomSuper;
 static IMP gOrigHorizCenterModel;
+static IMP gOrigFlexGridHeights;
+static IMP gOrigFlexGridWidths;
 static IMP gOrigWindowDeleteDidEnd;
 static Class gWindowDeleteSuperClass;
 static IMP gOrigContainerPrepareReuse;
@@ -476,6 +478,63 @@ static void bp27_horizontallyCenterModel(id self, SEL _cmd, id model) {
         return;
     }
     ((void (*)(id, SEL, id))gOrigHorizCenterModel)(self, _cmd, model);
+}
+
+// Matches iPadOS 27.3.1 free-height / half / third tiling (SBSwitcherWindowingSettings minimumWindowHeight = 0.0):
+// 16.0's _SBDisplayItemFlexibleGrid clamps heights above ~640pt in Landscape, preventing Top Half,
+// Bottom Half, and Quarters from resizing down to ~393-417pt.
+static void bp27_insert_desc_unique(NSMutableArray<NSNumber *> *arr, double val) {
+    if (!isfinite(val) || val < 200.0) return;
+    double rounded = floor(val * 2.0) * 0.5;
+    for (NSNumber *n in arr) {
+        if (fabs(n.doubleValue - rounded) < 1.5) return;
+    }
+    NSUInteger ins = arr.count;
+    for (NSUInteger i = 0; i < arr.count; i++) {
+        if (rounded > arr[i].doubleValue) { ins = i; break; }
+    }
+    [arr insertObject:@(rounded) atIndex:ins];
+}
+
+static id bp27_flexGridHeights(id self, SEL _cmd, double safeHeight, double minimumHeight) {
+    if (BP27_SwitchEnabled("window_manager") && BP27_CurrentLiveMode() != BP27WindowingModeOff) {
+        double loweredMin = MIN(minimumHeight, 260.0);
+        id res = ((id (*)(id, SEL, double, double))gOrigFlexGridHeights)(self, _cmd, safeHeight, loweredMin);
+        if ([res isKindOfClass:[NSArray class]] && safeHeight >= 520.0) {
+            NSMutableArray<NSNumber *> *mut = [res isKindOfClass:[NSMutableArray class]] ? res : [res mutableCopy];
+            double spacing = 16.0;
+            id attrs = BP27_GetObjIvar(self, "_chamoisLayoutAttributes");
+            if (attrs && [attrs respondsToSelector:@selector(stageInterItemSpacing)]) {
+                double s = ((double (*)(id, SEL))objc_msgSend)(attrs, @selector(stageInterItemSpacing));
+                if (isfinite(s) && s >= 0.0 && s <= 64.0) spacing = s;
+            }
+            bp27_insert_desc_unique(mut, (safeHeight - spacing) * 0.5);
+            return mut;
+        }
+        return res;
+    }
+    return ((id (*)(id, SEL, double, double))gOrigFlexGridHeights)(self, _cmd, safeHeight, minimumHeight);
+}
+
+static id bp27_flexGridWidths(id self, SEL _cmd, double safeWidth, double minimumWidth) {
+    if (BP27_SwitchEnabled("window_manager") && BP27_CurrentLiveMode() != BP27WindowingModeOff) {
+        double loweredMin = MIN(minimumWidth, 260.0);
+        id res = ((id (*)(id, SEL, double, double))gOrigFlexGridWidths)(self, _cmd, safeWidth, loweredMin);
+        if ([res isKindOfClass:[NSArray class]] && safeWidth >= 600.0) {
+            NSMutableArray<NSNumber *> *mut = [res isKindOfClass:[NSMutableArray class]] ? res : [res mutableCopy];
+            double spacing = 16.0;
+            id attrs = BP27_GetObjIvar(self, "_chamoisLayoutAttributes");
+            if (attrs && [attrs respondsToSelector:@selector(stageInterItemSpacing)]) {
+                double s = ((double (*)(id, SEL))objc_msgSend)(attrs, @selector(stageInterItemSpacing));
+                if (isfinite(s) && s >= 0.0 && s <= 64.0) spacing = s;
+            }
+            bp27_insert_desc_unique(mut, (safeWidth - spacing) * 0.5);
+            bp27_insert_desc_unique(mut, (safeWidth - spacing * 2.0) / 3.0);
+            return mut;
+        }
+        return res;
+    }
+    return ((id (*)(id, SEL, double, double))gOrigFlexGridWidths)(self, _cmd, safeWidth, minimumWidth);
 }
 
 // Fixes 16.0 stuck whole-window blur after Close + reopen (AUDIT-BLUR-0.6.3):
@@ -1069,6 +1128,19 @@ void BP27_RegisterSwitcherLiveFixes(void) {
             BP27_ReplaceMethod(overlapCls, sHCenter, (IMP)bp27_horizontallyCenterModel, "v@:@", &gOrigHorizCenterModel);
             BP27_Log("livewm", @"hooked SBChamoisOverlappingController _horizontallyCenterModel: (tiled/Windowed pin fix)");
         }
+    }
+
+    Class flexGrid = objc_getClass("_SBDisplayItemFlexibleGrid");
+    if (flexGrid) {
+        SEL sH = NSSelectorFromString(@"_gridHeightsForSafeHeight:minimumHeight:");
+        SEL sW = NSSelectorFromString(@"_gridWidthsForSafeWidth:minimumWidth:");
+        if (class_getInstanceMethod(flexGrid, sH)) {
+            BP27_ReplaceMethod(flexGrid, sH, (IMP)bp27_flexGridHeights, "@@:dd", &gOrigFlexGridHeights);
+        }
+        if (class_getInstanceMethod(flexGrid, sW)) {
+            BP27_ReplaceMethod(flexGrid, sW, (IMP)bp27_flexGridWidths, "@@:dd", &gOrigFlexGridWidths);
+        }
+        BP27_Log("livewm", @"hooked _SBDisplayItemFlexibleGrid heights/widths (27.3.1 half/third/quarter tiling)");
     }
 
     Class swDefs = objc_getClass("SBAppSwitcherDefaults");

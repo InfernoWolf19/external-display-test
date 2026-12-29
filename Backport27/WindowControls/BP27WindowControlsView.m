@@ -785,8 +785,8 @@ previewForHighlightingMenuWithConfiguration:(UIContextMenuConfiguration *)config
     (void)interaction; (void)configuration;
     UIPreviewParameters *params = [UIPreviewParameters new];
     params.backgroundColor = [UIColor clearColor];
-    params.visiblePath = [UIBezierPath bezierPathWithRoundedRect:_containerView.bounds
-                                                    cornerRadius:_containerView.layer.cornerRadius];
+    // Omit a fixed compact visiblePath: willDisplay transitions to Active (116x44), and a
+    // frozen 41x22 path clips the red Close glyph mid-transition over app navbars.
     return [[UITargetedPreview alloc] initWithView:_containerView parameters:params];
 }
 
