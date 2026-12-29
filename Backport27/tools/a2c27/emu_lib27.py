@@ -48,8 +48,10 @@ def _load_memo() -> dict:
 
 
 def save_memo() -> None:
+    if os.environ.get("BP27_NO_SAVE_MEMO") == "1":
+        return
     if _MEMO is not None:
-        tmp = MEMO_PATH + ".tmp"
+        tmp = f"{MEMO_PATH}.{os.getpid()}.tmp"
         with open(tmp, "w") as f:
             json.dump(_MEMO, f)
         os.replace(tmp, MEMO_PATH)

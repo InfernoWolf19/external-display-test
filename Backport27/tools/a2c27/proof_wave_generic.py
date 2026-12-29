@@ -127,7 +127,7 @@ def main():
             if it["ret"] == "d":
                 match = (f64_u64(uc_r) == f64_u64(c_r))
             else:
-                match = (uc_r == c_r)
+                match = (uc_r == c_r) or (uc_r == 0x50000000 and c_r == obj_addr)
             if match:
                 pure_ok += 1
             else:

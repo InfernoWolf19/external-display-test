@@ -1,0 +1,7390 @@
+[
+  {
+    "cls": "SBHomeGestureRootSwitcherModifier",
+    "sel": "gestureChildModifierForGestureEvent:activeTransitionModifier:",
+    "is_class": false,
+    "cname": "bp27_full_SBHomeGestureRootSwitcherModifier_gestureChildModifierForGestureEvent_activeTransitionModifier",
+    "sig": "x,x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id",
+      "id"
+    ],
+    "va": "0x22a32a628",
+    "insns": 134,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHomeGestureSwitcherModifier",
+    "sel": "_layoutSettingsForAppLayout:layoutSettings:",
+    "is_class": false,
+    "cname": "bp27_full_SBHomeGestureSwitcherModifier__layoutSettingsForAppLayout_layoutSettings",
+    "sig": "x,x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id",
+      "id"
+    ],
+    "va": "0x22a30b4d8",
+    "insns": 160,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHomeGestureSwitcherModifier",
+    "sel": "_responseForActivatingFinalDestination:",
+    "is_class": false,
+    "cname": "bp27_full_SBHomeGestureSwitcherModifier__responseForActivatingFinalDestination",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "long long"
+    ],
+    "va": "0x22a33120c",
+    "insns": 130,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHomeGestureSwitcherModifier",
+    "sel": "_responseForUpdatingLayoutForGestureBegan",
+    "is_class": false,
+    "cname": "bp27_full_SBHomeGestureSwitcherModifier__responseForUpdatingLayoutForGestureBegan",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a32dff0",
+    "insns": 91,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHomeGestureSwitcherModifier",
+    "sel": "_updateGestureTranslationVelocityAndProgressWithEvent:",
+    "is_class": false,
+    "cname": "bp27_full_SBHomeGestureSwitcherModifier__updateGestureTranslationVelocityAndProgressWithEvent",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a32b82c",
+    "insns": 135,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHomeGestureSwitcherModifier",
+    "sel": "_updateStackedProgress",
+    "is_class": false,
+    "cname": "bp27_full_SBHomeGestureSwitcherModifier__updateStackedProgress",
+    "sig": "x,x",
+    "ret": "v",
+    "arg_types": [],
+    "va": "0x22a32dea8",
+    "insns": 82,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHomeGestureSwitcherModifier",
+    "sel": "homeScreenBackdropBlurProgress",
+    "is_class": false,
+    "cname": "bp27_full_SBHomeGestureSwitcherModifier_homeScreenBackdropBlurProgress",
+    "sig": "x,x",
+    "ret": "d",
+    "arg_types": [],
+    "va": "0x22a31b964",
+    "insns": 95,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHomeGestureSwitcherModifier",
+    "sel": "initWithGestureID:selectedAppLayout:startingEnvironmentMode:multitaskingModifier:scrunchInitiated:continuingGesture:lastGestureWasAnArcSwipe:",
+    "is_class": false,
+    "cname": "bp27_full_SBHomeGestureSwitcherModifier_initWithGestureID_selectedAppLayout_startingEnvironmentMode_multitaskingModifier_scrunchInitiated_continuingGesture_lastGestureWasAnArcSwipe",
+    "sig": "x,x,x,x,x,x,x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id",
+      "id",
+      "long long",
+      "id",
+      "_Bool",
+      "_Bool",
+      "_Bool"
+    ],
+    "va": "0x22a32a890",
+    "insns": 107,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainerHeaderView",
+    "sel": "_contentSizeCategoryDidChangeNotification:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainerHeaderView__contentSizeCategoryDidChangeNotification",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22ad53ae4",
+    "insns": 135,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainerFooterView",
+    "sel": "_handleTapGestureRecognizer:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainerFooterView__handleTapGestureRecognizer",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a6e4104",
+    "insns": 118,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainerFooterView",
+    "sel": "_maximumTitleLabelHeight",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainerFooterView__maximumTitleLabelHeight",
+    "sig": "x,x",
+    "ret": "d",
+    "arg_types": [],
+    "va": "0x22a6e4830",
+    "insns": 70,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainerFooterView",
+    "sel": "_reloadVisibleTitleItems",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainerFooterView__reloadVisibleTitleItems",
+    "sig": "x,x",
+    "ret": "v",
+    "arg_types": [],
+    "va": "0x22a6e342c",
+    "insns": 135,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainerFooterView",
+    "sel": "_updateIconViewShadow:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainerFooterView__updateIconViewShadow",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a6e43bc",
+    "insns": 61,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainerFooterView",
+    "sel": "_updateLabels",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainerFooterView__updateLabels",
+    "sig": "x,x",
+    "ret": "v",
+    "arg_types": [],
+    "va": "0x22a6e4694",
+    "insns": 103,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainerFooterView",
+    "sel": "intrinsicContentSize",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainerFooterView_intrinsicContentSize",
+    "sig": "x,x",
+    "ret": "size",
+    "arg_types": [],
+    "va": "0x22a6e28f4",
+    "insns": 118,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainerFooterView",
+    "sel": "pointInside:withEvent:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainerFooterView_pointInside_withEvent",
+    "sig": "x,x,d,d,x",
+    "ret": "x",
+    "arg_types": [
+      "struct CGPoint { double x0; double x1; }",
+      "id"
+    ],
+    "va": "0x22a6e3188",
+    "insns": 61,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureWorkspaceTransaction",
+    "sel": "_childTransactionDidComplete:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureWorkspaceTransaction__childTransactionDidComplete",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a341d0c",
+    "insns": 74,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureWorkspaceTransaction",
+    "sel": "_switcherGestureDidUpdate:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureWorkspaceTransaction__switcherGestureDidUpdate",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a32721c",
+    "insns": 74,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureWorkspaceTransaction",
+    "sel": "_transitionRequestForApplicationTransitionContext:eventLabel:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureWorkspaceTransaction__transitionRequestForApplicationTransitionContext_eventLabel",
+    "sig": "x,x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id",
+      "id"
+    ],
+    "va": "0x22a328f60",
+    "insns": 66,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureWorkspaceTransaction",
+    "sel": "_updateDigitizerSurfaceDimensions",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureWorkspaceTransaction__updateDigitizerSurfaceDimensions",
+    "sig": "x,x",
+    "ret": "v",
+    "arg_types": [],
+    "va": "0x22a32d8d8",
+    "insns": 97,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureWorkspaceTransaction",
+    "sel": "setActivateScenesTimer:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureWorkspaceTransaction_setActivateScenesTimer",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a5bf160",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureWorkspaceTransaction",
+    "sel": "setAnimationController:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureWorkspaceTransaction_setAnimationController",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a5befb0",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureWorkspaceTransaction",
+    "sel": "setAutoPIPWorkspaceTransaction:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureWorkspaceTransaction_setAutoPIPWorkspaceTransaction",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a5bf138",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureWorkspaceTransaction",
+    "sel": "setBackgroundingScenesDeactivationAssertion:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureWorkspaceTransaction_setBackgroundingScenesDeactivationAssertion",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a5bf070",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureWorkspaceTransaction",
+    "sel": "setDelegate:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureWorkspaceTransaction_setDelegate",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a5bf034",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureWorkspaceTransaction",
+    "sel": "setFinalRootTransaction:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureWorkspaceTransaction_setFinalRootTransaction",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a34b354",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureWorkspaceTransaction",
+    "sel": "setSelectedAppLayout:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureWorkspaceTransaction_setSelectedAppLayout",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a328908",
+    "insns": 45,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureWorkspaceTransaction",
+    "sel": "setShouldCancelGestureUponInterruption:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureWorkspaceTransaction_setShouldCancelGestureUponInterruption",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "_Bool"
+    ],
+    "va": "0x22a5befd8",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureWorkspaceTransaction",
+    "sel": "setSwitcherTransitioningTransientOverlayViewController:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureWorkspaceTransaction_setSwitcherTransitioningTransientOverlayViewController",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a5bf188",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureWorkspaceTransaction",
+    "sel": "setSwitcherViewController:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureWorkspaceTransaction_setSwitcherViewController",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a5bef9c",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureWorkspaceTransaction",
+    "sel": "shouldCancelGestureUponInterruption",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureWorkspaceTransaction_shouldCancelGestureUponInterruption",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a5befc4",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureWorkspaceTransaction",
+    "sel": "shouldSuppressMedusaKeyboardDuringGesture",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureWorkspaceTransaction_shouldSuppressMedusaKeyboardDuringGesture",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a327150",
+    "insns": 2,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureWorkspaceTransaction",
+    "sel": "switcherTransitioningTransientOverlayViewController",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureWorkspaceTransaction_switcherTransitioningTransientOverlayViewController",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a5bf174",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureWorkspaceTransaction",
+    "sel": "switcherViewController",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureWorkspaceTransaction_switcherViewController",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a32dde8",
+    "insns": 13,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureWorkspaceTransaction",
+    "sel": "transactionWillBeginLayoutTransition:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureWorkspaceTransaction_transactionWillBeginLayoutTransition",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a33f810",
+    "insns": 1,
+    "exists_160": true
+  },
+  {
+    "cls": "SBTopAffordanceViewController",
+    "sel": "transientUI:wasIndirectPannedToDismissFromGestureRecognizer:",
+    "is_class": false,
+    "cname": "bp27_full_SBTopAffordanceViewController_transientUI_wasIndirectPannedToDismissFromGestureRecognizer",
+    "sig": "x,x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id",
+      "id"
+    ],
+    "va": "0x22acca230",
+    "insns": 64,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSwitcherController",
+    "sel": "coordinateSpaceForLayoutElement:layoutState:",
+    "is_class": false,
+    "cname": "bp27_full_SBSwitcherController_coordinateSpaceForLayoutElement_layoutState",
+    "sig": "x,x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id",
+      "id"
+    ],
+    "va": "0x22a2868e8",
+    "insns": 75,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSwitcherController",
+    "sel": "hasAppLayoutForTransientOverlayViewController:",
+    "is_class": false,
+    "cname": "bp27_full_SBSwitcherController_hasAppLayoutForTransientOverlayViewController",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a804cc8",
+    "insns": 28,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSwitcherController",
+    "sel": "hasTransientOverlayAppLayouts",
+    "is_class": false,
+    "cname": "bp27_full_SBSwitcherController_hasTransientOverlayAppLayouts",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a804db0",
+    "insns": 23,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSwitcherController",
+    "sel": "interfaceOrientationForLayoutElement:",
+    "is_class": false,
+    "cname": "bp27_full_SBSwitcherController_interfaceOrientationForLayoutElement",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a801b2c",
+    "insns": 18,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSwitcherController",
+    "sel": "interfaceOrientationForSceneHandle:",
+    "is_class": false,
+    "cname": "bp27_full_SBSwitcherController_interfaceOrientationForSceneHandle",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a275270",
+    "insns": 18,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSwitcherController",
+    "sel": "isAcquiredTransientOverlayViewController:",
+    "is_class": false,
+    "cname": "bp27_full_SBSwitcherController_isAcquiredTransientOverlayViewController",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a804ea0",
+    "insns": 28,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSwitcherController",
+    "sel": "isAnySwitcherVisible",
+    "is_class": false,
+    "cname": "bp27_full_SBSwitcherController_isAnySwitcherVisible",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a33bc04",
+    "insns": 19,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSwitcherController",
+    "sel": "isFloatingSwitcherVisible",
+    "is_class": false,
+    "cname": "bp27_full_SBSwitcherController_isFloatingSwitcherVisible",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a33bc50",
+    "insns": 14,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSwitcherController",
+    "sel": "isInAnyPeekState",
+    "is_class": false,
+    "cname": "bp27_full_SBSwitcherController_isInAnyPeekState",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a8043e8",
+    "insns": 15,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSwitcherController",
+    "sel": "isMainSwitcherVisible",
+    "is_class": false,
+    "cname": "bp27_full_SBSwitcherController_isMainSwitcherVisible",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a22685c",
+    "insns": 15,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSwitcherController",
+    "sel": "layoutContainsRole:",
+    "is_class": false,
+    "cname": "bp27_full_SBSwitcherController_layoutContainsRole",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "long long"
+    ],
+    "va": "0x22a27eebc",
+    "insns": 16,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSwitcherController",
+    "sel": "layoutState",
+    "is_class": false,
+    "cname": "bp27_full_SBSwitcherController_layoutState",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a23f4a8",
+    "insns": 25,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSwitcherController",
+    "sel": "layoutStateApplicationSceneHandles",
+    "is_class": false,
+    "cname": "bp27_full_SBSwitcherController_layoutStateApplicationSceneHandles",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a27cb48",
+    "insns": 114,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSwitcherController",
+    "sel": "layoutStatePrimaryElement",
+    "is_class": false,
+    "cname": "bp27_full_SBSwitcherController_layoutStatePrimaryElement",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a2aef54",
+    "insns": 22,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSwitcherController",
+    "sel": "layoutStateSideElement",
+    "is_class": false,
+    "cname": "bp27_full_SBSwitcherController_layoutStateSideElement",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a2edfcc",
+    "insns": 22,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSwitcherController",
+    "sel": "layoutStateStudyLogData",
+    "is_class": false,
+    "cname": "bp27_full_SBSwitcherController_layoutStateStudyLogData",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a8045dc",
+    "insns": 181,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSwitcherController",
+    "sel": "participantAssociatedSceneIdentityTokens:",
+    "is_class": false,
+    "cname": "bp27_full_SBSwitcherController_participantAssociatedSceneIdentityTokens",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a801a8c",
+    "insns": 19,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSwitcherController",
+    "sel": "participantAssociatedWindows:",
+    "is_class": false,
+    "cname": "bp27_full_SBSwitcherController_participantAssociatedWindows",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a27abac",
+    "insns": 40,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSwitcherController",
+    "sel": "performTransitionWithContext:animated:completion:",
+    "is_class": false,
+    "cname": "bp27_full_SBSwitcherController_performTransitionWithContext_animated_completion",
+    "sig": "x,x,x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id",
+      "_Bool",
+      "id /* block */"
+    ],
+    "va": "0x22a80577c",
+    "insns": 33,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSwitcherController",
+    "sel": "removeAcquiredTransientOverlayViewController:",
+    "is_class": false,
+    "cname": "bp27_full_SBSwitcherController_removeAcquiredTransientOverlayViewController",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a804f10",
+    "insns": 30,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSwitcherController",
+    "sel": "removeAppLayoutTransientOverlayViewController:",
+    "is_class": false,
+    "cname": "bp27_full_SBSwitcherController_removeAppLayoutTransientOverlayViewController",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a804d38",
+    "insns": 30,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSwitcherController",
+    "sel": "requestInAppStatusBarHiddenAssertionForReason:animated:",
+    "is_class": false,
+    "cname": "bp27_full_SBSwitcherController_requestInAppStatusBarHiddenAssertionForReason_animated",
+    "sig": "x,x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id",
+      "_Bool"
+    ],
+    "va": "0x22a802234",
+    "insns": 3,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSwitcherController",
+    "sel": "scaleForDownscaledSnapshotGenerationForSceneHandle:",
+    "is_class": false,
+    "cname": "bp27_full_SBSwitcherController_scaleForDownscaledSnapshotGenerationForSceneHandle",
+    "sig": "x,x,x",
+    "ret": "d",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a342d98",
+    "insns": 24,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSwitcherController",
+    "sel": "setContentViewController:",
+    "is_class": false,
+    "cname": "bp27_full_SBSwitcherController_setContentViewController",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a80fa58",
+    "insns": 3,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSwitcherController",
+    "sel": "setGestureManager:",
+    "is_class": false,
+    "cname": "bp27_full_SBSwitcherController_setGestureManager",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a80fa64",
+    "insns": 3,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSwitcherController",
+    "sel": "setSwitcherViewController:",
+    "is_class": false,
+    "cname": "bp27_full_SBSwitcherController_setSwitcherViewController",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a80fa4c",
+    "insns": 3,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSwitcherController",
+    "sel": "setSwitcherWindow:",
+    "is_class": false,
+    "cname": "bp27_full_SBSwitcherController_setSwitcherWindow",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a80fa40",
+    "insns": 3,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSwitcherController",
+    "sel": "shouldMorphFromPIPForTransitionContext:",
+    "is_class": false,
+    "cname": "bp27_full_SBSwitcherController_shouldMorphFromPIPForTransitionContext",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a801ecc",
+    "insns": 2,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSwitcherController",
+    "sel": "shouldMorphToPIPForTransitionContext:",
+    "is_class": false,
+    "cname": "bp27_full_SBSwitcherController_shouldMorphToPIPForTransitionContext",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a801f68",
+    "insns": 2,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSwitcherController",
+    "sel": "statusBarAvoidanceFrameForLayoutRole:",
+    "is_class": false,
+    "cname": "bp27_full_SBSwitcherController_statusBarAvoidanceFrameForLayoutRole",
+    "sig": "x,x,x",
+    "ret": "rect",
+    "arg_types": [
+      "long long"
+    ],
+    "va": "0x22a8024d4",
+    "insns": 31,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSwitcherController",
+    "sel": "statusBarEdgeInsets",
+    "is_class": false,
+    "cname": "bp27_full_SBSwitcherController_statusBarEdgeInsets",
+    "sig": "x,x",
+    "ret": "insets",
+    "arg_types": [],
+    "va": "0x22a802550",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSwitcherController",
+    "sel": "statusBarOverlayData",
+    "is_class": false,
+    "cname": "bp27_full_SBSwitcherController_statusBarOverlayData",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a802604",
+    "insns": 50,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSwitcherController",
+    "sel": "traitsParticipantForSceneHandle:",
+    "is_class": false,
+    "cname": "bp27_full_SBSwitcherController_traitsParticipantForSceneHandle",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a26fc54",
+    "insns": 23,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSwitcherController",
+    "sel": "unlockedEnvironmentMode",
+    "is_class": false,
+    "cname": "bp27_full_SBSwitcherController_unlockedEnvironmentMode",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a2a2e08",
+    "insns": 14,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSwitcherController",
+    "sel": "windowScene",
+    "is_class": false,
+    "cname": "bp27_full_SBSwitcherController_windowScene",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a23eea0",
+    "insns": 11,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "_createScrollView",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer__createScrollView",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a3c1a04",
+    "insns": 78,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "_handleHoverGesture:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer__handleHoverGesture",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a7cb74c",
+    "insns": 100,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "_handleSelectionHighlightGesture:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer__handleSelectionHighlightGesture",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a7ca6d4",
+    "insns": 75,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "_updateAccessibilityIdentifier",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer__updateAccessibilityIdentifier",
+    "sig": "x,x",
+    "ret": "v",
+    "arg_types": [],
+    "va": "0x22a3c335c",
+    "insns": 61,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "appSwitcherPageView:shouldBeginPointerInteractionAtLocation:window:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_appSwitcherPageView_shouldBeginPointerInteractionAtLocation_window",
+    "sig": "x,x,x,d,d,x",
+    "ret": "x",
+    "arg_types": [
+      "id",
+      "struct CGPoint { double x0; double x1; }",
+      "id"
+    ],
+    "va": "0x22a7cbc98",
+    "insns": 64,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "contentAlpha",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_contentAlpha",
+    "sig": "x,x",
+    "ret": "d",
+    "arg_types": [],
+    "va": "0x22a7c9184",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "contentOverlay",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_contentOverlay",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a24a944",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "contentPageViewScale",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_contentPageViewScale",
+    "sig": "x,x",
+    "ret": "d",
+    "arg_types": [],
+    "va": "0x22a2909a8",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "contentView",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_contentView",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a279474",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "contentViewBlocksTouches",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_contentViewBlocksTouches",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a7c8c30",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "contentViewHasSceneOverlay",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_contentViewHasSceneOverlay",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a7c95e4",
+    "insns": 21,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "currentStatusBarHeight",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_currentStatusBarHeight",
+    "sig": "x,x",
+    "ret": "d",
+    "arg_types": [],
+    "va": "0x22a24a7b8",
+    "insns": 20,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "delegate",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_delegate",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a2818f4",
+    "insns": 13,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "dimmingAlpha",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_dimmingAlpha",
+    "sig": "x,x",
+    "ret": "d",
+    "arg_types": [],
+    "va": "0x22a7c9224",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "effectivePageViewPresentationCornerRadius",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_effectivePageViewPresentationCornerRadius",
+    "sig": "x,x",
+    "ret": "d",
+    "arg_types": [],
+    "va": "0x22a7c92a8",
+    "insns": 24,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "effectivePageViewPresentationFrame",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_effectivePageViewPresentationFrame",
+    "sig": "x,x",
+    "ret": "rect",
+    "arg_types": [],
+    "va": "0x22a7c9308",
+    "insns": 61,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "focusEffect",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_focusEffect",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a7ca4d0",
+    "insns": 2,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "gestureRecognizer:shouldRecognizeSimultaneouslyWithGestureRecognizer:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_gestureRecognizer_shouldRecognizeSimultaneouslyWithGestureRecognizer",
+    "sig": "x,x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id",
+      "id"
+    ],
+    "va": "0x22a7cb044",
+    "insns": 2,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "gestureRecognizerShouldBegin:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_gestureRecognizerShouldBegin",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a7cb04c",
+    "insns": 80,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "gestureRecognizerTransitionedToFailed:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_gestureRecognizerTransitionedToFailed",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a7cb18c",
+    "insns": 26,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "initialDiffuseShadowFilters",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_initialDiffuseShadowFilters",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a7cbabc",
+    "insns": 33,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "initialDiffuseShadowParameters",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_initialDiffuseShadowParameters",
+    "sig": "x,x",
+    "ret": "size",
+    "arg_types": [],
+    "va": "0x22a7cb934",
+    "insns": 49,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "initialRimShadowFilters",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_initialRimShadowFilters",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a7cbb40",
+    "insns": 33,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "initialRimShadowParameters",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_initialRimShadowParameters",
+    "sig": "x,x",
+    "ret": "size",
+    "arg_types": [],
+    "va": "0x22a7cb9f8",
+    "insns": 49,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "isActive",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_isActive",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a7cc044",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "isDeceleratingTowardsKillZone",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_isDeceleratingTowardsKillZone",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a7c9660",
+    "insns": 26,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "isDraggable",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_isDraggable",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a7cbf54",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "isDragging",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_isDragging",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a7cbe14",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "isEligibleForContentDragSpringLoading",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_isEligibleForContentDragSpringLoading",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a7cbf68",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "isFocusable",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_isFocusable",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a7cbf40",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "isHighlightedFromCursorHover",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_isHighlightedFromCursorHover",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a7cc0a8",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "isHighlightedFromDirectTouch",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_isHighlightedFromDirectTouch",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a7cc094",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "isKillable",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_isKillable",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a3c34b0",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "isLifted",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_isLifted",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a7cbf7c",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "isPointerInteractionEnabled",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_isPointerInteractionEnabled",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a7cc0bc",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "isResizingAllowed",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_isResizingAllowed",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a7cc06c",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "isRubberbandable",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_isRubberbandable",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a3c34c4",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "isSelectable",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_isSelectable",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a7cbf18",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "isVisible",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_isVisible",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a7cc058",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "killAxis",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_killAxis",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a7cbf2c",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "killingProgress",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_killingProgress",
+    "sig": "x,x",
+    "ret": "d",
+    "arg_types": [],
+    "va": "0x22a7c9260",
+    "insns": 18,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "layer",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_layer",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a247db8",
+    "insns": 19,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "lighteningAlpha",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_lighteningAlpha",
+    "sig": "x,x",
+    "ret": "d",
+    "arg_types": [],
+    "va": "0x22a7c924c",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "maskedCorners",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_maskedCorners",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a7cbe3c",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "meshWarpCollapsedTargetPosition",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_meshWarpCollapsedTargetPosition",
+    "sig": "x,x",
+    "ret": "point",
+    "arg_types": [],
+    "va": "0x22a7cc10c",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "meshWarpExpandedSourcePosition",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_meshWarpExpandedSourcePosition",
+    "sig": "x,x",
+    "ret": "point",
+    "arg_types": [],
+    "va": "0x22a7cc134",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "minimumTranslationForKillingContainer",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_minimumTranslationForKillingContainer",
+    "sig": "x,x",
+    "ret": "d",
+    "arg_types": [],
+    "va": "0x22a7cbfa4",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "pageViewAnchorPoint",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_pageViewAnchorPoint",
+    "sig": "x,x",
+    "ret": "point",
+    "arg_types": [],
+    "va": "0x22a7cc01c",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "pageViewOffset",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_pageViewOffset",
+    "sig": "x,x",
+    "ret": "point",
+    "arg_types": [],
+    "va": "0x22a7cc030",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "pointerIsHoveringOverEdge",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_pointerIsHoveringOverEdge",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a7cc0e4",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "positionAnimationsBeginFromModelState",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_positionAnimationsBeginFromModelState",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a7c96c8",
+    "insns": 14,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "scrollViewDidEndDecelerating:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_scrollViewDidEndDecelerating",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a7cb4b4",
+    "insns": 28,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "scrollViewDidEndDragging:willDecelerate:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_scrollViewDidEndDragging_willDecelerate",
+    "sig": "x,x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id",
+      "_Bool"
+    ],
+    "va": "0x22a7cb474",
+    "insns": 8,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "scrollViewWillBeginDecelerating:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_scrollViewWillBeginDecelerating",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a7cb494",
+    "insns": 8,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "scrollViewWillBeginDragging:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_scrollViewWillBeginDragging",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a7cb324",
+    "insns": 30,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "scrollViewWillEndDragging:withVelocity:targetContentOffset:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_scrollViewWillEndDragging_withVelocity_targetContentOffset",
+    "sig": "x,x,x,d,d,d,d",
+    "ret": "v",
+    "arg_types": [
+      "id",
+      "struct CGPoint { double x0; double x1; }",
+      "inout struct CGPoint { double x0; double x1; } *"
+    ],
+    "va": "0x22a7cb39c",
+    "insns": 54,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "setAppLayout:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_setAppLayout",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a231ea8",
+    "insns": 31,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "setBlurViewIconScale:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_setBlurViewIconScale",
+    "sig": "x,x,d",
+    "ret": "v",
+    "arg_types": [
+      "double"
+    ],
+    "va": "0x22a24a88c",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "setClipsToUnobscuredMargin:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_setClipsToUnobscuredMargin",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "_Bool"
+    ],
+    "va": "0x22a24e1f0",
+    "insns": 22,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "setContentAlpha:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_setContentAlpha",
+    "sig": "x,x,d",
+    "ret": "v",
+    "arg_types": [
+      "double"
+    ],
+    "va": "0x22a7cbff4",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "setContentOverlay:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_setContentOverlay",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a7c8cb8",
+    "insns": 2,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "setContentOverlay:animated:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_setContentOverlay_animated",
+    "sig": "x,x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id",
+      "_Bool"
+    ],
+    "va": "0x22a3c3c50",
+    "insns": 38,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "setContentPageViewScale:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_setContentPageViewScale",
+    "sig": "x,x,d",
+    "ret": "v",
+    "arg_types": [
+      "double"
+    ],
+    "va": "0x22a24a8a0",
+    "insns": 41,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "setContentView:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_setContentView",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a30d034",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "setDelegate:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_setDelegate",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a7cbd98",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "setDimmingAlpha:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_setDimmingAlpha",
+    "sig": "x,x,d",
+    "ret": "v",
+    "arg_types": [
+      "double"
+    ],
+    "va": "0x22a24e454",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "setDraggable:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_setDraggable",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "_Bool"
+    ],
+    "va": "0x22a39a83c",
+    "insns": 8,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "setDragging:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_setDragging",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "_Bool"
+    ],
+    "va": "0x22a7cbbd8",
+    "insns": 9,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "setEligibleForContentDragSpringLoading:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_setEligibleForContentDragSpringLoading",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "_Bool"
+    ],
+    "va": "0x22a24e440",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "setFocusable:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_setFocusable",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "_Bool"
+    ],
+    "va": "0x22a2895dc",
+    "insns": 21,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "setHighlightedFromCursorHover:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_setHighlightedFromCursorHover",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "_Bool"
+    ],
+    "va": "0x22a7ca824",
+    "insns": 9,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "setHighlightedFromDirectTouch:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_setHighlightedFromDirectTouch",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "_Bool"
+    ],
+    "va": "0x22a7ca800",
+    "insns": 9,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "setHoveringOverEdge:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_setHoveringOverEdge",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "unsigned long long"
+    ],
+    "va": "0x22a7cc0f8",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "setKillAxis:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_setKillAxis",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "unsigned long long"
+    ],
+    "va": "0x22a24e0e8",
+    "insns": 24,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "setLifted:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_setLifted",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "_Bool"
+    ],
+    "va": "0x22a7ca848",
+    "insns": 9,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "setLighteningAlpha:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_setLighteningAlpha",
+    "sig": "x,x,d",
+    "ret": "v",
+    "arg_types": [
+      "double"
+    ],
+    "va": "0x22a24e074",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "setMeshWarpCollapsedTargetPosition:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_setMeshWarpCollapsedTargetPosition",
+    "sig": "x,x,d,d",
+    "ret": "v",
+    "arg_types": [
+      "struct CGPoint { double x0; double x1; }"
+    ],
+    "va": "0x22a7cc120",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "setMeshWarpExpandedSourcePosition:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_setMeshWarpExpandedSourcePosition",
+    "sig": "x,x,d,d",
+    "ret": "v",
+    "arg_types": [
+      "struct CGPoint { double x0; double x1; }"
+    ],
+    "va": "0x22a7cc148",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "setMinimumTranslationForKillingContainer:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_setMinimumTranslationForKillingContainer",
+    "sig": "x,x,d",
+    "ret": "v",
+    "arg_types": [
+      "double"
+    ],
+    "va": "0x22a24a808",
+    "insns": 28,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "setPageViewAnchorPoint:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_setPageViewAnchorPoint",
+    "sig": "x,x,d,d",
+    "ret": "v",
+    "arg_types": [
+      "struct CGPoint { double x0; double x1; }"
+    ],
+    "va": "0x22a281b38",
+    "insns": 37,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "setPageViewOffset:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_setPageViewOffset",
+    "sig": "x,x,d,d",
+    "ret": "v",
+    "arg_types": [
+      "struct CGPoint { double x0; double x1; }"
+    ],
+    "va": "0x22a339ebc",
+    "insns": 10,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "setPointerInteractionEnabled:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_setPointerInteractionEnabled",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "_Bool"
+    ],
+    "va": "0x22a24e088",
+    "insns": 9,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "setPositionAnimationsBeginFromModelState:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_setPositionAnimationsBeginFromModelState",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "_Bool"
+    ],
+    "va": "0x22a249b2c",
+    "insns": 20,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "setResizingAllowed:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_setResizingAllowed",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "_Bool"
+    ],
+    "va": "0x22a24dfdc",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "setRubberbandable:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_setRubberbandable",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "_Bool"
+    ],
+    "va": "0x22a2ce788",
+    "insns": 9,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "setShadowOffset:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_setShadowOffset",
+    "sig": "x,x,d",
+    "ret": "v",
+    "arg_types": [
+      "double"
+    ],
+    "va": "0x22a24e04c",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "setShadowStyle:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_setShadowStyle",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "long long"
+    ],
+    "va": "0x22a24e0ac",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "setShouldApplyMeshWarp:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_setShouldApplyMeshWarp",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "_Bool"
+    ],
+    "va": "0x22a7cc170",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "setShouldScaleOverlayToFillBounds:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_setShouldScaleOverlayToFillBounds",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "_Bool"
+    ],
+    "va": "0x22a24aa98",
+    "insns": 13,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "setShouldUseBackgroundWallpaperTreatment:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_setShouldUseBackgroundWallpaperTreatment",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "_Bool"
+    ],
+    "va": "0x22a24e340",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "setShouldUseWallpaperGradientTreatment:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_setShouldUseWallpaperGradientTreatment",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "_Bool"
+    ],
+    "va": "0x22a24a120",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "setSizeForContainingSpace:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_setSizeForContainingSpace",
+    "sig": "x,x,d,d",
+    "ret": "v",
+    "arg_types": [
+      "struct CGSize { double x0; double x1; }"
+    ],
+    "va": "0x22a24a878",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "setSuppressesHighlightEffect:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_setSuppressesHighlightEffect",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "_Bool"
+    ],
+    "va": "0x22a2816b4",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "setTintStyle:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_setTintStyle",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "long long"
+    ],
+    "va": "0x22a24e0d4",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "setTransformAnimationsAreLegacyCounterRotations:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_setTransformAnimationsAreLegacyCounterRotations",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "_Bool"
+    ],
+    "va": "0x22a249b7c",
+    "insns": 20,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "setUnobscuredMargin:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_setUnobscuredMargin",
+    "sig": "x,x,d",
+    "ret": "v",
+    "arg_types": [
+      "double"
+    ],
+    "va": "0x22a24e354",
+    "insns": 59,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "setVisible:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_setVisible",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "_Bool"
+    ],
+    "va": "0x22a24e248",
+    "insns": 35,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "setWallpaperOverlayAlpha:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_setWallpaperOverlayAlpha",
+    "sig": "x,x,d",
+    "ret": "v",
+    "arg_types": [
+      "double"
+    ],
+    "va": "0x22a24dfc8",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "shadowOffset",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_shadowOffset",
+    "sig": "x,x",
+    "ret": "d",
+    "arg_types": [],
+    "va": "0x22a7c95bc",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "shadowStyle",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_shadowStyle",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a7c95d0",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "shouldApplyMeshWarp",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_shouldApplyMeshWarp",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a7cc15c",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "shouldScaleOverlayToFillBounds",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_shouldScaleOverlayToFillBounds",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a7cbfb8",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "shouldUseBackgroundWallpaperTreatment",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_shouldUseBackgroundWallpaperTreatment",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a7c964c",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "shouldUseWallpaperGradientTreatment",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_shouldUseWallpaperGradientTreatment",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a7cbfcc",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "sizeForContainingSpace",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_sizeForContainingSpace",
+    "sig": "x,x",
+    "ret": "size",
+    "arg_types": [],
+    "va": "0x22a7cbe50",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "sourceView",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_sourceView",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a7cb8dc",
+    "insns": 1,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "suppressesHighlightEffect",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_suppressesHighlightEffect",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a7cbf90",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "tintStyle",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_tintStyle",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a7cc008",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "transformAnimationsAreLegacyCounterRotations",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_transformAnimationsAreLegacyCounterRotations",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a7c9700",
+    "insns": 14,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "unobscuredMargin",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_unobscuredMargin",
+    "sig": "x,x",
+    "ret": "d",
+    "arg_types": [],
+    "va": "0x22a7cbdec",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherItemContainer",
+    "sel": "wallpaperOverlayAlpha",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherItemContainer_wallpaperOverlayAlpha",
+    "sig": "x,x",
+    "ret": "d",
+    "arg_types": [],
+    "va": "0x22a7c9238",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPController",
+    "sel": "_isPointInsidePictureInPictureContent:onWindowScene:",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPController__isPointInsidePictureInPictureContent_onWindowScene",
+    "sig": "x,x,d,d,x",
+    "ret": "x",
+    "arg_types": [
+      "struct CGPoint { double x0; double x1; }",
+      "id"
+    ],
+    "va": "0x22a3b99f4",
+    "insns": 92,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPController",
+    "sel": "alertItemsController:didActivateAlertItem:",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPController_alertItemsController_didActivateAlertItem",
+    "sig": "x,x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id",
+      "id"
+    ],
+    "va": "0x22acfc298",
+    "insns": 61,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPController",
+    "sel": "alertItemsController:didDeactivateAlertItem:forReason:",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPController_alertItemsController_didDeactivateAlertItem_forReason",
+    "sig": "x,x,x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id",
+      "id",
+      "int"
+    ],
+    "va": "0x22acfc38c",
+    "insns": 61,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPController",
+    "sel": "containerViewController:didFinishStartAnimationWithInitialInterfaceOrientation:",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPController_containerViewController_didFinishStartAnimationWithInitialInterfaceOrientation",
+    "sig": "x,x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id",
+      "long long"
+    ],
+    "va": "0x22acf8c3c",
+    "insns": 42,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPController",
+    "sel": "hostedAppSceneHandles",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPController_hostedAppSceneHandles",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a2418c8",
+    "insns": 21,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPController",
+    "sel": "isPictureInPictureWindowVisibleOnWindowScene:",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPController_isPictureInPictureWindowVisibleOnWindowScene",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a2bf60c",
+    "insns": 95,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPController",
+    "sel": "layoutStateTransitionCoordinator:transitionDidBeginWithTransitionContext:",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPController_layoutStateTransitionCoordinator_transitionDidBeginWithTransitionContext",
+    "sig": "x,x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id",
+      "id"
+    ],
+    "va": "0x22acf8324",
+    "insns": 47,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPController",
+    "sel": "layoutStateTransitionCoordinator:transitionDidEndWithTransitionContext:",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPController_layoutStateTransitionCoordinator_transitionDidEndWithTransitionContext",
+    "sig": "x,x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id",
+      "id"
+    ],
+    "va": "0x22acf83e0",
+    "insns": 27,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPController",
+    "sel": "morphAnimatorControllerDidTerminate:",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPController_morphAnimatorControllerDidTerminate",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22acfe7f0",
+    "insns": 1,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPController",
+    "sel": "setWindowSceneManager:",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPController_setWindowSceneManager",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22acfe984",
+    "insns": 3,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPController",
+    "sel": "windowLevelForWindowScene:",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPController_windowLevelForWindowScene",
+    "sig": "x,x,x",
+    "ret": "d",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22acfb8ec",
+    "insns": 16,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPController",
+    "sel": "windowSceneManager",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPController_windowSceneManager",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a34d43c",
+    "insns": 11,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureManager",
+    "sel": "_shouldTapToBringItemContainerForward:receiveTouch:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureManager__shouldTapToBringItemContainerForward_receiveTouch",
+    "sig": "x,x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id",
+      "id"
+    ],
+    "va": "0x22ac88ea8",
+    "insns": 1,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureManager",
+    "sel": "delegate",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureManager_delegate",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22ac91d1c",
+    "insns": 11,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureManager",
+    "sel": "descriptionWithMultilinePrefix:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureManager_descriptionWithMultilinePrefix",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22ac91674",
+    "insns": 19,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureManager",
+    "sel": "dragAndDropManager:didBeginDraggingWindowWithSceneIdentifier:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureManager_dragAndDropManager_didBeginDraggingWindowWithSceneIdentifier",
+    "sig": "x,x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id",
+      "id"
+    ],
+    "va": "0x22ac85f90",
+    "insns": 25,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureManager",
+    "sel": "dragAndDropManager:didBeginGesture:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureManager_dragAndDropManager_didBeginGesture",
+    "sig": "x,x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id",
+      "id"
+    ],
+    "va": "0x22ac860bc",
+    "insns": 25,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureManager",
+    "sel": "dragAndDropManager:didEndGesture:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureManager_dragAndDropManager_didEndGesture",
+    "sig": "x,x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id",
+      "id"
+    ],
+    "va": "0x22ac86184",
+    "insns": 25,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureManager",
+    "sel": "dragAndDropManager:didPlatterizeWindowDragWithSceneIdentifier:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureManager_dragAndDropManager_didPlatterizeWindowDragWithSceneIdentifier",
+    "sig": "x,x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id",
+      "id"
+    ],
+    "va": "0x22ac85ff4",
+    "insns": 25,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureManager",
+    "sel": "dragAndDropManager:didUpdateGesture:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureManager_dragAndDropManager_didUpdateGesture",
+    "sig": "x,x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id",
+      "id"
+    ],
+    "va": "0x22ac86120",
+    "insns": 25,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureManager",
+    "sel": "dragAndDropManager:displayItemForDraggingWindowWithGestureRecognizer:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureManager_dragAndDropManager_displayItemForDraggingWindowWithGestureRecognizer",
+    "sig": "x,x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id",
+      "id"
+    ],
+    "va": "0x22ac85e0c",
+    "insns": 47,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureManager",
+    "sel": "dragAndDropManager:sourceViewProviderForDraggingWindowWithGestureRecognizer:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureManager_dragAndDropManager_sourceViewProviderForDraggingWindowWithGestureRecognizer",
+    "sig": "x,x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id",
+      "id"
+    ],
+    "va": "0x22ac85ec8",
+    "insns": 50,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureManager",
+    "sel": "dragAndDropManager:willEndDraggingWindowWithSceneIdentifier:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureManager_dragAndDropManager_willEndDraggingWindowWithSceneIdentifier",
+    "sig": "x,x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id",
+      "id"
+    ],
+    "va": "0x22ac86058",
+    "insns": 25,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureManager",
+    "sel": "fluidSwitcherGestureTransaction:didBeginGesture:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureManager_fluidSwitcherGestureTransaction_didBeginGesture",
+    "sig": "x,x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id",
+      "id"
+    ],
+    "va": "0x22ac86508",
+    "insns": 24,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureManager",
+    "sel": "fluidSwitcherGestureTransaction:didEndGesture:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureManager_fluidSwitcherGestureTransaction_didEndGesture",
+    "sig": "x,x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id",
+      "id"
+    ],
+    "va": "0x22ac865c8",
+    "insns": 24,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureManager",
+    "sel": "fluidSwitcherGestureTransaction:didUpdateGesture:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureManager_fluidSwitcherGestureTransaction_didUpdateGesture",
+    "sig": "x,x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id",
+      "id"
+    ],
+    "va": "0x22ac86568",
+    "insns": 24,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureManager",
+    "sel": "setAppSwitcherDefaults:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureManager_setAppSwitcherDefaults",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22ac91dfc",
+    "insns": 3,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureManager",
+    "sel": "setAppSwitcherSettings:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureManager_setAppSwitcherSettings",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22ac91e10",
+    "insns": 3,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureManager",
+    "sel": "setClickAndDragHomeGestureRecognizer:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureManager_setClickAndDragHomeGestureRecognizer",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22ac91fb0",
+    "insns": 3,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureManager",
+    "sel": "setDeckGrabberTongue:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureManager_setDeckGrabberTongue",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22ac91eec",
+    "insns": 3,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureManager",
+    "sel": "setDeckInSwitcherPanGestureRecognizer:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureManager_setDeckInSwitcherPanGestureRecognizer",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22ac91ec4",
+    "insns": 3,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureManager",
+    "sel": "setDelayedHomeGrabberUpdateTimer:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureManager_setDelayedHomeGrabberUpdateTimer",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22ac91f3c",
+    "insns": 3,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureManager",
+    "sel": "setDisplayItemLayoutAttributesCalculator:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureManager_setDisplayItemLayoutAttributesCalculator",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22ac920fc",
+    "insns": 3,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureManager",
+    "sel": "setEdgeProtectFeedbackGenerator:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureManager_setEdgeProtectFeedbackGenerator",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22ac91f28",
+    "insns": 3,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureManager",
+    "sel": "setExclusionTrapezoidDebugView:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureManager_setExclusionTrapezoidDebugView",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22ac91f50",
+    "insns": 3,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureManager",
+    "sel": "setFluidDragAndDropManager:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureManager_setFluidDragAndDropManager",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22ac920d4",
+    "insns": 3,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureManager",
+    "sel": "setFluidScrunchGestureRecognizer:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureManager_setFluidScrunchGestureRecognizer",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22ac91f9c",
+    "insns": 3,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureManager",
+    "sel": "setHomeGestureSettings:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureManager_setHomeGestureSettings",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22ac91e24",
+    "insns": 3,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureManager",
+    "sel": "setHomeGrabberSettings:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureManager_setHomeGrabberSettings",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22ac91e4c",
+    "insns": 3,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureManager",
+    "sel": "setHoverGestureRecognizer:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureManager_setHoverGestureRecognizer",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22ac92110",
+    "insns": 3,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureManager",
+    "sel": "setIndirectBottomEdgePanGestureRecognizer:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureManager_setIndirectBottomEdgePanGestureRecognizer",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22ac91ed8",
+    "insns": 3,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureManager",
+    "sel": "setIndirectDismissFloatingApplicationGestureRecognizer:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureManager_setIndirectDismissFloatingApplicationGestureRecognizer",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22ac92084",
+    "insns": 3,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureManager",
+    "sel": "setLayoutStateTransitionCoordinator:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureManager_setLayoutStateTransitionCoordinator",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22ac91de8",
+    "insns": 3,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureManager",
+    "sel": "setLeftEdgeFloatingAppGrabberTongue:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureManager_setLeftEdgeFloatingAppGrabberTongue",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22ac92070",
+    "insns": 3,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureManager",
+    "sel": "setLiveWindowResizeGestureRecognizer:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureManager_setLiveWindowResizeGestureRecognizer",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22ac920e8",
+    "insns": 3,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureManager",
+    "sel": "setRightEdgeFloatingAppGrabberTongue:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureManager_setRightEdgeFloatingAppGrabberTongue",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22ac9205c",
+    "insns": 3,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureManager",
+    "sel": "setSceneResizePanGestureRecognizer:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureManager_setSceneResizePanGestureRecognizer",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22ac920c0",
+    "insns": 3,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureManager",
+    "sel": "setSuppressionAssertions:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureManager_setSuppressionAssertions",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22ac91eb0",
+    "insns": 3,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureManager",
+    "sel": "setSwitcherContentController:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureManager_setSwitcherContentController",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22ac91d74",
+    "insns": 3,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureManager",
+    "sel": "setTapToBringItemContainerForwardGestureRecognizer:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureManager_setTapToBringItemContainerForwardGestureRecognizer",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22ac91fc4",
+    "insns": 3,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureManager",
+    "sel": "setUnpinSplitViewApplicationGestureRecognizer:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureManager_setUnpinSplitViewApplicationGestureRecognizer",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22ac92098",
+    "insns": 3,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureManager",
+    "sel": "setZStackParticipant:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureManager_setZStackParticipant",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22ac91e60",
+    "insns": 3,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureManager",
+    "sel": "setZStackSystemAperturePolicyAssistant:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureManager_setZStackSystemAperturePolicyAssistant",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22ac91e88",
+    "insns": 3,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureManager",
+    "sel": "switcherContentController",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureManager_switcherContentController",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22ac91d48",
+    "insns": 11,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureManager",
+    "sel": "switcherController",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherGestureManager_switcherController",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22ac91cf0",
+    "insns": 11,
+    "exists_160": true
+  },
+  {
+    "cls": "SBRemoteTransientOverlayHostViewController",
+    "sel": "setShouldDisableFadeInAnimation:",
+    "is_class": false,
+    "cname": "bp27_full_SBRemoteTransientOverlayHostViewController_setShouldDisableFadeInAnimation",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "_Bool"
+    ],
+    "va": "0x22a9c31a8",
+    "insns": 6,
+    "exists_160": true
+  },
+  {
+    "cls": "SBRemoteTransientOverlayHostViewController",
+    "sel": "setShouldDismissOnUILock:",
+    "is_class": false,
+    "cname": "bp27_full_SBRemoteTransientOverlayHostViewController_setShouldDismissOnUILock",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "_Bool"
+    ],
+    "va": "0x22a9c31a4",
+    "insns": 1,
+    "exists_160": true
+  },
+  {
+    "cls": "SBRemoteTransientOverlayHostViewController",
+    "sel": "setShouldEnableFadeInAnimation:",
+    "is_class": false,
+    "cname": "bp27_full_SBRemoteTransientOverlayHostViewController_setShouldEnableFadeInAnimation",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "_Bool"
+    ],
+    "va": "0x22a9c4d8c",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBRemoteTransientOverlayHostViewController",
+    "sel": "setShouldEnableFadeOutAnimation:",
+    "is_class": false,
+    "cname": "bp27_full_SBRemoteTransientOverlayHostViewController_setShouldEnableFadeOutAnimation",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "_Bool"
+    ],
+    "va": "0x22a9c4db4",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBRemoteTransientOverlayHostViewController",
+    "sel": "setShouldIgnoreContentOverlayInsetUpdates:",
+    "is_class": false,
+    "cname": "bp27_full_SBRemoteTransientOverlayHostViewController_setShouldIgnoreContentOverlayInsetUpdates",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "_Bool"
+    ],
+    "va": "0x22a9c3f00",
+    "insns": 23,
+    "exists_160": true
+  },
+  {
+    "cls": "SBRemoteTransientOverlayHostViewController",
+    "sel": "setStyleOverridesToCancel:animationSettings:",
+    "is_class": false,
+    "cname": "bp27_full_SBRemoteTransientOverlayHostViewController_setStyleOverridesToCancel_animationSettings",
+    "sig": "x,x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "unsigned long long",
+      "id"
+    ],
+    "va": "0x22a9c2c74",
+    "insns": 29,
+    "exists_160": true
+  },
+  {
+    "cls": "SBRemoteTransientOverlayHostViewController",
+    "sel": "setSupportedInterfaceOrientationOverride:",
+    "is_class": false,
+    "cname": "bp27_full_SBRemoteTransientOverlayHostViewController_setSupportedInterfaceOrientationOverride",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "unsigned long long"
+    ],
+    "va": "0x22a9c31c0",
+    "insns": 1,
+    "exists_160": true
+  },
+  {
+    "cls": "SBRemoteTransientOverlayHostViewController",
+    "sel": "shouldDisableBanners",
+    "is_class": false,
+    "cname": "bp27_full_SBRemoteTransientOverlayHostViewController_shouldDisableBanners",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a9c4ea4",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBRemoteTransientOverlayHostViewController",
+    "sel": "shouldDisableControlCenter",
+    "is_class": false,
+    "cname": "bp27_full_SBRemoteTransientOverlayHostViewController_shouldDisableControlCenter",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a9c4eb8",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBRemoteTransientOverlayHostViewController",
+    "sel": "shouldDisableInteractiveScreenshotGesture",
+    "is_class": false,
+    "cname": "bp27_full_SBRemoteTransientOverlayHostViewController_shouldDisableInteractiveScreenshotGesture",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a9c4ee0",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBRemoteTransientOverlayHostViewController",
+    "sel": "shouldDisableOrientationUpdates",
+    "is_class": false,
+    "cname": "bp27_full_SBRemoteTransientOverlayHostViewController_shouldDisableOrientationUpdates",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a9c4e40",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBRemoteTransientOverlayHostViewController",
+    "sel": "shouldDisableReachability",
+    "is_class": false,
+    "cname": "bp27_full_SBRemoteTransientOverlayHostViewController_shouldDisableReachability",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a9c4ecc",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBRemoteTransientOverlayHostViewController",
+    "sel": "shouldDisableSiri",
+    "is_class": false,
+    "cname": "bp27_full_SBRemoteTransientOverlayHostViewController_shouldDisableSiri",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a9c4ef4",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBRemoteTransientOverlayHostViewController",
+    "sel": "shouldEnableFadeInAnimation",
+    "is_class": false,
+    "cname": "bp27_full_SBRemoteTransientOverlayHostViewController_shouldEnableFadeInAnimation",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a9c4d78",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBRemoteTransientOverlayHostViewController",
+    "sel": "shouldEnableFadeOutAnimation",
+    "is_class": false,
+    "cname": "bp27_full_SBRemoteTransientOverlayHostViewController_shouldEnableFadeOutAnimation",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a9c4da0",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBRemoteTransientOverlayHostViewController",
+    "sel": "shouldIgnoreContentOverlayInsetUpdates",
+    "is_class": false,
+    "cname": "bp27_full_SBRemoteTransientOverlayHostViewController_shouldIgnoreContentOverlayInsetUpdates",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a9c4e7c",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBRemoteTransientOverlayHostViewController",
+    "sel": "shouldPendAlertItems",
+    "is_class": false,
+    "cname": "bp27_full_SBRemoteTransientOverlayHostViewController_shouldPendAlertItems",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a9c4f08",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBRemoteTransientOverlayHostViewController",
+    "sel": "windowedAccessoryCutoutFrameInScreen",
+    "is_class": false,
+    "cname": "bp27_full_SBRemoteTransientOverlayHostViewController_windowedAccessoryCutoutFrameInScreen",
+    "sig": "x,x",
+    "ret": "rect",
+    "arg_types": [],
+    "va": "0x22a9c4f30",
+    "insns": 6,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPContainerViewController",
+    "sel": "_blackCurtainViewForStopAnimation",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPContainerViewController__blackCurtainViewForStopAnimation",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a8f98cc",
+    "insns": 80,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPContainerViewController",
+    "sel": "_frameInFixedCoordinateSpace:transformedToInterfaceOrientation:",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPContainerViewController__frameInFixedCoordinateSpace_transformedToInterfaceOrientation",
+    "sig": "x,x,d,d,d,d,x",
+    "ret": "rect",
+    "arg_types": [
+      "struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; }",
+      "long long"
+    ],
+    "va": "0x22a8ffdcc",
+    "insns": 64,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPContainerViewController",
+    "sel": "_removeMicroPIPMirrorView",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPContainerViewController__removeMicroPIPMirrorView",
+    "sig": "x,x",
+    "ret": "v",
+    "arg_types": [],
+    "va": "0x22a8fd094",
+    "insns": 69,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPContainerViewController",
+    "sel": "isDisplayLayoutElementActive",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPContainerViewController_isDisplayLayoutElementActive",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a8fc938",
+    "insns": 7,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPContainerViewController",
+    "sel": "isStashed",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPContainerViewController_isStashed",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a8fe610",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPContainerViewController",
+    "sel": "loadView",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPContainerViewController_loadView",
+    "sig": "x,x",
+    "ret": "v",
+    "arg_types": [],
+    "va": "0x22a8f8624",
+    "insns": 58,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPContainerViewController",
+    "sel": "prefersHiddenFromClonedDisplay",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPContainerViewController_prefersHiddenFromClonedDisplay",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a9002b8",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPContainerViewController",
+    "sel": "processIdentifier",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPContainerViewController_processIdentifier",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a8fe2d4",
+    "insns": 9,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPContainerViewController",
+    "sel": "removeObserver:",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPContainerViewController_removeObserver",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a8fe33c",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPContainerViewController",
+    "sel": "requiredInterfaceOrientation",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPContainerViewController_requiredInterfaceOrientation",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a900168",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPContainerViewController",
+    "sel": "requiresMedusaKeyboard",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPContainerViewController_requiresMedusaKeyboard",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a8fff50",
+    "insns": 1,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPContainerViewController",
+    "sel": "rotationAnimationDidBeginToRotation:contentViewFrame:",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPContainerViewController_rotationAnimationDidBeginToRotation_contentViewFrame",
+    "sig": "x,x,x,d,d,d,d",
+    "ret": "v",
+    "arg_types": [
+      "long long",
+      "struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; }"
+    ],
+    "va": "0x22a8fd43c",
+    "insns": 54,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPContainerViewController",
+    "sel": "scenePersistenceIdentifier",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPContainerViewController_scenePersistenceIdentifier",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a8fe310",
+    "insns": 6,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPContainerViewController",
+    "sel": "setContentZOrderPriority:",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPContainerViewController_setContentZOrderPriority",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "long long"
+    ],
+    "va": "0x22a9002a4",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPContainerViewController",
+    "sel": "setInteractionControllerEnabled:stashed:dataSource:",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPContainerViewController_setInteractionControllerEnabled_stashed_dataSource",
+    "sig": "x,x,x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "_Bool",
+      "_Bool",
+      "id"
+    ],
+    "va": "0x22a8f9504",
+    "insns": 70,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPContainerViewController",
+    "sel": "setInteractionObserver:",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPContainerViewController_setInteractionObserver",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a9001c4",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPContainerViewController",
+    "sel": "setInteractionsEnabled:",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPContainerViewController_setInteractionsEnabled",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "_Bool"
+    ],
+    "va": "0x22a8f961c",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPContainerViewController",
+    "sel": "setIsActivelyTethered:mode:",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPContainerViewController_setIsActivelyTethered_mode",
+    "sig": "x,x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "_Bool",
+      "long long"
+    ],
+    "va": "0x22a8fc954",
+    "insns": 207,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPContainerViewController",
+    "sel": "setPrefersHiddenFromClonedDisplay:",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPContainerViewController_setPrefersHiddenFromClonedDisplay",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "_Bool"
+    ],
+    "va": "0x22a8fff88",
+    "insns": 83,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPContainerViewController",
+    "sel": "setTetheredContainerViewController:",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPContainerViewController_setTetheredContainerViewController",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a8fd1a8",
+    "insns": 37,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPContainerViewController",
+    "sel": "setTetheringContainerViewController:",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPContainerViewController_setTetheringContainerViewController",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a900268",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPContainerViewController",
+    "sel": "startAnimationDidBeginWithInitialInterfaceOrientation:",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPContainerViewController_startAnimationDidBeginWithInitialInterfaceOrientation",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "long long"
+    ],
+    "va": "0x22a8f970c",
+    "insns": 23,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPContainerViewController",
+    "sel": "startAnimationDidCompleteWithInitialInterfaceOrientation:",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPContainerViewController_startAnimationDidCompleteWithInitialInterfaceOrientation",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "long long"
+    ],
+    "va": "0x22a8f9768",
+    "insns": 89,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPContainerViewController",
+    "sel": "startAnimationWillBeginWithInitialInterfaceOrientation:initialFrame:",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPContainerViewController_startAnimationWillBeginWithInitialInterfaceOrientation_initialFrame",
+    "sig": "x,x,x,d,d,d,d",
+    "ret": "v",
+    "arg_types": [
+      "long long",
+      "struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; }"
+    ],
+    "va": "0x22a8f9630",
+    "insns": 55,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPContainerViewController",
+    "sel": "stopAnimationDidBeginWithFinalInterfaceOrientation:finalFrame:",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPContainerViewController_stopAnimationDidBeginWithFinalInterfaceOrientation_finalFrame",
+    "sig": "x,x,x,d,d,d,d",
+    "ret": "v",
+    "arg_types": [
+      "long long",
+      "struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; }"
+    ],
+    "va": "0x22a8f9aac",
+    "insns": 50,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPContainerViewController",
+    "sel": "stopAnimationDidCompleteWithFinalInterfaceOrientation:",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPContainerViewController_stopAnimationDidCompleteWithFinalInterfaceOrientation",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "long long"
+    ],
+    "va": "0x22a8f9b74",
+    "insns": 19,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPContainerViewController",
+    "sel": "stopAnimationWillBeginWithFinalInterfaceOrientation:finalFrame:",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPContainerViewController_stopAnimationWillBeginWithFinalInterfaceOrientation_finalFrame",
+    "sig": "x,x,x,d,d,d,d",
+    "ret": "v",
+    "arg_types": [
+      "long long",
+      "struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; }"
+    ],
+    "va": "0x22a8f9a0c",
+    "insns": 40,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPContainerViewController",
+    "sel": "tetheredContainerViewController",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPContainerViewController_tetheredContainerViewController",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a900200",
+    "insns": 13,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPContainerViewController",
+    "sel": "tetheringContainerViewController",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPContainerViewController_tetheringContainerViewController",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a900234",
+    "insns": 13,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPContainerViewController",
+    "sel": "toggleUserPreferredScale",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPContainerViewController_toggleUserPreferredScale",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a8f9cb4",
+    "insns": 16,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPContainerViewController",
+    "sel": "updatePreferredContentSize:",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPContainerViewController_updatePreferredContentSize",
+    "sig": "x,x,d,d",
+    "ret": "v",
+    "arg_types": [
+      "struct CGSize { double x0; double x1; }"
+    ],
+    "va": "0x22a8f9d08",
+    "insns": 27,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPContainerViewController",
+    "sel": "viewSafeAreaInsetsDidChange",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPContainerViewController_viewSafeAreaInsetsDidChange",
+    "sig": "x,x",
+    "ret": "v",
+    "arg_types": [],
+    "va": "0x22a8fb590",
+    "insns": 19,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPContainerViewController",
+    "sel": "viewWillDisappear:",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPContainerViewController_viewWillDisappear",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "_Bool"
+    ],
+    "va": "0x22a8fa0c4",
+    "insns": 20,
+    "exists_160": true
+  },
+  {
+    "cls": "SBPIPContainerViewController",
+    "sel": "windowInterfaceOrientation",
+    "is_class": false,
+    "cname": "bp27_full_SBPIPContainerViewController_windowInterfaceOrientation",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a8ff848",
+    "insns": 20,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_bestSupportedHomeAffordanceOrientationForOrientation:inAppLayout:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__bestSupportedHomeAffordanceOrientationForOrientation_inAppLayout",
+    "sig": "x,x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "long long",
+      "id"
+    ],
+    "va": "0x22a288e64",
+    "insns": 89,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_ensureSubviewOrderingInsideSpace:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__ensureSubviewOrderingInsideSpace",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a287f68",
+    "insns": 146,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_firstZOrderedSubviewViewAtLocation:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__firstZOrderedSubviewViewAtLocation",
+    "sig": "x,x,d,d",
+    "ret": "x",
+    "arg_types": [
+      "struct CGPoint { double x0; double x1; }"
+    ],
+    "va": "0x22a56145c",
+    "insns": 117,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_handleDismissTapGesture:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__handleDismissTapGesture",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a55aacc",
+    "insns": 95,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_handleKeyboardFrameWillChange:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__handleKeyboardFrameWillChange",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a28262c",
+    "insns": 80,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_hitTestedToTopAffordance:window:forLeafAppLayout:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__hitTestedToTopAffordance_window_forLeafAppLayout",
+    "sig": "x,x,d,d,x,x",
+    "ret": "x",
+    "arg_types": [
+      "struct CGPoint { double x0; double x1; }",
+      "id",
+      "id"
+    ],
+    "va": "0x22a560648",
+    "insns": 43,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_iconControllerDidReconfigureChildControllers:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__iconControllerDidReconfigureChildControllers",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a54304c",
+    "insns": 55,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_iconControllerOverlayVisibilityDidChange:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__iconControllerOverlayVisibilityDidChange",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a302454",
+    "insns": 56,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_iconForWorkspaceEntity:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__iconForWorkspaceEntity",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a243f88",
+    "insns": 182,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_iconLocationsForActivationSource:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__iconLocationsForActivationSource",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "long long"
+    ],
+    "va": "0x22a284dac",
+    "insns": 139,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_isLayoutStateSwitcher:allowTransitions:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__isLayoutStateSwitcher_allowTransitions",
+    "sig": "x,x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id",
+      "_Bool"
+    ],
+    "va": "0x22a55aa60",
+    "insns": 27,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_itemContainerAtLocation:environment:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__itemContainerAtLocation_environment",
+    "sig": "x,x,d,d,x",
+    "ret": "x",
+    "arg_types": [
+      "struct CGPoint { double x0; double x1; }",
+      "long long"
+    ],
+    "va": "0x22a5563a0",
+    "insns": 3,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_itemContainerForAppLayoutIfExists:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__itemContainerForAppLayoutIfExists",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a244268",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_keyboardDidUIPosition:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__keyboardDidUIPosition",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a5502ac",
+    "insns": 28,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_keyboardWillHide:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__keyboardWillHide",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a28282c",
+    "insns": 37,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_keyboardWillShow:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__keyboardWillShow",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a2c0eac",
+    "insns": 35,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_leafAppLayoutForItemContainerAtLocation:environment:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__leafAppLayoutForItemContainerAtLocation_environment",
+    "sig": "x,x,d,d,x",
+    "ret": "x",
+    "arg_types": [
+      "struct CGPoint { double x0; double x1; }",
+      "long long"
+    ],
+    "va": "0x22a556810",
+    "insns": 23,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_leafAppLayoutInLiveContentOverlaysWithLayoutRole:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__leafAppLayoutInLiveContentOverlaysWithLayoutRole",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "long long"
+    ],
+    "va": "0x22a53dd04",
+    "insns": 143,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_leafAppLayoutsInAppLayout:intersectingHomeGrabber:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__leafAppLayoutsInAppLayout_intersectingHomeGrabber",
+    "sig": "x,x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id",
+      "id"
+    ],
+    "va": "0x22a2587a4",
+    "insns": 166,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_noteItemContainerDidUpdateContentClippingWithMode:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__noteItemContainerDidUpdateContentClippingWithMode",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "long long"
+    ],
+    "va": "0x22a3c4844",
+    "insns": 32,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_performBlurItemContainerResponse:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__performBlurItemContainerResponse",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a2c0790",
+    "insns": 98,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_performFolderSnapshotRequestResponse:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__performFolderSnapshotRequestResponse",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a289104",
+    "insns": 1,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_performInvalidateSnapshotCacheResponse:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__performInvalidateSnapshotCacheResponse",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a55e218",
+    "insns": 162,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_performModifierDosidoScaleAnimationResponse:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__performModifierDosidoScaleAnimationResponse",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a55d38c",
+    "insns": 1,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_performModifierInjectVelocityResponse:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__performModifierInjectVelocityResponse",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a55bf40",
+    "insns": 159,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_performModifierInvalidateAdjustedAppLayoutsResponse:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__performModifierInvalidateAdjustedAppLayoutsResponse",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a285cb4",
+    "insns": 1,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_performModifierInvalidateReopenButtonTextResponse:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__performModifierInvalidateReopenButtonTextResponse",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a55e1bc",
+    "insns": 1,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_performModifierNotifyIconWillZoomDownResponse:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__performModifierNotifyIconWillZoomDownResponse",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a55cbd8",
+    "insns": 40,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_performModifierPerformTransitionResponse:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__performModifierPerformTransitionResponse",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a55ba70",
+    "insns": 41,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_performModifierReachabilityResponse:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__performModifierReachabilityResponse",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a55bbe4",
+    "insns": 50,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_performModifierScrollToAppLayoutResponse:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__performModifierScrollToAppLayoutResponse",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a55cb4c",
+    "insns": 35,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_performModifierTimerEventResponse:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__performModifierTimerEventResponse",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a2a2b64",
+    "insns": 37,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_prepareForCrossfadeIfNeeded",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__prepareForCrossfadeIfNeeded",
+    "sig": "x,x",
+    "ret": "v",
+    "arg_types": [],
+    "va": "0x22a5471f0",
+    "insns": 66,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_reduceMotionStatusDidChange:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__reduceMotionStatusDidChange",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a562574",
+    "insns": 24,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_removeCenterWindowAnimationContextWithKey:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__removeCenterWindowAnimationContextWithKey",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a551870",
+    "insns": 42,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_rotateHomeAffordancesFromInterfaceOrientation:toInterfaceOrientation:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__rotateHomeAffordancesFromInterfaceOrientation_toInterfaceOrientation",
+    "sig": "x,x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "long long",
+      "long long"
+    ],
+    "va": "0x22a54cb0c",
+    "insns": 90,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_sbWindowScene",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__sbWindowScene",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a243f20",
+    "insns": 21,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_sceneUpdateDidChange:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__sceneUpdateDidChange",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a250788",
+    "insns": 94,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_setCenterWindowActivationContext:forKey:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__setCenterWindowActivationContext_forKey",
+    "sig": "x,x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id",
+      "id"
+    ],
+    "va": "0x22a5517d4",
+    "insns": 39,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_setUpSearchPresenterObservation",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__setUpSearchPresenterObservation",
+    "sig": "x,x",
+    "ret": "v",
+    "arg_types": [],
+    "va": "0x22a543128",
+    "insns": 20,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_shadowPathDisplayLinkDidUpdate:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__shadowPathDisplayLinkDidUpdate",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a557518",
+    "insns": 66,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_spaceContainingAppLayout:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__spaceContainingAppLayout",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a53b720",
+    "insns": 40,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_toggleFloatingAppVisibility",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__toggleFloatingAppVisibility",
+    "sig": "x,x",
+    "ret": "v",
+    "arg_types": [],
+    "va": "0x22a5402c8",
+    "insns": 84,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_transitionEventForTransitionWithContext:identifier:phase:animated:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__transitionEventForTransitionWithContext_identifier_phase_animated",
+    "sig": "x,x,x,x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id",
+      "id",
+      "unsigned long long",
+      "_Bool"
+    ],
+    "va": "0x22a286e2c",
+    "insns": 39,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_unadjustedAppLayouts",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__unadjustedAppLayouts",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a243e4c",
+    "insns": 21,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_unadjustedLeafAppLayouts",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__unadjustedLeafAppLayouts",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a559784",
+    "insns": 79,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_updateAppExposeAccessoryButtonsExtendedTouchRegions",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__updateAppExposeAccessoryButtonsExtendedTouchRegions",
+    "sig": "x,x",
+    "ret": "v",
+    "arg_types": [],
+    "va": "0x22a559bc8",
+    "insns": 72,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_updateAppStatusBarAndHomeGrabberVisibilityAnimated:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__updateAppStatusBarAndHomeGrabberVisibilityAnimated",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "_Bool"
+    ],
+    "va": "0x22a28f09c",
+    "insns": 65,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_updateContentViewSublayerTransform",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__updateContentViewSublayerTransform",
+    "sig": "x,x",
+    "ret": "v",
+    "arg_types": [],
+    "va": "0x22a537098",
+    "insns": 54,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_updateForegroundAppLayoutsWithNewLayoutState:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__updateForegroundAppLayoutsWithNewLayoutState",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a541ec8",
+    "insns": 52,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_updateTitleItemsLabelColor",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__updateTitleItemsLabelColor",
+    "sig": "x,x",
+    "ret": "v",
+    "arg_types": [],
+    "va": "0x22a2861a8",
+    "insns": 67,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_updateVisibleAccessoryViews",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__updateVisibleAccessoryViews",
+    "sig": "x,x",
+    "ret": "v",
+    "arg_types": [],
+    "va": "0x22a294f6c",
+    "insns": 26,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_updateVisibleOverlayAndUnderlayViews",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__updateVisibleOverlayAndUnderlayViews",
+    "sig": "x,x",
+    "ret": "v",
+    "arg_types": [],
+    "va": "0x22a28fcbc",
+    "insns": 36,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_updateWantsEnhancedWindowingEnabledState",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__updateWantsEnhancedWindowingEnabledState",
+    "sig": "x,x",
+    "ret": "v",
+    "arg_types": [],
+    "va": "0x22a287040",
+    "insns": 71,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "_webClipIdentifierForAppClipBundleIdentifier:sceneIdentifier:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController__webClipIdentifierForAppClipBundleIdentifier_sceneIdentifier",
+    "sig": "x,x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id",
+      "id"
+    ],
+    "va": "0x22a9be210",
+    "insns": 39,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "acquiredViewController:forTransientOverlayAppLayout:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_acquiredViewController_forTransientOverlayAppLayout",
+    "sig": "x,x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id",
+      "id"
+    ],
+    "va": "0x22a53d51c",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "activatingDisplayItemForAppLayout:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_activatingDisplayItemForAppLayout",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a285984",
+    "insns": 204,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "adjustedAppLayoutForLeafAppLayout:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_adjustedAppLayoutForLeafAppLayout",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a5567fc",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "animatableProperties",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_animatableProperties",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a563ec8",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "animatorWasCanceled:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_animatorWasCanceled",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a5431f4",
+    "insns": 29,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "appLayoutContainsAnUnoccludedMaximizedDisplayItem:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_appLayoutContainsAnUnoccludedMaximizedDisplayItem",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a537e78",
+    "insns": 17,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "appLayoutRequiresLegacyRotationSupport:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_appLayoutRequiresLegacyRotationSupport",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a5553d8",
+    "insns": 1,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "appLayoutsGenerationCount",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_appLayoutsGenerationCount",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a538358",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "areLiveContentOverlayUpdatesSuspended",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_areLiveContentOverlayUpdatesSuspended",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a540e20",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "associateCenterWindowInteractionIdentifier:withSceneIdentifier:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_associateCenterWindowInteractionIdentifier_withSceneIdentifier",
+    "sig": "x,x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id",
+      "id"
+    ],
+    "va": "0x22a552134",
+    "insns": 29,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "bestAppSuggestion",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_bestAppSuggestion",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a563a04",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "bounceIconGenerationCount",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_bounceIconGenerationCount",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a563f18",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "bounceIconView",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_bounceIconView",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a563ef0",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "centerWindowFrameInInterfaceOrientation:centerConfiguration:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_centerWindowFrameInInterfaceOrientation_centerConfiguration",
+    "sig": "x,x,x,x",
+    "ret": "rect",
+    "arg_types": [
+      "long long",
+      "long long"
+    ],
+    "va": "0x22a539dd4",
+    "insns": 1,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "container:didBecomeFocused:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_container_didBecomeFocused",
+    "sig": "x,x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id",
+      "_Bool"
+    ],
+    "va": "0x22a554e24",
+    "insns": 46,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "containerDidEndAnimatingHighlight:scale:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_containerDidEndAnimatingHighlight_scale",
+    "sig": "x,x,x,d",
+    "ret": "v",
+    "arg_types": [
+      "id",
+      "double"
+    ],
+    "va": "0x22a3c3000",
+    "insns": 23,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "containerDidEndSwipingToKill:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_containerDidEndSwipingToKill",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a554c04",
+    "insns": 23,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "containerViewBounds",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_containerViewBounds",
+    "sig": "x,x",
+    "ret": "rect",
+    "arg_types": [],
+    "va": "0x22a22767c",
+    "insns": 24,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "containerViewControllerForPageViewFromProvider:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_containerViewControllerForPageViewFromProvider",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a3c354c",
+    "insns": 1,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "contentOrientation",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_contentOrientation",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a24590c",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "contentView",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_contentView",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a563a54",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "currentScrollEvent",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_currentScrollEvent",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a563cd4",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "currentStatusBarHeightOfContainer:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_currentStatusBarHeightOfContainer",
+    "sig": "x,x,x",
+    "ret": "d",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a28feb4",
+    "insns": 32,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "currentVelocityValueForVisibleAppLayout:key:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_currentVelocityValueForVisibleAppLayout_key",
+    "sig": "x,x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id",
+      "id"
+    ],
+    "va": "0x22a325b4c",
+    "insns": 38,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "dataSource",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_dataSource",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a2043e4",
+    "insns": 13,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "defaultFocusItem",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_defaultFocusItem",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a541ad8",
+    "insns": 73,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "delegate",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_delegate",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a28523c",
+    "insns": 13,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "descriptionWithMultilinePrefix:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_descriptionWithMultilinePrefix",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a5371d4",
+    "insns": 19,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "dismissSlideOverEdgeProtectTongueOnEdge:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_dismissSlideOverEdgeProtectTongueOnEdge",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "unsigned long long"
+    ],
+    "va": "0x22a551624",
+    "insns": 26,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "displayIdentityForSnapshotView:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_displayIdentityForSnapshotView",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a2885d4",
+    "insns": 19,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "displayItemLayoutAttributesCalculator",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_displayItemLayoutAttributesCalculator",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a23078c",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "displayItemSupportsMultipleWindowsIndicator:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_displayItemSupportsMultipleWindowsIndicator",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a230218",
+    "insns": 36,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "displayOrdinal",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_displayOrdinal",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a25661c",
+    "insns": 18,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "displayScaleForContentOverlay",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_displayScaleForContentOverlay",
+    "sig": "x,x",
+    "ret": "d",
+    "arg_types": [],
+    "va": "0x22a540e48",
+    "insns": 1,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "entityRemovalSettings",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_entityRemovalSettings",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a539024",
+    "insns": 21,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "floatingApplicationFrameInInterfaceOrientation:floatingConfiguration:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_floatingApplicationFrameInInterfaceOrientation_floatingConfiguration",
+    "sig": "x,x,x,x",
+    "ret": "rect",
+    "arg_types": [
+      "long long",
+      "long long"
+    ],
+    "va": "0x22a539dd0",
+    "insns": 1,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "floatingDockHeight",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_floatingDockHeight",
+    "sig": "x,x",
+    "ret": "d",
+    "arg_types": [],
+    "va": "0x22a2270e0",
+    "insns": 16,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "floatingDockViewTopMargin",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_floatingDockViewTopMargin",
+    "sig": "x,x",
+    "ret": "d",
+    "arg_types": [],
+    "va": "0x22a5388d8",
+    "insns": 16,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "floatingDockWindowLevel",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_floatingDockWindowLevel",
+    "sig": "x,x",
+    "ret": "d",
+    "arg_types": [],
+    "va": "0x22a539e9c",
+    "insns": 8,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "focusedItemBackdropsBeingRemoved",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_focusedItemBackdropsBeingRemoved",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a563b30",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "foregroundAppLayouts",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_foregroundAppLayouts",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a53a854",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "genericSwitcherAccessoryLayoutElement",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_genericSwitcherAccessoryLayoutElement",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a290550",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "gestureHandlingModifier:averageVelocityOverDuration:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_gestureHandlingModifier_averageVelocityOverDuration",
+    "sig": "x,x,x,d",
+    "ret": "point",
+    "arg_types": [
+      "id",
+      "double"
+    ],
+    "va": "0x22a330074",
+    "insns": 31,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "gestureHandlingModifierRequestsUpdate:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_gestureHandlingModifierRequestsUpdate",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a555b1c",
+    "insns": 33,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "handleEventResponse:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_handleEventResponse",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a53e0cc",
+    "insns": 3,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "handleHeadsetButtonPress:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_handleHeadsetButtonPress",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "_Bool"
+    ],
+    "va": "0x22a541e48",
+    "insns": 23,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "handleHomeButtonDoublePress",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_handleHomeButtonDoublePress",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a541c50",
+    "insns": 21,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "handleHomeButtonLongPress",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_handleHomeButtonLongPress",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a541ca4",
+    "insns": 21,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "handleHomeButtonPress",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_handleHomeButtonPress",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a541bfc",
+    "insns": 21,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "handleLockButtonPress",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_handleLockButtonPress",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a541cf8",
+    "insns": 21,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "handleTapToBringItemContainerForward:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_handleTapToBringItemContainerForward",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a53b7c0",
+    "insns": 38,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "handleVoiceCommandButtonPress",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_handleVoiceCommandButtonPress",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a541d4c",
+    "insns": 21,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "handleVolumeDownButtonPress",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_handleVolumeDownButtonPress",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a541df4",
+    "insns": 21,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "handleVolumeUpButtonPress",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_handleVolumeUpButtonPress",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a541da0",
+    "insns": 21,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "hasHomeButton",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_hasHomeButton",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a227600",
+    "insns": 8,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "hiddenAppLayoutAssertionsForShelves",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_hiddenAppLayoutAssertionsForShelves",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a563cac",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "hiddenIconViewContainers",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_hiddenIconViewContainers",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a563d9c",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "hiddenIconViews",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_hiddenIconViews",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a563d74",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "hiddenRecycledItemContainers",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_hiddenRecycledItemContainers",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a563b58",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "hideSourceViewForAnimator:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_hideSourceViewForAnimator",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a543268",
+    "insns": 40,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "hitTestedToTopAffordance:window:ofItemContainer:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_hitTestedToTopAffordance_window_ofItemContainer",
+    "sig": "x,x,d,d,x,x",
+    "ret": "x",
+    "arg_types": [
+      "struct CGPoint { double x0; double x1; }",
+      "id",
+      "id"
+    ],
+    "va": "0x22a5553dc",
+    "insns": 31,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "homeAffordanceOrientationIfMismatchedFromCurrentLayoutState",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_homeAffordanceOrientationIfMismatchedFromCurrentLayoutState",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a54fb4c",
+    "insns": 90,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "homeGrabberSettings",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_homeGrabberSettings",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a255174",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "homeGrabberViewForAppLayout:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_homeGrabberViewForAppLayout",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a2132b0",
+    "insns": 19,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "homeScreenHasModalLibraryOpenInForeground",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_homeScreenHasModalLibraryOpenInForeground",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a538a0c",
+    "insns": 20,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "homeScreenHasOpenFolder",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_homeScreenHasOpenFolder",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a232d48",
+    "insns": 14,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "homeScreenHasOpenFolderInLocation:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_homeScreenHasOpenFolderInLocation",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a5389b4",
+    "insns": 22,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "homeScreenHasWidgetCenterOrLibraryOpen",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_homeScreenHasWidgetCenterOrLibraryOpen",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a237c18",
+    "insns": 43,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "homeScreenIconCornerRadiusForAppLayout:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_homeScreenIconCornerRadiusForAppLayout",
+    "sig": "x,x,x",
+    "ret": "d",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a232b68",
+    "insns": 22,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "homeScreenIconFrameForAppLayout:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_homeScreenIconFrameForAppLayout",
+    "sig": "x,x,x",
+    "ret": "rect",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a237f60",
+    "insns": 30,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "homeScreenIconGridSizeClassForAppLayout:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_homeScreenIconGridSizeClassForAppLayout",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a232cdc",
+    "insns": 27,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "homeScreenIconLocationForAppLayout:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_homeScreenIconLocationForAppLayout",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a232c18",
+    "insns": 27,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "homeScreenIconScaleForAppLayout:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_homeScreenIconScaleForAppLayout",
+    "sig": "x,x,x",
+    "ret": "d",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a232bc0",
+    "insns": 22,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "homeScreenWindowLevel",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_homeScreenWindowLevel",
+    "sig": "x,x",
+    "ret": "d",
+    "arg_types": [],
+    "va": "0x22a539ebc",
+    "insns": 6,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "iconForAppLayout:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_iconForAppLayout",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a53e0d8",
+    "insns": 19,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "iconForDisplayItem:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_iconForDisplayItem",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a9be454",
+    "insns": 97,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "iconImageFrameForAppLayout:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_iconImageFrameForAppLayout",
+    "sig": "x,x,x",
+    "ret": "rect",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a21ebd4",
+    "insns": 49,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "iconViewDidBecomeWindowless:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_iconViewDidBecomeWindowless",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a5431e8",
+    "insns": 1,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "iconViewForAppLayout:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_iconViewForAppLayout",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a288b88",
+    "insns": 23,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "iconViewSizeDidChange:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_iconViewSizeDidChange",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a5431ec",
+    "insns": 1,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "iconViewWasDiscarded:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_iconViewWasDiscarded",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a5431f0",
+    "insns": 1,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "iconViewWasRecycled:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_iconViewWasRecycled",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a5431e4",
+    "insns": 1,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "inAppFloatingDockBehaviorAssertion",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_inAppFloatingDockBehaviorAssertion",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a563dc4",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "isAppLayoutVisibleInSwitcherBounds:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_isAppLayoutVisibleInSwitcherBounds",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a2908dc",
+    "insns": 51,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "isAsyncRenderingDisabled",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_isAsyncRenderingDisabled",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a563a2c",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "isFloatingDockFullyPresented",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_isFloatingDockFullyPresented",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a538918",
+    "insns": 14,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "isFloatingDockGesturePossible",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_isFloatingDockGesturePossible",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a538950",
+    "insns": 14,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "isFloatingDockSupported",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_isFloatingDockSupported",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a32af0c",
+    "insns": 3,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "isInMedusaCapableSpace",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_isInMedusaCapableSpace",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a539958",
+    "insns": 39,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "isJindoEnabled",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_isJindoEnabled",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a288c6c",
+    "insns": 1,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "isLayoutRoleContentReady:inAppLayout:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_isLayoutRoleContentReady_inAppLayout",
+    "sig": "x,x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "long long",
+      "id"
+    ],
+    "va": "0x22a538afc",
+    "insns": 31,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "isRTLEnabled",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_isRTLEnabled",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a22fa1c",
+    "insns": 11,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "isReduceMotionEnabled",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_isReduceMotionEnabled",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a227080",
+    "insns": 1,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "isShowingModifierTimeline",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_isShowingModifierTimeline",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a560414",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "isShowingSpotlightOrTodayView",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_isShowingSpotlightOrTodayView",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a282238",
+    "insns": 14,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "isSoftwareKeyboardVisible",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_isSoftwareKeyboardVisible",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a539a60",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "isSplitViewSupported",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_isSplitViewSupported",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a53991c",
+    "insns": 15,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "itemContainerForAppLayoutOverlapsFloatingDock:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_itemContainerForAppLayoutOverlapsFloatingDock",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a232c84",
+    "insns": 22,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "itemContainerToResizeUsingPointer",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_itemContainerToResizeUsingPointer",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a5547b8",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "keyboardHeight",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_keyboardHeight",
+    "sig": "x,x",
+    "ret": "d",
+    "arg_types": [],
+    "va": "0x22a5505d0",
+    "insns": 6,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "layoutContext",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_layoutContext",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a243f74",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "layoutStateTransitionCoordinator:transitionWillEndWithTransitionContext:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_layoutStateTransitionCoordinator_transitionWillEndWithTransitionContext",
+    "sig": "x,x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id",
+      "id"
+    ],
+    "va": "0x22a28e4a0",
+    "insns": 87,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "leafAppLayoutForKeyboardFocusedScene",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_leafAppLayoutForKeyboardFocusedScene",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a53a52c",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "liveContentOverlayDidUpdateHomeAffordanceSupportedOrientations:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_liveContentOverlayDidUpdateHomeAffordanceSupportedOrientations",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a5415cc",
+    "insns": 107,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "liveContentOverlays",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_liveContentOverlays",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a563fb8",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "liveScenesIdentityTokens",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_liveScenesIdentityTokens",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a27aab8",
+    "insns": 28,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "loadView",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_loadView",
+    "sig": "x,x",
+    "ret": "v",
+    "arg_types": [],
+    "va": "0x22a5368b4",
+    "insns": 27,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "medusaSettings",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_medusaSettings",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a23a028",
+    "insns": 3,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "minimumHomeScreenScale",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_minimumHomeScreenScale",
+    "sig": "x,x",
+    "ret": "d",
+    "arg_types": [],
+    "va": "0x22a2e823c",
+    "insns": 42,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "morphToPIPClippingCornerRadius",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_morphToPIPClippingCornerRadius",
+    "sig": "x,x",
+    "ret": "d",
+    "arg_types": [],
+    "va": "0x22a539fec",
+    "insns": 16,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "morphToPIPClippingFrame",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_morphToPIPClippingFrame",
+    "sig": "x,x",
+    "ret": "rect",
+    "arg_types": [],
+    "va": "0x22a539f70",
+    "insns": 31,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "morphToPIPSourceAlpha",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_morphToPIPSourceAlpha",
+    "sig": "x,x",
+    "ret": "d",
+    "arg_types": [],
+    "va": "0x22a539f68",
+    "insns": 2,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "morphToPIPTargetCenter",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_morphToPIPTargetCenter",
+    "sig": "x,x",
+    "ret": "point",
+    "arg_types": [],
+    "va": "0x22a53a02c",
+    "insns": 24,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "morphToPIPTargetScale",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_morphToPIPTargetScale",
+    "sig": "x,x",
+    "ret": "d",
+    "arg_types": [],
+    "va": "0x22a53a08c",
+    "insns": 20,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "newAppLayoutsGenCount",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_newAppLayoutsGenCount",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a53836c",
+    "insns": 7,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "noteKeyboardFocusDidChangeToSceneID:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_noteKeyboardFocusDidChangeToSceneID",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a283b98",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "numberOfRowsInGridSwitcher",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_numberOfRowsInGridSwitcher",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a5384e4",
+    "insns": 2,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "orientationForPageViewFromProvider:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_orientationForPageViewFromProvider",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a552f38",
+    "insns": 1,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "overlayAccessoryView:didUpdateShowingIconOverlay:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_overlayAccessoryView_didUpdateShowingIconOverlay",
+    "sig": "x,x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id",
+      "_Bool"
+    ],
+    "va": "0x22a292ca0",
+    "insns": 111,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "overlayAccessoryViewHomeScreenInterfaceOrientation:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_overlayAccessoryViewHomeScreenInterfaceOrientation",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a291f14",
+    "insns": 1,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "overlayAccessoryViewSwitcherInterfaceOrientation:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_overlayAccessoryViewSwitcherInterfaceOrientation",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a2211bc",
+    "insns": 1,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "parentViewControllerForContentOverlay",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_parentViewControllerForContentOverlay",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a219cfc",
+    "insns": 1,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "pipViewMorphAnimator",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_pipViewMorphAnimator",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a28a174",
+    "insns": 13,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "plusButton",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_plusButton",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a563cfc",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "preferredFrameForLayoutRole:inAppLayout:bounds:interfaceOrientation:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_preferredFrameForLayoutRole_inAppLayout_bounds_interfaceOrientation",
+    "sig": "x,x,x,x,d,d,d,d,x",
+    "ret": "rect",
+    "arg_types": [
+      "long long",
+      "id",
+      "struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; }",
+      "long long"
+    ],
+    "va": "0x22a539dd8",
+    "insns": 43,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "presentSlideOverEdgeProtectTongueOnEdge:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_presentSlideOverEdgeProtectTongueOnEdge",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "unsigned long long"
+    ],
+    "va": "0x22a5515bc",
+    "insns": 26,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "presentationValueForAnimatableProperty:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_presentationValueForAnimatableProperty",
+    "sig": "x,x,x",
+    "ret": "d",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a53a7f4",
+    "insns": 24,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "reduceMotionModifier",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_reduceMotionModifier",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a563d4c",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "relinquishTransientOverlayViewController:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_relinquishTransientOverlayViewController",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a53d530",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "removeLiveContentOverlayForAppLayout:animated:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_removeLiveContentOverlayForAppLayout_animated",
+    "sig": "x,x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id",
+      "_Bool"
+    ],
+    "va": "0x22a540ba4",
+    "insns": 64,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "reopenClosedWindowsButton",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_reopenClosedWindowsButton",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a563d24",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "respondToInAppStatusBarRequestedHiddenUpdateAnimated:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_respondToInAppStatusBarRequestedHiddenUpdateAnimated",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "_Bool"
+    ],
+    "va": "0x22a53e0c8",
+    "insns": 1,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "sceneLayoutTransitionWillStartWithTransitionContext:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_sceneLayoutTransitionWillStartWithTransitionContext",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a53a890",
+    "insns": 22,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "screenScale",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_screenScale",
+    "sig": "x,x",
+    "ret": "d",
+    "arg_types": [],
+    "va": "0x22a22fa48",
+    "insns": 24,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "scrollView",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_scrollView",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a287ca8",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "scrollViewContentOffset",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_scrollViewContentOffset",
+    "sig": "x,x",
+    "ret": "point",
+    "arg_types": [],
+    "va": "0x22a228268",
+    "insns": 18,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "scrollViewDidEndScrolling:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_scrollViewDidEndScrolling",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a552e4c",
+    "insns": 52,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "scrollViewKillingProgressUpdated:translation:isDragging:decelerationTargetProgress:forContainer:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_scrollViewKillingProgressUpdated_translation_isDragging_decelerationTargetProgress_forContainer",
+    "sig": "x,x,d,d,d,x,d,x",
+    "ret": "v",
+    "arg_types": [
+      "double",
+      "struct CGPoint { double x0; double x1; }",
+      "_Bool",
+      "double",
+      "id"
+    ],
+    "va": "0x22a554c60",
+    "insns": 73,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "scrollableQueryModifier:contentOffsetVelocityConsideringNextContentOffset:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_scrollableQueryModifier_contentOffsetVelocityConsideringNextContentOffset",
+    "sig": "x,x,x,d,d",
+    "ret": "point",
+    "arg_types": [
+      "id",
+      "struct CGPoint { double x0; double x1; }"
+    ],
+    "va": "0x22a53a310",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "scrollableQueryModifier:convertScrollViewPointToContainerViewCoordinateSpace:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_scrollableQueryModifier_convertScrollViewPointToContainerViewCoordinateSpace",
+    "sig": "x,x,x,d,d",
+    "ret": "point",
+    "arg_types": [
+      "id",
+      "struct CGPoint { double x0; double x1; }"
+    ],
+    "va": "0x22a53a324",
+    "insns": 28,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "searchGesture:changedPercentComplete:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_searchGesture_changedPercentComplete",
+    "sig": "x,x,x,d",
+    "ret": "v",
+    "arg_types": [
+      "id",
+      "double"
+    ],
+    "va": "0x22a5431d0",
+    "insns": 1,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "searchGesture:startedShowing:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_searchGesture_startedShowing",
+    "sig": "x,x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id",
+      "_Bool"
+    ],
+    "va": "0x22a5431d4",
+    "insns": 4,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "searchPresenterWillPresentSearch:animated:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_searchPresenterWillPresentSearch_animated",
+    "sig": "x,x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id",
+      "_Bool"
+    ],
+    "va": "0x22a5431c8",
+    "insns": 2,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "separatorViewWidth",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_separatorViewWidth",
+    "sig": "x,x",
+    "ret": "d",
+    "arg_types": [],
+    "va": "0x22a5384dc",
+    "insns": 2,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "setAnimatableProperties:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_setAnimatableProperties",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a563edc",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "setAsyncRenderingDisabled:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_setAsyncRenderingDisabled",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "_Bool"
+    ],
+    "va": "0x22a53d2ac",
+    "insns": 9,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "setBestAppSuggestion:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_setBestAppSuggestion",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a563a18",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "setBounceIconGenerationCount:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_setBounceIconGenerationCount",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "unsigned long long"
+    ],
+    "va": "0x22a563f2c",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "setBounceIconView:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_setBounceIconView",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a563f04",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "setContentView:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_setContentView",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a563a68",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "setCurrentScrollEvent:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_setCurrentScrollEvent",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a563ce8",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "setFocusedItemBackdropsBeingRemoved:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_setFocusedItemBackdropsBeingRemoved",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a563b44",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "setHiddenAppLayoutAssertionsForShelves:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_setHiddenAppLayoutAssertionsForShelves",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a563cc0",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "setHiddenIconViewContainers:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_setHiddenIconViewContainers",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a563db0",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "setHiddenIconViews:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_setHiddenIconViews",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a563d88",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "setHiddenRecycledItemContainers:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_setHiddenRecycledItemContainers",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a563b6c",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "setHomeGrabberSettings:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_setHomeGrabberSettings",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a563e8c",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "setInAppFloatingDockBehaviorAssertion:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_setInAppFloatingDockBehaviorAssertion",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a563dd8",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "setLayoutContext:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_setLayoutContext",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a563a7c",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "setLiveContentOverlayUpdatesSuspended:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_setLiveContentOverlayUpdatesSuspended",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "_Bool"
+    ],
+    "va": "0x22a540e34",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "setPipViewMorphAnimator:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_setPipViewMorphAnimator",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a539ed4",
+    "insns": 37,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "setPlusButton:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_setPlusButton",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a563d10",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "setReduceMotionModifier:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_setReduceMotionModifier",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a563d60",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "setReopenClosedWindowsButton:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_setReopenClosedWindowsButton",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a563d38",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "setScrollView:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_setScrollView",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a563a40",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "setShelfFocusedDisplayItems:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_setShelfFocusedDisplayItems",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a557f68",
+    "insns": 36,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "setShowModifierTimeline:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_setShowModifierTimeline",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "_Bool"
+    ],
+    "va": "0x22a560428",
+    "insns": 9,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "setSwitcherFloatingDockBehaviorAssertion:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_setSwitcherFloatingDockBehaviorAssertion",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a563e28",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "setSwitcherFloatingDockWindowLevelAssertion:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_setSwitcherFloatingDockWindowLevelAssertion",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a563e50",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "setTransientOverlayFloatingDockBehaviorAssertion:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_setTransientOverlayFloatingDockBehaviorAssertion",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a563e00",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "setTransientOverlayFloatingDockWindowLevelAssertion:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_setTransientOverlayFloatingDockWindowLevelAssertion",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a563e78",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "setVisibleShelves:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_setVisibleShelves",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a563b80",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "setVisibleShelvesHostedInContentView:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_setVisibleShelvesHostedInContentView",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a563ba8",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "setWallpaperRequireAssertion:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_setWallpaperRequireAssertion",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a2894bc",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "settings:changedValueForKey:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_settings_changedValueForKey",
+    "sig": "x,x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id",
+      "id"
+    ],
+    "va": "0x22a555bc4",
+    "insns": 78,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "shelfFocusedDisplayItems",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_shelfFocusedDisplayItems",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a2901fc",
+    "insns": 20,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "shelfItemCornerRadiusForAppLayout:inShelf:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_shelfItemCornerRadiusForAppLayout_inShelf",
+    "sig": "x,x,x,x",
+    "ret": "d",
+    "arg_types": [
+      "id",
+      "id"
+    ],
+    "va": "0x22a539d4c",
+    "insns": 33,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "shelfItemFrameForAppLayout:inShelf:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_shelfItemFrameForAppLayout_inShelf",
+    "sig": "x,x,x,x",
+    "ret": "rect",
+    "arg_types": [
+      "id",
+      "id"
+    ],
+    "va": "0x22a539bd0",
+    "insns": 62,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "shelfItemScaleForAppLayout:inShelf:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_shelfItemScaleForAppLayout_inShelf",
+    "sig": "x,x,x,x",
+    "ret": "d",
+    "arg_types": [
+      "id",
+      "id"
+    ],
+    "va": "0x22a539cc8",
+    "insns": 33,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "shouldAutomaticallyForwardAppearanceMethods",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_shouldAutomaticallyForwardAppearanceMethods",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a536984",
+    "insns": 2,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "shouldMorphToPIPForTransitionContext:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_shouldMorphToPIPForTransitionContext",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a9bdf40",
+    "insns": 30,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "sizeForAppLayout:fromProvider:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_sizeForAppLayout_fromProvider",
+    "sig": "x,x,x,x",
+    "ret": "size",
+    "arg_types": [
+      "id",
+      "id"
+    ],
+    "va": "0x22a3c37f8",
+    "insns": 12,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "slideOverTongueLayoutElement",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_slideOverTongueLayoutElement",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a538514",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "slideOverTongueViewTapped:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_slideOverTongueViewTapped",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a561630",
+    "insns": 29,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "snapshotCache",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_snapshotCache",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a557f54",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "snapshotView:shouldShowAppClipOverlayForLayout:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_snapshotView_shouldShowAppClipOverlayForLayout",
+    "sig": "x,x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id",
+      "id"
+    ],
+    "va": "0x22a2579c8",
+    "insns": 18,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "switcherBackdropLayoutElement",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_switcherBackdropLayoutElement",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a538500",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "switcherDimmingViewLayoutElement",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_switcherDimmingViewLayoutElement",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a5384ec",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "switcherFloatingDockBehaviorAssertion",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_switcherFloatingDockBehaviorAssertion",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a563e14",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "switcherFloatingDockWindowLevelAssertion",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_switcherFloatingDockWindowLevelAssertion",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a563e3c",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "switcherInterfaceOrientation",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_switcherInterfaceOrientation",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a226c58",
+    "insns": 1,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "switcherScrollView",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_switcherScrollView",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a541ac4",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "switcherSettings",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_switcherSettings",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a226c5c",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "switcherShelfViewController:didFinishPresentation:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_switcherShelfViewController_didFinishPresentation",
+    "sig": "x,x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id",
+      "_Bool"
+    ],
+    "va": "0x22a554004",
+    "insns": 1,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "switcherShelfViewController:hitTestedToTopAffordance:window:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_switcherShelfViewController_hitTestedToTopAffordance_window",
+    "sig": "x,x,x,d,d,x",
+    "ret": "x",
+    "arg_types": [
+      "id",
+      "struct CGPoint { double x0; double x1; }",
+      "id"
+    ],
+    "va": "0x22a55409c",
+    "insns": 86,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "switcherShelfViewController:liveViewForAppLayout:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_switcherShelfViewController_liveViewForAppLayout",
+    "sig": "x,x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id",
+      "id"
+    ],
+    "va": "0x22a554008",
+    "insns": 37,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "switcherViewBounds",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_switcherViewBounds",
+    "sig": "x,x",
+    "ret": "rect",
+    "arg_types": [],
+    "va": "0x22a221f10",
+    "insns": 1,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "switcherWindowLevel",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_switcherWindowLevel",
+    "sig": "x,x",
+    "ret": "d",
+    "arg_types": [],
+    "va": "0x22a539e84",
+    "insns": 6,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "systemApertureDefaultFrame",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_systemApertureDefaultFrame",
+    "sig": "x,x",
+    "ret": "rect",
+    "arg_types": [],
+    "va": "0x22a53a184",
+    "insns": 38,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "tapReceivedForGrabberTongueAtEdge:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_tapReceivedForGrabberTongueAtEdge",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "unsigned long long"
+    ],
+    "va": "0x22a53e33c",
+    "insns": 53,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "traitCollectionDidChange:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_traitCollectionDidChange",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a3c4c48",
+    "insns": 46,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "transientOverlayFloatingDockBehaviorAssertion",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_transientOverlayFloatingDockBehaviorAssertion",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a563dec",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "transientOverlayFloatingDockWindowLevelAssertion",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_transientOverlayFloatingDockWindowLevelAssertion",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a563e64",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "userInterfaceStyle",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_userInterfaceStyle",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a224274",
+    "insns": 14,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "visibleItemContainers",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_visibleItemContainers",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a21e6b8",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "visibleShelves",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_visibleShelves",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a2a4be4",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "visibleShelvesHostedInContentView",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_visibleShelvesHostedInContentView",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a563b94",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "wallpaperRequireAssertion",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_wallpaperRequireAssertion",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a290564",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherViewController",
+    "sel": "willBeginGestureWithType:identifier:",
+    "is_class": false,
+    "cname": "bp27_full_SBFluidSwitcherViewController_willBeginGestureWithType_identifier",
+    "sig": "x,x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "long long",
+      "id"
+    ],
+    "va": "0x22a55174c",
+    "insns": 34,
+    "exists_160": true
+  }
+]
