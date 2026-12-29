@@ -283,6 +283,20 @@ def main():
         "_BSEqualObjects", "_UIRectGetCenter", "_UISizeRoundToScale", "_UIRectRoundToScale",
         "_UIRectInsetEdges",
     }
+    # Deduplicate any colliding cnames (e.g. foo vs foo:).
+    seen_cn = set()
+    for it in all_lifted:
+        cn = it["cname"]
+        if cn in seen_cn:
+            new_cn = cn + "_colon"
+            n = 2
+            while new_cn in seen_cn:
+                new_cn = f"{cn}_colon{n}"
+                n += 1
+            it["src"] = it["src"].replace(cn, new_cn)
+            it["cname"] = new_cn
+        seen_cn.add(it["cname"])
+
     gsyms = set()
     for it in all_lifted:
         mg = re.search(rf"static const char \*const {re.escape(it['cname'])}_gsym\[\] = \{{ (.*?) \}};", it["src"])

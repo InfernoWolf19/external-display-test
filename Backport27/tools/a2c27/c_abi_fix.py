@@ -217,6 +217,21 @@ EXACT_FN_RET = {
     # ext12 verified AAPCS64 return kinds
     "_NSStringFromPoint": "x",
     "_SBLogSystemGestureAppSwitcher": "x",
+    # ext13-ext17 verified AAPCS64 return kinds
+    "_CGAffineTransformTranslate": "sret48",
+    "_PBUIStringForWallpaperVariant": "x",
+    "_PBUIWallpaperLocationForVariant": "x",
+    "_SBFStringForUIInterfaceOrientation": "x",
+    "_SBLogBanners": "x",
+    "_SBLogDodging": "x",
+    "_SBLogPIP": "x",
+    "_SBMagicHysteresisValue": "size",
+    "_SBRectCornerRadiiForRadius": "rect",
+    "_SBTotalMovementForMovedTouches": "d",
+    "__checkApplicationRestorationState": "x",
+    "__os_feature_enabled_impl": "x",
+    "_objc_sync_enter": "x",
+    "_objc_sync_exit": "x",
 }
 
 

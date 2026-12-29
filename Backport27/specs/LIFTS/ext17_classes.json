@@ -1,0 +1,20 @@
+[
+  "SBLayoutStateSceneIdentityProvider",
+  "SBDodgingModifier",
+  "SBWindowedAccessoryView",
+  "SBWindowSelfHostWrapper",
+  "SBWindowDragInteraction",
+  "SBSwitcherModelRemovalResults",
+  "SBStatusBarPartVisibilityAssertion",
+  "SBStartupTransitionController",
+  "SBSceneOrientationFollowingWindowRootViewController",
+  "SBRootDodgingLayerModifier",
+  "SBRemovalDodgingModifier",
+  "SBRemoteTransientOverlayDismissalRequest",
+  "SBPreferenceChangeDodgingModifier",
+  "SBLogWindowController",
+  "SBKeyboardHomeAffordanceAssertion",
+  "SBHardwareButtonGestureParameters",
+  "SBDisplayItemLayoutAttributesCalculator",
+  "SBApplicationSceneViewController"
+]

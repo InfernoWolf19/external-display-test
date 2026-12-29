@@ -76,6 +76,11 @@ PAIRS = [
     ("BP27Ext10Lift.gen.c", "ext10_manifest.json"),
     ("BP27Ext11Lift.gen.c", "ext11_manifest.json"),
     ("BP27Ext12Lift.gen.c", "ext12_manifest.json"),
+    ("BP27Ext13Lift.gen.c", "ext13_manifest.json"),
+    ("BP27Ext14Lift.gen.c", "ext14_manifest.json"),
+    ("BP27Ext15Lift.gen.c", "ext15_manifest.json"),
+    ("BP27Ext16Lift.gen.c", "ext16_manifest.json"),
+    ("BP27Ext17Lift.gen.c", "ext17_manifest.json"),
 ]
 
 
