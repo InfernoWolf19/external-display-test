@@ -1,0 +1,331 @@
+// BP27LiftRT.m - Device-side runtime support for a2c27-lifted C modules (liftdev27.h).
+// Provides:
+//   - Class lookup & alias mapping (e.g. SBFlexibleWindowingAutoLayoutGroup -> BP27AutoLayoutGroup)
+//   - Symbolic ivar offset lookup (Class._ivar)
+//   - Thread-safe cached CFString creation
+//   - 27.3.1 symbol intercepts (malloc_type_calloc, __platform_memset)
+//   - Pure-C/ObjC CGRegion* fallback + BSFloat*/UIRect* fallbacks when absent on iPadOS 16.0
+// Zero SpringBoard singletons touched at load time.
+
+#import "Compat/BP27Compat.h"
+#import "WindowManager/BP27FlexibleLayout.h"
+#import <CoreGraphics/CoreGraphics.h>
+#import <Foundation/Foundation.h>
+#import <UIKit/UIKit.h>
+#import <objc/runtime.h>
+#include <dlfcn.h>
+#include <math.h>
+#include <stdlib.h>
+#include <string.h>
+
+static NSMutableDictionary<NSString *, Class> *gClassAliases;
+static NSMutableDictionary<NSString *, NSString *> *gCFStrCache;
+
+void BP27_LiftRegisterClassAlias(NSString *name27, Class targetCls) {
+    if (!name27 || !targetCls) return;
+    @synchronized ([NSObject class]) {
+        if (!gClassAliases) gClassAliases = [NSMutableDictionary new];
+        gClassAliases[name27] = targetCls;
+    }
+}
+
+void *lift27_class_lookup(const char *name) {
+    if (!name || !name[0]) return NULL;
+    Class cls = objc_getClass(name);
+    if (cls) return (__bridge void *)cls;
+    NSString *key = [NSString stringWithUTF8String:name];
+    @synchronized ([NSObject class]) {
+        if (gClassAliases) {
+            cls = gClassAliases[key];
+            if (cls) return (__bridge void *)cls;
+        }
+    }
+    if (strcmp(name, "SBFlexibleWindowingAutoLayoutGroup") == 0) {
+        return (__bridge void *)[BP27AutoLayoutGroup class];
+    }
+    if (strcmp(name, "SBFlexibleWindowingAutoLayoutSpace") == 0) {
+        return (__bridge void *)[BP27AutoLayoutSpace class];
+    }
+    if (strcmp(name, "SBFlexibleWindowingAutoLayoutItem") == 0) {
+        return (__bridge void *)[BP27AutoLayoutItem class];
+    }
+    if (strcmp(name, "SBWindowingStrip") == 0) {
+        return (__bridge void *)[BP27WindowingStrip class];
+    }
+    return NULL;
+}
+
+long lift27_ivoff_lookup(const char *spec) {
+    if (!spec || !spec[0]) return -1;
+    const char *dot = strchr(spec, '.');
+    if (!dot) return -1;
+    size_t clen = (size_t)(dot - spec);
+    if (clen == 0 || clen >= 256) return -1;
+    char cname[256];
+    memcpy(cname, spec, clen);
+    cname[clen] = '\0';
+    Class cls = (__bridge Class)lift27_class_lookup(cname);
+    if (!cls) return -1;
+    Ivar iv = class_getInstanceVariable(cls, dot + 1);
+    if (!iv) return -1;
+    return (long)ivar_getOffset(iv);
+}
+
+void *lift27_cfstr(const char *utf8) {
+    if (!utf8) utf8 = "";
+    NSString *key = [NSString stringWithUTF8String:utf8] ?: @"";
+    @synchronized ([NSObject class]) {
+        if (!gCFStrCache) gCFStrCache = [NSMutableDictionary new];
+        NSString *cached = gCFStrCache[key];
+        if (!cached) {
+            cached = [key copy];
+            gCFStrCache[key] = cached;
+        }
+        return (__bridge void *)cached;
+    }
+}
+
+void lift27_msg_fix(uint64_t *X) {
+    (void)X;
+}
+
+// ------------------------------------------------------------------ 27.3.1 symbol intercepts
+
+static void *bp27_malloc_type_calloc(size_t count, size_t size, unsigned long long type_id) {
+    (void)type_id;
+    return calloc(count, size);
+}
+
+static void *bp27_platform_memset(void *dst, int val, size_t n) {
+    return memset(dst, val, n);
+}
+
+// ------------------------------------------------------------------ CGRegion fallback (pure C/CF)
+
+@interface BP27LiftRegion : NSObject {
+@public
+    CGRect *rects;
+    NSUInteger count;
+}
+@end
+
+@implementation BP27LiftRegion
+- (void)dealloc {
+    free(rects);
+}
+@end
+
+typedef struct {
+    CGRect *rects;
+    NSUInteger count;
+    NSUInteger index;
+} BP27LiftRegionEnum;
+
+static BP27LiftRegion *bp27_region_make(const CGRect *src, NSUInteger n) {
+    BP27LiftRegion *r = [BP27LiftRegion new];
+    if (n > 0) {
+        r->rects = (CGRect *)malloc(sizeof(CGRect) * n);
+        NSUInteger w = 0;
+        for (NSUInteger i = 0; i < n; i++) {
+            if (!CGRectIsEmpty(src[i]) && !CGRectIsNull(src[i])) {
+                r->rects[w++] = src[i];
+            }
+        }
+        r->count = w;
+    }
+    return r;
+}
+
+static const void *bp27_CGRegionCreateWithRect(CGRect rect) {
+    BP27LiftRegion *r = (CGRectIsEmpty(rect) || CGRectIsNull(rect)) ? bp27_region_make(NULL, 0) : bp27_region_make(&rect, 1);
+    return CFBridgingRetain(r);
+}
+
+static const void *bp27_SBSafeAutoreleasedRegionFromCGRect(CGRect rect) {
+    BP27LiftRegion *r = (CGRectIsEmpty(rect) || CGRectIsNull(rect)) ? bp27_region_make(NULL, 0) : bp27_region_make(&rect, 1);
+    return (__bridge const void *)r;
+}
+
+static bool bp27_CGRegionIsEmpty(const void *region) {
+    if (!region) return true;
+    BP27LiftRegion *r = (__bridge BP27LiftRegion *)region;
+    return r->count == 0;
+}
+
+static const void *bp27_CGRegionCreateUnionWithRegion(const void *a, const void *b) {
+    BP27LiftRegion *ra = a ? (__bridge BP27LiftRegion *)a : nil;
+    BP27LiftRegion *rb = b ? (__bridge BP27LiftRegion *)b : nil;
+    NSUInteger na = ra ? ra->count : 0, nb = rb ? rb->count : 0;
+    CGRect *buf = (na + nb) ? (CGRect *)malloc(sizeof(CGRect) * (na + nb)) : NULL;
+    if (na) memcpy(buf, ra->rects, sizeof(CGRect) * na);
+    if (nb) memcpy(buf + na, rb->rects, sizeof(CGRect) * nb);
+    BP27LiftRegion *out = bp27_region_make(buf, na + nb);
+    free(buf);
+    return CFBridgingRetain(out);
+}
+
+static const void *bp27_CGRegionCreateIntersectionWithRect(const void *a, CGRect rect) {
+    BP27LiftRegion *ra = a ? (__bridge BP27LiftRegion *)a : nil;
+    NSUInteger na = ra ? ra->count : 0;
+    CGRect *buf = na ? (CGRect *)malloc(sizeof(CGRect) * na) : NULL;
+    NSUInteger w = 0;
+    for (NSUInteger i = 0; i < na; i++) {
+        CGRect inter = CGRectIntersection(ra->rects[i], rect);
+        if (!CGRectIsNull(inter) && !CGRectIsEmpty(inter)) buf[w++] = inter;
+    }
+    BP27LiftRegion *out = bp27_region_make(buf, w);
+    free(buf);
+    return CFBridgingRetain(out);
+}
+
+static const void *bp27_CGRegionCreateIntersectionWithRegion(const void *a, const void *b) {
+    BP27LiftRegion *ra = a ? (__bridge BP27LiftRegion *)a : nil;
+    BP27LiftRegion *rb = b ? (__bridge BP27LiftRegion *)b : nil;
+    NSUInteger na = ra ? ra->count : 0, nb = rb ? rb->count : 0;
+    NSUInteger cap = na * nb;
+    CGRect *buf = cap ? (CGRect *)malloc(sizeof(CGRect) * cap) : NULL;
+    NSUInteger w = 0;
+    for (NSUInteger i = 0; i < na; i++) {
+        for (NSUInteger j = 0; j < nb; j++) {
+            CGRect inter = CGRectIntersection(ra->rects[i], rb->rects[j]);
+            if (!CGRectIsNull(inter) && !CGRectIsEmpty(inter)) buf[w++] = inter;
+        }
+    }
+    BP27LiftRegion *out = bp27_region_make(buf, w);
+    free(buf);
+    return CFBridgingRetain(out);
+}
+
+// Subtract rect B from rect A into up to 4 disjoint residual rects.
+static NSUInteger bp27_rect_subtract(CGRect a, CGRect b, CGRect out[4]) {
+    CGRect inter = CGRectIntersection(a, b);
+    if (CGRectIsNull(inter) || CGRectIsEmpty(inter)) {
+        out[0] = a;
+        return 1;
+    }
+    NSUInteger n = 0;
+    double ax0 = CGRectGetMinX(a), ax1 = CGRectGetMaxX(a), ay0 = CGRectGetMinY(a), ay1 = CGRectGetMaxY(a);
+    double ix0 = CGRectGetMinX(inter), ix1 = CGRectGetMaxX(inter), iy0 = CGRectGetMinY(inter), iy1 = CGRectGetMaxY(inter);
+    if (iy0 > ay0) out[n++] = CGRectMake(ax0, ay0, ax1 - ax0, iy0 - ay0);
+    if (ay1 > iy1) out[n++] = CGRectMake(ax0, iy1, ax1 - ax0, ay1 - iy1);
+    if (ix0 > ax0) out[n++] = CGRectMake(ax0, iy0, ix0 - ax0, iy1 - iy0);
+    if (ax1 > ix1) out[n++] = CGRectMake(ix1, iy0, ax1 - ix1, iy1 - iy0);
+    return n;
+}
+
+static const void *bp27_CGRegionCreateDifferenceWithRegion(const void *a, const void *b) {
+    BP27LiftRegion *ra = a ? (__bridge BP27LiftRegion *)a : nil;
+    BP27LiftRegion *rb = b ? (__bridge BP27LiftRegion *)b : nil;
+    NSUInteger na = ra ? ra->count : 0, nb = rb ? rb->count : 0;
+    if (na == 0) return CFBridgingRetain(bp27_region_make(NULL, 0));
+    NSUInteger curCount = na;
+    CGRect *cur = (CGRect *)malloc(sizeof(CGRect) * curCount);
+    memcpy(cur, ra->rects, sizeof(CGRect) * curCount);
+    for (NSUInteger j = 0; j < nb && curCount > 0; j++) {
+        CGRect *nxt = (CGRect *)malloc(sizeof(CGRect) * curCount * 4);
+        NSUInteger nw = 0;
+        for (NSUInteger i = 0; i < curCount; i++) {
+            CGRect pieces[4];
+            NSUInteger pn = bp27_rect_subtract(cur[i], rb->rects[j], pieces);
+            for (NSUInteger k = 0; k < pn; k++) nxt[nw++] = pieces[k];
+        }
+        free(cur);
+        cur = nxt;
+        curCount = nw;
+    }
+    BP27LiftRegion *out = bp27_region_make(cur, curCount);
+    free(cur);
+    return CFBridgingRetain(out);
+}
+
+static bool bp27_CGRegionIntersectsRegion(const void *a, const void *b) {
+    BP27LiftRegion *ra = a ? (__bridge BP27LiftRegion *)a : nil;
+    BP27LiftRegion *rb = b ? (__bridge BP27LiftRegion *)b : nil;
+    if (!ra || !rb) return false;
+    for (NSUInteger i = 0; i < ra->count; i++) {
+        for (NSUInteger j = 0; j < rb->count; j++) {
+            if (CGRectIntersectsRect(ra->rects[i], rb->rects[j])) return true;
+        }
+    }
+    return false;
+}
+
+static void *bp27_CGRegionEnumeratorCreate(const void *region) {
+    BP27LiftRegion *r = region ? (__bridge BP27LiftRegion *)region : nil;
+    BP27LiftRegionEnum *en = (BP27LiftRegionEnum *)calloc(1, sizeof(BP27LiftRegionEnum));
+    if (r && r->count > 0) {
+        en->rects = (CGRect *)malloc(sizeof(CGRect) * r->count);
+        memcpy(en->rects, r->rects, sizeof(CGRect) * r->count);
+        en->count = r->count;
+    }
+    return en;
+}
+
+static CGRect *bp27_CGRegionEnumeratorGetNextRect(void *enumerator) {
+    if (!enumerator) return NULL;
+    BP27LiftRegionEnum *en = (BP27LiftRegionEnum *)enumerator;
+    if (en->index >= en->count) return NULL;
+    return &en->rects[en->index++];
+}
+
+static void bp27_CGRegionEnumeratorRelease(void *enumerator) {
+    if (!enumerator) return;
+    BP27LiftRegionEnum *en = (BP27LiftRegionEnum *)enumerator;
+    free(en->rects);
+    free(en);
+}
+
+// ------------------------------------------------------------------ Small math/UI fallbacks
+
+static BOOL bp27_BSFloatIsZero(double v) { return fabs(v) < 1e-6; }
+static BOOL bp27_BSFloatEqualToFloat(double a, double b) { return fabs(a - b) < 1e-6; }
+static BOOL bp27_BSFloatApproximatelyEqualToFloat(double a, double b) { return fabs(a - b) < 1e-3; }
+static BOOL bp27_BSEqualObjects(id a, id b) { return (a == b) || [a isEqual:b]; }
+static CGPoint bp27_UIRectGetCenter(CGRect r) { return CGPointMake(CGRectGetMidX(r), CGRectGetMidY(r)); }
+static CGSize bp27_UISizeRoundToScale(CGSize s, double scale) {
+    if (scale <= 0.0) scale = 1.0;
+    return CGSizeMake(round(s.width * scale) / scale, round(s.height * scale) / scale);
+}
+static CGRect bp27_UIRectRoundToScale(CGRect r, double scale) {
+    if (scale <= 0.0) scale = 1.0;
+    return CGRectMake(round(r.origin.x * scale) / scale, round(r.origin.y * scale) / scale,
+                      round(r.size.width * scale) / scale, round(r.size.height * scale) / scale);
+}
+static CGRect bp27_UIRectInsetEdges(CGRect r, NSUInteger edges, double amt) {
+    if (edges & UIRectEdgeTop)    { r.origin.y += amt; r.size.height -= amt; }
+    if (edges & UIRectEdgeBottom) { r.size.height -= amt; }
+    if (edges & UIRectEdgeLeft)   { r.origin.x += amt; r.size.width -= amt; }
+    if (edges & UIRectEdgeRight)  { r.size.width -= amt; }
+    return r;
+}
+
+void *lift27_intercept(const char *bareName) {
+    if (!bareName) return NULL;
+    if (strcmp(bareName, "malloc_type_calloc") == 0) return (void *)bp27_malloc_type_calloc;
+    if (strcmp(bareName, "_platform_memset") == 0) return (void *)bp27_platform_memset;
+    if (strcmp(bareName, "SBSafeAutoreleasedRegionFromCGRect") == 0) return (void *)bp27_SBSafeAutoreleasedRegionFromCGRect;
+    if (strcmp(bareName, "CGRegionCreateWithRect") == 0) return (void *)bp27_CGRegionCreateWithRect;
+    if (strcmp(bareName, "CGRegionIsEmpty") == 0) return (void *)bp27_CGRegionIsEmpty;
+    if (strcmp(bareName, "CGRegionCreateUnionWithRegion") == 0) return (void *)bp27_CGRegionCreateUnionWithRegion;
+    if (strcmp(bareName, "CGRegionCreateIntersectionWithRect") == 0) return (void *)bp27_CGRegionCreateIntersectionWithRect;
+    if (strcmp(bareName, "CGRegionCreateIntersectionWithRegion") == 0) return (void *)bp27_CGRegionCreateIntersectionWithRegion;
+    if (strcmp(bareName, "CGRegionCreateDifferenceWithRegion") == 0) return (void *)bp27_CGRegionCreateDifferenceWithRegion;
+    if (strcmp(bareName, "CGRegionIntersectsRegion") == 0) return (void *)bp27_CGRegionIntersectsRegion;
+    if (strcmp(bareName, "CGRegionEnumeratorCreate") == 0) return (void *)bp27_CGRegionEnumeratorCreate;
+    if (strcmp(bareName, "CGRegionEnumeratorGetNextRect") == 0) return (void *)bp27_CGRegionEnumeratorGetNextRect;
+    if (strcmp(bareName, "CGRegionEnumeratorRelease") == 0) return (void *)bp27_CGRegionEnumeratorRelease;
+    return NULL;
+}
+
+void *lift27_builtin(const char *bareName) {
+    if (!bareName) return NULL;
+    if (strcmp(bareName, "BSFloatIsZero") == 0) return (void *)bp27_BSFloatIsZero;
+    if (strcmp(bareName, "BSFloatEqualToFloat") == 0) return (void *)bp27_BSFloatEqualToFloat;
+    if (strcmp(bareName, "BSFloatApproximatelyEqualToFloat") == 0) return (void *)bp27_BSFloatApproximatelyEqualToFloat;
+    if (strcmp(bareName, "BSEqualObjects") == 0) return (void *)bp27_BSEqualObjects;
+    if (strcmp(bareName, "UIRectGetCenter") == 0) return (void *)bp27_UIRectGetCenter;
+    if (strcmp(bareName, "UISizeRoundToScale") == 0) return (void *)bp27_UISizeRoundToScale;
+    if (strcmp(bareName, "UIRectRoundToScale") == 0) return (void *)bp27_UIRectRoundToScale;
+    if (strcmp(bareName, "UIRectInsetEdges") == 0) return (void *)bp27_UIRectInsetEdges;
+    return NULL;
+}

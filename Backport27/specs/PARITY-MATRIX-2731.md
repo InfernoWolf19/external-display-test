@@ -57,18 +57,18 @@ Class delta: `16.0` has `7` classes (`SBTopAffordanceDotView`, `SBTopAffordanceD
 ## 6. `SBFlexibleWindowing*` & `SBWindowing*` (`0` in 16.0 vs `24` in 27.3.1)
 | Item | Verification | Status |
 |---|---|---|
-| `_isDockVisibleForBoundingBox:` (`0x22a677ff8`) | **360/360** Unicorn bit-exact | `VERIFIED` (`BP27FlexibleLayout.m`) |
-| `_isStripVisibleForBoundingBox:` (`0x22a677d68`, LTR+RTL) | **432/432** Unicorn bit-exact | `VERIFIED` (`BP27FlexibleLayout.m`) |
-| `_stageAreaForBoundingBox:` (`0x22a677e90`) | **120/120** Unicorn bit-exact | `VERIFIED` (`BP27FlexibleLayout.m`) |
+| `_isDockVisibleForBoundingBox:` (`0x22a677ff8`) | **360/360** Unicorn bit-exact (lifted C via `a2c27`) | `VERIFIED` (`BP27AutoLayoutLift.gen.c` + `proof_autolayout_full.py`) |
+| `_isStripVisibleForBoundingBox:` (`0x22a677d68`, LTR+RTL) | **432/432** Unicorn bit-exact (lifted C via `a2c27`) | `VERIFIED` (`BP27AutoLayoutLift.gen.c` + `proof_autolayout_full.py`) |
+| `_stageAreaForBoundingBox:` (`0x22a677e90`) | **120/120** Unicorn bit-exact (lifted C via `a2c27`) | `VERIFIED` / **LIVE-HOOKED** (`BP27AutoLayoutLift.gen.c` + `BP27SwitcherLiveFixes.m`) |
 | `_boundingBoxForSpace:` (`0x22a677830`) | Exact min/max across all items | `VERIFIED` (`BP27FlexibleLayout.m`) |
 | `_updateOccupiedAreaForSpace:` (`0x22a676fb8`) | Exact 2D union slab area | `VERIFIED` (`BP27FlexibleLayout.m` + test #7) |
 | `_updateOcclusionStatusForItemsInSpace:` (`0x22a676d24`) | Multi-rect full occlusion + Slide-Over rule | `VERIFIED` (`BP27FlexibleLayout.m` + test #7) |
 | `_updateOwnedRectEdgesForSpace:` (`0x22a678268`) | Front-to-back `owned` vs `intersected` | `VERIFIED` (`BP27FlexibleLayout.m` + test #8) |
 | `_updateGroupingsOnSpace:` (`0x22a677220`) | Excludes overlapped/Slide-Over; gap `<= interItemSpacing` | `VERIFIED` (`BP27FlexibleLayout.m` + test #8) |
 | `SBSwitcherFlexibleWindowingSnapPaddingSettings` (`0x22ac2d958`) | Exact values extracted (`0, 5, 10, 10, 20`) | `VERIFIED` (`BP27FlexibleLayout.m`) |
-| `_snapPositionOfItem:toRect:` (`0x22a675f10`) & `_snapSizeOfItem:toRect:` (`0x22a67690c`) | Size border/edgePadding done; full Unicorn proof pending | `PARTIAL` |
-| `_updateCompactedFramesForSpace:` (`0x22a677adc`) | Exact clamp + `switcherPileCompactingFactor` (`0.6`) pull + `screenScale` rounding | `VERIFIED` (`BP27FlexibleLayout.m` + test #9) |
-| `_updateExposeFramesForSpace:` (`0x22a678604`) | Calls `_clusterForExposeWithRects:`; grid approximation in place | `PARTIAL` |
+| `_snapPositionOfItem:toRect:` (`0x22a675f10`) & `_snapSizeOfItem:toRect:` (`0x22a67690c`) | Lifted 0-unlifted, 0 raw ptrs (`BP27AutoLayoutLift.gen.c`) | `PARTIAL` (lifted & preflighted; standalone Unicorn harness pending) |
+| `_updateCompactedFramesForSpace:` (`0x22a677adc`) | Exact clamp + `switcherPileCompactingFactor` (`0.6`) pull + `screenScale` rounding; lifted 0-unlifted | `VERIFIED` (`BP27AutoLayoutLift.gen.c` + test #9) |
+| `_updateExposeFramesForSpace:` (`0x22a678604`) | Lifted 0-unlifted; `_clusterForExposeWithRects:` 7 stack blocks pending Phase 2 lift | `PARTIAL` (`specs/LIFTS/PHASE1-AUTOLAYOUT.md`) |
 | Live `SBWindowing*` modifier bridge into SpringBoard | Connected via coordinator + adapter (`BP27WindowingAdapter.m`) | `PARTIAL` (adapter wired; full `SBWindowingModifier*` tree lift pending) |
 | `maximumNumberOfAppsOnStage = 4` (16.0) vs unlimited (27.3.1) | Proven `_SBLayoutRoleMaskAppLayout = 0x3f6` (`7` non-center roles `1,2,5..9` valid in 16.0) | `VERIFIED` / `NEEDS DEVICE TEST` (`BP27SwitcherLiveFixes.m` raises Windowed Apps to `7`) |
 

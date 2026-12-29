@@ -231,6 +231,22 @@ static CGRect bp27_clamp_frame(CGRect frame, CGRect bounds, double minW, double 
     return c;
 }
 
+// Exact iPadOS 27.3.1 selector aliases invoked by BP27AutoLayoutLift.gen.c (a2c27-lifted code).
+- (id)windowingConfiguration { return self; }
+- (BOOL)prefersStripHidden { return !_preferStripVisible; }
+- (BOOL)prefersDockHidden { return !_preferDockVisible; }
+- (double)floatingDockHeightWithTopAndBottomPadding { return _dockHeightWithPadding; }
+- (double)dockHeightWithBottomEdgePadding { return _dockHeightWithPadding; }
+- (double)switcherPileCompactingFactor { return _pileCompactingFactor; }
+- (double)stageInterItemSpacing { return _interItemSpacing; }
+- (double)minimumOnscreenWindowMargin { return MIN(_minimumWindowWidth * 0.25, 64.0); }
+- (double)dockTopMargin { return 20.0; }
+- (CGSize)minimumDefaultWindowSize { return CGSizeMake(_minimumWindowWidth, _minimumWindowHeight); }
+- (id)snapPaddingSettings { return self; }
+- (const void *)leftStatusBarPartIntersectionRegion { return NULL; }
+- (const void *)rightStatusBarPartIntersectionRegion { return NULL; }
+- (double)splitViewHandleNubWidth { return 20.0; }
+
 @end
 
 // ------------------------------------------------------------------ BP27AutoLayoutItem
@@ -848,6 +864,20 @@ static CGRect bp27_clamp_frame(CGRect frame, CGRect bounds, double minW, double 
         case BP27TilingZoneNone:
         default:                               return CGRectZero;
     }
+}
+
+// Exact iPadOS 27.3.1 selector aliases invoked by BP27AutoLayoutLift.gen.c (a2c27-lifted code).
+- (BOOL)_isDockVisibleForBoundingBox:(CGRect)box configuration:(BP27WindowingConfig *)config slideOverItem:(nullable BP27AutoLayoutItem *)slideOver {
+    return [self isDockVisibleForBoundingBox:box configuration:config slideOverItem:slideOver];
+}
+- (BOOL)_isStripVisibleForBoundingBox:(CGRect)box configuration:(BP27WindowingConfig *)config effectiveStripWidth:(double)stripWidth slideOverItem:(nullable BP27AutoLayoutItem *)slideOver {
+    return [self isStripVisibleForBoundingBox:box configuration:config effectiveStripWidth:stripWidth slideOverItem:slideOver];
+}
+- (CGRect)_stageAreaForBoundingBox:(CGRect)box configuration:(BP27WindowingConfig *)config effectiveStripWidth:(double)stripWidth slideOverItem:(nullable BP27AutoLayoutItem *)slideOver {
+    return [self stageAreaForBoundingBox:box configuration:config effectiveStripWidth:stripWidth slideOverItem:slideOver];
+}
+- (CGRect)_boundingBoxForSpace:(BP27AutoLayoutSpace *)space configuration:(BP27WindowingConfig *)config {
+    return [self boundingBoxForSpace:space configuration:config];
 }
 
 @end

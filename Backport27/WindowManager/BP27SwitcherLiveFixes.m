@@ -26,6 +26,11 @@
 #include <notify.h>
 
 extern BP27FlexibleWindowingAutoLayoutController *BP27_SharedLayoutController(void);
+extern const char *bp27_autolayout_preflight_all(void);
+typedef struct { double x, y, w, h; } BP27LiftRect;
+extern BP27LiftRect bp27_al_stageAreaForBoundingBox(uint64_t self_, uint64_t cmd_, uint64_t space_, uint64_t slideOver_,
+                                                    double bx, double by, double bw, double bh, double stripW);
+static BOOL gAutoLayoutLiftReady = NO;
 
 static IMP gOrigPreferStripHidden;
 static IMP gOrigPreferDockHidden;
@@ -127,16 +132,31 @@ static id bp27_modelForPreferredModel(id self, SEL _cmd, id preferredModel, CGRe
                 cfg.preferStripVisible = NO;
                 cfg.preferDockVisible = NO;
                 BP27FlexibleWindowingAutoLayoutController *ctl = BP27_SharedLayoutController();
-                CGRect computed = [ctl stageAreaForBoundingBox:initialStageFrame
-                                                 configuration:cfg
-                                           effectiveStripWidth:0.0
-                                                 slideOverItem:nil];
+                CGRect computed = CGRectZero;
+                if (gAutoLayoutLiftReady && BP27_SwitchEnabled("lift_autolayout")) {
+                    BP27LiftRect lr = bp27_al_stageAreaForBoundingBox(
+                        (uint64_t)(uintptr_t)ctl,
+                        0ULL,
+                        (uint64_t)(uintptr_t)cfg,
+                        0,
+                        initialStageFrame.origin.x, initialStageFrame.origin.y,
+                        initialStageFrame.size.width, initialStageFrame.size.height,
+                        0.0);
+                    computed = CGRectMake(lr.x, lr.y, lr.w, lr.h);
+                } else {
+                    computed = [ctl stageAreaForBoundingBox:initialStageFrame
+                                              configuration:cfg
+                                        effectiveStripWidth:0.0
+                                              slideOverItem:nil];
+                }
                 if (!CGRectIsEmpty(computed)) {
-                    BP27_DebugLog("livewm", @"Windowed stage expanded (%.0f,%.0f %.0fx%.0f) -> (%.0f,%.0f %.0fx%.0f)",
-                                  initialStageFrame.origin.x, initialStageFrame.origin.y,
-                                  initialStageFrame.size.width, initialStageFrame.size.height,
-                                  computed.origin.x, computed.origin.y,
-                                  computed.size.width, computed.size.height);
+                    if (!CGRectEqualToRect(initialStageFrame, computed)) {
+                        BP27_DebugLog("livewm", @"Windowed stage updated (%.0f,%.0f %.0fx%.0f) -> (%.0f,%.0f %.0fx%.0f)",
+                                      initialStageFrame.origin.x, initialStageFrame.origin.y,
+                                      initialStageFrame.size.width, initialStageFrame.size.height,
+                                      computed.origin.x, computed.origin.y,
+                                      computed.size.width, computed.size.height);
+                    }
                     initialStageFrame = computed;
                 }
             }
@@ -298,6 +318,17 @@ static CGPoint bp27_iconZoomAnchorForIndex(id self, SEL _cmd, NSUInteger index) 
 }
 
 void BP27_RegisterSwitcherLiveFixes(void) {
+    if (BP27_SwitchEnabled("lift_autolayout")) {
+        const char *miss = bp27_autolayout_preflight_all();
+        if (!miss) {
+            gAutoLayoutLiftReady = YES;
+            BP27_Log("lift", @"BP27AutoLayoutLift preflight OK (17/17 symbols resolved, 15/17 block-free lifted methods live-ready)");
+        } else {
+            BP27_Anomaly("lift", @"BP27AutoLayoutLift preflight FAILED missing: %s (falling back cleanly)", miss);
+        }
+    } else {
+        BP27_Log("lift", @"lift_autolayout disabled by kill switch");
+    }
     Class chSettings = objc_getClass("SBSwitcherChamoisSettings");
     if (chSettings) {
         SEL sStrip = NSSelectorFromString(@"_shouldPreferStripHiddenForWindowScene:interfaceOrientation:");

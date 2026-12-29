@@ -657,6 +657,9 @@ def emit_func(ver: str, start: int, end: int, cname: str, sig: list, ret_kind: s
                         body.append(f"    VR[{vi}][0] = 0x{lo:x}ULL; VR[{vi}][1] = 0ULL;")
                     continue
                 if vi is None and sym and sym != "?":
+                    orig_sym = sym
+                    if sym.startswith("_ptr."):
+                        sym = sym[5:]
                     if sym.startswith("OBJC_CLASS_$_") or sym.startswith("_OBJC_CLASS_$_"):
                         cn = sym.split("OBJC_CLASS_$_", 1)[1]
                         body.append(f"    {wx(rd, f'(uint64_t)CLS(LIFT27_CLS, {idx(clss, cls_i, cn)})')}")
@@ -676,7 +679,7 @@ def emit_func(ver: str, start: int, end: int, cname: str, sig: list, ret_kind: s
                         body.append(f"    {wx(rd, f'(uint64_t)SEL(LIFT27_SELS, {idx(sels, sel_i, sel)})')}")
                         adrp_base.pop(rd, None)
                         continue
-                    if "got" in sec or "nl_symbol_ptr" in sec:
+                    if "got" in sec or "nl_symbol_ptr" in sec or orig_sym.startswith("_ptr."):
                         body.append(f"    {wx(rd, f'(uint64_t)GSYM(LIFT27_GSYM, {idx(gsyms, gsym_i, sym)})')}")
                         adrp_base.pop(rd, None)
                         continue
@@ -794,7 +797,7 @@ def emit_func(ver: str, start: int, end: int, cname: str, sig: list, ret_kind: s
                 adrp_base.pop(r0, None)
             continue
 
-        if m in ("fadd", "fsub", "fmul", "fdiv", "fmin", "fmax", "fminnm", "fmaxnm"):
+        if m in ("fadd", "fsub", "fmul", "fdiv", "fmin", "fmax", "fminnm", "fmaxnm", "fabd"):
             r0, r1, r2 = ins.reg_name(ops[0].reg), ins.reg_name(ops[1].reg), ins.reg_name(ops[2].reg)
             is_2d = ".2d" in op_s
             if is_2d:
@@ -805,6 +808,7 @@ def emit_func(ver: str, start: int, end: int, cname: str, sig: list, ret_kind: s
                         "fadd": f"{a} + {b}", "fsub": f"{a} - {b}", "fmul": f"{a} * {b}", "fdiv": f"{a} / {b}",
                         "fmin": f"FMIN_({a}, {b})", "fmax": f"FMAX_({a}, {b})",
                         "fminnm": f"FMINNM_({a}, {b})", "fmaxnm": f"FMAXNM_({a}, {b})",
+                        "fabd": f"fabs({a} - {b})",
                     }[m]
                     body.append(f"    VR[{v0}][{lane}] = DB({expr});")
                 continue
@@ -815,6 +819,7 @@ def emit_func(ver: str, start: int, end: int, cname: str, sig: list, ret_kind: s
                 "fadd": f"{a} + {b}", "fsub": f"{a} - {b}", "fmul": f"{a} * {b}", "fdiv": f"{a} / {b}",
                 "fmin": f"FMIN_({a}, {b})", "fmax": f"FMAX_({a}, {b})",
                 "fminnm": f"FMINNM_({a}, {b})", "fmaxnm": f"FMAXNM_({a}, {b})",
+                "fabd": f"fabs({a} - {b})",
             }[m]
             body.append(f"    {wd_f32(r0, expr) if s else wd_f64(r0, expr)}")
             continue
@@ -867,6 +872,24 @@ def emit_func(ver: str, start: int, end: int, cname: str, sig: list, ret_kind: s
                 r1 = ins.reg_name(ops[1].reg)
                 b = rd_f32(r1) if is_f32(r1) else rd_f64(r1)
             body.append(f"    FCMP({a}, {b});")
+            continue
+
+        if m in ("fccmp", "fccmpe"):
+            r0 = ins.reg_name(ops[0].reg)
+            a = rd_f32(r0) if is_f32(r0) else rd_f64(r0)
+            r1 = ins.reg_name(ops[1].reg)
+            b = rd_f32(r1) if is_f32(r1) else rd_f64(r1)
+            nzcv = ops[2].imm
+            cc = op_s.split(",")[-1].strip()
+            cond = CC_EXPR.get(cc, "0")
+            body.append(
+                f"    if ({cond}) {{ FCMP({a}, {b}); }} "
+                f"else {{ N={(nzcv>>3)&1}; Z={(nzcv>>2)&1}; C={(nzcv>>1)&1}; V={nzcv&1}; }}"
+            )
+            continue
+
+        if m == "brk":
+            body.append(f"    /* brk {op_s} */ __builtin_trap();")
             continue
 
         if m == "fcsel":

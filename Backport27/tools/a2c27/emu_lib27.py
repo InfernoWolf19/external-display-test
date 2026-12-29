@@ -270,6 +270,17 @@ def resolve_call_target(ver: str, target: int) -> str:
             pg = int(ins[0].op_str.split("#")[1], 16)
             o = int(ins[1].op_str.split("#")[-1], 0)
             r = a2s(ver, pg + o)
+        elif len(ins) >= 4 and ins[0].mnemonic == "adrp" and ins[0].op_str.startswith("x17,") and ins[1].mnemonic == "add" and ins[2].mnemonic == "ldr" and ins[3].mnemonic in ("braa", "brab", "br"):
+            pg = int(ins[0].op_str.split("#")[1], 16)
+            o = int(ins[1].op_str.split("#")[-1], 0)
+            slot = pg + o
+            sym = a2s(ver, slot)
+            if sym.startswith("_ptr."):
+                sym = sym[5:]
+            if not sym or sym == "?":
+                raw = read_u64(ver, slot)
+                sym = a2s(ver, resolve_dsc_ptr(ver, raw))
+            r = sym
         elif len(ins) >= 2 and ins[0].mnemonic == "adrp" and ins[0].op_str.startswith("x16,") and ins[1].mnemonic == "ldr":
             m = re.search(r"#(0x[0-9a-f]+|\d+)\]", ins[1].op_str)
             pg = int(ins[0].op_str.split("#")[1], 16)
@@ -277,8 +288,12 @@ def resolve_call_target(ver: str, target: int) -> str:
             r = a2s(ver, slot)
     except Exception:
         pass
+    if r.startswith("_ptr."):
+        r = r[5:]
     if not r or r == "?":
         sym = a2s(ver, target)
+        if sym.startswith("_ptr."):
+            sym = sym[5:]
         r = "" if sym == "?" else sym
     memo[k] = r
     return r
