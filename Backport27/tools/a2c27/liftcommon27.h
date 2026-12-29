@@ -21,6 +21,7 @@ typedef struct { double x, y; } Lift27Point;
 typedef struct { double w, h; } Lift27Size;
 typedef struct { double x, y, w, h; } Lift27Rect;
 typedef struct { double top, left, bottom, right; } Lift27Insets;
+typedef struct { uint64_t a, b; } Lift27Pair;
 typedef struct { uint64_t w[3]; } Lift27SRet24;
 typedef struct { uint64_t w[4]; } Lift27SRet32;
 typedef struct { uint64_t w[6]; } Lift27SRet48;

@@ -681,7 +681,7 @@ L_22a31ba48:
     X[8] = (uint64_t)(0x1f62cf000ULL); /* adrp x8 */
     X[1] = (uint64_t)((uint64_t)SEL(LIFT27_SELS, 2)); /* methname */
     X[0] = (uint64_t)(X[31] + (32LL));
-    CALLSUPER(x);
+    CALLSUPER(d);
     VR[8][0] = VR[0][0]; VR[8][1] = VR[0][1];
     goto L_22a31bab8;
 L_22a31ba6c:
@@ -2948,7 +2948,7 @@ void bp27_full_SBTopAffordanceViewController_transientUI_wasIndirectPannedToDism
     VR[0][0] = VR[8][0]; VR[0][1] = VR[8][1];
     VR[1][0] = VR[9][0]; VR[1][1] = VR[9][1];
     X[2] = (uint64_t)(X[23]);
-    X[1] = (uint64_t)SEL(LIFT27_SELS, 3); CALLMSG(x);
+    X[1] = (uint64_t)SEL(LIFT27_SELS, 3); CALLMSG(point);
     VR[8][0] = VR[0][0]; VR[8][1] = VR[0][1];
     VR[9][0] = VR[1][0]; VR[9][1] = VR[1][1];
     RT_RELEASE(((void *)X[23]));
@@ -5455,7 +5455,7 @@ L_22a7c93a4:
     X[1] = (uint64_t)SEL(LIFT27_SELS, 2); CALLMSG(rect);
     X[0] = (uint64_t)(X[20]);
     X[2] = (uint64_t)(X[21]);
-    X[1] = (uint64_t)SEL(LIFT27_SELS, 3); CALLMSG(x);
+    X[1] = (uint64_t)SEL(LIFT27_SELS, 3); CALLMSG(rect);
     VR[8][0] = VR[0][0]; VR[8][1] = VR[0][1];
     VR[9][0] = VR[1][0]; VR[9][1] = VR[1][1];
     VR[10][0] = VR[2][0]; VR[10][1] = VR[2][1];
@@ -5930,7 +5930,7 @@ uint64_t bp27_full_SBFluidSwitcherItemContainer_isDeceleratingTowardsKillZone(ui
     X[1] = (uint64_t)SEL(LIFT27_SELS, 0); CALLMSG(x);
     if (((uint64_t)(uint32_t)X[0]) == 0ULL) goto L_22a7c96b8;
     X[0] = (uint64_t)(LD64((X[19] + X[20])));
-    X[1] = (uint64_t)SEL(LIFT27_SELS, 1); CALLMSG(x);
+    X[1] = (uint64_t)SEL(LIFT27_SELS, 1); CALLMSG(point);
     VR[8][0] = VR[0][0]; VR[8][1] = VR[0][1];
     VR[9][0] = VR[1][0]; VR[9][1] = VR[1][1];
     X[0] = (uint64_t)(X[19]);
@@ -12130,7 +12130,7 @@ void bp27_full_SBRemoteTransientOverlayHostViewController_setShouldIgnoreContent
     X[8] = (uint64_t)(0x1f7356000ULL); /* adrp x8 */
     X[1] = (uint64_t)((uint64_t)SEL(LIFT27_SELS, 0)); /* methname */
     X[0] = (uint64_t)(X[31]);
-    CALLSUPER(x);
+    CALLSUPER(v);
     { uint64_t a_ = (X[31] + (16LL)); X[29] = (uint64_t)(LD64(a_)); X[30] = (uint64_t)(LD64(a_ + 8)); }
     X[31] = (uint64_t)(X[31] + (32LL));
 L_22a9c3f58:
@@ -12828,7 +12828,7 @@ void bp27_full_SBPIPContainerViewController__removeMicroPIPMirrorView(uint64_t a
     VR[0][0] = VR[8][0]; VR[0][1] = VR[8][1];
     VR[1][0] = VR[9][0]; VR[1][1] = VR[9][1];
     X[2] = (uint64_t)(X[21]);
-    X[1] = (uint64_t)SEL(LIFT27_SELS, 3); CALLMSG(x);
+    X[1] = (uint64_t)SEL(LIFT27_SELS, 3); CALLMSG(point);
     VR[8][0] = VR[0][0]; VR[8][1] = VR[0][1];
     VR[9][0] = VR[1][0]; VR[9][1] = VR[1][1];
     RT_RELEASE(((void *)X[21]));
@@ -14645,7 +14645,7 @@ void bp27_full_SBPIPContainerViewController_viewSafeAreaInsetsDidChange(uint64_t
     X[8] = (uint64_t)(0x1f67f9000ULL); /* adrp x8 */
     X[1] = (uint64_t)((uint64_t)SEL(LIFT27_SELS, 0)); /* methname */
     X[0] = (uint64_t)(X[31]);
-    CALLSUPER(x);
+    CALLSUPER(v);
     X[0] = (uint64_t)(X[19]);
     X[1] = (uint64_t)SEL(LIFT27_SELS, 1); CALLMSG(v);
     { uint64_t a_ = (X[31] + (32LL)); X[29] = (uint64_t)(LD64(a_)); X[30] = (uint64_t)(LD64(a_ + 8)); }
@@ -14693,7 +14693,7 @@ void bp27_full_SBPIPContainerViewController_viewWillDisappear(uint64_t a0, uint6
     X[8] = (uint64_t)(0x1f6b53000ULL); /* adrp x8 */
     X[1] = (uint64_t)((uint64_t)SEL(LIFT27_SELS, 0)); /* methname */
     X[0] = (uint64_t)(X[31]);
-    CALLSUPER(x);
+    CALLSUPER(v);
     X[0] = (uint64_t)(X[19]);
     X[2] = (uint64_t)(uint32_t)(0x0ULL);
     X[1] = (uint64_t)SEL(LIFT27_SELS, 1); CALLMSG(v);
@@ -15155,7 +15155,7 @@ L_22a561520:
     VR[0][0] = VR[9][0]; VR[0][1] = VR[9][1];
     VR[1][0] = VR[8][0]; VR[1][1] = VR[8][1];
     X[2] = (uint64_t)(X[22]);
-    X[1] = (uint64_t)SEL(LIFT27_SELS, 4); CALLMSG(x);
+    X[1] = (uint64_t)SEL(LIFT27_SELS, 4); CALLMSG(point);
     VR[10][0] = VR[0][0]; VR[10][1] = VR[0][1];
     VR[11][0] = VR[1][0]; VR[11][1] = VR[1][1];
     X[0] = (uint64_t)(X[22]);
@@ -15400,7 +15400,7 @@ void bp27_full_SBFluidSwitcherViewController__handleKeyboardFrameWillChange(uint
     X[1] = (uint64_t)SEL(LIFT27_SELS, 1); CALLMSG(x);
     X[0] = (uint64_t)RT_CLAIM(((void *)X[0]));
     X[21] = (uint64_t)(X[0]);
-    X[1] = (uint64_t)SEL(LIFT27_SELS, 2); CALLMSG(x);
+    X[1] = (uint64_t)SEL(LIFT27_SELS, 2); CALLMSG(rect);
     VR[8][0] = VR[0][0]; VR[8][1] = VR[0][1];
     VR[9][0] = VR[1][0]; VR[9][1] = VR[1][1];
     VR[10][0] = VR[2][0]; VR[10][1] = VR[2][1];
@@ -25534,7 +25534,7 @@ double bp27_full_SBFluidSwitcherViewController_presentationValueForAnimatablePro
     X[19] = (uint64_t)(X[0]);
     if (X[0] == 0ULL) goto L_22a53a838;
     X[0] = (uint64_t)(X[19]);
-    X[1] = (uint64_t)SEL(LIFT27_SELS, 1); CALLMSG(x);
+    X[1] = (uint64_t)SEL(LIFT27_SELS, 1); CALLMSG(d);
     VR[8][0] = VR[0][0]; VR[8][1] = VR[0][1];
     goto L_22a53a83c;
 L_22a53a838:
@@ -26154,7 +26154,7 @@ Lift27Point bp27_full_SBFluidSwitcherViewController_scrollableQueryModifier_conv
     VR[0][0] = VR[9][0]; VR[0][1] = VR[9][1];
     VR[1][0] = VR[8][0]; VR[1][1] = VR[8][1];
     X[2] = (uint64_t)(X[20]);
-    X[1] = (uint64_t)SEL(LIFT27_SELS, 1); CALLMSG(x);
+    X[1] = (uint64_t)SEL(LIFT27_SELS, 1); CALLMSG(point);
     VR[8][0] = VR[0][0]; VR[8][1] = VR[0][1];
     VR[9][0] = VR[1][0]; VR[9][1] = VR[1][1];
     RT_RELEASE(((void *)X[20]));
@@ -27751,7 +27751,7 @@ Lift27Rect bp27_full_SBFluidSwitcherViewController_shelfItemFrameForAppLayout_in
     VR[1][0] = VR[9][0]; VR[1][1] = VR[9][1];
     VR[2][0] = VR[10][0]; VR[2][1] = VR[10][1];
     VR[3][0] = VR[11][0]; VR[3][1] = VR[11][1];
-    X[1] = (uint64_t)SEL(LIFT27_SELS, 3); CALLMSG(x);
+    X[1] = (uint64_t)SEL(LIFT27_SELS, 3); CALLMSG(rect);
     VR[8][0] = VR[0][0]; VR[8][1] = VR[0][1];
     VR[9][0] = VR[1][0]; VR[9][1] = VR[1][1];
     VR[10][0] = VR[2][0]; VR[10][1] = VR[2][1];

@@ -6746,7 +6746,7 @@ void bp27_ext_SBMedusaDecoratedDeviceApplicationSceneViewController_viewWillLayo
     X[8] = (uint64_t)(0x1f63ea000ULL); /* adrp x8 */
     X[1] = (uint64_t)((uint64_t)SEL(LIFT27_SELS, 0)); /* methname */
     X[0] = (uint64_t)(X[31]);
-    CALLSUPER(x);
+    CALLSUPER(v);
     X[0] = (uint64_t)(X[19]);
     X[1] = (uint64_t)SEL(LIFT27_SELS, 1); CALLMSG(x);
     X[0] = (uint64_t)RT_CLAIM(((void *)X[0]));
@@ -6930,7 +6930,7 @@ void bp27_ext_SBMedusaDecoratedDeviceApplicationSceneViewController_willMoveToPa
     X[8] = (uint64_t)(0x1f63c7000ULL); /* adrp x8 */
     X[1] = (uint64_t)((uint64_t)SEL(LIFT27_SELS, 0)); /* methname */
     X[0] = (uint64_t)(X[31]);
-    CALLSUPER(x);
+    CALLSUPER(v);
     if (X[20] != 0ULL) goto L_22aac95f8;
     X[8] = (uint64_t)(0x2724eb000ULL); /* adrp x8 */
     X[8] = (uint64_t)((uint64_t)IVOFF(LIFT27_IVS, 0));
@@ -31135,7 +31135,7 @@ void bp27_ext_SBRemoteTransientOverlayViewController_setContainerOrientation(uin
     X[8] = (uint64_t)(0x1f63df000ULL); /* adrp x8 */
     X[1] = (uint64_t)((uint64_t)SEL(LIFT27_SELS, 0)); /* methname */
     X[0] = (uint64_t)(X[31]);
-    CALLSUPER(x);
+    CALLSUPER(v);
     X[8] = (uint64_t)(0x2724e3000ULL); /* adrp x8 */
     X[8] = (uint64_t)((uint64_t)IVOFF(LIFT27_IVS, 0));
     X[8] = (uint64_t)(X[19] + X[8]);
@@ -31422,7 +31422,7 @@ void bp27_ext_SBRemoteTransientOverlayViewController_viewDidLayoutSubviews(uint6
     X[8] = (uint64_t)(0x1f6e14000ULL); /* adrp x8 */
     X[1] = (uint64_t)((uint64_t)SEL(LIFT27_SELS, 0)); /* methname */
     X[0] = (uint64_t)(X[31]);
-    CALLSUPER(x);
+    CALLSUPER(v);
     X[0] = (uint64_t)(X[19]);
     X[1] = (uint64_t)SEL(LIFT27_SELS, 1); CALLMSG(x);
     X[0] = (uint64_t)RT_CLAIM(((void *)X[0]));
@@ -31509,7 +31509,7 @@ void bp27_ext_SBRemoteTransientOverlayViewController_viewDidLoad(uint64_t a0, ui
     X[8] = (uint64_t)(0x1f6a97000ULL); /* adrp x8 */
     X[1] = (uint64_t)((uint64_t)SEL(LIFT27_SELS, 0)); /* methname */
     X[0] = (uint64_t)(X[31]);
-    CALLSUPER(x);
+    CALLSUPER(v);
     X[0] = (uint64_t)(X[19]);
     X[1] = (uint64_t)SEL(LIFT27_SELS, 1); CALLMSG(x);
     X[0] = (uint64_t)RT_CLAIM(((void *)X[0]));
@@ -35316,7 +35316,7 @@ Lift27Rect bp27_ext_SBTransientOverlayViewController__currentStatusBarFrameForSt
     X[0] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     X[2] = (uint64_t)(X[19]);
     X[3] = (uint64_t)(X[21]);
-    X[1] = (uint64_t)SEL(LIFT27_SELS, 1); CALLMSG(x);
+    X[1] = (uint64_t)SEL(LIFT27_SELS, 1); CALLMSG(d);
     VR[8][0] = VR[0][0]; VR[8][1] = VR[0][1];
     X[0] = (uint64_t)(X[20]);
     X[1] = (uint64_t)SEL(LIFT27_SELS, 2); CALLMSG(x);
@@ -40224,7 +40224,7 @@ void bp27_ext_SBTransientOverlayViewController_viewDidAppear(uint64_t a0, uint64
     X[8] = (uint64_t)(0x1f6e27000ULL); /* adrp x8 */
     X[1] = (uint64_t)((uint64_t)SEL(LIFT27_SELS, 0)); /* methname */
     X[0] = (uint64_t)(X[31]);
-    CALLSUPER(x);
+    CALLSUPER(v);
     X[0] = (uint64_t)(X[19]);
     X[1] = (uint64_t)SEL(LIFT27_SELS, 1); CALLMSG(x);
     if (((((uint64_t)(uint32_t)X[0]) >> 0) & 1ULL) != 0ULL) goto L_22ad784cc;
@@ -40277,7 +40277,7 @@ void bp27_ext_SBTransientOverlayViewController_viewDidDisappear(uint64_t a0, uin
     X[8] = (uint64_t)(0x1f6fec000ULL); /* adrp x8 */
     X[1] = (uint64_t)((uint64_t)SEL(LIFT27_SELS, 0)); /* methname */
     X[0] = (uint64_t)(X[31]);
-    CALLSUPER(x);
+    CALLSUPER(v);
     X[0] = (uint64_t)(X[19]);
     X[1] = (uint64_t)SEL(LIFT27_SELS, 1); CALLMSG(x);
     if (((((uint64_t)(uint32_t)X[0]) >> 0) & 1ULL) != 0ULL) goto L_22ad78528;
@@ -40340,7 +40340,7 @@ void bp27_ext_SBTransientOverlayViewController_viewDidLayoutSubviews(uint64_t a0
     X[8] = (uint64_t)(0x1f6e14000ULL); /* adrp x8 */
     X[1] = (uint64_t)((uint64_t)SEL(LIFT27_SELS, 0)); /* methname */
     X[0] = (uint64_t)(X[31] + (72LL));
-    CALLSUPER(x);
+    CALLSUPER(v);
     X[0] = (uint64_t)(X[19]);
     X[1] = (uint64_t)SEL(LIFT27_SELS, 1); CALLMSG(x);
     X[0] = (uint64_t)RT_CLAIM(((void *)X[0]));
@@ -40530,7 +40530,7 @@ void bp27_ext_SBTransientOverlayViewController_viewDidMoveToWindow_shouldAppearO
     X[0] = (uint64_t)(X[31]);
     X[2] = (uint64_t)(X[19]);
     X[3] = (uint64_t)(X[22]);
-    CALLSUPER(x);
+    CALLSUPER(v);
     X[8] = (uint64_t)(0x2724f0000ULL); /* adrp x8 */
     X[25] = (uint64_t)((uint64_t)IVOFF(LIFT27_IVS, 0));
     X[8] = (uint64_t)(X[21] + X[25]);
@@ -40652,7 +40652,7 @@ void bp27_ext_SBRoutingSwitcherModifier_didMoveToParentModifier(uint64_t a0, uin
     X[8] = (uint64_t)(0x1f6458000ULL); /* adrp x8 */
     X[1] = (uint64_t)((uint64_t)SEL(LIFT27_SELS, 0)); /* methname */
     X[0] = (uint64_t)(X[31] + (72LL));
-    CALLSUPER(x);
+    CALLSUPER(v);
     if (X[20] == 0ULL) goto L_22a65577c;
     VR[0][0] = 0x0ULL; VR[0][1] = 0x0ULL;
     { uint64_t a_ = (X[31] + (32LL)); ST64(a_, VR[0][0]); ST64(a_+8, VR[0][1]); ST64(a_+16, VR[0][0]); ST64(a_+24, VR[0][1]); }

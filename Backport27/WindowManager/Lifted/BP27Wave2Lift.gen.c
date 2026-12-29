@@ -1682,7 +1682,7 @@ double bp27_w2_SBHomeGestureSwitcherModifier_dimmingAlphaForLayoutRole_inAppLayo
     X[8] = (uint64_t)(0x1f6762000ULL); /* adrp x8 */
     X[1] = (uint64_t)((uint64_t)SEL(LIFT27_SELS, 0)); /* methname */
     X[0] = (uint64_t)(X[31]);
-    CALLSUPER(x);
+    CALLSUPER(d);
     VR[8][0] = VR[0][0]; VR[8][1] = VR[0][1];
     CALLFN(LIFT27_GSYM, 0, x);
     if (((uint64_t)(uint32_t)X[0]) == 0ULL) goto L_22a31b55c;
@@ -2091,7 +2091,7 @@ double bp27_w2_SBHomeGestureSwitcherModifier_homeScreenAlpha(uint64_t a0, uint64
     X[8] = (uint64_t)(0x1f63ac000ULL); /* adrp x8 */
     X[1] = (uint64_t)((uint64_t)SEL(LIFT27_SELS, 0)); /* methname */
     X[0] = (uint64_t)(X[31] + (32LL));
-    CALLSUPER(x);
+    CALLSUPER(d);
     goto L_22a31b80c;
 L_22a31b77c:
     X[0] = (uint64_t)(X[19]);
@@ -2263,7 +2263,7 @@ L_22a31b8a0:
     X[1] = (uint64_t)((uint64_t)SEL(LIFT27_SELS, 0)); /* methname */
     X[0] = (uint64_t)(X[31]);
 L_22a31b8b8:
-    CALLSUPER(x);
+    CALLSUPER(d);
     goto L_22a31b930;
 L_22a31b8c0:
     X[8] = (uint64_t)(0x2724e2000ULL); /* adrp x8 */
@@ -2351,7 +2351,7 @@ double bp27_w2_SBHomeGestureSwitcherModifier_homeScreenScale(uint64_t a0, uint64
     X[8] = (uint64_t)(0x1f6415000ULL); /* adrp x8 */
     X[1] = (uint64_t)((uint64_t)SEL(LIFT27_SELS, 0)); /* methname */
     X[0] = (uint64_t)(X[31]);
-    CALLSUPER(x);
+    CALLSUPER(d);
     X[8] = (uint64_t)(0x2724e2000ULL); /* adrp x8 */
     X[8] = (uint64_t)((uint64_t)IVOFF(LIFT27_IVS, 0));
     X[8] = (uint64_t)(X[19] + X[8]);
@@ -3042,7 +3042,7 @@ L_22a31bb6c:
     X[1] = (uint64_t)((uint64_t)SEL(LIFT27_SELS, 3)); /* methname */
     X[0] = (uint64_t)(X[31] + (16LL));
     X[2] = (uint64_t)(X[20]);
-    CALLSUPER(x);
+    CALLSUPER(d);
 L_22a31bb8c:
     VR[8][0] = VR[0][0]; VR[8][1] = VR[0][1];
     X[8] = (uint64_t)(0x2724e2000ULL); /* adrp x8 */
@@ -3063,7 +3063,7 @@ L_22a31bbb8:
     X[1] = (uint64_t)((uint64_t)SEL(LIFT27_SELS, 3)); /* methname */
     X[0] = (uint64_t)(X[31]);
     X[2] = (uint64_t)(X[20]);
-    CALLSUPER(x);
+    CALLSUPER(d);
     VR[9][0] = VR[0][0]; VR[9][1] = VR[0][1];
     X[0] = (uint64_t)(X[19]);
     X[1] = (uint64_t)SEL(LIFT27_SELS, 4); CALLMSG(d);
@@ -3232,7 +3232,7 @@ double bp27_w2_SBHomeGestureSwitcherModifier_shadowOpacityForLayoutRole_atIndex(
     X[8] = (uint64_t)(0x1f6714000ULL); /* adrp x8 */
     X[1] = (uint64_t)((uint64_t)SEL(LIFT27_SELS, 0)); /* methname */
     X[0] = (uint64_t)(X[31]);
-    CALLSUPER(x);
+    CALLSUPER(d);
     { uint64_t a_ = (X[31] + (16LL)); X[29] = (uint64_t)(LD64(a_)); X[30] = (uint64_t)(LD64(a_ + 8)); }
     X[31] = (uint64_t)(X[31] + (32LL));
 L_22a31c39c:
@@ -3354,7 +3354,7 @@ double bp27_w2_SBHomeGestureSwitcherModifier_titleAndIconOpacityForIndex(uint64_
     X[8] = (uint64_t)(0x1f6403000ULL); /* adrp x8 */
     X[1] = (uint64_t)((uint64_t)SEL(LIFT27_SELS, 0)); /* methname */
     X[0] = (uint64_t)(X[31]);
-    CALLSUPER(x);
+    CALLSUPER(d);
     { uint64_t a_ = (X[31] + (16LL)); X[29] = (uint64_t)(LD64(a_)); X[30] = (uint64_t)(LD64(a_ + 8)); }
     X[31] = (uint64_t)(X[31] + (32LL));
 L_22a30b304:
@@ -3485,7 +3485,7 @@ double bp27_w2_SBHomeGestureSwitcherModifier_wallpaperScale(uint64_t a0, uint64_
     X[8] = (uint64_t)(0x1f6375000ULL); /* adrp x8 */
     X[1] = (uint64_t)((uint64_t)SEL(LIFT27_SELS, 0)); /* methname */
     X[0] = (uint64_t)(X[31]);
-    CALLSUPER(x);
+    CALLSUPER(d);
     VR[8][0] = VR[0][0]; VR[8][1] = VR[0][1];
     X[8] = (uint64_t)(0x2724e2000ULL); /* adrp x8 */
     X[8] = (uint64_t)((uint64_t)IVOFF(LIFT27_IVS, 0));
@@ -4315,7 +4315,7 @@ L_22a719570:
     X[8] = (uint64_t)(0x1f65b8000ULL); /* adrp x8 */
     X[1] = (uint64_t)((uint64_t)SEL(LIFT27_SELS, 1)); /* methname */
     X[0] = (uint64_t)(X[31]);
-    CALLSUPER(x);
+    CALLSUPER(d);
 L_22a71958c:
     { uint64_t a_ = (X[31] + (16LL)); X[29] = (uint64_t)(LD64(a_)); X[30] = (uint64_t)(LD64(a_ + 8)); }
     X[31] = (uint64_t)(X[31] + (32LL));
@@ -4492,7 +4492,7 @@ L_22a2208e4:
     X[8] = (uint64_t)(0x1f63ac000ULL); /* adrp x8 */
     X[1] = (uint64_t)((uint64_t)SEL(LIFT27_SELS, 3)); /* methname */
     X[0] = (uint64_t)(X[31]);
-    CALLSUPER(x);
+    CALLSUPER(d);
 L_22a220900:
     { uint64_t a_ = (X[31] + (32LL)); X[29] = (uint64_t)(LD64(a_)); X[30] = (uint64_t)(LD64(a_ + 8)); }
     { uint64_t a_ = (X[31] + (16LL)); X[20] = (uint64_t)(LD64(a_)); X[19] = (uint64_t)(LD64(a_ + 8)); }
@@ -5021,7 +5021,7 @@ uint64_t bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_shouldScaleOverlayTo
     X[1] = (uint64_t)((uint64_t)SEL(LIFT27_SELS, 1)); /* methname */
     X[0] = (uint64_t)(X[31]);
     X[2] = (uint64_t)(X[20]);
-    CALLSUPER(x);
+    CALLSUPER(rect);
     VR[0][0] = VR[2][0]; VR[0][1] = VR[2][1];
     VR[1][0] = VR[3][0]; VR[1][1] = VR[3][1];
     CALLFN(LIFT27_GSYM, 0, rect);
@@ -5285,7 +5285,7 @@ double bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_wallpaperScale(uint64_
     X[8] = (uint64_t)(0x1f6375000ULL); /* adrp x8 */
     X[1] = (uint64_t)((uint64_t)SEL(LIFT27_SELS, 0)); /* methname */
     X[0] = (uint64_t)(X[31]);
-    CALLSUPER(x);
+    CALLSUPER(d);
     { uint64_t a_ = (X[31] + (16LL)); X[29] = (uint64_t)(LD64(a_)); X[30] = (uint64_t)(LD64(a_ + 8)); }
     X[31] = (uint64_t)(X[31] + (32LL));
     return FD(VR[0][0]);
@@ -5464,7 +5464,7 @@ void bp27_w2_SBFullScreenAppLayoutSwitcherModifier_didMoveToParentModifier(uint6
     X[8] = (uint64_t)(0x1f6458000ULL); /* adrp x8 */
     X[1] = (uint64_t)((uint64_t)SEL(LIFT27_SELS, 0)); /* methname */
     X[0] = (uint64_t)(X[31]);
-    CALLSUPER(x);
+    CALLSUPER(v);
     if (X[20] == 0ULL) goto L_22a2ae47c;
     X[0] = (uint64_t)(X[19]);
     X[1] = (uint64_t)SEL(LIFT27_SELS, 1); CALLMSG(x);

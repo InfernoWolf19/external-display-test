@@ -209,7 +209,7 @@ static id bp27_modelForPreferredModel(id self, SEL _cmd, id preferredModel, CGRe
     id res = ((id (*)(id, SEL, id, CGRect, id, id, id))gOrigModelForPreferred)(
         self, _cmd, preferredModel, initialStageFrame, layoutAttributes, draggingItem, modelBeforeDragging);
     if (res && gAutoLayoutLiftReady && BP27_SwitchEnabled("window_manager") &&
-        BP27_SwitchEnabled("lift_autolayout") && BP27_CurrentLiveMode() == BP27WindowingModeWindowed) {
+        BP27_SwitchEnabled("lift_autolayout") && BP27_CurrentLiveMode() != BP27WindowingModeOff) {
         SEL boundsSel = @selector(containerBounds);
         CGRect container = [res respondsToSelector:boundsSel]
             ? ((CGRect (*)(id, SEL))objc_msgSend)(res, boundsSel)
@@ -316,6 +316,7 @@ static id bp27_handleTimerEvent(id self, SEL _cmd, id event) {
 // Notifies SpringBoard's live BSDefaultObserver (SBSwitcherController._chamoisDefaultsObserver) so mode
 // changes apply IMMEDIATELY with zero respring.
 static void bp27_poke_switcher_defaults(void) {
+    CFPreferencesAppSynchronize(CFSTR("com.apple.springboard"));
     Class sbDefaultsCls = objc_getClass("SBDefaults");
     if (!sbDefaultsCls || ![sbDefaultsCls respondsToSelector:@selector(localDefaults)]) return;
     id local = ((id (*)(id, SEL))objc_msgSend)(sbDefaultsCls, @selector(localDefaults));

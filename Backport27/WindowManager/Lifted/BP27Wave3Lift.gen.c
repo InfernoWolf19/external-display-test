@@ -1124,7 +1124,7 @@ L_22a6f88b4:
     X[1] = (uint64_t)((uint64_t)SEL(LIFT27_SELS, 4)); /* methname */
     X[0] = (uint64_t)(X[31]);
     X[2] = (uint64_t)(X[20]);
-    CALLSUPER(x);
+    CALLSUPER(point);
     VR[8][0] = VR[0][0]; VR[8][1] = VR[0][1];
     VR[9][0] = VR[1][0]; VR[9][1] = VR[1][1];
 L_22a6f88dc:

@@ -38,9 +38,11 @@
 #import <UIKit/UIKit.h>
 #import <objc/message.h>
 #import <objc/runtime.h>
+#include <string.h>
 #include <math.h>
 
 extern BP27WindowingMode BP27_CurrentLiveMode(void);
+static inline uint64_t bp27_sel_u64(SEL s) { uint64_t v = 0; memcpy(&v, &s, sizeof(s)); return v; }
 extern const char *bp27_switcher_preflight_all(void);
 extern int64_t bp27_sw_cv_isAppLayout(uint64_t self_, uint64_t cmd_);
 extern double bp27_sw_hv_multiWinAlpha(uint64_t self_, uint64_t cmd_, uint64_t item_);
@@ -207,7 +209,7 @@ static void bp27_hv_setTextAlpha(id self, SEL _cmd, double alpha) {
 static double bp27_hv_multiWinAlpha(id self, SEL _cmd, id item) {
     (void)_cmd;
     if (gSwitcherLiftReady && bp27_p5_active()) {
-        return bp27_sw_hv_multiWinAlpha((uint64_t)(uintptr_t)self, 0ULL, (uint64_t)(uintptr_t)item);
+        return bp27_sw_hv_multiWinAlpha((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), (uint64_t)(uintptr_t)item);
     }
     double a = [self respondsToSelector:@selector(textAlpha)] ? ((double (*)(id, SEL))objc_msgSend)(self, @selector(textAlpha)) : 1.0;
     BOOL shows = item && [item respondsToSelector:@selector(showsMultiWindowIndicator)] &&
@@ -218,7 +220,7 @@ static double bp27_hv_multiWinAlpha(id self, SEL _cmd, id item) {
 static double bp27_hv_subtitleAlpha(id self, SEL _cmd, id item) {
     (void)_cmd;
     if (gSwitcherLiftReady && bp27_p5_active()) {
-        return bp27_sw_hv_subtitleAlpha((uint64_t)(uintptr_t)self, 0ULL, (uint64_t)(uintptr_t)item);
+        return bp27_sw_hv_subtitleAlpha((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), (uint64_t)(uintptr_t)item);
     }
     double a = [self respondsToSelector:@selector(textAlpha)] ? ((double (*)(id, SEL))objc_msgSend)(self, @selector(textAlpha)) : 1.0;
     return item ? a : 0.0;
@@ -362,7 +364,7 @@ static void bp27_anim_setDefaults(id self, SEL _cmd) {
 static BOOL bp27_cv_isAppLayout(id self, SEL _cmd) {
     (void)_cmd;
     if (gSwitcherLiftReady) {
-        return bp27_sw_cv_isAppLayout((uint64_t)(uintptr_t)self, 0ULL) != 0;
+        return bp27_sw_cv_isAppLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)) != 0;
     }
     return NO;
 }

@@ -6,6 +6,7 @@
 #import "WindowManager/BP27WindowingModeCoordinator.h"
 #import <objc/runtime.h>
 #include <stdint.h>
+#include <string.h>
 
 typedef struct { double x, y; } Lift27Point;
 typedef struct { double w, h; } Lift27Size;
@@ -13,6 +14,7 @@ typedef struct { double x, y, w, h; } Lift27Rect;
 typedef struct { double top, left, bottom, right; } Lift27Insets;
 
 extern BP27WindowingMode BP27_CurrentLiveMode(void);
+static inline uint64_t bp27_sel_u64(SEL s) { uint64_t v = 0; memcpy(&v, &s, sizeof(s)); return v; }
 extern const char *bp27_full_preflight_all(void);
 
 static BOOL gFullReady;
@@ -812,2758 +814,2758 @@ static IMP gOrig_Full_393;
 
 static uint64_t bp27_Full_hook_0(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        return bp27_full_SBHomeGestureRootSwitcherModifier_gestureChildModifierForGestureEvent_activeTransitionModifier((uint64_t)(uintptr_t)self, 0ULL, p0, p1);
+        return bp27_full_SBHomeGestureRootSwitcherModifier_gestureChildModifierForGestureEvent_activeTransitionModifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
     }
     return gOrig_Full_0 ? ((uint64_t (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_0)(self, _cmd, p0, p1) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_1(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBHomeGestureSwitcherModifier__responseForActivatingFinalDestination((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBHomeGestureSwitcherModifier__responseForActivatingFinalDestination((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_1 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Full_1)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_2(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBHomeGestureSwitcherModifier__responseForUpdatingLayoutForGestureBegan((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBHomeGestureSwitcherModifier__responseForUpdatingLayoutForGestureBegan((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_2 ? ((uint64_t (*)(id, SEL))gOrig_Full_2)(self, _cmd) : 0ULL;
 }
 
 static void bp27_Full_hook_3(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        bp27_full_SBHomeGestureSwitcherModifier__updateStackedProgress((uint64_t)(uintptr_t)self, 0ULL); return;
+        bp27_full_SBHomeGestureSwitcherModifier__updateStackedProgress((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
     }
     if (gOrig_Full_3) ((void (*)(id, SEL))gOrig_Full_3)(self, _cmd);
 }
 
 static double bp27_Full_hook_4(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBHomeGestureSwitcherModifier_homeScreenBackdropBlurProgress((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBHomeGestureSwitcherModifier_homeScreenBackdropBlurProgress((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_4 ? ((double (*)(id, SEL))gOrig_Full_4)(self, _cmd) : 0.0;
 }
 
 static void bp27_Full_hook_5(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherItemContainerHeaderView__contentSizeCategoryDidChangeNotification((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherItemContainerHeaderView__contentSizeCategoryDidChangeNotification((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_5) ((void (*)(id, SEL, uint64_t))gOrig_Full_5)(self, _cmd, p0);
 }
 
 static void bp27_Full_hook_6(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherItemContainerFooterView__handleTapGestureRecognizer((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherItemContainerFooterView__handleTapGestureRecognizer((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_6) ((void (*)(id, SEL, uint64_t))gOrig_Full_6)(self, _cmd, p0);
 }
 
 static double bp27_Full_hook_7(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainerFooterView__maximumTitleLabelHeight((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainerFooterView__maximumTitleLabelHeight((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_7 ? ((double (*)(id, SEL))gOrig_Full_7)(self, _cmd) : 0.0;
 }
 
 static void bp27_Full_hook_8(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherItemContainerFooterView__reloadVisibleTitleItems((uint64_t)(uintptr_t)self, 0ULL); return;
+        bp27_full_SBFluidSwitcherItemContainerFooterView__reloadVisibleTitleItems((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
     }
     if (gOrig_Full_8) ((void (*)(id, SEL))gOrig_Full_8)(self, _cmd);
 }
 
 static void bp27_Full_hook_9(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherItemContainerFooterView__updateLabels((uint64_t)(uintptr_t)self, 0ULL); return;
+        bp27_full_SBFluidSwitcherItemContainerFooterView__updateLabels((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
     }
     if (gOrig_Full_9) ((void (*)(id, SEL))gOrig_Full_9)(self, _cmd);
 }
 
 static Lift27Size bp27_Full_hook_10(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainerFooterView_intrinsicContentSize((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainerFooterView_intrinsicContentSize((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_10 ? ((Lift27Size (*)(id, SEL))gOrig_Full_10)(self, _cmd) : (Lift27Size){0,0};
 }
 
 static uint64_t bp27_Full_hook_11(id self, SEL _cmd, Lift27Point p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainerFooterView_pointInside_withEvent((uint64_t)(uintptr_t)self, 0ULL, p0.x, p0.y, p1);
+        return bp27_full_SBFluidSwitcherItemContainerFooterView_pointInside_withEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0.x, p0.y, p1);
     }
     return gOrig_Full_11 ? ((uint64_t (*)(id, SEL, Lift27Point, uint64_t))gOrig_Full_11)(self, _cmd, p0, p1) : 0ULL;
 }
 
 static void bp27_Full_hook_12(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherGestureWorkspaceTransaction__childTransactionDidComplete((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherGestureWorkspaceTransaction__childTransactionDidComplete((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_12) ((void (*)(id, SEL, uint64_t))gOrig_Full_12)(self, _cmd, p0);
 }
 
 static void bp27_Full_hook_13(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherGestureWorkspaceTransaction__switcherGestureDidUpdate((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherGestureWorkspaceTransaction__switcherGestureDidUpdate((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_13) ((void (*)(id, SEL, uint64_t))gOrig_Full_13)(self, _cmd, p0);
 }
 
 static uint64_t bp27_Full_hook_14(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherGestureWorkspaceTransaction__transitionRequestForApplicationTransitionContext_eventLabel((uint64_t)(uintptr_t)self, 0ULL, p0, p1);
+        return bp27_full_SBFluidSwitcherGestureWorkspaceTransaction__transitionRequestForApplicationTransitionContext_eventLabel((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
     }
     return gOrig_Full_14 ? ((uint64_t (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_14)(self, _cmd, p0, p1) : 0ULL;
 }
 
 static void bp27_Full_hook_15(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherGestureWorkspaceTransaction__updateDigitizerSurfaceDimensions((uint64_t)(uintptr_t)self, 0ULL); return;
+        bp27_full_SBFluidSwitcherGestureWorkspaceTransaction__updateDigitizerSurfaceDimensions((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
     }
     if (gOrig_Full_15) ((void (*)(id, SEL))gOrig_Full_15)(self, _cmd);
 }
 
 static uint64_t bp27_Full_hook_16(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherGestureWorkspaceTransaction_shouldCancelGestureUponInterruption((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherGestureWorkspaceTransaction_shouldCancelGestureUponInterruption((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_16 ? ((uint64_t (*)(id, SEL))gOrig_Full_16)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_17(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherGestureWorkspaceTransaction_shouldSuppressMedusaKeyboardDuringGesture((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherGestureWorkspaceTransaction_shouldSuppressMedusaKeyboardDuringGesture((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_17 ? ((uint64_t (*)(id, SEL))gOrig_Full_17)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_18(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherGestureWorkspaceTransaction_switcherTransitioningTransientOverlayViewController((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherGestureWorkspaceTransaction_switcherTransitioningTransientOverlayViewController((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_18 ? ((uint64_t (*)(id, SEL))gOrig_Full_18)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_19(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherGestureWorkspaceTransaction_switcherViewController((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherGestureWorkspaceTransaction_switcherViewController((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_19 ? ((uint64_t (*)(id, SEL))gOrig_Full_19)(self, _cmd) : 0ULL;
 }
 
 static void bp27_Full_hook_20(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherGestureWorkspaceTransaction_transactionWillBeginLayoutTransition((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherGestureWorkspaceTransaction_transactionWillBeginLayoutTransition((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_20) ((void (*)(id, SEL, uint64_t))gOrig_Full_20)(self, _cmd, p0);
 }
 
 static void bp27_Full_hook_21(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        bp27_full_SBTopAffordanceViewController_transientUI_wasIndirectPannedToDismissFromGestureRecognizer((uint64_t)(uintptr_t)self, 0ULL, p0, p1); return;
+        bp27_full_SBTopAffordanceViewController_transientUI_wasIndirectPannedToDismissFromGestureRecognizer((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
     }
     if (gOrig_Full_21) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_21)(self, _cmd, p0, p1);
 }
 
 static uint64_t bp27_Full_hook_22(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        return bp27_full_SBSwitcherController_coordinateSpaceForLayoutElement_layoutState((uint64_t)(uintptr_t)self, 0ULL, p0, p1);
+        return bp27_full_SBSwitcherController_coordinateSpaceForLayoutElement_layoutState((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
     }
     return gOrig_Full_22 ? ((uint64_t (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_22)(self, _cmd, p0, p1) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_23(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBSwitcherController_hasAppLayoutForTransientOverlayViewController((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBSwitcherController_hasAppLayoutForTransientOverlayViewController((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_23 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Full_23)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_24(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBSwitcherController_hasTransientOverlayAppLayouts((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBSwitcherController_hasTransientOverlayAppLayouts((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_24 ? ((uint64_t (*)(id, SEL))gOrig_Full_24)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_25(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBSwitcherController_interfaceOrientationForLayoutElement((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBSwitcherController_interfaceOrientationForLayoutElement((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_25 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Full_25)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_26(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBSwitcherController_interfaceOrientationForSceneHandle((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBSwitcherController_interfaceOrientationForSceneHandle((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_26 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Full_26)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_27(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBSwitcherController_isAcquiredTransientOverlayViewController((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBSwitcherController_isAcquiredTransientOverlayViewController((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_27 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Full_27)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_28(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBSwitcherController_isAnySwitcherVisible((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBSwitcherController_isAnySwitcherVisible((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_28 ? ((uint64_t (*)(id, SEL))gOrig_Full_28)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_29(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBSwitcherController_isFloatingSwitcherVisible((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBSwitcherController_isFloatingSwitcherVisible((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_29 ? ((uint64_t (*)(id, SEL))gOrig_Full_29)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_30(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBSwitcherController_isInAnyPeekState((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBSwitcherController_isInAnyPeekState((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_30 ? ((uint64_t (*)(id, SEL))gOrig_Full_30)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_31(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBSwitcherController_isMainSwitcherVisible((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBSwitcherController_isMainSwitcherVisible((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_31 ? ((uint64_t (*)(id, SEL))gOrig_Full_31)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_32(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBSwitcherController_layoutContainsRole((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBSwitcherController_layoutContainsRole((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_32 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Full_32)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_33(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBSwitcherController_layoutState((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBSwitcherController_layoutState((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_33 ? ((uint64_t (*)(id, SEL))gOrig_Full_33)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_34(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBSwitcherController_participantAssociatedSceneIdentityTokens((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBSwitcherController_participantAssociatedSceneIdentityTokens((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_34 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Full_34)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_35(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBSwitcherController_participantAssociatedWindows((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBSwitcherController_participantAssociatedWindows((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_35 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Full_35)(self, _cmd, p0) : 0ULL;
 }
 
 static void bp27_Full_hook_36(id self, SEL _cmd, uint64_t p0, uint64_t p1, uint64_t p2) {
     if (bp27_Full_active()) {
-        bp27_full_SBSwitcherController_performTransitionWithContext_animated_completion((uint64_t)(uintptr_t)self, 0ULL, p0, p1, p2); return;
+        bp27_full_SBSwitcherController_performTransitionWithContext_animated_completion((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1, p2); return;
     }
     if (gOrig_Full_36) ((void (*)(id, SEL, uint64_t, uint64_t, uint64_t))gOrig_Full_36)(self, _cmd, p0, p1, p2);
 }
 
 static void bp27_Full_hook_37(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBSwitcherController_removeAcquiredTransientOverlayViewController((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBSwitcherController_removeAcquiredTransientOverlayViewController((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_37) ((void (*)(id, SEL, uint64_t))gOrig_Full_37)(self, _cmd, p0);
 }
 
 static void bp27_Full_hook_38(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBSwitcherController_removeAppLayoutTransientOverlayViewController((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBSwitcherController_removeAppLayoutTransientOverlayViewController((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_38) ((void (*)(id, SEL, uint64_t))gOrig_Full_38)(self, _cmd, p0);
 }
 
 static uint64_t bp27_Full_hook_39(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        return bp27_full_SBSwitcherController_requestInAppStatusBarHiddenAssertionForReason_animated((uint64_t)(uintptr_t)self, 0ULL, p0, p1);
+        return bp27_full_SBSwitcherController_requestInAppStatusBarHiddenAssertionForReason_animated((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
     }
     return gOrig_Full_39 ? ((uint64_t (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_39)(self, _cmd, p0, p1) : 0ULL;
 }
 
 static double bp27_Full_hook_40(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBSwitcherController_scaleForDownscaledSnapshotGenerationForSceneHandle((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBSwitcherController_scaleForDownscaledSnapshotGenerationForSceneHandle((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_40 ? ((double (*)(id, SEL, uint64_t))gOrig_Full_40)(self, _cmd, p0) : 0.0;
 }
 
 static uint64_t bp27_Full_hook_41(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBSwitcherController_shouldMorphFromPIPForTransitionContext((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBSwitcherController_shouldMorphFromPIPForTransitionContext((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_41 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Full_41)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_42(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBSwitcherController_shouldMorphToPIPForTransitionContext((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBSwitcherController_shouldMorphToPIPForTransitionContext((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_42 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Full_42)(self, _cmd, p0) : 0ULL;
 }
 
 static Lift27Rect bp27_Full_hook_43(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBSwitcherController_statusBarAvoidanceFrameForLayoutRole((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBSwitcherController_statusBarAvoidanceFrameForLayoutRole((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_43 ? ((Lift27Rect (*)(id, SEL, uint64_t))gOrig_Full_43)(self, _cmd, p0) : (Lift27Rect){0,0,0,0};
 }
 
 static Lift27Insets bp27_Full_hook_44(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBSwitcherController_statusBarEdgeInsets((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBSwitcherController_statusBarEdgeInsets((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_44 ? ((Lift27Insets (*)(id, SEL))gOrig_Full_44)(self, _cmd) : (Lift27Insets){0,0,0,0};
 }
 
 static uint64_t bp27_Full_hook_45(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBSwitcherController_traitsParticipantForSceneHandle((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBSwitcherController_traitsParticipantForSceneHandle((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_45 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Full_45)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_46(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBSwitcherController_unlockedEnvironmentMode((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBSwitcherController_unlockedEnvironmentMode((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_46 ? ((uint64_t (*)(id, SEL))gOrig_Full_46)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_47(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBSwitcherController_windowScene((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBSwitcherController_windowScene((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_47 ? ((uint64_t (*)(id, SEL))gOrig_Full_47)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_48(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer__createScrollView((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer__createScrollView((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_48 ? ((uint64_t (*)(id, SEL))gOrig_Full_48)(self, _cmd) : 0ULL;
 }
 
 static void bp27_Full_hook_49(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherItemContainer__handleHoverGesture((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherItemContainer__handleHoverGesture((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_49) ((void (*)(id, SEL, uint64_t))gOrig_Full_49)(self, _cmd, p0);
 }
 
 static void bp27_Full_hook_50(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherItemContainer__handleSelectionHighlightGesture((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherItemContainer__handleSelectionHighlightGesture((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_50) ((void (*)(id, SEL, uint64_t))gOrig_Full_50)(self, _cmd, p0);
 }
 
 static uint64_t bp27_Full_hook_51(id self, SEL _cmd, uint64_t p0, Lift27Point p1, uint64_t p2) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_appSwitcherPageView_shouldBeginPointerInteractionAtLocation_window((uint64_t)(uintptr_t)self, 0ULL, p0, p1.x, p1.y, p2);
+        return bp27_full_SBFluidSwitcherItemContainer_appSwitcherPageView_shouldBeginPointerInteractionAtLocation_window((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1.x, p1.y, p2);
     }
     return gOrig_Full_51 ? ((uint64_t (*)(id, SEL, uint64_t, Lift27Point, uint64_t))gOrig_Full_51)(self, _cmd, p0, p1, p2) : 0ULL;
 }
 
 static double bp27_Full_hook_52(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_contentAlpha((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_contentAlpha((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_52 ? ((double (*)(id, SEL))gOrig_Full_52)(self, _cmd) : 0.0;
 }
 
 static uint64_t bp27_Full_hook_53(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_contentOverlay((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_contentOverlay((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_53 ? ((uint64_t (*)(id, SEL))gOrig_Full_53)(self, _cmd) : 0ULL;
 }
 
 static double bp27_Full_hook_54(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_contentPageViewScale((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_contentPageViewScale((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_54 ? ((double (*)(id, SEL))gOrig_Full_54)(self, _cmd) : 0.0;
 }
 
 static uint64_t bp27_Full_hook_55(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_contentView((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_contentView((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_55 ? ((uint64_t (*)(id, SEL))gOrig_Full_55)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_56(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_contentViewBlocksTouches((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_contentViewBlocksTouches((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_56 ? ((uint64_t (*)(id, SEL))gOrig_Full_56)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_57(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_contentViewHasSceneOverlay((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_contentViewHasSceneOverlay((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_57 ? ((uint64_t (*)(id, SEL))gOrig_Full_57)(self, _cmd) : 0ULL;
 }
 
 static double bp27_Full_hook_58(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_currentStatusBarHeight((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_currentStatusBarHeight((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_58 ? ((double (*)(id, SEL))gOrig_Full_58)(self, _cmd) : 0.0;
 }
 
 static uint64_t bp27_Full_hook_59(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_delegate((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_delegate((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_59 ? ((uint64_t (*)(id, SEL))gOrig_Full_59)(self, _cmd) : 0ULL;
 }
 
 static double bp27_Full_hook_60(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_dimmingAlpha((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_dimmingAlpha((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_60 ? ((double (*)(id, SEL))gOrig_Full_60)(self, _cmd) : 0.0;
 }
 
 static double bp27_Full_hook_61(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_effectivePageViewPresentationCornerRadius((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_effectivePageViewPresentationCornerRadius((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_61 ? ((double (*)(id, SEL))gOrig_Full_61)(self, _cmd) : 0.0;
 }
 
 static Lift27Rect bp27_Full_hook_62(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_effectivePageViewPresentationFrame((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_effectivePageViewPresentationFrame((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_62 ? ((Lift27Rect (*)(id, SEL))gOrig_Full_62)(self, _cmd) : (Lift27Rect){0,0,0,0};
 }
 
 static uint64_t bp27_Full_hook_63(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_focusEffect((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_focusEffect((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_63 ? ((uint64_t (*)(id, SEL))gOrig_Full_63)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_64(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_gestureRecognizer_shouldRecognizeSimultaneouslyWithGestureRecognizer((uint64_t)(uintptr_t)self, 0ULL, p0, p1);
+        return bp27_full_SBFluidSwitcherItemContainer_gestureRecognizer_shouldRecognizeSimultaneouslyWithGestureRecognizer((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
     }
     return gOrig_Full_64 ? ((uint64_t (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_64)(self, _cmd, p0, p1) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_65(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_gestureRecognizerShouldBegin((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBFluidSwitcherItemContainer_gestureRecognizerShouldBegin((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_65 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Full_65)(self, _cmd, p0) : 0ULL;
 }
 
 static void bp27_Full_hook_66(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherItemContainer_gestureRecognizerTransitionedToFailed((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherItemContainer_gestureRecognizerTransitionedToFailed((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_66) ((void (*)(id, SEL, uint64_t))gOrig_Full_66)(self, _cmd, p0);
 }
 
 static uint64_t bp27_Full_hook_67(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_isActive((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_isActive((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_67 ? ((uint64_t (*)(id, SEL))gOrig_Full_67)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_68(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_isDeceleratingTowardsKillZone((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_isDeceleratingTowardsKillZone((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_68 ? ((uint64_t (*)(id, SEL))gOrig_Full_68)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_69(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_isDraggable((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_isDraggable((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_69 ? ((uint64_t (*)(id, SEL))gOrig_Full_69)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_70(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_isDragging((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_isDragging((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_70 ? ((uint64_t (*)(id, SEL))gOrig_Full_70)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_71(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_isEligibleForContentDragSpringLoading((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_isEligibleForContentDragSpringLoading((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_71 ? ((uint64_t (*)(id, SEL))gOrig_Full_71)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_72(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_isFocusable((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_isFocusable((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_72 ? ((uint64_t (*)(id, SEL))gOrig_Full_72)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_73(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_isHighlightedFromCursorHover((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_isHighlightedFromCursorHover((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_73 ? ((uint64_t (*)(id, SEL))gOrig_Full_73)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_74(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_isHighlightedFromDirectTouch((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_isHighlightedFromDirectTouch((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_74 ? ((uint64_t (*)(id, SEL))gOrig_Full_74)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_75(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_isKillable((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_isKillable((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_75 ? ((uint64_t (*)(id, SEL))gOrig_Full_75)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_76(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_isLifted((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_isLifted((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_76 ? ((uint64_t (*)(id, SEL))gOrig_Full_76)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_77(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_isPointerInteractionEnabled((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_isPointerInteractionEnabled((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_77 ? ((uint64_t (*)(id, SEL))gOrig_Full_77)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_78(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_isResizingAllowed((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_isResizingAllowed((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_78 ? ((uint64_t (*)(id, SEL))gOrig_Full_78)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_79(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_isRubberbandable((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_isRubberbandable((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_79 ? ((uint64_t (*)(id, SEL))gOrig_Full_79)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_80(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_isSelectable((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_isSelectable((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_80 ? ((uint64_t (*)(id, SEL))gOrig_Full_80)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_81(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_isVisible((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_isVisible((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_81 ? ((uint64_t (*)(id, SEL))gOrig_Full_81)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_82(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_killAxis((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_killAxis((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_82 ? ((uint64_t (*)(id, SEL))gOrig_Full_82)(self, _cmd) : 0ULL;
 }
 
 static double bp27_Full_hook_83(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_killingProgress((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_killingProgress((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_83 ? ((double (*)(id, SEL))gOrig_Full_83)(self, _cmd) : 0.0;
 }
 
 static uint64_t bp27_Full_hook_84(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_layer((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_layer((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_84 ? ((uint64_t (*)(id, SEL))gOrig_Full_84)(self, _cmd) : 0ULL;
 }
 
 static double bp27_Full_hook_85(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_lighteningAlpha((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_lighteningAlpha((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_85 ? ((double (*)(id, SEL))gOrig_Full_85)(self, _cmd) : 0.0;
 }
 
 static uint64_t bp27_Full_hook_86(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_maskedCorners((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_maskedCorners((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_86 ? ((uint64_t (*)(id, SEL))gOrig_Full_86)(self, _cmd) : 0ULL;
 }
 
 static Lift27Point bp27_Full_hook_87(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_meshWarpCollapsedTargetPosition((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_meshWarpCollapsedTargetPosition((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_87 ? ((Lift27Point (*)(id, SEL))gOrig_Full_87)(self, _cmd) : (Lift27Point){0,0};
 }
 
 static Lift27Point bp27_Full_hook_88(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_meshWarpExpandedSourcePosition((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_meshWarpExpandedSourcePosition((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_88 ? ((Lift27Point (*)(id, SEL))gOrig_Full_88)(self, _cmd) : (Lift27Point){0,0};
 }
 
 static double bp27_Full_hook_89(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_minimumTranslationForKillingContainer((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_minimumTranslationForKillingContainer((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_89 ? ((double (*)(id, SEL))gOrig_Full_89)(self, _cmd) : 0.0;
 }
 
 static Lift27Point bp27_Full_hook_90(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_pageViewAnchorPoint((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_pageViewAnchorPoint((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_90 ? ((Lift27Point (*)(id, SEL))gOrig_Full_90)(self, _cmd) : (Lift27Point){0,0};
 }
 
 static Lift27Point bp27_Full_hook_91(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_pageViewOffset((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_pageViewOffset((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_91 ? ((Lift27Point (*)(id, SEL))gOrig_Full_91)(self, _cmd) : (Lift27Point){0,0};
 }
 
 static uint64_t bp27_Full_hook_92(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_pointerIsHoveringOverEdge((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_pointerIsHoveringOverEdge((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_92 ? ((uint64_t (*)(id, SEL))gOrig_Full_92)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_93(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_positionAnimationsBeginFromModelState((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_positionAnimationsBeginFromModelState((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_93 ? ((uint64_t (*)(id, SEL))gOrig_Full_93)(self, _cmd) : 0ULL;
 }
 
 static void bp27_Full_hook_94(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherItemContainer_scrollViewDidEndDecelerating((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherItemContainer_scrollViewDidEndDecelerating((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_94) ((void (*)(id, SEL, uint64_t))gOrig_Full_94)(self, _cmd, p0);
 }
 
 static void bp27_Full_hook_95(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherItemContainer_scrollViewDidEndDragging_willDecelerate((uint64_t)(uintptr_t)self, 0ULL, p0, p1); return;
+        bp27_full_SBFluidSwitcherItemContainer_scrollViewDidEndDragging_willDecelerate((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
     }
     if (gOrig_Full_95) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_95)(self, _cmd, p0, p1);
 }
 
 static void bp27_Full_hook_96(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherItemContainer_scrollViewWillBeginDecelerating((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherItemContainer_scrollViewWillBeginDecelerating((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_96) ((void (*)(id, SEL, uint64_t))gOrig_Full_96)(self, _cmd, p0);
 }
 
 static void bp27_Full_hook_97(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherItemContainer_scrollViewWillBeginDragging((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherItemContainer_scrollViewWillBeginDragging((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_97) ((void (*)(id, SEL, uint64_t))gOrig_Full_97)(self, _cmd, p0);
 }
 
 static double bp27_Full_hook_98(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_shadowOffset((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_shadowOffset((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_98 ? ((double (*)(id, SEL))gOrig_Full_98)(self, _cmd) : 0.0;
 }
 
 static uint64_t bp27_Full_hook_99(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_shadowStyle((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_shadowStyle((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_99 ? ((uint64_t (*)(id, SEL))gOrig_Full_99)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_100(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_shouldApplyMeshWarp((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_shouldApplyMeshWarp((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_100 ? ((uint64_t (*)(id, SEL))gOrig_Full_100)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_101(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_shouldScaleOverlayToFillBounds((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_shouldScaleOverlayToFillBounds((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_101 ? ((uint64_t (*)(id, SEL))gOrig_Full_101)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_102(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_shouldUseBackgroundWallpaperTreatment((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_shouldUseBackgroundWallpaperTreatment((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_102 ? ((uint64_t (*)(id, SEL))gOrig_Full_102)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_103(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_shouldUseWallpaperGradientTreatment((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_shouldUseWallpaperGradientTreatment((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_103 ? ((uint64_t (*)(id, SEL))gOrig_Full_103)(self, _cmd) : 0ULL;
 }
 
 static Lift27Size bp27_Full_hook_104(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_sizeForContainingSpace((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_sizeForContainingSpace((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_104 ? ((Lift27Size (*)(id, SEL))gOrig_Full_104)(self, _cmd) : (Lift27Size){0,0};
 }
 
 static uint64_t bp27_Full_hook_105(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_sourceView((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_sourceView((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_105 ? ((uint64_t (*)(id, SEL))gOrig_Full_105)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_106(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_suppressesHighlightEffect((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_suppressesHighlightEffect((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_106 ? ((uint64_t (*)(id, SEL))gOrig_Full_106)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_107(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_tintStyle((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_tintStyle((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_107 ? ((uint64_t (*)(id, SEL))gOrig_Full_107)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_108(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_transformAnimationsAreLegacyCounterRotations((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_transformAnimationsAreLegacyCounterRotations((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_108 ? ((uint64_t (*)(id, SEL))gOrig_Full_108)(self, _cmd) : 0ULL;
 }
 
 static double bp27_Full_hook_109(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_unobscuredMargin((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_unobscuredMargin((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_109 ? ((double (*)(id, SEL))gOrig_Full_109)(self, _cmd) : 0.0;
 }
 
 static double bp27_Full_hook_110(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherItemContainer_wallpaperOverlayAlpha((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherItemContainer_wallpaperOverlayAlpha((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_110 ? ((double (*)(id, SEL))gOrig_Full_110)(self, _cmd) : 0.0;
 }
 
 static uint64_t bp27_Full_hook_111(id self, SEL _cmd, Lift27Point p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        return bp27_full_SBPIPController__isPointInsidePictureInPictureContent_onWindowScene((uint64_t)(uintptr_t)self, 0ULL, p0.x, p0.y, p1);
+        return bp27_full_SBPIPController__isPointInsidePictureInPictureContent_onWindowScene((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0.x, p0.y, p1);
     }
     return gOrig_Full_111 ? ((uint64_t (*)(id, SEL, Lift27Point, uint64_t))gOrig_Full_111)(self, _cmd, p0, p1) : 0ULL;
 }
 
 static void bp27_Full_hook_112(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        bp27_full_SBPIPController_alertItemsController_didActivateAlertItem((uint64_t)(uintptr_t)self, 0ULL, p0, p1); return;
+        bp27_full_SBPIPController_alertItemsController_didActivateAlertItem((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
     }
     if (gOrig_Full_112) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_112)(self, _cmd, p0, p1);
 }
 
 static void bp27_Full_hook_113(id self, SEL _cmd, uint64_t p0, uint64_t p1, uint64_t p2) {
     if (bp27_Full_active()) {
-        bp27_full_SBPIPController_alertItemsController_didDeactivateAlertItem_forReason((uint64_t)(uintptr_t)self, 0ULL, p0, p1, p2); return;
+        bp27_full_SBPIPController_alertItemsController_didDeactivateAlertItem_forReason((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1, p2); return;
     }
     if (gOrig_Full_113) ((void (*)(id, SEL, uint64_t, uint64_t, uint64_t))gOrig_Full_113)(self, _cmd, p0, p1, p2);
 }
 
 static void bp27_Full_hook_114(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        bp27_full_SBPIPController_containerViewController_didFinishStartAnimationWithInitialInterfaceOrientation((uint64_t)(uintptr_t)self, 0ULL, p0, p1); return;
+        bp27_full_SBPIPController_containerViewController_didFinishStartAnimationWithInitialInterfaceOrientation((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
     }
     if (gOrig_Full_114) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_114)(self, _cmd, p0, p1);
 }
 
 static uint64_t bp27_Full_hook_115(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBPIPController_isPictureInPictureWindowVisibleOnWindowScene((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBPIPController_isPictureInPictureWindowVisibleOnWindowScene((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_115 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Full_115)(self, _cmd, p0) : 0ULL;
 }
 
 static void bp27_Full_hook_116(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        bp27_full_SBPIPController_layoutStateTransitionCoordinator_transitionDidBeginWithTransitionContext((uint64_t)(uintptr_t)self, 0ULL, p0, p1); return;
+        bp27_full_SBPIPController_layoutStateTransitionCoordinator_transitionDidBeginWithTransitionContext((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
     }
     if (gOrig_Full_116) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_116)(self, _cmd, p0, p1);
 }
 
 static void bp27_Full_hook_117(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        bp27_full_SBPIPController_layoutStateTransitionCoordinator_transitionDidEndWithTransitionContext((uint64_t)(uintptr_t)self, 0ULL, p0, p1); return;
+        bp27_full_SBPIPController_layoutStateTransitionCoordinator_transitionDidEndWithTransitionContext((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
     }
     if (gOrig_Full_117) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_117)(self, _cmd, p0, p1);
 }
 
 static void bp27_Full_hook_118(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBPIPController_morphAnimatorControllerDidTerminate((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBPIPController_morphAnimatorControllerDidTerminate((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_118) ((void (*)(id, SEL, uint64_t))gOrig_Full_118)(self, _cmd, p0);
 }
 
 static double bp27_Full_hook_119(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBPIPController_windowLevelForWindowScene((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBPIPController_windowLevelForWindowScene((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_119 ? ((double (*)(id, SEL, uint64_t))gOrig_Full_119)(self, _cmd, p0) : 0.0;
 }
 
 static uint64_t bp27_Full_hook_120(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBPIPController_windowSceneManager((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBPIPController_windowSceneManager((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_120 ? ((uint64_t (*)(id, SEL))gOrig_Full_120)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_121(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherGestureManager__shouldTapToBringItemContainerForward_receiveTouch((uint64_t)(uintptr_t)self, 0ULL, p0, p1);
+        return bp27_full_SBFluidSwitcherGestureManager__shouldTapToBringItemContainerForward_receiveTouch((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
     }
     return gOrig_Full_121 ? ((uint64_t (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_121)(self, _cmd, p0, p1) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_122(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherGestureManager_delegate((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherGestureManager_delegate((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_122 ? ((uint64_t (*)(id, SEL))gOrig_Full_122)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_123(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherGestureManager_descriptionWithMultilinePrefix((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBFluidSwitcherGestureManager_descriptionWithMultilinePrefix((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_123 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Full_123)(self, _cmd, p0) : 0ULL;
 }
 
 static void bp27_Full_hook_124(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherGestureManager_dragAndDropManager_didBeginDraggingWindowWithSceneIdentifier((uint64_t)(uintptr_t)self, 0ULL, p0, p1); return;
+        bp27_full_SBFluidSwitcherGestureManager_dragAndDropManager_didBeginDraggingWindowWithSceneIdentifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
     }
     if (gOrig_Full_124) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_124)(self, _cmd, p0, p1);
 }
 
 static void bp27_Full_hook_125(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherGestureManager_dragAndDropManager_didBeginGesture((uint64_t)(uintptr_t)self, 0ULL, p0, p1); return;
+        bp27_full_SBFluidSwitcherGestureManager_dragAndDropManager_didBeginGesture((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
     }
     if (gOrig_Full_125) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_125)(self, _cmd, p0, p1);
 }
 
 static void bp27_Full_hook_126(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherGestureManager_dragAndDropManager_didEndGesture((uint64_t)(uintptr_t)self, 0ULL, p0, p1); return;
+        bp27_full_SBFluidSwitcherGestureManager_dragAndDropManager_didEndGesture((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
     }
     if (gOrig_Full_126) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_126)(self, _cmd, p0, p1);
 }
 
 static void bp27_Full_hook_127(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherGestureManager_dragAndDropManager_didPlatterizeWindowDragWithSceneIdentifier((uint64_t)(uintptr_t)self, 0ULL, p0, p1); return;
+        bp27_full_SBFluidSwitcherGestureManager_dragAndDropManager_didPlatterizeWindowDragWithSceneIdentifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
     }
     if (gOrig_Full_127) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_127)(self, _cmd, p0, p1);
 }
 
 static void bp27_Full_hook_128(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherGestureManager_dragAndDropManager_didUpdateGesture((uint64_t)(uintptr_t)self, 0ULL, p0, p1); return;
+        bp27_full_SBFluidSwitcherGestureManager_dragAndDropManager_didUpdateGesture((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
     }
     if (gOrig_Full_128) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_128)(self, _cmd, p0, p1);
 }
 
 static uint64_t bp27_Full_hook_129(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherGestureManager_dragAndDropManager_sourceViewProviderForDraggingWindowWithGestureRecognizer((uint64_t)(uintptr_t)self, 0ULL, p0, p1);
+        return bp27_full_SBFluidSwitcherGestureManager_dragAndDropManager_sourceViewProviderForDraggingWindowWithGestureRecognizer((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
     }
     return gOrig_Full_129 ? ((uint64_t (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_129)(self, _cmd, p0, p1) : 0ULL;
 }
 
 static void bp27_Full_hook_130(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherGestureManager_dragAndDropManager_willEndDraggingWindowWithSceneIdentifier((uint64_t)(uintptr_t)self, 0ULL, p0, p1); return;
+        bp27_full_SBFluidSwitcherGestureManager_dragAndDropManager_willEndDraggingWindowWithSceneIdentifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
     }
     if (gOrig_Full_130) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_130)(self, _cmd, p0, p1);
 }
 
 static void bp27_Full_hook_131(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherGestureManager_fluidSwitcherGestureTransaction_didBeginGesture((uint64_t)(uintptr_t)self, 0ULL, p0, p1); return;
+        bp27_full_SBFluidSwitcherGestureManager_fluidSwitcherGestureTransaction_didBeginGesture((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
     }
     if (gOrig_Full_131) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_131)(self, _cmd, p0, p1);
 }
 
 static void bp27_Full_hook_132(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherGestureManager_fluidSwitcherGestureTransaction_didEndGesture((uint64_t)(uintptr_t)self, 0ULL, p0, p1); return;
+        bp27_full_SBFluidSwitcherGestureManager_fluidSwitcherGestureTransaction_didEndGesture((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
     }
     if (gOrig_Full_132) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_132)(self, _cmd, p0, p1);
 }
 
 static void bp27_Full_hook_133(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherGestureManager_fluidSwitcherGestureTransaction_didUpdateGesture((uint64_t)(uintptr_t)self, 0ULL, p0, p1); return;
+        bp27_full_SBFluidSwitcherGestureManager_fluidSwitcherGestureTransaction_didUpdateGesture((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
     }
     if (gOrig_Full_133) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_133)(self, _cmd, p0, p1);
 }
 
 static uint64_t bp27_Full_hook_134(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherGestureManager_switcherContentController((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherGestureManager_switcherContentController((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_134 ? ((uint64_t (*)(id, SEL))gOrig_Full_134)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_135(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherGestureManager_switcherController((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherGestureManager_switcherController((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_135 ? ((uint64_t (*)(id, SEL))gOrig_Full_135)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_136(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBRemoteTransientOverlayHostViewController_shouldDisableBanners((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBRemoteTransientOverlayHostViewController_shouldDisableBanners((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_136 ? ((uint64_t (*)(id, SEL))gOrig_Full_136)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_137(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBRemoteTransientOverlayHostViewController_shouldDisableControlCenter((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBRemoteTransientOverlayHostViewController_shouldDisableControlCenter((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_137 ? ((uint64_t (*)(id, SEL))gOrig_Full_137)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_138(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBRemoteTransientOverlayHostViewController_shouldDisableInteractiveScreenshotGesture((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBRemoteTransientOverlayHostViewController_shouldDisableInteractiveScreenshotGesture((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_138 ? ((uint64_t (*)(id, SEL))gOrig_Full_138)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_139(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBRemoteTransientOverlayHostViewController_shouldDisableOrientationUpdates((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBRemoteTransientOverlayHostViewController_shouldDisableOrientationUpdates((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_139 ? ((uint64_t (*)(id, SEL))gOrig_Full_139)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_140(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBRemoteTransientOverlayHostViewController_shouldDisableReachability((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBRemoteTransientOverlayHostViewController_shouldDisableReachability((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_140 ? ((uint64_t (*)(id, SEL))gOrig_Full_140)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_141(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBRemoteTransientOverlayHostViewController_shouldDisableSiri((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBRemoteTransientOverlayHostViewController_shouldDisableSiri((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_141 ? ((uint64_t (*)(id, SEL))gOrig_Full_141)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_142(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBRemoteTransientOverlayHostViewController_shouldEnableFadeInAnimation((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBRemoteTransientOverlayHostViewController_shouldEnableFadeInAnimation((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_142 ? ((uint64_t (*)(id, SEL))gOrig_Full_142)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_143(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBRemoteTransientOverlayHostViewController_shouldEnableFadeOutAnimation((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBRemoteTransientOverlayHostViewController_shouldEnableFadeOutAnimation((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_143 ? ((uint64_t (*)(id, SEL))gOrig_Full_143)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_144(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBRemoteTransientOverlayHostViewController_shouldIgnoreContentOverlayInsetUpdates((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBRemoteTransientOverlayHostViewController_shouldIgnoreContentOverlayInsetUpdates((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_144 ? ((uint64_t (*)(id, SEL))gOrig_Full_144)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_145(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBRemoteTransientOverlayHostViewController_shouldPendAlertItems((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBRemoteTransientOverlayHostViewController_shouldPendAlertItems((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_145 ? ((uint64_t (*)(id, SEL))gOrig_Full_145)(self, _cmd) : 0ULL;
 }
 
 static Lift27Rect bp27_Full_hook_146(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBRemoteTransientOverlayHostViewController_windowedAccessoryCutoutFrameInScreen((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBRemoteTransientOverlayHostViewController_windowedAccessoryCutoutFrameInScreen((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_146 ? ((Lift27Rect (*)(id, SEL))gOrig_Full_146)(self, _cmd) : (Lift27Rect){0,0,0,0};
 }
 
 static uint64_t bp27_Full_hook_147(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBPIPContainerViewController__blackCurtainViewForStopAnimation((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBPIPContainerViewController__blackCurtainViewForStopAnimation((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_147 ? ((uint64_t (*)(id, SEL))gOrig_Full_147)(self, _cmd) : 0ULL;
 }
 
 static Lift27Rect bp27_Full_hook_148(id self, SEL _cmd, Lift27Rect p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        return bp27_full_SBPIPContainerViewController__frameInFixedCoordinateSpace_transformedToInterfaceOrientation((uint64_t)(uintptr_t)self, 0ULL, p0.x, p0.y, p0.w, p0.h, p1);
+        return bp27_full_SBPIPContainerViewController__frameInFixedCoordinateSpace_transformedToInterfaceOrientation((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0.x, p0.y, p0.w, p0.h, p1);
     }
     return gOrig_Full_148 ? ((Lift27Rect (*)(id, SEL, Lift27Rect, uint64_t))gOrig_Full_148)(self, _cmd, p0, p1) : (Lift27Rect){0,0,0,0};
 }
 
 static void bp27_Full_hook_149(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        bp27_full_SBPIPContainerViewController__removeMicroPIPMirrorView((uint64_t)(uintptr_t)self, 0ULL); return;
+        bp27_full_SBPIPContainerViewController__removeMicroPIPMirrorView((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
     }
     if (gOrig_Full_149) ((void (*)(id, SEL))gOrig_Full_149)(self, _cmd);
 }
 
 static uint64_t bp27_Full_hook_150(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBPIPContainerViewController_isDisplayLayoutElementActive((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBPIPContainerViewController_isDisplayLayoutElementActive((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_150 ? ((uint64_t (*)(id, SEL))gOrig_Full_150)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_151(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBPIPContainerViewController_isStashed((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBPIPContainerViewController_isStashed((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_151 ? ((uint64_t (*)(id, SEL))gOrig_Full_151)(self, _cmd) : 0ULL;
 }
 
 static void bp27_Full_hook_152(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        bp27_full_SBPIPContainerViewController_loadView((uint64_t)(uintptr_t)self, 0ULL); return;
+        bp27_full_SBPIPContainerViewController_loadView((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
     }
     if (gOrig_Full_152) ((void (*)(id, SEL))gOrig_Full_152)(self, _cmd);
 }
 
 static uint64_t bp27_Full_hook_153(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBPIPContainerViewController_prefersHiddenFromClonedDisplay((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBPIPContainerViewController_prefersHiddenFromClonedDisplay((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_153 ? ((uint64_t (*)(id, SEL))gOrig_Full_153)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_154(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBPIPContainerViewController_processIdentifier((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBPIPContainerViewController_processIdentifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_154 ? ((uint64_t (*)(id, SEL))gOrig_Full_154)(self, _cmd) : 0ULL;
 }
 
 static void bp27_Full_hook_155(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBPIPContainerViewController_removeObserver((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBPIPContainerViewController_removeObserver((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_155) ((void (*)(id, SEL, uint64_t))gOrig_Full_155)(self, _cmd, p0);
 }
 
 static uint64_t bp27_Full_hook_156(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBPIPContainerViewController_requiredInterfaceOrientation((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBPIPContainerViewController_requiredInterfaceOrientation((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_156 ? ((uint64_t (*)(id, SEL))gOrig_Full_156)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_157(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBPIPContainerViewController_requiresMedusaKeyboard((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBPIPContainerViewController_requiresMedusaKeyboard((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_157 ? ((uint64_t (*)(id, SEL))gOrig_Full_157)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_158(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBPIPContainerViewController_scenePersistenceIdentifier((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBPIPContainerViewController_scenePersistenceIdentifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_158 ? ((uint64_t (*)(id, SEL))gOrig_Full_158)(self, _cmd) : 0ULL;
 }
 
 static void bp27_Full_hook_159(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBPIPContainerViewController_startAnimationDidBeginWithInitialInterfaceOrientation((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBPIPContainerViewController_startAnimationDidBeginWithInitialInterfaceOrientation((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_159) ((void (*)(id, SEL, uint64_t))gOrig_Full_159)(self, _cmd, p0);
 }
 
 static void bp27_Full_hook_160(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBPIPContainerViewController_startAnimationDidCompleteWithInitialInterfaceOrientation((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBPIPContainerViewController_startAnimationDidCompleteWithInitialInterfaceOrientation((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_160) ((void (*)(id, SEL, uint64_t))gOrig_Full_160)(self, _cmd, p0);
 }
 
 static void bp27_Full_hook_161(id self, SEL _cmd, uint64_t p0, Lift27Rect p1) {
     if (bp27_Full_active()) {
-        bp27_full_SBPIPContainerViewController_startAnimationWillBeginWithInitialInterfaceOrientation_initialFrame((uint64_t)(uintptr_t)self, 0ULL, p0, p1.x, p1.y, p1.w, p1.h); return;
+        bp27_full_SBPIPContainerViewController_startAnimationWillBeginWithInitialInterfaceOrientation_initialFrame((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1.x, p1.y, p1.w, p1.h); return;
     }
     if (gOrig_Full_161) ((void (*)(id, SEL, uint64_t, Lift27Rect))gOrig_Full_161)(self, _cmd, p0, p1);
 }
 
 static void bp27_Full_hook_162(id self, SEL _cmd, uint64_t p0, Lift27Rect p1) {
     if (bp27_Full_active()) {
-        bp27_full_SBPIPContainerViewController_stopAnimationDidBeginWithFinalInterfaceOrientation_finalFrame((uint64_t)(uintptr_t)self, 0ULL, p0, p1.x, p1.y, p1.w, p1.h); return;
+        bp27_full_SBPIPContainerViewController_stopAnimationDidBeginWithFinalInterfaceOrientation_finalFrame((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1.x, p1.y, p1.w, p1.h); return;
     }
     if (gOrig_Full_162) ((void (*)(id, SEL, uint64_t, Lift27Rect))gOrig_Full_162)(self, _cmd, p0, p1);
 }
 
 static void bp27_Full_hook_163(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBPIPContainerViewController_stopAnimationDidCompleteWithFinalInterfaceOrientation((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBPIPContainerViewController_stopAnimationDidCompleteWithFinalInterfaceOrientation((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_163) ((void (*)(id, SEL, uint64_t))gOrig_Full_163)(self, _cmd, p0);
 }
 
 static void bp27_Full_hook_164(id self, SEL _cmd, uint64_t p0, Lift27Rect p1) {
     if (bp27_Full_active()) {
-        bp27_full_SBPIPContainerViewController_stopAnimationWillBeginWithFinalInterfaceOrientation_finalFrame((uint64_t)(uintptr_t)self, 0ULL, p0, p1.x, p1.y, p1.w, p1.h); return;
+        bp27_full_SBPIPContainerViewController_stopAnimationWillBeginWithFinalInterfaceOrientation_finalFrame((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1.x, p1.y, p1.w, p1.h); return;
     }
     if (gOrig_Full_164) ((void (*)(id, SEL, uint64_t, Lift27Rect))gOrig_Full_164)(self, _cmd, p0, p1);
 }
 
 static uint64_t bp27_Full_hook_165(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBPIPContainerViewController_tetheredContainerViewController((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBPIPContainerViewController_tetheredContainerViewController((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_165 ? ((uint64_t (*)(id, SEL))gOrig_Full_165)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_166(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBPIPContainerViewController_tetheringContainerViewController((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBPIPContainerViewController_tetheringContainerViewController((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_166 ? ((uint64_t (*)(id, SEL))gOrig_Full_166)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_167(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBPIPContainerViewController_toggleUserPreferredScale((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBPIPContainerViewController_toggleUserPreferredScale((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_167 ? ((uint64_t (*)(id, SEL))gOrig_Full_167)(self, _cmd) : 0ULL;
 }
 
 static void bp27_Full_hook_168(id self, SEL _cmd, Lift27Size p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBPIPContainerViewController_updatePreferredContentSize((uint64_t)(uintptr_t)self, 0ULL, p0.w, p0.h); return;
+        bp27_full_SBPIPContainerViewController_updatePreferredContentSize((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0.w, p0.h); return;
     }
     if (gOrig_Full_168) ((void (*)(id, SEL, Lift27Size))gOrig_Full_168)(self, _cmd, p0);
 }
 
 static void bp27_Full_hook_169(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        bp27_full_SBPIPContainerViewController_viewSafeAreaInsetsDidChange((uint64_t)(uintptr_t)self, 0ULL); return;
+        bp27_full_SBPIPContainerViewController_viewSafeAreaInsetsDidChange((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
     }
     if (gOrig_Full_169) ((void (*)(id, SEL))gOrig_Full_169)(self, _cmd);
 }
 
 static void bp27_Full_hook_170(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBPIPContainerViewController_viewWillDisappear((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBPIPContainerViewController_viewWillDisappear((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_170) ((void (*)(id, SEL, uint64_t))gOrig_Full_170)(self, _cmd, p0);
 }
 
 static uint64_t bp27_Full_hook_171(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBPIPContainerViewController_windowInterfaceOrientation((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBPIPContainerViewController_windowInterfaceOrientation((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_171 ? ((uint64_t (*)(id, SEL))gOrig_Full_171)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_172(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController__bestSupportedHomeAffordanceOrientationForOrientation_inAppLayout((uint64_t)(uintptr_t)self, 0ULL, p0, p1);
+        return bp27_full_SBFluidSwitcherViewController__bestSupportedHomeAffordanceOrientationForOrientation_inAppLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
     }
     return gOrig_Full_172 ? ((uint64_t (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_172)(self, _cmd, p0, p1) : 0ULL;
 }
 
 static void bp27_Full_hook_173(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController__ensureSubviewOrderingInsideSpace((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController__ensureSubviewOrderingInsideSpace((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_173) ((void (*)(id, SEL, uint64_t))gOrig_Full_173)(self, _cmd, p0);
 }
 
 static uint64_t bp27_Full_hook_174(id self, SEL _cmd, Lift27Point p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController__firstZOrderedSubviewViewAtLocation((uint64_t)(uintptr_t)self, 0ULL, p0.x, p0.y);
+        return bp27_full_SBFluidSwitcherViewController__firstZOrderedSubviewViewAtLocation((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0.x, p0.y);
     }
     return gOrig_Full_174 ? ((uint64_t (*)(id, SEL, Lift27Point))gOrig_Full_174)(self, _cmd, p0) : 0ULL;
 }
 
 static void bp27_Full_hook_175(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController__handleDismissTapGesture((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController__handleDismissTapGesture((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_175) ((void (*)(id, SEL, uint64_t))gOrig_Full_175)(self, _cmd, p0);
 }
 
 static void bp27_Full_hook_176(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController__handleKeyboardFrameWillChange((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController__handleKeyboardFrameWillChange((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_176) ((void (*)(id, SEL, uint64_t))gOrig_Full_176)(self, _cmd, p0);
 }
 
 static uint64_t bp27_Full_hook_177(id self, SEL _cmd, Lift27Point p0, uint64_t p1, uint64_t p2) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController__hitTestedToTopAffordance_window_forLeafAppLayout((uint64_t)(uintptr_t)self, 0ULL, p0.x, p0.y, p1, p2);
+        return bp27_full_SBFluidSwitcherViewController__hitTestedToTopAffordance_window_forLeafAppLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0.x, p0.y, p1, p2);
     }
     return gOrig_Full_177 ? ((uint64_t (*)(id, SEL, Lift27Point, uint64_t, uint64_t))gOrig_Full_177)(self, _cmd, p0, p1, p2) : 0ULL;
 }
 
 static void bp27_Full_hook_178(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController__iconControllerDidReconfigureChildControllers((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController__iconControllerDidReconfigureChildControllers((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_178) ((void (*)(id, SEL, uint64_t))gOrig_Full_178)(self, _cmd, p0);
 }
 
 static void bp27_Full_hook_179(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController__iconControllerOverlayVisibilityDidChange((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController__iconControllerOverlayVisibilityDidChange((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_179) ((void (*)(id, SEL, uint64_t))gOrig_Full_179)(self, _cmd, p0);
 }
 
 static uint64_t bp27_Full_hook_180(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController__isLayoutStateSwitcher_allowTransitions((uint64_t)(uintptr_t)self, 0ULL, p0, p1);
+        return bp27_full_SBFluidSwitcherViewController__isLayoutStateSwitcher_allowTransitions((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
     }
     return gOrig_Full_180 ? ((uint64_t (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_180)(self, _cmd, p0, p1) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_181(id self, SEL _cmd, Lift27Point p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController__itemContainerAtLocation_environment((uint64_t)(uintptr_t)self, 0ULL, p0.x, p0.y, p1);
+        return bp27_full_SBFluidSwitcherViewController__itemContainerAtLocation_environment((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0.x, p0.y, p1);
     }
     return gOrig_Full_181 ? ((uint64_t (*)(id, SEL, Lift27Point, uint64_t))gOrig_Full_181)(self, _cmd, p0, p1) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_182(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController__itemContainerForAppLayoutIfExists((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBFluidSwitcherViewController__itemContainerForAppLayoutIfExists((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_182 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Full_182)(self, _cmd, p0) : 0ULL;
 }
 
 static void bp27_Full_hook_183(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController__keyboardDidUIPosition((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController__keyboardDidUIPosition((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_183) ((void (*)(id, SEL, uint64_t))gOrig_Full_183)(self, _cmd, p0);
 }
 
 static void bp27_Full_hook_184(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController__keyboardWillHide((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController__keyboardWillHide((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_184) ((void (*)(id, SEL, uint64_t))gOrig_Full_184)(self, _cmd, p0);
 }
 
 static void bp27_Full_hook_185(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController__keyboardWillShow((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController__keyboardWillShow((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_185) ((void (*)(id, SEL, uint64_t))gOrig_Full_185)(self, _cmd, p0);
 }
 
 static uint64_t bp27_Full_hook_186(id self, SEL _cmd, Lift27Point p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController__leafAppLayoutForItemContainerAtLocation_environment((uint64_t)(uintptr_t)self, 0ULL, p0.x, p0.y, p1);
+        return bp27_full_SBFluidSwitcherViewController__leafAppLayoutForItemContainerAtLocation_environment((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0.x, p0.y, p1);
     }
     return gOrig_Full_186 ? ((uint64_t (*)(id, SEL, Lift27Point, uint64_t))gOrig_Full_186)(self, _cmd, p0, p1) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_187(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController__leafAppLayoutInLiveContentOverlaysWithLayoutRole((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBFluidSwitcherViewController__leafAppLayoutInLiveContentOverlaysWithLayoutRole((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_187 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Full_187)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_188(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController__leafAppLayoutsInAppLayout_intersectingHomeGrabber((uint64_t)(uintptr_t)self, 0ULL, p0, p1);
+        return bp27_full_SBFluidSwitcherViewController__leafAppLayoutsInAppLayout_intersectingHomeGrabber((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
     }
     return gOrig_Full_188 ? ((uint64_t (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_188)(self, _cmd, p0, p1) : 0ULL;
 }
 
 static void bp27_Full_hook_189(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController__noteItemContainerDidUpdateContentClippingWithMode((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController__noteItemContainerDidUpdateContentClippingWithMode((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_189) ((void (*)(id, SEL, uint64_t))gOrig_Full_189)(self, _cmd, p0);
 }
 
 static void bp27_Full_hook_190(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController__performBlurItemContainerResponse((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController__performBlurItemContainerResponse((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_190) ((void (*)(id, SEL, uint64_t))gOrig_Full_190)(self, _cmd, p0);
 }
 
 static void bp27_Full_hook_191(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController__performFolderSnapshotRequestResponse((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController__performFolderSnapshotRequestResponse((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_191) ((void (*)(id, SEL, uint64_t))gOrig_Full_191)(self, _cmd, p0);
 }
 
 static void bp27_Full_hook_192(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController__performInvalidateSnapshotCacheResponse((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController__performInvalidateSnapshotCacheResponse((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_192) ((void (*)(id, SEL, uint64_t))gOrig_Full_192)(self, _cmd, p0);
 }
 
 static void bp27_Full_hook_193(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController__performModifierDosidoScaleAnimationResponse((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController__performModifierDosidoScaleAnimationResponse((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_193) ((void (*)(id, SEL, uint64_t))gOrig_Full_193)(self, _cmd, p0);
 }
 
 static void bp27_Full_hook_194(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController__performModifierInjectVelocityResponse((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController__performModifierInjectVelocityResponse((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_194) ((void (*)(id, SEL, uint64_t))gOrig_Full_194)(self, _cmd, p0);
 }
 
 static void bp27_Full_hook_195(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController__performModifierInvalidateAdjustedAppLayoutsResponse((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController__performModifierInvalidateAdjustedAppLayoutsResponse((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_195) ((void (*)(id, SEL, uint64_t))gOrig_Full_195)(self, _cmd, p0);
 }
 
 static void bp27_Full_hook_196(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController__performModifierInvalidateReopenButtonTextResponse((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController__performModifierInvalidateReopenButtonTextResponse((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_196) ((void (*)(id, SEL, uint64_t))gOrig_Full_196)(self, _cmd, p0);
 }
 
 static void bp27_Full_hook_197(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController__performModifierNotifyIconWillZoomDownResponse((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController__performModifierNotifyIconWillZoomDownResponse((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_197) ((void (*)(id, SEL, uint64_t))gOrig_Full_197)(self, _cmd, p0);
 }
 
 static void bp27_Full_hook_198(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController__performModifierPerformTransitionResponse((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController__performModifierPerformTransitionResponse((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_198) ((void (*)(id, SEL, uint64_t))gOrig_Full_198)(self, _cmd, p0);
 }
 
 static void bp27_Full_hook_199(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController__performModifierScrollToAppLayoutResponse((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController__performModifierScrollToAppLayoutResponse((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_199) ((void (*)(id, SEL, uint64_t))gOrig_Full_199)(self, _cmd, p0);
 }
 
 static void bp27_Full_hook_200(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController__performModifierTimerEventResponse((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController__performModifierTimerEventResponse((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_200) ((void (*)(id, SEL, uint64_t))gOrig_Full_200)(self, _cmd, p0);
 }
 
 static void bp27_Full_hook_201(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController__prepareForCrossfadeIfNeeded((uint64_t)(uintptr_t)self, 0ULL); return;
+        bp27_full_SBFluidSwitcherViewController__prepareForCrossfadeIfNeeded((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
     }
     if (gOrig_Full_201) ((void (*)(id, SEL))gOrig_Full_201)(self, _cmd);
 }
 
 static void bp27_Full_hook_202(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController__reduceMotionStatusDidChange((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController__reduceMotionStatusDidChange((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_202) ((void (*)(id, SEL, uint64_t))gOrig_Full_202)(self, _cmd, p0);
 }
 
 static void bp27_Full_hook_203(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController__removeCenterWindowAnimationContextWithKey((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController__removeCenterWindowAnimationContextWithKey((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_203) ((void (*)(id, SEL, uint64_t))gOrig_Full_203)(self, _cmd, p0);
 }
 
 static void bp27_Full_hook_204(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController__rotateHomeAffordancesFromInterfaceOrientation_toInterfaceOrientation((uint64_t)(uintptr_t)self, 0ULL, p0, p1); return;
+        bp27_full_SBFluidSwitcherViewController__rotateHomeAffordancesFromInterfaceOrientation_toInterfaceOrientation((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
     }
     if (gOrig_Full_204) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_204)(self, _cmd, p0, p1);
 }
 
 static uint64_t bp27_Full_hook_205(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController__sbWindowScene((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController__sbWindowScene((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_205 ? ((uint64_t (*)(id, SEL))gOrig_Full_205)(self, _cmd) : 0ULL;
 }
 
 static void bp27_Full_hook_206(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController__setCenterWindowActivationContext_forKey((uint64_t)(uintptr_t)self, 0ULL, p0, p1); return;
+        bp27_full_SBFluidSwitcherViewController__setCenterWindowActivationContext_forKey((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
     }
     if (gOrig_Full_206) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_206)(self, _cmd, p0, p1);
 }
 
 static void bp27_Full_hook_207(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController__setUpSearchPresenterObservation((uint64_t)(uintptr_t)self, 0ULL); return;
+        bp27_full_SBFluidSwitcherViewController__setUpSearchPresenterObservation((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
     }
     if (gOrig_Full_207) ((void (*)(id, SEL))gOrig_Full_207)(self, _cmd);
 }
 
 static void bp27_Full_hook_208(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController__shadowPathDisplayLinkDidUpdate((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController__shadowPathDisplayLinkDidUpdate((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_208) ((void (*)(id, SEL, uint64_t))gOrig_Full_208)(self, _cmd, p0);
 }
 
 static uint64_t bp27_Full_hook_209(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController__spaceContainingAppLayout((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBFluidSwitcherViewController__spaceContainingAppLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_209 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Full_209)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_210(id self, SEL _cmd, uint64_t p0, uint64_t p1, uint64_t p2, uint64_t p3) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController__transitionEventForTransitionWithContext_identifier_phase_animated((uint64_t)(uintptr_t)self, 0ULL, p0, p1, p2, p3);
+        return bp27_full_SBFluidSwitcherViewController__transitionEventForTransitionWithContext_identifier_phase_animated((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1, p2, p3);
     }
     return gOrig_Full_210 ? ((uint64_t (*)(id, SEL, uint64_t, uint64_t, uint64_t, uint64_t))gOrig_Full_210)(self, _cmd, p0, p1, p2, p3) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_211(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController__unadjustedAppLayouts((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController__unadjustedAppLayouts((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_211 ? ((uint64_t (*)(id, SEL))gOrig_Full_211)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_212(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController__unadjustedLeafAppLayouts((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController__unadjustedLeafAppLayouts((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_212 ? ((uint64_t (*)(id, SEL))gOrig_Full_212)(self, _cmd) : 0ULL;
 }
 
 static void bp27_Full_hook_213(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController__updateAppExposeAccessoryButtonsExtendedTouchRegions((uint64_t)(uintptr_t)self, 0ULL); return;
+        bp27_full_SBFluidSwitcherViewController__updateAppExposeAccessoryButtonsExtendedTouchRegions((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
     }
     if (gOrig_Full_213) ((void (*)(id, SEL))gOrig_Full_213)(self, _cmd);
 }
 
 static void bp27_Full_hook_214(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController__updateAppStatusBarAndHomeGrabberVisibilityAnimated((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController__updateAppStatusBarAndHomeGrabberVisibilityAnimated((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_214) ((void (*)(id, SEL, uint64_t))gOrig_Full_214)(self, _cmd, p0);
 }
 
 static void bp27_Full_hook_215(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController__updateContentViewSublayerTransform((uint64_t)(uintptr_t)self, 0ULL); return;
+        bp27_full_SBFluidSwitcherViewController__updateContentViewSublayerTransform((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
     }
     if (gOrig_Full_215) ((void (*)(id, SEL))gOrig_Full_215)(self, _cmd);
 }
 
 static void bp27_Full_hook_216(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController__updateForegroundAppLayoutsWithNewLayoutState((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController__updateForegroundAppLayoutsWithNewLayoutState((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_216) ((void (*)(id, SEL, uint64_t))gOrig_Full_216)(self, _cmd, p0);
 }
 
 static void bp27_Full_hook_217(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController__updateTitleItemsLabelColor((uint64_t)(uintptr_t)self, 0ULL); return;
+        bp27_full_SBFluidSwitcherViewController__updateTitleItemsLabelColor((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
     }
     if (gOrig_Full_217) ((void (*)(id, SEL))gOrig_Full_217)(self, _cmd);
 }
 
 static void bp27_Full_hook_218(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController__updateVisibleAccessoryViews((uint64_t)(uintptr_t)self, 0ULL); return;
+        bp27_full_SBFluidSwitcherViewController__updateVisibleAccessoryViews((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
     }
     if (gOrig_Full_218) ((void (*)(id, SEL))gOrig_Full_218)(self, _cmd);
 }
 
 static void bp27_Full_hook_219(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController__updateVisibleOverlayAndUnderlayViews((uint64_t)(uintptr_t)self, 0ULL); return;
+        bp27_full_SBFluidSwitcherViewController__updateVisibleOverlayAndUnderlayViews((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
     }
     if (gOrig_Full_219) ((void (*)(id, SEL))gOrig_Full_219)(self, _cmd);
 }
 
 static void bp27_Full_hook_220(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController__updateWantsEnhancedWindowingEnabledState((uint64_t)(uintptr_t)self, 0ULL); return;
+        bp27_full_SBFluidSwitcherViewController__updateWantsEnhancedWindowingEnabledState((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
     }
     if (gOrig_Full_220) ((void (*)(id, SEL))gOrig_Full_220)(self, _cmd);
 }
 
 static void bp27_Full_hook_221(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController_acquiredViewController_forTransientOverlayAppLayout((uint64_t)(uintptr_t)self, 0ULL, p0, p1); return;
+        bp27_full_SBFluidSwitcherViewController_acquiredViewController_forTransientOverlayAppLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
     }
     if (gOrig_Full_221) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_221)(self, _cmd, p0, p1);
 }
 
 static uint64_t bp27_Full_hook_222(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_activatingDisplayItemForAppLayout((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBFluidSwitcherViewController_activatingDisplayItemForAppLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_222 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Full_222)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_223(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_adjustedAppLayoutForLeafAppLayout((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBFluidSwitcherViewController_adjustedAppLayoutForLeafAppLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_223 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Full_223)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_224(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_animatableProperties((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_animatableProperties((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_224 ? ((uint64_t (*)(id, SEL))gOrig_Full_224)(self, _cmd) : 0ULL;
 }
 
 static void bp27_Full_hook_225(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController_animatorWasCanceled((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController_animatorWasCanceled((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_225) ((void (*)(id, SEL, uint64_t))gOrig_Full_225)(self, _cmd, p0);
 }
 
 static uint64_t bp27_Full_hook_226(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_appLayoutContainsAnUnoccludedMaximizedDisplayItem((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBFluidSwitcherViewController_appLayoutContainsAnUnoccludedMaximizedDisplayItem((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_226 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Full_226)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_227(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_appLayoutRequiresLegacyRotationSupport((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBFluidSwitcherViewController_appLayoutRequiresLegacyRotationSupport((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_227 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Full_227)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_228(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_appLayoutsGenerationCount((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_appLayoutsGenerationCount((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_228 ? ((uint64_t (*)(id, SEL))gOrig_Full_228)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_229(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_areLiveContentOverlayUpdatesSuspended((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_areLiveContentOverlayUpdatesSuspended((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_229 ? ((uint64_t (*)(id, SEL))gOrig_Full_229)(self, _cmd) : 0ULL;
 }
 
 static void bp27_Full_hook_230(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController_associateCenterWindowInteractionIdentifier_withSceneIdentifier((uint64_t)(uintptr_t)self, 0ULL, p0, p1); return;
+        bp27_full_SBFluidSwitcherViewController_associateCenterWindowInteractionIdentifier_withSceneIdentifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
     }
     if (gOrig_Full_230) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_230)(self, _cmd, p0, p1);
 }
 
 static uint64_t bp27_Full_hook_231(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_bestAppSuggestion((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_bestAppSuggestion((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_231 ? ((uint64_t (*)(id, SEL))gOrig_Full_231)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_232(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_bounceIconGenerationCount((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_bounceIconGenerationCount((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_232 ? ((uint64_t (*)(id, SEL))gOrig_Full_232)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_233(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_bounceIconView((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_bounceIconView((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_233 ? ((uint64_t (*)(id, SEL))gOrig_Full_233)(self, _cmd) : 0ULL;
 }
 
 static Lift27Rect bp27_Full_hook_234(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_centerWindowFrameInInterfaceOrientation_centerConfiguration((uint64_t)(uintptr_t)self, 0ULL, p0, p1);
+        return bp27_full_SBFluidSwitcherViewController_centerWindowFrameInInterfaceOrientation_centerConfiguration((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
     }
     return gOrig_Full_234 ? ((Lift27Rect (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_234)(self, _cmd, p0, p1) : (Lift27Rect){0,0,0,0};
 }
 
 static void bp27_Full_hook_235(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController_container_didBecomeFocused((uint64_t)(uintptr_t)self, 0ULL, p0, p1); return;
+        bp27_full_SBFluidSwitcherViewController_container_didBecomeFocused((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
     }
     if (gOrig_Full_235) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_235)(self, _cmd, p0, p1);
 }
 
 static void bp27_Full_hook_236(id self, SEL _cmd, uint64_t p0, double p1) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController_containerDidEndAnimatingHighlight_scale((uint64_t)(uintptr_t)self, 0ULL, p0, p1); return;
+        bp27_full_SBFluidSwitcherViewController_containerDidEndAnimatingHighlight_scale((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
     }
     if (gOrig_Full_236) ((void (*)(id, SEL, uint64_t, double))gOrig_Full_236)(self, _cmd, p0, p1);
 }
 
 static void bp27_Full_hook_237(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController_containerDidEndSwipingToKill((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController_containerDidEndSwipingToKill((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_237) ((void (*)(id, SEL, uint64_t))gOrig_Full_237)(self, _cmd, p0);
 }
 
 static Lift27Rect bp27_Full_hook_238(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_containerViewBounds((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_containerViewBounds((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_238 ? ((Lift27Rect (*)(id, SEL))gOrig_Full_238)(self, _cmd) : (Lift27Rect){0,0,0,0};
 }
 
 static uint64_t bp27_Full_hook_239(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_containerViewControllerForPageViewFromProvider((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBFluidSwitcherViewController_containerViewControllerForPageViewFromProvider((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_239 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Full_239)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_240(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_contentOrientation((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_contentOrientation((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_240 ? ((uint64_t (*)(id, SEL))gOrig_Full_240)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_241(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_contentView((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_contentView((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_241 ? ((uint64_t (*)(id, SEL))gOrig_Full_241)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_242(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_currentScrollEvent((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_currentScrollEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_242 ? ((uint64_t (*)(id, SEL))gOrig_Full_242)(self, _cmd) : 0ULL;
 }
 
 static double bp27_Full_hook_243(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_currentStatusBarHeightOfContainer((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBFluidSwitcherViewController_currentStatusBarHeightOfContainer((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_243 ? ((double (*)(id, SEL, uint64_t))gOrig_Full_243)(self, _cmd, p0) : 0.0;
 }
 
 static uint64_t bp27_Full_hook_244(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_currentVelocityValueForVisibleAppLayout_key((uint64_t)(uintptr_t)self, 0ULL, p0, p1);
+        return bp27_full_SBFluidSwitcherViewController_currentVelocityValueForVisibleAppLayout_key((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
     }
     return gOrig_Full_244 ? ((uint64_t (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_244)(self, _cmd, p0, p1) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_245(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_dataSource((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_dataSource((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_245 ? ((uint64_t (*)(id, SEL))gOrig_Full_245)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_246(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_delegate((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_delegate((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_246 ? ((uint64_t (*)(id, SEL))gOrig_Full_246)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_247(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_descriptionWithMultilinePrefix((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBFluidSwitcherViewController_descriptionWithMultilinePrefix((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_247 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Full_247)(self, _cmd, p0) : 0ULL;
 }
 
 static void bp27_Full_hook_248(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController_dismissSlideOverEdgeProtectTongueOnEdge((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController_dismissSlideOverEdgeProtectTongueOnEdge((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_248) ((void (*)(id, SEL, uint64_t))gOrig_Full_248)(self, _cmd, p0);
 }
 
 static uint64_t bp27_Full_hook_249(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_displayIdentityForSnapshotView((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBFluidSwitcherViewController_displayIdentityForSnapshotView((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_249 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Full_249)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_250(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_displayItemLayoutAttributesCalculator((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_displayItemLayoutAttributesCalculator((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_250 ? ((uint64_t (*)(id, SEL))gOrig_Full_250)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_251(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_displayItemSupportsMultipleWindowsIndicator((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBFluidSwitcherViewController_displayItemSupportsMultipleWindowsIndicator((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_251 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Full_251)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_252(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_displayOrdinal((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_displayOrdinal((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_252 ? ((uint64_t (*)(id, SEL))gOrig_Full_252)(self, _cmd) : 0ULL;
 }
 
 static double bp27_Full_hook_253(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_displayScaleForContentOverlay((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_displayScaleForContentOverlay((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_253 ? ((double (*)(id, SEL))gOrig_Full_253)(self, _cmd) : 0.0;
 }
 
 static uint64_t bp27_Full_hook_254(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_entityRemovalSettings((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_entityRemovalSettings((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_254 ? ((uint64_t (*)(id, SEL))gOrig_Full_254)(self, _cmd) : 0ULL;
 }
 
 static Lift27Rect bp27_Full_hook_255(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_floatingApplicationFrameInInterfaceOrientation_floatingConfiguration((uint64_t)(uintptr_t)self, 0ULL, p0, p1);
+        return bp27_full_SBFluidSwitcherViewController_floatingApplicationFrameInInterfaceOrientation_floatingConfiguration((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
     }
     return gOrig_Full_255 ? ((Lift27Rect (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_255)(self, _cmd, p0, p1) : (Lift27Rect){0,0,0,0};
 }
 
 static double bp27_Full_hook_256(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_floatingDockHeight((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_floatingDockHeight((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_256 ? ((double (*)(id, SEL))gOrig_Full_256)(self, _cmd) : 0.0;
 }
 
 static double bp27_Full_hook_257(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_floatingDockViewTopMargin((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_floatingDockViewTopMargin((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_257 ? ((double (*)(id, SEL))gOrig_Full_257)(self, _cmd) : 0.0;
 }
 
 static double bp27_Full_hook_258(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_floatingDockWindowLevel((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_floatingDockWindowLevel((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_258 ? ((double (*)(id, SEL))gOrig_Full_258)(self, _cmd) : 0.0;
 }
 
 static uint64_t bp27_Full_hook_259(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_focusedItemBackdropsBeingRemoved((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_focusedItemBackdropsBeingRemoved((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_259 ? ((uint64_t (*)(id, SEL))gOrig_Full_259)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_260(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_foregroundAppLayouts((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_foregroundAppLayouts((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_260 ? ((uint64_t (*)(id, SEL))gOrig_Full_260)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_261(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_genericSwitcherAccessoryLayoutElement((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_genericSwitcherAccessoryLayoutElement((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_261 ? ((uint64_t (*)(id, SEL))gOrig_Full_261)(self, _cmd) : 0ULL;
 }
 
 static Lift27Point bp27_Full_hook_262(id self, SEL _cmd, uint64_t p0, double p1) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_gestureHandlingModifier_averageVelocityOverDuration((uint64_t)(uintptr_t)self, 0ULL, p0, p1);
+        return bp27_full_SBFluidSwitcherViewController_gestureHandlingModifier_averageVelocityOverDuration((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
     }
     return gOrig_Full_262 ? ((Lift27Point (*)(id, SEL, uint64_t, double))gOrig_Full_262)(self, _cmd, p0, p1) : (Lift27Point){0,0};
 }
 
 static void bp27_Full_hook_263(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController_gestureHandlingModifierRequestsUpdate((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController_gestureHandlingModifierRequestsUpdate((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_263) ((void (*)(id, SEL, uint64_t))gOrig_Full_263)(self, _cmd, p0);
 }
 
 static void bp27_Full_hook_264(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController_handleEventResponse((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController_handleEventResponse((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_264) ((void (*)(id, SEL, uint64_t))gOrig_Full_264)(self, _cmd, p0);
 }
 
 static uint64_t bp27_Full_hook_265(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_handleHeadsetButtonPress((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBFluidSwitcherViewController_handleHeadsetButtonPress((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_265 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Full_265)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_266(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_handleHomeButtonDoublePress((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_handleHomeButtonDoublePress((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_266 ? ((uint64_t (*)(id, SEL))gOrig_Full_266)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_267(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_handleHomeButtonLongPress((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_handleHomeButtonLongPress((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_267 ? ((uint64_t (*)(id, SEL))gOrig_Full_267)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_268(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_handleHomeButtonPress((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_handleHomeButtonPress((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_268 ? ((uint64_t (*)(id, SEL))gOrig_Full_268)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_269(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_handleLockButtonPress((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_handleLockButtonPress((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_269 ? ((uint64_t (*)(id, SEL))gOrig_Full_269)(self, _cmd) : 0ULL;
 }
 
 static void bp27_Full_hook_270(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController_handleTapToBringItemContainerForward((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController_handleTapToBringItemContainerForward((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_270) ((void (*)(id, SEL, uint64_t))gOrig_Full_270)(self, _cmd, p0);
 }
 
 static uint64_t bp27_Full_hook_271(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_handleVoiceCommandButtonPress((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_handleVoiceCommandButtonPress((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_271 ? ((uint64_t (*)(id, SEL))gOrig_Full_271)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_272(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_handleVolumeDownButtonPress((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_handleVolumeDownButtonPress((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_272 ? ((uint64_t (*)(id, SEL))gOrig_Full_272)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_273(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_handleVolumeUpButtonPress((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_handleVolumeUpButtonPress((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_273 ? ((uint64_t (*)(id, SEL))gOrig_Full_273)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_274(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_hasHomeButton((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_hasHomeButton((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_274 ? ((uint64_t (*)(id, SEL))gOrig_Full_274)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_275(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_hiddenAppLayoutAssertionsForShelves((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_hiddenAppLayoutAssertionsForShelves((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_275 ? ((uint64_t (*)(id, SEL))gOrig_Full_275)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_276(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_hiddenIconViewContainers((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_hiddenIconViewContainers((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_276 ? ((uint64_t (*)(id, SEL))gOrig_Full_276)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_277(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_hiddenIconViews((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_hiddenIconViews((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_277 ? ((uint64_t (*)(id, SEL))gOrig_Full_277)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_278(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_hiddenRecycledItemContainers((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_hiddenRecycledItemContainers((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_278 ? ((uint64_t (*)(id, SEL))gOrig_Full_278)(self, _cmd) : 0ULL;
 }
 
 static void bp27_Full_hook_279(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController_hideSourceViewForAnimator((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController_hideSourceViewForAnimator((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_279) ((void (*)(id, SEL, uint64_t))gOrig_Full_279)(self, _cmd, p0);
 }
 
 static uint64_t bp27_Full_hook_280(id self, SEL _cmd, Lift27Point p0, uint64_t p1, uint64_t p2) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_hitTestedToTopAffordance_window_ofItemContainer((uint64_t)(uintptr_t)self, 0ULL, p0.x, p0.y, p1, p2);
+        return bp27_full_SBFluidSwitcherViewController_hitTestedToTopAffordance_window_ofItemContainer((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0.x, p0.y, p1, p2);
     }
     return gOrig_Full_280 ? ((uint64_t (*)(id, SEL, Lift27Point, uint64_t, uint64_t))gOrig_Full_280)(self, _cmd, p0, p1, p2) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_281(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_homeAffordanceOrientationIfMismatchedFromCurrentLayoutState((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_homeAffordanceOrientationIfMismatchedFromCurrentLayoutState((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_281 ? ((uint64_t (*)(id, SEL))gOrig_Full_281)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_282(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_homeGrabberSettings((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_homeGrabberSettings((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_282 ? ((uint64_t (*)(id, SEL))gOrig_Full_282)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_283(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_homeGrabberViewForAppLayout((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBFluidSwitcherViewController_homeGrabberViewForAppLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_283 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Full_283)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_284(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_homeScreenHasModalLibraryOpenInForeground((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_homeScreenHasModalLibraryOpenInForeground((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_284 ? ((uint64_t (*)(id, SEL))gOrig_Full_284)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_285(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_homeScreenHasOpenFolder((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_homeScreenHasOpenFolder((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_285 ? ((uint64_t (*)(id, SEL))gOrig_Full_285)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_286(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_homeScreenHasOpenFolderInLocation((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBFluidSwitcherViewController_homeScreenHasOpenFolderInLocation((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_286 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Full_286)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_287(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_homeScreenHasWidgetCenterOrLibraryOpen((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_homeScreenHasWidgetCenterOrLibraryOpen((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_287 ? ((uint64_t (*)(id, SEL))gOrig_Full_287)(self, _cmd) : 0ULL;
 }
 
 static double bp27_Full_hook_288(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_homeScreenIconCornerRadiusForAppLayout((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBFluidSwitcherViewController_homeScreenIconCornerRadiusForAppLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_288 ? ((double (*)(id, SEL, uint64_t))gOrig_Full_288)(self, _cmd, p0) : 0.0;
 }
 
 static Lift27Rect bp27_Full_hook_289(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_homeScreenIconFrameForAppLayout((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBFluidSwitcherViewController_homeScreenIconFrameForAppLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_289 ? ((Lift27Rect (*)(id, SEL, uint64_t))gOrig_Full_289)(self, _cmd, p0) : (Lift27Rect){0,0,0,0};
 }
 
 static uint64_t bp27_Full_hook_290(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_homeScreenIconGridSizeClassForAppLayout((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBFluidSwitcherViewController_homeScreenIconGridSizeClassForAppLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_290 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Full_290)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_291(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_homeScreenIconLocationForAppLayout((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBFluidSwitcherViewController_homeScreenIconLocationForAppLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_291 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Full_291)(self, _cmd, p0) : 0ULL;
 }
 
 static double bp27_Full_hook_292(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_homeScreenIconScaleForAppLayout((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBFluidSwitcherViewController_homeScreenIconScaleForAppLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_292 ? ((double (*)(id, SEL, uint64_t))gOrig_Full_292)(self, _cmd, p0) : 0.0;
 }
 
 static double bp27_Full_hook_293(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_homeScreenWindowLevel((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_homeScreenWindowLevel((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_293 ? ((double (*)(id, SEL))gOrig_Full_293)(self, _cmd) : 0.0;
 }
 
 static uint64_t bp27_Full_hook_294(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_iconForAppLayout((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBFluidSwitcherViewController_iconForAppLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_294 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Full_294)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_295(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_iconForDisplayItem((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBFluidSwitcherViewController_iconForDisplayItem((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_295 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Full_295)(self, _cmd, p0) : 0ULL;
 }
 
 static Lift27Rect bp27_Full_hook_296(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_iconImageFrameForAppLayout((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBFluidSwitcherViewController_iconImageFrameForAppLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_296 ? ((Lift27Rect (*)(id, SEL, uint64_t))gOrig_Full_296)(self, _cmd, p0) : (Lift27Rect){0,0,0,0};
 }
 
 static void bp27_Full_hook_297(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController_iconViewDidBecomeWindowless((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController_iconViewDidBecomeWindowless((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_297) ((void (*)(id, SEL, uint64_t))gOrig_Full_297)(self, _cmd, p0);
 }
 
 static uint64_t bp27_Full_hook_298(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_iconViewForAppLayout((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBFluidSwitcherViewController_iconViewForAppLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_298 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Full_298)(self, _cmd, p0) : 0ULL;
 }
 
 static void bp27_Full_hook_299(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController_iconViewSizeDidChange((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController_iconViewSizeDidChange((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_299) ((void (*)(id, SEL, uint64_t))gOrig_Full_299)(self, _cmd, p0);
 }
 
 static void bp27_Full_hook_300(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController_iconViewWasDiscarded((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController_iconViewWasDiscarded((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_300) ((void (*)(id, SEL, uint64_t))gOrig_Full_300)(self, _cmd, p0);
 }
 
 static void bp27_Full_hook_301(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController_iconViewWasRecycled((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController_iconViewWasRecycled((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_301) ((void (*)(id, SEL, uint64_t))gOrig_Full_301)(self, _cmd, p0);
 }
 
 static uint64_t bp27_Full_hook_302(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_inAppFloatingDockBehaviorAssertion((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_inAppFloatingDockBehaviorAssertion((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_302 ? ((uint64_t (*)(id, SEL))gOrig_Full_302)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_303(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_isAppLayoutVisibleInSwitcherBounds((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBFluidSwitcherViewController_isAppLayoutVisibleInSwitcherBounds((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_303 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Full_303)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_304(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_isAsyncRenderingDisabled((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_isAsyncRenderingDisabled((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_304 ? ((uint64_t (*)(id, SEL))gOrig_Full_304)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_305(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_isFloatingDockFullyPresented((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_isFloatingDockFullyPresented((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_305 ? ((uint64_t (*)(id, SEL))gOrig_Full_305)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_306(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_isFloatingDockGesturePossible((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_isFloatingDockGesturePossible((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_306 ? ((uint64_t (*)(id, SEL))gOrig_Full_306)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_307(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_isFloatingDockSupported((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_isFloatingDockSupported((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_307 ? ((uint64_t (*)(id, SEL))gOrig_Full_307)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_308(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_isJindoEnabled((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_isJindoEnabled((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_308 ? ((uint64_t (*)(id, SEL))gOrig_Full_308)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_309(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_isLayoutRoleContentReady_inAppLayout((uint64_t)(uintptr_t)self, 0ULL, p0, p1);
+        return bp27_full_SBFluidSwitcherViewController_isLayoutRoleContentReady_inAppLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
     }
     return gOrig_Full_309 ? ((uint64_t (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_309)(self, _cmd, p0, p1) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_310(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_isRTLEnabled((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_isRTLEnabled((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_310 ? ((uint64_t (*)(id, SEL))gOrig_Full_310)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_311(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_isReduceMotionEnabled((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_isReduceMotionEnabled((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_311 ? ((uint64_t (*)(id, SEL))gOrig_Full_311)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_312(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_isShowingModifierTimeline((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_isShowingModifierTimeline((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_312 ? ((uint64_t (*)(id, SEL))gOrig_Full_312)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_313(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_isShowingSpotlightOrTodayView((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_isShowingSpotlightOrTodayView((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_313 ? ((uint64_t (*)(id, SEL))gOrig_Full_313)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_314(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_isSoftwareKeyboardVisible((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_isSoftwareKeyboardVisible((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_314 ? ((uint64_t (*)(id, SEL))gOrig_Full_314)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_315(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_isSplitViewSupported((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_isSplitViewSupported((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_315 ? ((uint64_t (*)(id, SEL))gOrig_Full_315)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_316(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_itemContainerForAppLayoutOverlapsFloatingDock((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBFluidSwitcherViewController_itemContainerForAppLayoutOverlapsFloatingDock((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_316 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Full_316)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_317(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_itemContainerToResizeUsingPointer((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_itemContainerToResizeUsingPointer((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_317 ? ((uint64_t (*)(id, SEL))gOrig_Full_317)(self, _cmd) : 0ULL;
 }
 
 static double bp27_Full_hook_318(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_keyboardHeight((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_keyboardHeight((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_318 ? ((double (*)(id, SEL))gOrig_Full_318)(self, _cmd) : 0.0;
 }
 
 static uint64_t bp27_Full_hook_319(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_layoutContext((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_layoutContext((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_319 ? ((uint64_t (*)(id, SEL))gOrig_Full_319)(self, _cmd) : 0ULL;
 }
 
 static void bp27_Full_hook_320(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController_layoutStateTransitionCoordinator_transitionWillEndWithTransitionContext((uint64_t)(uintptr_t)self, 0ULL, p0, p1); return;
+        bp27_full_SBFluidSwitcherViewController_layoutStateTransitionCoordinator_transitionWillEndWithTransitionContext((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
     }
     if (gOrig_Full_320) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_320)(self, _cmd, p0, p1);
 }
 
 static uint64_t bp27_Full_hook_321(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_leafAppLayoutForKeyboardFocusedScene((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_leafAppLayoutForKeyboardFocusedScene((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_321 ? ((uint64_t (*)(id, SEL))gOrig_Full_321)(self, _cmd) : 0ULL;
 }
 
 static void bp27_Full_hook_322(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController_liveContentOverlayDidUpdateHomeAffordanceSupportedOrientations((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController_liveContentOverlayDidUpdateHomeAffordanceSupportedOrientations((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_322) ((void (*)(id, SEL, uint64_t))gOrig_Full_322)(self, _cmd, p0);
 }
 
 static uint64_t bp27_Full_hook_323(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_liveContentOverlays((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_liveContentOverlays((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_323 ? ((uint64_t (*)(id, SEL))gOrig_Full_323)(self, _cmd) : 0ULL;
 }
 
 static void bp27_Full_hook_324(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController_loadView((uint64_t)(uintptr_t)self, 0ULL); return;
+        bp27_full_SBFluidSwitcherViewController_loadView((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
     }
     if (gOrig_Full_324) ((void (*)(id, SEL))gOrig_Full_324)(self, _cmd);
 }
 
 static uint64_t bp27_Full_hook_325(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_medusaSettings((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_medusaSettings((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_325 ? ((uint64_t (*)(id, SEL))gOrig_Full_325)(self, _cmd) : 0ULL;
 }
 
 static double bp27_Full_hook_326(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_minimumHomeScreenScale((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_minimumHomeScreenScale((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_326 ? ((double (*)(id, SEL))gOrig_Full_326)(self, _cmd) : 0.0;
 }
 
 static double bp27_Full_hook_327(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_morphToPIPClippingCornerRadius((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_morphToPIPClippingCornerRadius((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_327 ? ((double (*)(id, SEL))gOrig_Full_327)(self, _cmd) : 0.0;
 }
 
 static Lift27Rect bp27_Full_hook_328(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_morphToPIPClippingFrame((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_morphToPIPClippingFrame((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_328 ? ((Lift27Rect (*)(id, SEL))gOrig_Full_328)(self, _cmd) : (Lift27Rect){0,0,0,0};
 }
 
 static double bp27_Full_hook_329(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_morphToPIPSourceAlpha((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_morphToPIPSourceAlpha((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_329 ? ((double (*)(id, SEL))gOrig_Full_329)(self, _cmd) : 0.0;
 }
 
 static Lift27Point bp27_Full_hook_330(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_morphToPIPTargetCenter((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_morphToPIPTargetCenter((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_330 ? ((Lift27Point (*)(id, SEL))gOrig_Full_330)(self, _cmd) : (Lift27Point){0,0};
 }
 
 static double bp27_Full_hook_331(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_morphToPIPTargetScale((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_morphToPIPTargetScale((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_331 ? ((double (*)(id, SEL))gOrig_Full_331)(self, _cmd) : 0.0;
 }
 
 static uint64_t bp27_Full_hook_332(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_newAppLayoutsGenCount((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_newAppLayoutsGenCount((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_332 ? ((uint64_t (*)(id, SEL))gOrig_Full_332)(self, _cmd) : 0ULL;
 }
 
 static void bp27_Full_hook_333(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController_noteKeyboardFocusDidChangeToSceneID((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController_noteKeyboardFocusDidChangeToSceneID((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_333) ((void (*)(id, SEL, uint64_t))gOrig_Full_333)(self, _cmd, p0);
 }
 
 static uint64_t bp27_Full_hook_334(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_numberOfRowsInGridSwitcher((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_numberOfRowsInGridSwitcher((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_334 ? ((uint64_t (*)(id, SEL))gOrig_Full_334)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_335(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_orientationForPageViewFromProvider((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBFluidSwitcherViewController_orientationForPageViewFromProvider((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_335 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Full_335)(self, _cmd, p0) : 0ULL;
 }
 
 static void bp27_Full_hook_336(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController_overlayAccessoryView_didUpdateShowingIconOverlay((uint64_t)(uintptr_t)self, 0ULL, p0, p1); return;
+        bp27_full_SBFluidSwitcherViewController_overlayAccessoryView_didUpdateShowingIconOverlay((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
     }
     if (gOrig_Full_336) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_336)(self, _cmd, p0, p1);
 }
 
 static uint64_t bp27_Full_hook_337(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_overlayAccessoryViewHomeScreenInterfaceOrientation((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBFluidSwitcherViewController_overlayAccessoryViewHomeScreenInterfaceOrientation((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_337 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Full_337)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_338(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_overlayAccessoryViewSwitcherInterfaceOrientation((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBFluidSwitcherViewController_overlayAccessoryViewSwitcherInterfaceOrientation((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_338 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Full_338)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_339(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_parentViewControllerForContentOverlay((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_parentViewControllerForContentOverlay((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_339 ? ((uint64_t (*)(id, SEL))gOrig_Full_339)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_340(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_pipViewMorphAnimator((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_pipViewMorphAnimator((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_340 ? ((uint64_t (*)(id, SEL))gOrig_Full_340)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_341(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_plusButton((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_plusButton((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_341 ? ((uint64_t (*)(id, SEL))gOrig_Full_341)(self, _cmd) : 0ULL;
 }
 
 static Lift27Rect bp27_Full_hook_342(id self, SEL _cmd, uint64_t p0, uint64_t p1, Lift27Rect p2, uint64_t p3) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_preferredFrameForLayoutRole_inAppLayout_bounds_interfaceOrientation((uint64_t)(uintptr_t)self, 0ULL, p0, p1, p2.x, p2.y, p2.w, p2.h, p3);
+        return bp27_full_SBFluidSwitcherViewController_preferredFrameForLayoutRole_inAppLayout_bounds_interfaceOrientation((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1, p2.x, p2.y, p2.w, p2.h, p3);
     }
     return gOrig_Full_342 ? ((Lift27Rect (*)(id, SEL, uint64_t, uint64_t, Lift27Rect, uint64_t))gOrig_Full_342)(self, _cmd, p0, p1, p2, p3) : (Lift27Rect){0,0,0,0};
 }
 
 static void bp27_Full_hook_343(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController_presentSlideOverEdgeProtectTongueOnEdge((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController_presentSlideOverEdgeProtectTongueOnEdge((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_343) ((void (*)(id, SEL, uint64_t))gOrig_Full_343)(self, _cmd, p0);
 }
 
 static double bp27_Full_hook_344(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_presentationValueForAnimatableProperty((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBFluidSwitcherViewController_presentationValueForAnimatableProperty((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_344 ? ((double (*)(id, SEL, uint64_t))gOrig_Full_344)(self, _cmd, p0) : 0.0;
 }
 
 static uint64_t bp27_Full_hook_345(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_reduceMotionModifier((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_reduceMotionModifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_345 ? ((uint64_t (*)(id, SEL))gOrig_Full_345)(self, _cmd) : 0ULL;
 }
 
 static void bp27_Full_hook_346(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController_relinquishTransientOverlayViewController((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController_relinquishTransientOverlayViewController((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_346) ((void (*)(id, SEL, uint64_t))gOrig_Full_346)(self, _cmd, p0);
 }
 
 static uint64_t bp27_Full_hook_347(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_reopenClosedWindowsButton((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_reopenClosedWindowsButton((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_347 ? ((uint64_t (*)(id, SEL))gOrig_Full_347)(self, _cmd) : 0ULL;
 }
 
 static void bp27_Full_hook_348(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController_respondToInAppStatusBarRequestedHiddenUpdateAnimated((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController_respondToInAppStatusBarRequestedHiddenUpdateAnimated((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_348) ((void (*)(id, SEL, uint64_t))gOrig_Full_348)(self, _cmd, p0);
 }
 
 static void bp27_Full_hook_349(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController_sceneLayoutTransitionWillStartWithTransitionContext((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController_sceneLayoutTransitionWillStartWithTransitionContext((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_349) ((void (*)(id, SEL, uint64_t))gOrig_Full_349)(self, _cmd, p0);
 }
 
 static double bp27_Full_hook_350(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_screenScale((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_screenScale((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_350 ? ((double (*)(id, SEL))gOrig_Full_350)(self, _cmd) : 0.0;
 }
 
 static uint64_t bp27_Full_hook_351(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_scrollView((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_scrollView((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_351 ? ((uint64_t (*)(id, SEL))gOrig_Full_351)(self, _cmd) : 0ULL;
 }
 
 static Lift27Point bp27_Full_hook_352(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_scrollViewContentOffset((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_scrollViewContentOffset((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_352 ? ((Lift27Point (*)(id, SEL))gOrig_Full_352)(self, _cmd) : (Lift27Point){0,0};
 }
 
 static void bp27_Full_hook_353(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController_scrollViewDidEndScrolling((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController_scrollViewDidEndScrolling((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_353) ((void (*)(id, SEL, uint64_t))gOrig_Full_353)(self, _cmd, p0);
 }
 
 static void bp27_Full_hook_354(id self, SEL _cmd, double p0, Lift27Point p1, uint64_t p2, double p3, uint64_t p4) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController_scrollViewKillingProgressUpdated_translation_isDragging_decelerationTargetProgress_forContainer((uint64_t)(uintptr_t)self, 0ULL, p0, p1.x, p1.y, p2, p3, p4); return;
+        bp27_full_SBFluidSwitcherViewController_scrollViewKillingProgressUpdated_translation_isDragging_decelerationTargetProgress_forContainer((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1.x, p1.y, p2, p3, p4); return;
     }
     if (gOrig_Full_354) ((void (*)(id, SEL, double, Lift27Point, uint64_t, double, uint64_t))gOrig_Full_354)(self, _cmd, p0, p1, p2, p3, p4);
 }
 
 static Lift27Point bp27_Full_hook_355(id self, SEL _cmd, uint64_t p0, Lift27Point p1) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_scrollableQueryModifier_contentOffsetVelocityConsideringNextContentOffset((uint64_t)(uintptr_t)self, 0ULL, p0, p1.x, p1.y);
+        return bp27_full_SBFluidSwitcherViewController_scrollableQueryModifier_contentOffsetVelocityConsideringNextContentOffset((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1.x, p1.y);
     }
     return gOrig_Full_355 ? ((Lift27Point (*)(id, SEL, uint64_t, Lift27Point))gOrig_Full_355)(self, _cmd, p0, p1) : (Lift27Point){0,0};
 }
 
 static Lift27Point bp27_Full_hook_356(id self, SEL _cmd, uint64_t p0, Lift27Point p1) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_scrollableQueryModifier_convertScrollViewPointToContainerViewCoordinateSpace((uint64_t)(uintptr_t)self, 0ULL, p0, p1.x, p1.y);
+        return bp27_full_SBFluidSwitcherViewController_scrollableQueryModifier_convertScrollViewPointToContainerViewCoordinateSpace((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1.x, p1.y);
     }
     return gOrig_Full_356 ? ((Lift27Point (*)(id, SEL, uint64_t, Lift27Point))gOrig_Full_356)(self, _cmd, p0, p1) : (Lift27Point){0,0};
 }
 
 static void bp27_Full_hook_357(id self, SEL _cmd, uint64_t p0, double p1) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController_searchGesture_changedPercentComplete((uint64_t)(uintptr_t)self, 0ULL, p0, p1); return;
+        bp27_full_SBFluidSwitcherViewController_searchGesture_changedPercentComplete((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
     }
     if (gOrig_Full_357) ((void (*)(id, SEL, uint64_t, double))gOrig_Full_357)(self, _cmd, p0, p1);
 }
 
 static void bp27_Full_hook_358(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController_searchGesture_startedShowing((uint64_t)(uintptr_t)self, 0ULL, p0, p1); return;
+        bp27_full_SBFluidSwitcherViewController_searchGesture_startedShowing((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
     }
     if (gOrig_Full_358) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_358)(self, _cmd, p0, p1);
 }
 
 static void bp27_Full_hook_359(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController_searchPresenterWillPresentSearch_animated((uint64_t)(uintptr_t)self, 0ULL, p0, p1); return;
+        bp27_full_SBFluidSwitcherViewController_searchPresenterWillPresentSearch_animated((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
     }
     if (gOrig_Full_359) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_359)(self, _cmd, p0, p1);
 }
 
 static double bp27_Full_hook_360(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_separatorViewWidth((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_separatorViewWidth((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_360 ? ((double (*)(id, SEL))gOrig_Full_360)(self, _cmd) : 0.0;
 }
 
 static uint64_t bp27_Full_hook_361(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_shelfFocusedDisplayItems((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_shelfFocusedDisplayItems((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_361 ? ((uint64_t (*)(id, SEL))gOrig_Full_361)(self, _cmd) : 0ULL;
 }
 
 static double bp27_Full_hook_362(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_shelfItemCornerRadiusForAppLayout_inShelf((uint64_t)(uintptr_t)self, 0ULL, p0, p1);
+        return bp27_full_SBFluidSwitcherViewController_shelfItemCornerRadiusForAppLayout_inShelf((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
     }
     return gOrig_Full_362 ? ((double (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_362)(self, _cmd, p0, p1) : 0.0;
 }
 
 static Lift27Rect bp27_Full_hook_363(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_shelfItemFrameForAppLayout_inShelf((uint64_t)(uintptr_t)self, 0ULL, p0, p1);
+        return bp27_full_SBFluidSwitcherViewController_shelfItemFrameForAppLayout_inShelf((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
     }
     return gOrig_Full_363 ? ((Lift27Rect (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_363)(self, _cmd, p0, p1) : (Lift27Rect){0,0,0,0};
 }
 
 static double bp27_Full_hook_364(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_shelfItemScaleForAppLayout_inShelf((uint64_t)(uintptr_t)self, 0ULL, p0, p1);
+        return bp27_full_SBFluidSwitcherViewController_shelfItemScaleForAppLayout_inShelf((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
     }
     return gOrig_Full_364 ? ((double (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_364)(self, _cmd, p0, p1) : 0.0;
 }
 
 static uint64_t bp27_Full_hook_365(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_shouldAutomaticallyForwardAppearanceMethods((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_shouldAutomaticallyForwardAppearanceMethods((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_365 ? ((uint64_t (*)(id, SEL))gOrig_Full_365)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_366(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_shouldMorphToPIPForTransitionContext((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_full_SBFluidSwitcherViewController_shouldMorphToPIPForTransitionContext((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Full_366 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Full_366)(self, _cmd, p0) : 0ULL;
 }
 
 static Lift27Size bp27_Full_hook_367(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_sizeForAppLayout_fromProvider((uint64_t)(uintptr_t)self, 0ULL, p0, p1);
+        return bp27_full_SBFluidSwitcherViewController_sizeForAppLayout_fromProvider((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
     }
     return gOrig_Full_367 ? ((Lift27Size (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_367)(self, _cmd, p0, p1) : (Lift27Size){0,0};
 }
 
 static uint64_t bp27_Full_hook_368(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_slideOverTongueLayoutElement((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_slideOverTongueLayoutElement((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_368 ? ((uint64_t (*)(id, SEL))gOrig_Full_368)(self, _cmd) : 0ULL;
 }
 
 static void bp27_Full_hook_369(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController_slideOverTongueViewTapped((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController_slideOverTongueViewTapped((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_369) ((void (*)(id, SEL, uint64_t))gOrig_Full_369)(self, _cmd, p0);
 }
 
 static uint64_t bp27_Full_hook_370(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_snapshotCache((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_snapshotCache((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_370 ? ((uint64_t (*)(id, SEL))gOrig_Full_370)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_371(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_snapshotView_shouldShowAppClipOverlayForLayout((uint64_t)(uintptr_t)self, 0ULL, p0, p1);
+        return bp27_full_SBFluidSwitcherViewController_snapshotView_shouldShowAppClipOverlayForLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
     }
     return gOrig_Full_371 ? ((uint64_t (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_371)(self, _cmd, p0, p1) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_372(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_switcherBackdropLayoutElement((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_switcherBackdropLayoutElement((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_372 ? ((uint64_t (*)(id, SEL))gOrig_Full_372)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_373(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_switcherDimmingViewLayoutElement((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_switcherDimmingViewLayoutElement((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_373 ? ((uint64_t (*)(id, SEL))gOrig_Full_373)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_374(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_switcherFloatingDockBehaviorAssertion((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_switcherFloatingDockBehaviorAssertion((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_374 ? ((uint64_t (*)(id, SEL))gOrig_Full_374)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_375(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_switcherFloatingDockWindowLevelAssertion((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_switcherFloatingDockWindowLevelAssertion((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_375 ? ((uint64_t (*)(id, SEL))gOrig_Full_375)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_376(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_switcherInterfaceOrientation((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_switcherInterfaceOrientation((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_376 ? ((uint64_t (*)(id, SEL))gOrig_Full_376)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_377(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_switcherScrollView((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_switcherScrollView((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_377 ? ((uint64_t (*)(id, SEL))gOrig_Full_377)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_378(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_switcherSettings((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_switcherSettings((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_378 ? ((uint64_t (*)(id, SEL))gOrig_Full_378)(self, _cmd) : 0ULL;
 }
 
 static void bp27_Full_hook_379(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController_switcherShelfViewController_didFinishPresentation((uint64_t)(uintptr_t)self, 0ULL, p0, p1); return;
+        bp27_full_SBFluidSwitcherViewController_switcherShelfViewController_didFinishPresentation((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
     }
     if (gOrig_Full_379) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_379)(self, _cmd, p0, p1);
 }
 
 static uint64_t bp27_Full_hook_380(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_switcherShelfViewController_liveViewForAppLayout((uint64_t)(uintptr_t)self, 0ULL, p0, p1);
+        return bp27_full_SBFluidSwitcherViewController_switcherShelfViewController_liveViewForAppLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
     }
     return gOrig_Full_380 ? ((uint64_t (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_380)(self, _cmd, p0, p1) : 0ULL;
 }
 
 static Lift27Rect bp27_Full_hook_381(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_switcherViewBounds((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_switcherViewBounds((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_381 ? ((Lift27Rect (*)(id, SEL))gOrig_Full_381)(self, _cmd) : (Lift27Rect){0,0,0,0};
 }
 
 static double bp27_Full_hook_382(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_switcherWindowLevel((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_switcherWindowLevel((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_382 ? ((double (*)(id, SEL))gOrig_Full_382)(self, _cmd) : 0.0;
 }
 
 static Lift27Rect bp27_Full_hook_383(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_systemApertureDefaultFrame((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_systemApertureDefaultFrame((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_383 ? ((Lift27Rect (*)(id, SEL))gOrig_Full_383)(self, _cmd) : (Lift27Rect){0,0,0,0};
 }
 
 static void bp27_Full_hook_384(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController_tapReceivedForGrabberTongueAtEdge((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController_tapReceivedForGrabberTongueAtEdge((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_384) ((void (*)(id, SEL, uint64_t))gOrig_Full_384)(self, _cmd, p0);
 }
 
 static void bp27_Full_hook_385(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController_traitCollectionDidChange((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_full_SBFluidSwitcherViewController_traitCollectionDidChange((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Full_385) ((void (*)(id, SEL, uint64_t))gOrig_Full_385)(self, _cmd, p0);
 }
 
 static uint64_t bp27_Full_hook_386(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_transientOverlayFloatingDockBehaviorAssertion((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_transientOverlayFloatingDockBehaviorAssertion((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_386 ? ((uint64_t (*)(id, SEL))gOrig_Full_386)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_387(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_transientOverlayFloatingDockWindowLevelAssertion((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_transientOverlayFloatingDockWindowLevelAssertion((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_387 ? ((uint64_t (*)(id, SEL))gOrig_Full_387)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_388(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_userInterfaceStyle((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_userInterfaceStyle((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_388 ? ((uint64_t (*)(id, SEL))gOrig_Full_388)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_389(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_visibleItemContainers((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_visibleItemContainers((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_389 ? ((uint64_t (*)(id, SEL))gOrig_Full_389)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_390(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_visibleShelves((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_visibleShelves((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_390 ? ((uint64_t (*)(id, SEL))gOrig_Full_390)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_391(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_visibleShelvesHostedInContentView((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_visibleShelvesHostedInContentView((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_391 ? ((uint64_t (*)(id, SEL))gOrig_Full_391)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Full_hook_392(id self, SEL _cmd) {
     if (bp27_Full_active()) {
-        return bp27_full_SBFluidSwitcherViewController_wallpaperRequireAssertion((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_full_SBFluidSwitcherViewController_wallpaperRequireAssertion((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Full_392 ? ((uint64_t (*)(id, SEL))gOrig_Full_392)(self, _cmd) : 0ULL;
 }
 
 static void bp27_Full_hook_393(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Full_active()) {
-        bp27_full_SBFluidSwitcherViewController_willBeginGestureWithType_identifier((uint64_t)(uintptr_t)self, 0ULL, p0, p1); return;
+        bp27_full_SBFluidSwitcherViewController_willBeginGestureWithType_identifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
     }
     if (gOrig_Full_393) ((void (*)(id, SEL, uint64_t, uint64_t))gOrig_Full_393)(self, _cmd, p0, p1);
 }

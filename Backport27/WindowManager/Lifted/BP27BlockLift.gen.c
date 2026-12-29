@@ -5950,7 +5950,7 @@ void bp27_blkwrap_SBPIPContainerViewController_viewDidAppear(uint64_t a0, uint64
     X[8] = (uint64_t)(0x1f6e27000ULL); /* adrp x8 */
     X[1] = (uint64_t)((uint64_t)SEL(LIFT27_SELS, 0)); /* methname */
     X[0] = (uint64_t)(X[29] - (32LL));
-    CALLSUPER(x);
+    CALLSUPER(v);
     X[8] = (uint64_t)(X[31] + (8LL));
     X[16] = (uint64_t)(0x2681eb000ULL); /* adrp x16 */
     X[16] = (uint64_t)((uint64_t)GSYM(LIFT27_GSYM, 0));
@@ -6697,7 +6697,7 @@ void bp27_blkwrap_SBRemoteTransientOverlayHostViewController_viewServiceDidTermi
     X[1] = (uint64_t)((uint64_t)SEL(LIFT27_SELS, 0)); /* methname */
     X[0] = (uint64_t)(X[29] - (48LL));
     X[2] = (uint64_t)(X[20]);
-    CALLSUPER(x);
+    CALLSUPER(v);
     X[0] = (uint64_t)(X[31] + (56LL));
     X[1] = (uint64_t)(X[19]);
     CALLFN(LIFT27_GSYM, 0, x);

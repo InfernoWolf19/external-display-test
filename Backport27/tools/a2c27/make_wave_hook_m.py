@@ -108,6 +108,9 @@ def main():
         '#import "WindowManager/BP27WindowingModeCoordinator.h"',
         "#import <objc/runtime.h>",
         "#include <stdint.h>",
+        "#include <string.h>",
+        "",
+        "static inline uint64_t bp27_sel_u64(SEL s) { uint64_t v = 0; memcpy(&v, &s, sizeof(s)); return v; }",
         "",
         "typedef struct { double x, y; } Lift27Point;",
         "typedef struct { double w, h; } Lift27Size;",
@@ -136,7 +139,7 @@ def main():
     for i, (it, parsed) in enumerate(hookable):
         rt = c_type(it["ret"])
         h_args = ["id self", "SEL _cmd"] + [f"{ct} p{j}" for j, (ct, _, _, _, _) in enumerate(parsed)]
-        f_args = ["(uint64_t)(uintptr_t)self", "0ULL"]
+        f_args = ["(uint64_t)(uintptr_t)self", "bp27_sel_u64(_cmd)"]
         for _, _, _, exs, _ in parsed:
             f_args.extend(exs)
         o_cast_args = ["id", "SEL"] + [ct for ct, _, _, _, _ in parsed]

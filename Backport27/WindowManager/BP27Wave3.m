@@ -6,6 +6,7 @@
 #import "WindowManager/BP27WindowingModeCoordinator.h"
 #import <objc/runtime.h>
 #include <stdint.h>
+#include <string.h>
 
 typedef struct { double x, y; } Lift27Point;
 typedef struct { double w, h; } Lift27Size;
@@ -13,6 +14,7 @@ typedef struct { double x, y, w, h; } Lift27Rect;
 typedef struct { double top, left, bottom, right; } Lift27Insets;
 
 extern BP27WindowingMode BP27_CurrentLiveMode(void);
+static inline uint64_t bp27_sel_u64(SEL s) { uint64_t v = 0; memcpy(&v, &s, sizeof(s)); return v; }
 extern const char *bp27_wave3_preflight_all(void);
 
 static BOOL gWave3Ready;
@@ -56,112 +58,112 @@ static IMP gOrig_Wave3_15;
 
 static uint64_t bp27_Wave3_hook_0(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave3_active()) {
-        return bp27_wave3_SBContinuousExposeRootSwitcherModifier_focusedAppModifierForUpdateFocusedAppLayoutEvent((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_wave3_SBContinuousExposeRootSwitcherModifier_focusedAppModifierForUpdateFocusedAppLayoutEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Wave3_0 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave3_0)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Wave3_hook_1(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave3_active()) {
-        return bp27_wave3_SBContinuousExposeRootSwitcherModifier_highlightModifierForHighlightEvent((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_wave3_SBContinuousExposeRootSwitcherModifier_highlightModifierForHighlightEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Wave3_1 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave3_1)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Wave3_hook_2(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave3_active()) {
-        return bp27_wave3_SBContinuousExposeRootSwitcherModifier_insertionModifierForInsertionEvent((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_wave3_SBContinuousExposeRootSwitcherModifier_insertionModifierForInsertionEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Wave3_2 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave3_2)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Wave3_hook_3(id self, SEL _cmd) {
     if (bp27_Wave3_active()) {
-        return bp27_wave3_SBContinuousExposeRootSwitcherModifier_lowEndHardwareModifier((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave3_SBContinuousExposeRootSwitcherModifier_lowEndHardwareModifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave3_3 ? ((uint64_t (*)(id, SEL))gOrig_Wave3_3)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave3_hook_4(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave3_active()) {
-        return bp27_wave3_SBContinuousExposeRootSwitcherModifier_reduceMotionModifierForReduceMotionChangedEvent((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_wave3_SBContinuousExposeRootSwitcherModifier_reduceMotionModifierForReduceMotionChangedEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Wave3_4 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave3_4)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Wave3_hook_5(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave3_active()) {
-        return bp27_wave3_SBContinuousExposeRootSwitcherModifier_removalModifierForRemovalEvent((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_wave3_SBContinuousExposeRootSwitcherModifier_removalModifierForRemovalEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Wave3_5 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave3_5)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Wave3_hook_6(id self, SEL _cmd) {
     if (bp27_Wave3_active()) {
-        return bp27_wave3_SBContinuousExposeRootSwitcherModifier_shouldUseWallpaperGradientTreatment((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave3_SBContinuousExposeRootSwitcherModifier_shouldUseWallpaperGradientTreatment((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave3_6 ? ((uint64_t (*)(id, SEL))gOrig_Wave3_6)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave3_hook_7(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave3_active()) {
-        return bp27_wave3_SBContinuousExposeRootSwitcherModifier_swipeToKillModifierForSwipeToKillEvent((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_wave3_SBContinuousExposeRootSwitcherModifier_swipeToKillModifierForSwipeToKillEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Wave3_7 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave3_7)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Wave3_hook_8(id self, SEL _cmd) {
     if (bp27_Wave3_active()) {
-        return bp27_wave3_SBContinuousExposeAppToAppModifier_asyncRenderingDisabled((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave3_SBContinuousExposeAppToAppModifier_asyncRenderingDisabled((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave3_8 ? ((uint64_t (*)(id, SEL))gOrig_Wave3_8)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave3_hook_9(id self, SEL _cmd) {
     if (bp27_Wave3_active()) {
-        return bp27_wave3_SBContinuousExposeAppToAppModifier_fromAppLayout((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave3_SBContinuousExposeAppToAppModifier_fromAppLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave3_9 ? ((uint64_t (*)(id, SEL))gOrig_Wave3_9)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave3_hook_10(id self, SEL _cmd) {
     if (bp27_Wave3_active()) {
-        return bp27_wave3_SBContinuousExposeAppToAppModifier_fromDisplayItemLayoutAttributesMap((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave3_SBContinuousExposeAppToAppModifier_fromDisplayItemLayoutAttributesMap((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave3_10 ? ((uint64_t (*)(id, SEL))gOrig_Wave3_10)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave3_hook_11(id self, SEL _cmd) {
     if (bp27_Wave3_active()) {
-        return bp27_wave3_SBContinuousExposeAppToAppModifier_fromInterfaceOrientation((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave3_SBContinuousExposeAppToAppModifier_fromInterfaceOrientation((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave3_11 ? ((uint64_t (*)(id, SEL))gOrig_Wave3_11)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave3_hook_12(id self, SEL _cmd) {
     if (bp27_Wave3_active()) {
-        return bp27_wave3_SBContinuousExposeAppToAppModifier_isContinuousExposeConfigurationChangeTransition((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave3_SBContinuousExposeAppToAppModifier_isContinuousExposeConfigurationChangeTransition((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave3_12 ? ((uint64_t (*)(id, SEL))gOrig_Wave3_12)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave3_hook_13(id self, SEL _cmd) {
     if (bp27_Wave3_active()) {
-        return bp27_wave3_SBContinuousExposeAppToAppModifier_toAppLayout((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave3_SBContinuousExposeAppToAppModifier_toAppLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave3_13 ? ((uint64_t (*)(id, SEL))gOrig_Wave3_13)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave3_hook_14(id self, SEL _cmd) {
     if (bp27_Wave3_active()) {
-        return bp27_wave3_SBContinuousExposeAppToAppModifier_toDisplayItemLayoutAttributesMap((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave3_SBContinuousExposeAppToAppModifier_toDisplayItemLayoutAttributesMap((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave3_14 ? ((uint64_t (*)(id, SEL))gOrig_Wave3_14)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave3_hook_15(id self, SEL _cmd) {
     if (bp27_Wave3_active()) {
-        return bp27_wave3_SBContinuousExposeAppToAppModifier_toInterfaceOrientation((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave3_SBContinuousExposeAppToAppModifier_toInterfaceOrientation((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave3_15 ? ((uint64_t (*)(id, SEL))gOrig_Wave3_15)(self, _cmd) : 0ULL;
 }

@@ -90,6 +90,7 @@ static inline const char *lift27_preflight(const char *const *fns, int nf,
 #define LIFT27_CALL_size(fn)   do { Lift27Size r_ = ((Lift27Size (*)(LIFT27_PARAMS))(fn))(LIFT27_ARGS); VR[0][0] = DB(r_.w); VR[1][0] = DB(r_.h); VR[0][1] = VR[1][1] = 0; } while (0)
 #define LIFT27_CALL_rect(fn)   do { Lift27Rect r_ = ((Lift27Rect (*)(LIFT27_PARAMS))(fn))(LIFT27_ARGS); VR[0][0] = DB(r_.x); VR[1][0] = DB(r_.y); VR[2][0] = DB(r_.w); VR[3][0] = DB(r_.h); VR[0][1] = VR[1][1] = VR[2][1] = VR[3][1] = 0; } while (0)
 #define LIFT27_CALL_insets(fn) do { Lift27Insets r_ = ((Lift27Insets (*)(LIFT27_PARAMS))(fn))(LIFT27_ARGS); VR[0][0] = DB(r_.top); VR[1][0] = DB(r_.left); VR[2][0] = DB(r_.bottom); VR[3][0] = DB(r_.right); VR[0][1] = VR[1][1] = VR[2][1] = VR[3][1] = 0; } while (0)
+#define LIFT27_CALL_pair(fn)   do { Lift27Pair r_ = ((Lift27Pair (*)(LIFT27_PARAMS))(fn))(LIFT27_ARGS); X[0] = r_.a; X[1] = r_.b; } while (0)
 #define LIFT27_CALL_sret24(fn) do { Lift27SRet24 *dst_ = (Lift27SRet24 *)(uintptr_t)X[8]; *dst_ = ((Lift27SRet24 (*)(LIFT27_PARAMS))(fn))(LIFT27_ARGS); } while (0)
 #define LIFT27_CALL_sret32(fn) do { Lift27SRet32 *dst_ = (Lift27SRet32 *)(uintptr_t)X[8]; *dst_ = ((Lift27SRet32 (*)(LIFT27_PARAMS))(fn))(LIFT27_ARGS); } while (0)
 #define LIFT27_CALL_sret48(fn) do { Lift27SRet48 *dst_ = (Lift27SRet48 *)(uintptr_t)X[8]; *dst_ = ((Lift27SRet48 (*)(LIFT27_PARAMS))(fn))(LIFT27_ARGS); } while (0)

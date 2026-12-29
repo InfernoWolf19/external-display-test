@@ -16,8 +16,10 @@
 #import "Compat/BP27Compat.h"
 #import "WindowManager/BP27WindowingModeCoordinator.h"
 #import <objc/runtime.h>
+#include <string.h>
 
 extern BP27WindowingMode BP27_CurrentLiveMode(void);
+static inline uint64_t bp27_sel_u64(SEL s) { uint64_t v = 0; memcpy(&v, &s, sizeof(s)); return v; }
 extern const char *bp27_mc_preflight_all(void);
 extern uint64_t bp27_mc_ce_rootScaleToFill(uint64_t self_, uint64_t cmd_, uint64_t index_);
 extern uint64_t bp27_mc_ce_rootNonuniform(uint64_t self_, uint64_t cmd_, uint64_t role_, uint64_t layout_);
@@ -36,28 +38,28 @@ static BOOL bp27_mc_active(void) {
 
 static BOOL bp27_mc_hook_ceRootScaleToFill(id self, SEL _cmd, NSUInteger index) {
     if (bp27_mc_active() && BP27_CurrentLiveMode() != BP27WindowingModeOff) {
-        return bp27_mc_ce_rootScaleToFill((uint64_t)(uintptr_t)self, 0ULL, (uint64_t)index) != 0;
+        return bp27_mc_ce_rootScaleToFill((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), (uint64_t)index) != 0;
     }
     return gOrigCERootScaleToFill ? ((BOOL (*)(id, SEL, NSUInteger))gOrigCERootScaleToFill)(self, _cmd, index) : NO;
 }
 
 static BOOL bp27_mc_hook_ceRootNonuniform(id self, SEL _cmd, long long role, id layout) {
     if (bp27_mc_active() && BP27_CurrentLiveMode() != BP27WindowingModeOff) {
-        return bp27_mc_ce_rootNonuniform((uint64_t)(uintptr_t)self, 0ULL, (uint64_t)role, (uint64_t)(uintptr_t)layout) != 0;
+        return bp27_mc_ce_rootNonuniform((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), (uint64_t)role, (uint64_t)(uintptr_t)layout) != 0;
     }
     return gOrigCERootNonuniform ? ((BOOL (*)(id, SEL, long long, id))gOrigCERootNonuniform)(self, _cmd, role, layout) : NO;
 }
 
 static unsigned long long bp27_mc_hook_resizeMaskedCorners(id self, SEL _cmd, NSUInteger index) {
     if (bp27_mc_active() && BP27_CurrentLiveMode() == BP27WindowingModeWindowed) {
-        return (unsigned long long)bp27_mc_resize_maskedCorners((uint64_t)(uintptr_t)self, 0ULL, (uint64_t)index);
+        return (unsigned long long)bp27_mc_resize_maskedCorners((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), (uint64_t)index);
     }
     return gOrigResizeMaskedCorners ? ((unsigned long long (*)(id, SEL, NSUInteger))gOrigResizeMaskedCorners)(self, _cmd, index) : 0ULL;
 }
 
 static double bp27_mc_hook_homeCardScale(id self, SEL _cmd) {
     if (bp27_mc_active() && BP27_CurrentLiveMode() == BP27WindowingModeWindowed) {
-        double s = bp27_mc_home_cardScale((uint64_t)(uintptr_t)self, 0ULL);
+        double s = bp27_mc_home_cardScale((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
         if (s > 0.25 && s <= 1.0) return s;
     }
     return gOrigHomeCardScale ? ((double (*)(id, SEL))gOrigHomeCardScale)(self, _cmd) : 0.75;

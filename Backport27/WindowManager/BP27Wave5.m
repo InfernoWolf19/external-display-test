@@ -6,6 +6,7 @@
 #import "WindowManager/BP27WindowingModeCoordinator.h"
 #import <objc/runtime.h>
 #include <stdint.h>
+#include <string.h>
 
 typedef struct { double x, y; } Lift27Point;
 typedef struct { double w, h; } Lift27Size;
@@ -13,6 +14,7 @@ typedef struct { double x, y, w, h; } Lift27Rect;
 typedef struct { double top, left, bottom, right; } Lift27Insets;
 
 extern BP27WindowingMode BP27_CurrentLiveMode(void);
+static inline uint64_t bp27_sel_u64(SEL s) { uint64_t v = 0; memcpy(&v, &s, sizeof(s)); return v; }
 extern const char *bp27_wave5_preflight_all(void);
 
 static BOOL gWave5Ready;
@@ -42,63 +44,63 @@ static IMP gOrig_Wave5_8;
 
 static void bp27_Wave5_hook_0(id self, SEL _cmd) {
     if (bp27_Wave5_active()) {
-        bp27_wave5_SBTopAffordanceViewController__updateStyleForOverrideUserInterfaceStyle((uint64_t)(uintptr_t)self, 0ULL); return;
+        bp27_wave5_SBTopAffordanceViewController__updateStyleForOverrideUserInterfaceStyle((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
     }
     if (gOrig_Wave5_0) ((void (*)(id, SEL))gOrig_Wave5_0)(self, _cmd);
 }
 
 static uint64_t bp27_Wave5_hook_1(id self, SEL _cmd) {
     if (bp27_Wave5_active()) {
-        return bp27_wave5_SBTopAffordanceViewController_autoHides((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave5_SBTopAffordanceViewController_autoHides((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave5_1 ? ((uint64_t (*)(id, SEL))gOrig_Wave5_1)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave5_hook_2(id self, SEL _cmd) {
     if (bp27_Wave5_active()) {
-        return bp27_wave5_SBTopAffordanceViewController_delegate((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave5_SBTopAffordanceViewController_delegate((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave5_2 ? ((uint64_t (*)(id, SEL))gOrig_Wave5_2)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave5_hook_3(id self, SEL _cmd) {
     if (bp27_Wave5_active()) {
-        return bp27_wave5_SBTopAffordanceViewController_isHidden((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave5_SBTopAffordanceViewController_isHidden((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave5_3 ? ((uint64_t (*)(id, SEL))gOrig_Wave5_3)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave5_hook_4(id self, SEL _cmd) {
     if (bp27_Wave5_active()) {
-        return bp27_wave5_SBTopAffordanceViewController_isHighlighted((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave5_SBTopAffordanceViewController_isHighlighted((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave5_4 ? ((uint64_t (*)(id, SEL))gOrig_Wave5_4)(self, _cmd) : 0ULL;
 }
 
 static void bp27_Wave5_hook_5(id self, SEL _cmd) {
     if (bp27_Wave5_active()) {
-        bp27_wave5_SBTopAffordanceViewController_loadView((uint64_t)(uintptr_t)self, 0ULL); return;
+        bp27_wave5_SBTopAffordanceViewController_loadView((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd)); return;
     }
     if (gOrig_Wave5_5) ((void (*)(id, SEL))gOrig_Wave5_5)(self, _cmd);
 }
 
 static uint64_t bp27_Wave5_hook_6(id self, SEL _cmd) {
     if (bp27_Wave5_active()) {
-        return bp27_wave5_SBTopAffordanceViewController_shouldAutorotate((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_wave5_SBTopAffordanceViewController_shouldAutorotate((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave5_6 ? ((uint64_t (*)(id, SEL))gOrig_Wave5_6)(self, _cmd) : 0ULL;
 }
 
 static void bp27_Wave5_hook_7(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave5_active()) {
-        bp27_wave5_SBTopAffordanceViewController_traitCollectionDidChange((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_wave5_SBTopAffordanceViewController_traitCollectionDidChange((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Wave5_7) ((void (*)(id, SEL, uint64_t))gOrig_Wave5_7)(self, _cmd, p0);
 }
 
 static uint64_t bp27_Wave5_hook_8(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Wave5_active()) {
-        return bp27_wave5_SBTopAffordanceViewController_transientUIHandledTouch_withSystemGestureRecognizer((uint64_t)(uintptr_t)self, 0ULL, p0, p1);
+        return bp27_wave5_SBTopAffordanceViewController_transientUIHandledTouch_withSystemGestureRecognizer((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
     }
     return gOrig_Wave5_8 ? ((uint64_t (*)(id, SEL, uint64_t, uint64_t))gOrig_Wave5_8)(self, _cmd, p0, p1) : 0ULL;
 }

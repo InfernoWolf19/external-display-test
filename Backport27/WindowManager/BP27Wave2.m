@@ -6,6 +6,7 @@
 #import "WindowManager/BP27WindowingModeCoordinator.h"
 #import <objc/runtime.h>
 #include <stdint.h>
+#include <string.h>
 
 typedef struct { double x, y; } Lift27Point;
 typedef struct { double w, h; } Lift27Size;
@@ -13,6 +14,7 @@ typedef struct { double x, y, w, h; } Lift27Rect;
 typedef struct { double top, left, bottom, right; } Lift27Insets;
 
 extern BP27WindowingMode BP27_CurrentLiveMode(void);
+static inline uint64_t bp27_sel_u64(SEL s) { uint64_t v = 0; memcpy(&v, &s, sizeof(s)); return v; }
 extern const char *bp27_wave2_preflight_all(void);
 
 static BOOL gWave2Ready;
@@ -200,616 +202,616 @@ static IMP gOrig_Wave2_87;
 
 static double bp27_Wave2_hook_0(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier__centerYOffsetDuringGesture((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBHomeGestureSwitcherModifier__centerYOffsetDuringGesture((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_0 ? ((double (*)(id, SEL))gOrig_Wave2_0)(self, _cmd) : 0.0;
 }
 
 static double bp27_Wave2_hook_1(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier__coplanarSpacing((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBHomeGestureSwitcherModifier__coplanarSpacing((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_1 ? ((double (*)(id, SEL))gOrig_Wave2_1)(self, _cmd) : 0.0;
 }
 
 static uint64_t bp27_Wave2_hook_2(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier__cornerRadiusSettings((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBHomeGestureSwitcherModifier__cornerRadiusSettings((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_2 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_2)(self, _cmd) : 0ULL;
 }
 
 static double bp27_Wave2_hook_3(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier__distanceYToInSwitcherCardScale((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBHomeGestureSwitcherModifier__distanceYToInSwitcherCardScale((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_3 ? ((double (*)(id, SEL))gOrig_Wave2_3)(self, _cmd) : 0.0;
 }
 
 static double bp27_Wave2_hook_4(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier__distanceYToMaxTranslation((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBHomeGestureSwitcherModifier__distanceYToMaxTranslation((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_4 ? ((double (*)(id, SEL))gOrig_Wave2_4)(self, _cmd) : 0.0;
 }
 
 static double bp27_Wave2_hook_5(id self, SEL _cmd, double p0) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier__gestureProgressToMaxTranslationForTranslation((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_w2_SBHomeGestureSwitcherModifier__gestureProgressToMaxTranslationForTranslation((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Wave2_5 ? ((double (*)(id, SEL, double))gOrig_Wave2_5)(self, _cmd, p0) : 0.0;
 }
 
 static double bp27_Wave2_hook_6(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier__inSwitcherCenterYOffsetWhenPresented((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBHomeGestureSwitcherModifier__inSwitcherCenterYOffsetWhenPresented((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_6 ? ((double (*)(id, SEL))gOrig_Wave2_6)(self, _cmd) : 0.0;
 }
 
 static uint64_t bp27_Wave2_hook_7(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier__isSelectedAppLayoutAtIndex((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_w2_SBHomeGestureSwitcherModifier__isSelectedAppLayoutAtIndex((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Wave2_7 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave2_7)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_8(id self, SEL _cmd, double p0) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier__isTranslationPastDistanceThresholdToUnconditionallyGoHome((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_w2_SBHomeGestureSwitcherModifier__isTranslationPastDistanceThresholdToUnconditionallyGoHome((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Wave2_8 ? ((uint64_t (*)(id, SEL, double))gOrig_Wave2_8)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_9(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier__newDockModifierRequiringVerticalSwipeToTrackDock_startingEnvironmentMode((uint64_t)(uintptr_t)self, 0ULL, p0, p1);
+        return bp27_w2_SBHomeGestureSwitcherModifier__newDockModifierRequiringVerticalSwipeToTrackDock_startingEnvironmentMode((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
     }
     return gOrig_Wave2_9 ? ((uint64_t (*)(id, SEL, uint64_t, uint64_t))gOrig_Wave2_9)(self, _cmd, p0, p1) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_10(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier__preventPositioningCardsOffscreenForFlatBottomEdgeSwipe((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBHomeGestureSwitcherModifier__preventPositioningCardsOffscreenForFlatBottomEdgeSwipe((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_10 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_10)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_11(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier__responseForActivatingReachabilityIfNeededWithFinalDestination((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_w2_SBHomeGestureSwitcherModifier__responseForActivatingReachabilityIfNeededWithFinalDestination((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Wave2_11 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave2_11)(self, _cmd, p0) : 0ULL;
 }
 
 static Lift27Point bp27_Wave2_hook_12(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier__rubberbandedTranslationForAdjacentCards((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBHomeGestureSwitcherModifier__rubberbandedTranslationForAdjacentCards((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_12 ? ((Lift27Point (*)(id, SEL))gOrig_Wave2_12)(self, _cmd) : (Lift27Point){0,0};
 }
 
 static double bp27_Wave2_hook_13(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier__scaleForAdjacentCards((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBHomeGestureSwitcherModifier__scaleForAdjacentCards((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_13 ? ((double (*)(id, SEL))gOrig_Wave2_13)(self, _cmd) : 0.0;
 }
 
 static double bp27_Wave2_hook_14(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier__scaleForOffscreenAdjacentCardsForFlyIn((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBHomeGestureSwitcherModifier__scaleForOffscreenAdjacentCardsForFlyIn((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_14 ? ((double (*)(id, SEL))gOrig_Wave2_14)(self, _cmd) : 0.0;
 }
 
 static uint64_t bp27_Wave2_hook_15(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier__selectedAppLayoutIndex((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBHomeGestureSwitcherModifier__selectedAppLayoutIndex((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_15 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_15)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_16(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier__shouldPositionAdjacentCardsOffscreenForFlyIn((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBHomeGestureSwitcherModifier__shouldPositionAdjacentCardsOffscreenForFlyIn((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_16 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_16)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_17(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier__shouldResignActiveBasedOnCardScale((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBHomeGestureSwitcherModifier__shouldResignActiveBasedOnCardScale((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_17 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_17)(self, _cmd) : 0ULL;
 }
 
 static double bp27_Wave2_hook_18(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier__switcherCardScale((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBHomeGestureSwitcherModifier__switcherCardScale((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_18 ? ((double (*)(id, SEL))gOrig_Wave2_18)(self, _cmd) : 0.0;
 }
 
 static Lift27Point bp27_Wave2_hook_19(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier__unadjustedGestureTranslation((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBHomeGestureSwitcherModifier__unadjustedGestureTranslation((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_19 ? ((Lift27Point (*)(id, SEL))gOrig_Wave2_19)(self, _cmd) : (Lift27Point){0,0};
 }
 
 static void bp27_Wave2_hook_20(id self, SEL _cmd, double p0, double p1) {
     if (bp27_Wave2_active()) {
-        bp27_w2_SBHomeGestureSwitcherModifier__updateFrameOffsetForXRubberbandingForTranslation((uint64_t)(uintptr_t)self, 0ULL, p0, p1); return;
+        bp27_w2_SBHomeGestureSwitcherModifier__updateFrameOffsetForXRubberbandingForTranslation((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1); return;
     }
     if (gOrig_Wave2_20) ((void (*)(id, SEL, double, double))gOrig_Wave2_20)(self, _cmd, p0, p1);
 }
 
 static void bp27_Wave2_hook_21(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave2_active()) {
-        bp27_w2_SBHomeGestureSwitcherModifier__updateShouldResignActiveWithEvent((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_w2_SBHomeGestureSwitcherModifier__updateShouldResignActiveWithEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Wave2_21) ((void (*)(id, SEL, uint64_t))gOrig_Wave2_21)(self, _cmd, p0);
 }
 
 static void bp27_Wave2_hook_22(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave2_active()) {
-        bp27_w2_SBHomeGestureSwitcherModifier__updateTranslationAdjustmentForGestureFromHomeScreenIfNeededWithEvent((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_w2_SBHomeGestureSwitcherModifier__updateTranslationAdjustmentForGestureFromHomeScreenIfNeededWithEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Wave2_22) ((void (*)(id, SEL, uint64_t))gOrig_Wave2_22)(self, _cmd, p0);
 }
 
 static uint64_t bp27_Wave2_hook_23(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_animationAttributesForLayoutElement((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_w2_SBHomeGestureSwitcherModifier_animationAttributesForLayoutElement((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Wave2_23 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave2_23)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_24(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_currentFinalDestination((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBHomeGestureSwitcherModifier_currentFinalDestination((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_24 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_24)(self, _cmd) : 0ULL;
 }
 
 static double bp27_Wave2_hook_25(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_dimmingAlphaForLayoutRole_inAppLayout((uint64_t)(uintptr_t)self, 0ULL, p0, p1);
+        return bp27_w2_SBHomeGestureSwitcherModifier_dimmingAlphaForLayoutRole_inAppLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
     }
     return gOrig_Wave2_25 ? ((double (*)(id, SEL, uint64_t, uint64_t))gOrig_Wave2_25)(self, _cmd, p0, p1) : 0.0;
 }
 
 static uint64_t bp27_Wave2_hook_26(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_handleHomeGestureSettingsChangedEvent((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_w2_SBHomeGestureSwitcherModifier_handleHomeGestureSettingsChangedEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Wave2_26 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave2_26)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_27(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_handleRemovalEvent((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_w2_SBHomeGestureSwitcherModifier_handleRemovalEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Wave2_27 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave2_27)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_28(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_handleSwitcherSettingsChangedEvent((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_w2_SBHomeGestureSwitcherModifier_handleSwitcherSettingsChangedEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Wave2_28 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave2_28)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_29(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_handleTransitionEvent((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_w2_SBHomeGestureSwitcherModifier_handleTransitionEvent((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Wave2_29 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave2_29)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_30(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_headerStyleForIndex((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_w2_SBHomeGestureSwitcherModifier_headerStyleForIndex((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Wave2_30 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave2_30)(self, _cmd, p0) : 0ULL;
 }
 
 static double bp27_Wave2_hook_31(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_homeScreenAlpha((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBHomeGestureSwitcherModifier_homeScreenAlpha((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_31 ? ((double (*)(id, SEL))gOrig_Wave2_31)(self, _cmd) : 0.0;
 }
 
 static uint64_t bp27_Wave2_hook_32(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_homeScreenBackdropBlurType((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBHomeGestureSwitcherModifier_homeScreenBackdropBlurType((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_32 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_32)(self, _cmd) : 0ULL;
 }
 
 static double bp27_Wave2_hook_33(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_homeScreenDimmingAlpha((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBHomeGestureSwitcherModifier_homeScreenDimmingAlpha((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_33 ? ((double (*)(id, SEL))gOrig_Wave2_33)(self, _cmd) : 0.0;
 }
 
 static double bp27_Wave2_hook_34(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_homeScreenScale((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBHomeGestureSwitcherModifier_homeScreenScale((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_34 ? ((double (*)(id, SEL))gOrig_Wave2_34)(self, _cmd) : 0.0;
 }
 
 static uint64_t bp27_Wave2_hook_35(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_isContainerStatusBarVisible((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBHomeGestureSwitcherModifier_isContainerStatusBarVisible((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_35 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_35)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_36(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_isContentStatusBarVisibleForIndex((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_w2_SBHomeGestureSwitcherModifier_isContentStatusBarVisibleForIndex((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Wave2_36 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave2_36)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_37(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_isHomeScreenContentRequired((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBHomeGestureSwitcherModifier_isHomeScreenContentRequired((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_37 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_37)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_38(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_isShowingOrAnimatingCardsForFlyIn((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBHomeGestureSwitcherModifier_isShowingOrAnimatingCardsForFlyIn((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_38 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_38)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_39(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_isSwitcherWindowUserInteractionEnabled((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBHomeGestureSwitcherModifier_isSwitcherWindowUserInteractionEnabled((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_39 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_39)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_40(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_isSwitcherWindowVisible((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBHomeGestureSwitcherModifier_isSwitcherWindowVisible((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_40 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_40)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_41(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_isWallpaperRequiredForSwitcher((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBHomeGestureSwitcherModifier_isWallpaperRequiredForSwitcher((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_41 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_41)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_42(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_laysOutNeighboringCards((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBHomeGestureSwitcherModifier_laysOutNeighboringCards((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_42 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_42)(self, _cmd) : 0ULL;
 }
 
 static Lift27Point bp27_Wave2_hook_43(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_liftOffTranslationForGestureEnd((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBHomeGestureSwitcherModifier_liftOffTranslationForGestureEnd((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_43 ? ((Lift27Point (*)(id, SEL))gOrig_Wave2_43)(self, _cmd) : (Lift27Point){0,0};
 }
 
 static Lift27Point bp27_Wave2_hook_44(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_liftOffVelocityForGestureEnd((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBHomeGestureSwitcherModifier_liftOffVelocityForGestureEnd((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_44 ? ((Lift27Point (*)(id, SEL))gOrig_Wave2_44)(self, _cmd) : (Lift27Point){0,0};
 }
 
 static double bp27_Wave2_hook_45(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_lighteningAlphaForIndex((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_w2_SBHomeGestureSwitcherModifier_lighteningAlphaForIndex((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Wave2_45 ? ((double (*)(id, SEL, uint64_t))gOrig_Wave2_45)(self, _cmd, p0) : 0.0;
 }
 
 static double bp27_Wave2_hook_46(id self, SEL _cmd, uint64_t p0, uint64_t p1, uint64_t p2) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_opacityForLayoutRole_inAppLayout_atIndex((uint64_t)(uintptr_t)self, 0ULL, p0, p1, p2);
+        return bp27_w2_SBHomeGestureSwitcherModifier_opacityForLayoutRole_inAppLayout_atIndex((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1, p2);
     }
     return gOrig_Wave2_46 ? ((double (*)(id, SEL, uint64_t, uint64_t, uint64_t))gOrig_Wave2_46)(self, _cmd, p0, p1, p2) : 0.0;
 }
 
 static uint64_t bp27_Wave2_hook_47(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_providesHomeScreenDimmingAlpha((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBHomeGestureSwitcherModifier_providesHomeScreenDimmingAlpha((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_47 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_47)(self, _cmd) : 0ULL;
 }
 
 static double bp27_Wave2_hook_48(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_scaleForIndex((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_w2_SBHomeGestureSwitcherModifier_scaleForIndex((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Wave2_48 ? ((double (*)(id, SEL, uint64_t))gOrig_Wave2_48)(self, _cmd, p0) : 0.0;
 }
 
 static uint64_t bp27_Wave2_hook_49(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_selectedAppLayout((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBHomeGestureSwitcherModifier_selectedAppLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_49 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_49)(self, _cmd) : 0ULL;
 }
 
 static double bp27_Wave2_hook_50(id self, SEL _cmd, uint64_t p0, uint64_t p1) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_shadowOpacityForLayoutRole_atIndex((uint64_t)(uintptr_t)self, 0ULL, p0, p1);
+        return bp27_w2_SBHomeGestureSwitcherModifier_shadowOpacityForLayoutRole_atIndex((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
     }
     return gOrig_Wave2_50 ? ((double (*)(id, SEL, uint64_t, uint64_t))gOrig_Wave2_50)(self, _cmd, p0, p1) : 0.0;
 }
 
 static uint64_t bp27_Wave2_hook_51(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_shouldPinLayoutRolesToSpace((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_w2_SBHomeGestureSwitcherModifier_shouldPinLayoutRolesToSpace((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Wave2_51 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave2_51)(self, _cmd, p0) : 0ULL;
 }
 
 static double bp27_Wave2_hook_52(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_titleAndIconOpacityForIndex((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_w2_SBHomeGestureSwitcherModifier_titleAndIconOpacityForIndex((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Wave2_52 ? ((double (*)(id, SEL, uint64_t))gOrig_Wave2_52)(self, _cmd, p0) : 0.0;
 }
 
 static double bp27_Wave2_hook_53(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_titleOpacityForIndex((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_w2_SBHomeGestureSwitcherModifier_titleOpacityForIndex((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Wave2_53 ? ((double (*)(id, SEL, uint64_t))gOrig_Wave2_53)(self, _cmd, p0) : 0.0;
 }
 
 static double bp27_Wave2_hook_54(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_wallpaperOverlayAlphaForIndex((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_w2_SBHomeGestureSwitcherModifier_wallpaperOverlayAlphaForIndex((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Wave2_54 ? ((double (*)(id, SEL, uint64_t))gOrig_Wave2_54)(self, _cmd, p0) : 0.0;
 }
 
 static double bp27_Wave2_hook_55(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_wallpaperScale((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBHomeGestureSwitcherModifier_wallpaperScale((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_55 ? ((double (*)(id, SEL))gOrig_Wave2_55)(self, _cmd) : 0.0;
 }
 
 static uint64_t bp27_Wave2_hook_56(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureSwitcherModifier_wallpaperStyle((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBHomeGestureSwitcherModifier_wallpaperStyle((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_56 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_56)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_57(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureRootSwitcherModifier__newMultitaskingModifier((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBHomeGestureRootSwitcherModifier__newMultitaskingModifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_57 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_57)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_58(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureRootSwitcherModifier_gestureType((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBHomeGestureRootSwitcherModifier_gestureType((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_58 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_58)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_59(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureRootSwitcherModifier_resignsTransitionIntoAppSwitcher((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBHomeGestureRootSwitcherModifier_resignsTransitionIntoAppSwitcher((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_59 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_59)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_60(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBHomeGestureRootSwitcherModifier_wantsAsynchronousSurfaceRetentionAssertion((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBHomeGestureRootSwitcherModifier_wantsAsynchronousSurfaceRetentionAssertion((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_60 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_60)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_61(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier__isEffectivelyHome((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier__isEffectivelyHome((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_61 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_61)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_62(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier__isIndexZoomAppLayout((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier__isIndexZoomAppLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Wave2_62 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave2_62)(self, _cmd, p0) : 0ULL;
 }
 
 static double bp27_Wave2_hook_63(id self, SEL _cmd, double p0, double p1) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier__normalizedHomeScreenIconZoomPercentBetweenTopAndBottom((uint64_t)(uintptr_t)self, 0ULL, p0, p1);
+        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier__normalizedHomeScreenIconZoomPercentBetweenTopAndBottom((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
     }
     return gOrig_Wave2_63 ? ((double (*)(id, SEL, double, double))gOrig_Wave2_63)(self, _cmd, p0, p1) : 0.0;
 }
 
 static double bp27_Wave2_hook_64(id self, SEL _cmd, double p0, double p1) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier__normalizedHomeScreenTargetZoomPercentBetweenCenterAndEdge((uint64_t)(uintptr_t)self, 0ULL, p0, p1);
+        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier__normalizedHomeScreenTargetZoomPercentBetweenCenterAndEdge((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0, p1);
     }
     return gOrig_Wave2_64 ? ((double (*)(id, SEL, double, double))gOrig_Wave2_64)(self, _cmd, p0, p1) : 0.0;
 }
 
 static uint64_t bp27_Wave2_hook_65(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_appLayoutsToCacheSnapshots((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_appLayoutsToCacheSnapshots((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_65 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_65)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_66(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_containerLeafAppLayoutForShelf((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_containerLeafAppLayoutForShelf((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Wave2_66 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave2_66)(self, _cmd, p0) : 0ULL;
 }
 
 static double bp27_Wave2_hook_67(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_dockProgress((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_dockProgress((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_67 ? ((double (*)(id, SEL))gOrig_Wave2_67)(self, _cmd) : 0.0;
 }
 
 static double bp27_Wave2_hook_68(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_dockWindowLevel((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_dockWindowLevel((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_68 ? ((double (*)(id, SEL))gOrig_Wave2_68)(self, _cmd) : 0.0;
 }
 
 static uint64_t bp27_Wave2_hook_69(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_dockWindowLevelPriority((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_dockWindowLevelPriority((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_69 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_69)(self, _cmd) : 0ULL;
 }
 
 static double bp27_Wave2_hook_70(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_homeScreenAlpha((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_homeScreenAlpha((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_70 ? ((double (*)(id, SEL))gOrig_Wave2_70)(self, _cmd) : 0.0;
 }
 
 static uint64_t bp27_Wave2_hook_71(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_homeScreenBackdropBlurType((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_homeScreenBackdropBlurType((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_71 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_71)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_72(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_isHomeScreenContentRequired((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_isHomeScreenContentRequired((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_72 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_72)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_73(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_isSwitcherWindowUserInteractionEnabled((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_isSwitcherWindowUserInteractionEnabled((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_73 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_73)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_74(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_isSwitcherWindowVisible((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_isSwitcherWindowVisible((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_74 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_74)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_75(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_isWallpaperRequiredForSwitcher((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_isWallpaperRequiredForSwitcher((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_75 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_75)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_76(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_shouldAcceleratedHomeButtonPressBegin((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_shouldAcceleratedHomeButtonPressBegin((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_76 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_76)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_77(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_shouldFireTransitionCompletionInDefaultRunLoopMode((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_shouldFireTransitionCompletionInDefaultRunLoopMode((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_77 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_77)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_78(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_shouldMatchMoveToIconView((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_shouldMatchMoveToIconView((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_78 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_78)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_79(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_shouldScaleOverlayToFillBoundsAtIndex((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_shouldScaleOverlayToFillBoundsAtIndex((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Wave2_79 ? ((uint64_t (*)(id, SEL, uint64_t))gOrig_Wave2_79)(self, _cmd, p0) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_80(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_shouldUpdateIconViewVisibility((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_shouldUpdateIconViewVisibility((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_80 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_80)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_81(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_topMostLayoutElements((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_topMostLayoutElements((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_81 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_81)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_82(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_visibleAppLayouts((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_visibleAppLayouts((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_82 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_82)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_83(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_wallpaperStyle((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_wallpaperStyle((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_83 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_83)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_84(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_wantsDockBehaviorAssertion((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_wantsDockBehaviorAssertion((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_84 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_84)(self, _cmd) : 0ULL;
 }
 
 static uint64_t bp27_Wave2_hook_85(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_wantsDockWindowLevelAssertion((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_wantsDockWindowLevelAssertion((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_85 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_85)(self, _cmd) : 0ULL;
 }
 
 static Lift27Rect bp27_Wave2_hook_86(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBFullScreenAppLayoutSwitcherModifier_fullScreenFrameForAppLayout((uint64_t)(uintptr_t)self, 0ULL, p0);
+        return bp27_w2_SBFullScreenAppLayoutSwitcherModifier_fullScreenFrameForAppLayout((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0);
     }
     return gOrig_Wave2_86 ? ((Lift27Rect (*)(id, SEL, uint64_t))gOrig_Wave2_86)(self, _cmd, p0) : (Lift27Rect){0,0,0,0};
 }
 
 static uint64_t bp27_Wave2_hook_87(id self, SEL _cmd) {
     if (bp27_Wave2_active()) {
-        return bp27_w2_SBFullScreenAppLayoutSwitcherModifier_homeAffordanceReuseIdentifier((uint64_t)(uintptr_t)self, 0ULL);
+        return bp27_w2_SBFullScreenAppLayoutSwitcherModifier_homeAffordanceReuseIdentifier((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd));
     }
     return gOrig_Wave2_87 ? ((uint64_t (*)(id, SEL))gOrig_Wave2_87)(self, _cmd) : 0ULL;
 }

@@ -8,12 +8,14 @@
 
 #import "Compat/BP27Compat.h"
 #import "WindowManager/BP27FlexibleLayout.h"
+#import "WindowManager/BP27WindowingModeCoordinator.h"
 #import <UIKit/UIKit.h>
 #import <objc/message.h>
 #import <objc/runtime.h>
 #include <math.h>
 
 extern BP27FlexibleWindowingAutoLayoutController *BP27_SharedLayoutController(void);
+extern BP27WindowingMode BP27_CurrentLiveMode(void);
 
 typedef struct { double x, y, w, h; } BP27Rect27;
 extern const char *bp27_autolayout_preflight_all(void);
@@ -53,8 +55,15 @@ id BP27_ApplyLiveAutoLayoutToModel(id model, CGRect containerBounds, id dragging
     NSArray *rawItems = ((NSArray *(*)(id, SEL))objc_msgSend)(model, @selector(items));
     if (![rawItems isKindOfClass:[NSArray class]] || rawItems.count == 0) return model;
 
+    BP27WindowingMode mode = BP27_CurrentLiveMode();
+    BOOL hideStrips = (mode != BP27WindowingModeStageManager) ||
+        CFPreferencesGetAppBooleanValue(CFSTR("SBChamoisHideStrips"), CFSTR("com.apple.springboard"), NULL);
+    BOOL hideDock = (mode != BP27WindowingModeStageManager) ||
+        CFPreferencesGetAppBooleanValue(CFSTR("SBChamoisHideDock"), CFSTR("com.apple.springboard"), NULL);
+
     // Fast signature check: skip full lifted pipeline during 120 Hz steady-state frames.
-    NSMutableString *sig = [NSMutableString stringWithFormat:@"%.0fx%.0f|d=%p|n=%lu",
+    NSMutableString *sig = [NSMutableString stringWithFormat:@"m=%ld|hs=%d|hd=%d|%.0fx%.0f|d=%p|n=%lu",
+                            (long)mode, hideStrips ? 1 : 0, hideDock ? 1 : 0,
                             containerBounds.size.width, containerBounds.size.height,
                             draggingItem, (unsigned long)rawItems.count];
     NSMutableArray<BP27AutoLayoutItem *> *layoutItems = [NSMutableArray arrayWithCapacity:rawItems.count];
@@ -79,9 +88,9 @@ id BP27_ApplyLiveAutoLayoutToModel(id model, CGRect containerBounds, id dragging
 
     BP27WindowingConfig *cfg = [BP27WindowingConfig defaultConfigForContainerBounds:containerBounds screenScale:2.0];
     cfg.statusBarHeight = 24.0;
-    cfg.dockHeightWithPadding = 0.0;
-    cfg.preferStripVisible = NO;
-    cfg.preferDockVisible = NO;
+    cfg.dockHeightWithPadding = hideDock ? 0.0 : 116.0;
+    cfg.preferStripVisible = !hideStrips;
+    cfg.preferDockVisible = !hideDock;
 
     BP27AutoLayoutSpace *space = [[BP27AutoLayoutSpace alloc] initWithItems:layoutItems];
     space.configuration = cfg;

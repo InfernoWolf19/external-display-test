@@ -24,6 +24,85 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = pathlib.Path(HERE).parent.parent
 sys.path.insert(0, HERE)
 
+EXT3_CLASSES = [
+    "SBFloatingDockController",
+    "SBFloatingDockRootViewController",
+    "SBFloatingDockSuggestionsViewController",
+    "SBFloatingDockSuggestionsModel",
+    "SBIndirectPanGestureRecognizer",
+    "SBChainableModifier",
+    "SBHomeGrabberView",
+    "SBFluidSwitcherSpaceOverlayAccessoryView",
+    "SBAppSwitcherContinuousExposeSwitcherModifier",
+    "SBSwitcherModifier",
+    "SBSceneResizeGestureSwitcherModifier",
+    "SBFluidSwitcherRootSwitcherModifier",
+    "SBSwitcherTransitionRequest",
+    "SBFluidSwitcherSpaceUnderlayAccessoryView",
+    "SBShelfLiveContentOverlay",
+    "SBFullScreenSwitcherLiveContentOverlayCoordinator",
+    "SBFluidSwitcherLayoutContext",
+    "SBSwitcherAnimationAttributes",
+    "SBAppSwitcherReusableSnapshotView",
+    "SBRevealContinuousExposeStripOverflowGestureModifier",
+]
+
+EXT4_CLASSES = [
+    "SBAbstractWindowSceneDelegate",
+    "SBWindowSceneStatusBarAssertionManager",
+    "SBWindowSceneStatusBarManager",
+    "SBWindowSceneStatusBarSettingsAssertion",
+    "SBWindowSceneStatusBarLayoutManager",
+    "SBWindowScene",
+    "SBWindowScenePIPManager",
+    "SBFluidSwitcherAppClipLiveContentOverlay",
+    "SBGestureSwitcherModifierEvent",
+    "SBReduceMotionHomeGestureSwitcherModifier",
+    "SBFullScreenToHomeSystemApertureSwitcherModifier",
+    "SBSwitcherAppSuggestionViewController",
+    "SBGridToActiveAppLayoutsSwitcherModifier",
+    "SBTransitionSwitcherModifier",
+    "SBMainDisplayLayoutState",
+    "SBSwitcherLayoutTransitionNotes",
+    "SBShelfRootSwitcherModifier",
+    "SBSwitcherSnapshotImageView",
+    "SBShelfZoomTransitionModifier",
+    "SBAppExposeGridSwitcherModifier",
+    "SBShelfExpansionSwitcherModifier",
+    "SBFullScreenToHomeSlideOverSwitcherModifier",
+    "SBCrossfadeDosidoSwitcherModifier",
+    "SBSwipeToKillSwitcherModifier",
+    "SBHomeGestureDockSwitcherModifier",
+]
+
+EXT5_CLASSES = [
+    "SBExternalDisplayCoverSheetController",
+    "SBExternalDisplayCoverSheetViewController",
+    "SBSwitcherWallpaperPageContentView",
+    "SBSwitcherAppSuggestionBannerView",
+    "SBShelfLiveContentOverlayCoordinator",
+    "SBFluidSwitcherButton",
+    "SBAppDragAndDropGestureSwitcherModifier",
+    "SBMainSwitcherRootSwitcherModifier",
+    "SBFullScreenToHomePIPSwitcherModifier",
+    "SBEntityRemovalToHomeSwitcherModifier",
+    "SBChainableModifierEventResponse",
+    "SBArcSwipeSwitcherModifier",
+    "SBAppSwitcherTransientOverlayPageContentView",
+    "SBSplitRemovalSwitcherModifier",
+    "SBHomeToDeckSwitcherModifier",
+    "SBDeviceApplicationSceneHandle",
+    "SBDeviceApplicationSceneViewController",
+    "SBMainDisplaySceneLayoutStatusBarView",
+    "SBWorkspaceApplicationSceneTransitionContext",
+    "SBToAppsWorkspaceTransaction",
+    "SBViewMorphAnimator",
+    "SBAppViewController",
+    "SBUIAnimationController",
+    "SBHomeScreenOverlayController",
+    "SBHomeScreenOverlayViewController",
+]
+
 EXT2_CLASSES = [
     "SBDeckSwitcherModifier",
     "SBShelfCarouselSwitcherModifier",
@@ -70,19 +149,25 @@ KNOWN_MISSING_160_GSYMS = {
     "_STUIBackgroundActivityIdentifiersForStyleOverrides",
     "_OUTLINED_FUNCTION_2",
     "_SBSwitcherShelfPresentationAttributesMake",
+    "_SBLogCommon",
+    "_SBOcclusionStateIsOccluded",
+    "_SBWorkspaceSuspendActiveDisplay",
+    "_SBFIsChamoisWindowingUIAvailable",
+    "_SBFIsFlexibleWindowingUIAvailable",
 }
 
 IPSW = "/Users/infernowolf19/Downloads/stage-manager/analysis/tools/ipsw"
 DSC160 = "/Users/infernowolf19/Downloads/stage-manager/analysis/dsc160/com.apple.dyld/dyld_shared_cache_arm64e"
+GSYM_CACHE_PATH = pathlib.Path("/Users/infernowolf19/Downloads/stage-manager/analysis/a2c_cache/dsc160_gsym_cache.json")
 
 
-def _collect_existing_hooks() -> set:
+def _collect_existing_hooks(skip_file: str = "") -> set:
     done = set()
     for mp_path in (ROOT / "specs" / "LIFTS").glob("*_manifest.json"):
         for it in json.loads(mp_path.read_text()):
             done.add((it["cls"], it["sel"]))
     for mf in list((ROOT / "WindowManager").glob("BP27*.m")) + [ROOT / "SystemUI" / "BP27TopAffordance.m"]:
-        if mf.name == "BP27ExtHooks.m":
+        if skip_file and mf.name == skip_file:
             continue
         for m in re.finditer(r'objc_getClass\("([^"]+)"\);\s*SEL s = NSSelectorFromString\(@"([^"]+)"\)', mf.read_text()):
             done.add((m.group(1), m.group(2)))
@@ -118,7 +203,7 @@ def _worker(args):
         if not r16 or r16 != r27 or len(a16) != len(a27):
             abi_skip += 1
             continue
-        if any((x1 in ("double", "float", "CGFloat")) != (x2 in ("double", "float", "CGFloat")) or ("struct " in x1) != ("struct " in x2) for x1, x2 in zip(a16, a27)):
+        if any((x1 in ("double", "float", "CGFloat")) != (x2 in ("double", "float", "CGFloat")) or (bool(re.match(r"^struct ", x1)) and not x1.endswith("*")) != (bool(re.match(r"^struct ", x2)) and not x2.endswith("*")) for x1, x2 in zip(a16, a27)):
             abi_skip += 1
             continue
         sels.append(k)
@@ -129,8 +214,8 @@ def _worker(args):
     skipped = list(res["skipped"]) + [(cls_name, "", "abi mismatch")] * abi_skip
     for it in res["lifted"]:
         body = it["src"]
-        if "/* const_addr" in body:
-            skipped.append((cls_name, it["sel_key"], "const_addr"))
+        if "/* const_addr" in body or "SB((float)" in body:
+            skipped.append((cls_name, it["sel_key"], "const_addr_or_float"))
             continue
         copies = set(re.findall(r"X\[(19|2[0-8])\]\s*=\s*\(uint64_t\)\(X\[0\]\)", body)) | {"0"}
         pat = r"(?:LD|ST)\d+\(\(?(?:X\[(?:" + "|".join(sorted(copies)) + r")\]\s*\+\s*\(\d+LL\))"
@@ -160,14 +245,15 @@ def _worker(args):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--tag", default="ext", choices=["ext", "ext2"])
+    ap.add_argument("--tag", default="ext", choices=["ext", "ext2", "ext3", "ext4", "ext5"])
     ap.add_argument("--max-insns", type=int, default=220)
     args = ap.parse_args()
     tag = args.tag
     tag_cap = tag.capitalize()
-    cls_list = EXT2_CLASSES if tag == "ext2" else EXT_CLASSES
+    cls_map = {"ext": EXT_CLASSES, "ext2": EXT2_CLASSES, "ext3": EXT3_CLASSES, "ext4": EXT4_CLASSES, "ext5": EXT5_CLASSES}
+    cls_list = cls_map[tag]
     max_insns = args.max_insns
-    already = _collect_existing_hooks()
+    already = _collect_existing_hooks(skip_file=f"BP27{tag_cap}Hooks.m")
     jobs = [(c, max_insns, f"bp27_{tag}", already) for c in cls_list]
     print(f"[{tag}] Scanning {len(jobs)} extended SB* classes with 6 workers (max_insns={max_insns})...", flush=True)
 
@@ -203,7 +289,15 @@ def main():
                 if gn not in inter:
                     gsyms.add(gn)
 
+    gsym_cache = {}
+    if GSYM_CACHE_PATH.exists():
+        gsym_cache = json.loads(GSYM_CACHE_PATH.read_text())
+    for ms in KNOWN_MISSING_160_GSYMS:
+        gsym_cache[ms] = False
+
     def _chk(s):
+        if s in gsym_cache:
+            return (s, bool(gsym_cache[s]))
         try:
             r = subprocess.run([IPSW, "dyld", "symaddr", DSC160, s], capture_output=True, text=True, timeout=15)
             return (s, bool(r.stdout.strip()))
@@ -212,10 +306,15 @@ def main():
             return (s, False)
 
     missing_now = set()
+    to_check = sorted(s for s in gsyms if s not in gsym_cache)
+    print(f"[{tag}] Checking {len(to_check)} new gsym(s) against dsc160 ({len(gsyms) - len(to_check)} cached)...", flush=True)
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
         for s, ok in ex.map(_chk, sorted(gsyms)):
+            gsym_cache[s] = bool(ok)
             if not ok:
                 missing_now.add(s)
+    GSYM_CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    GSYM_CACHE_PATH.write_text(json.dumps(dict(sorted(gsym_cache.items())), indent=2) + "\n")
     if missing_now:
         print(f"Filtering out newly discovered missing dsc160 gsyms: {sorted(missing_now)}", flush=True)
         kept2 = []

@@ -25,6 +25,7 @@ MISSING_160_GSYMS = {
     "_NSIntersectionRange",
     "_OUTLINED_FUNCTION_2",
     "_SBSwitcherShelfPresentationAttributesMake",
+    "_NSRequestConcreteImplementation",
 }
 
 FORCE_QUARANTINE = {
@@ -59,6 +60,7 @@ PAIRS = [
     ("BP27BlockLift.gen.c", "blocks_manifest.json"),
     ("BP27ExtLift.gen.c",   "ext_manifest.json"),
     ("BP27Ext2Lift.gen.c",  "ext2_manifest.json"),
+    ("BP27Ext3Lift.gen.c",  "ext3_manifest.json"),
 ]
 
 

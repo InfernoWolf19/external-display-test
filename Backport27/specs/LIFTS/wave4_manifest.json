@@ -936,17 +936,6 @@
   },
   {
     "cls": "SBFluidSwitcherGestureWorkspaceTransaction",
-    "sel": "_gestureType",
-    "is_class": false,
-    "cname": "bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction__gestureType",
-    "sig": "x,x",
-    "ret": "x",
-    "va": "0x22adeca78",
-    "insns": 15,
-    "exists_160": true
-  },
-  {
-    "cls": "SBFluidSwitcherGestureWorkspaceTransaction",
     "sel": "_sceneUpdateTransactionIsForLiveResize:",
     "is_class": false,
     "cname": "bp27_wave4_SBFluidSwitcherGestureWorkspaceTransaction__sceneUpdateTransactionIsForLiveResize",

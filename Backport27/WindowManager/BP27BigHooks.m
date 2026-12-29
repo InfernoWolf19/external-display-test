@@ -6,6 +6,7 @@
 #import "WindowManager/BP27WindowingModeCoordinator.h"
 #import <objc/runtime.h>
 #include <stdint.h>
+#include <string.h>
 
 typedef struct { double x, y; } Lift27Point;
 typedef struct { double w, h; } Lift27Size;
@@ -13,6 +14,7 @@ typedef struct { double x, y, w, h; } Lift27Rect;
 typedef struct { double top, left, bottom, right; } Lift27Insets;
 
 extern BP27WindowingMode BP27_CurrentLiveMode(void);
+static inline uint64_t bp27_sel_u64(SEL s) { uint64_t v = 0; memcpy(&v, &s, sizeof(s)); return v; }
 extern const char *bp27_big_preflight_all(void);
 
 static BOOL gBigReady;
@@ -26,7 +28,7 @@ static IMP gOrig_Big_0;
 
 static void bp27_Big_hook_0(id self, SEL _cmd, uint64_t p0) {
     if (bp27_Big_active()) {
-        bp27_big_SBFluidSwitcherItemContainerHeaderView__handleTapGestureRecognizer((uint64_t)(uintptr_t)self, 0ULL, p0); return;
+        bp27_big_SBFluidSwitcherItemContainerHeaderView__handleTapGestureRecognizer((uint64_t)(uintptr_t)self, bp27_sel_u64(_cmd), p0); return;
     }
     if (gOrig_Big_0) ((void (*)(id, SEL, uint64_t))gOrig_Big_0)(self, _cmd, p0);
 }

@@ -411,7 +411,7 @@ void bp27_wave5_SBTopAffordanceViewController_setOverrideUserInterfaceStyle(uint
     X[8] = (uint64_t)(0x1f6603000ULL); /* adrp x8 */
     X[1] = (uint64_t)((uint64_t)SEL(LIFT27_SELS, 0)); /* methname */
     X[0] = (uint64_t)(X[31]);
-    CALLSUPER(x);
+    CALLSUPER(v);
     X[0] = (uint64_t)(X[19]);
     X[1] = (uint64_t)SEL(LIFT27_SELS, 1); CALLMSG(v);
     { uint64_t a_ = (X[31] + (32LL)); X[29] = (uint64_t)(LD64(a_)); X[30] = (uint64_t)(LD64(a_ + 8)); }
@@ -580,7 +580,7 @@ uint64_t bp27_wave5_SBTopAffordanceViewController_transientUIHandledTouch_withSy
     VR[0][0] = VR[8][0]; VR[0][1] = VR[8][1];
     VR[1][0] = VR[9][0]; VR[1][1] = VR[9][1];
     X[2] = (uint64_t)(X[22]);
-    X[1] = (uint64_t)SEL(LIFT27_SELS, 3); CALLMSG(x);
+    X[1] = (uint64_t)SEL(LIFT27_SELS, 3); CALLMSG(point);
     VR[8][0] = VR[0][0]; VR[8][1] = VR[0][1];
     VR[9][0] = VR[1][0]; VR[9][1] = VR[1][1];
     RT_RELEASE(((void *)X[22]));
@@ -720,7 +720,7 @@ Lift27Insets bp27_wave5_SBTopAffordanceViewController__safeAreaEdgeInsetsForSett
     RT_RELEASE(((void *)X[19]));
     X[0] = (uint64_t)(X[21]);
     X[2] = (uint64_t)(X[22]);
-    X[1] = (uint64_t)SEL(LIFT27_SELS, 3); CALLMSG(x);
+    X[1] = (uint64_t)SEL(LIFT27_SELS, 3); CALLMSG(insets);
     VR[8][0] = VR[0][0]; VR[8][1] = VR[0][1];
     VR[9][0] = VR[1][0]; VR[9][1] = VR[1][1];
     VR[10][0] = VR[2][0]; VR[10][1] = VR[2][1];

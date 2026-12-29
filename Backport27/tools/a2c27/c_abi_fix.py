@@ -139,6 +139,25 @@ EXACT_FN_RET = {
     "_UIRectCenteredAboutPointScale": "rect",
     "_UIRectCenteredRect": "rect",
     "_UIRectCenteredXInRect": "rect",
+    # ext3 verified AAPCS64 return kinds
+    "_BSContinuousMachTimeNow": "d",
+    "_BSRectRoundForScale": "rect",
+    "_BSSettingFlagIsYes": "x",
+    "_BSUIConstrainValueToIntervalWithRubberBand": "d",
+    "_CGRectDivide": "v",
+    "_SBIconLocationGroupAddLocation": "x",
+    "_SBLayoutDefaultSideLayoutElementWidth": "d",
+    "_SBLayoutRoleIsValid": "x",
+    "_SBLogAppSwitcher": "x",
+    "_SBScreenDisplayCornerRadius": "d",
+    "_UIRectInset": "rect",
+    "_UIRectIntegralWithScale": "rect",
+    "__SBIndirectGestureLog": "x",
+    "__SBOrientedPointerLocation": "point",
+    "__UISystemGestureLocationForTouchInView": "point",
+    "_arc4random": "x",
+    "_kdebug_trace": "x",
+    "_objc_opt_self": "x",
 }
 
 
