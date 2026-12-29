@@ -902,6 +902,15 @@
   "subject": "Backport27 ext2 15-class pass (+794m/+705 hooks), fix nested-struct/ptr-struct/float ABI & LiftRT cache",
   "version": "0.1.0+53.7c874e3"
  },
+ "com.infernowolf19.backport27:0.1.0+54.18bfa95": {
+  "date": "2026-12-29T10:44:34Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+54.18bfa95_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 54,
+  "sha": "18bfa95833fec82ab68f49e063c8d31b2b2697b5",
+  "subject": "Backport27 ext3 20-class pass (+598m/+447 hooks), fix 112 CALLMSG/CALLSUPER/NSRange ABIs & _cmd forwarding",
+  "version": "0.1.0+54.18bfa95"
+ },
  "com.infernowolf19.backport27:0.1.0+6.b34bed4": {
   "date": "2026-12-28T23:26:54Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+6.b34bed4_iphoneos-arm64.deb",
