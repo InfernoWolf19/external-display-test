@@ -929,6 +929,15 @@
   "subject": "Backport27 ext6-ext9 81-class passes (+680m/+560 hooks, 291/291 Unicorn) + 1:1 SUIWK/SpringBoardDisplay/UIKit-MenuBar IPC",
   "version": "0.1.0+56.347ef2e"
  },
+ "com.infernowolf19.backport27:0.1.0+57.f038b0a": {
+  "date": "2026-12-29T11:31:41Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+57.f038b0a_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 57,
+  "sha": "f038b0aad3fa6acb14ca50fe715e7cc325981c5c",
+  "subject": "Fix 346 raw 27.3.1 self+offset/weak-ivar memory-corruption bugs (-166 unsafe hooks), fold os_log/dso_handle, add ext10-ext12 (+720m/+561 hooks, 156/156 Unicorn), PTR settings",
+  "version": "0.1.0+57.f038b0a"
+ },
  "com.infernowolf19.backport27:0.1.0+6.b34bed4": {
   "date": "2026-12-28T23:26:54Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+6.b34bed4_iphoneos-arm64.deb",

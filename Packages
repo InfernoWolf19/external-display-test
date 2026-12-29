@@ -1322,6 +1322,27 @@ Package: com.infernowolf19.backport27
 Name: Backport27
 Description: Faithful backport of iPadOS 27.3.1 (24C101) Extended Display, Stage Manager, and Windowed Mode — plus affected daemons and clients (SpringBoard, backboardd, pointeruid, audio routing, UIKit, AVKit) — to iPadOS 16.0 (20A8372). Reboot userspace after installing.
  .
+ Build 57, commit f038b0a: Fix 346 raw 27.3.1 self+offset/weak-ivar memory-corruption bugs (-166 unsafe hooks), fold os_log/dso_handle, add ext10-ext12 (+720m/+561 hooks, 156/156 Unicorn), PTR settings
+Maintainer: infernowolf19
+Author: infernowolf19
+Section: Tweaks
+Depends: mobilesubstrate
+Recommends: preferenceloader
+Conflicts: com.infernowolf19.backport162, com.infernowolf19.backport162bbd, com.infernowolf19.extendeddisplayenabler, com.infernowolf19.stagemanagertoggle, com.infernowolf19.speakerpicker, com.infernowolf19.audiorouteprobe, com.infernowolf19.switcherdismissfix
+Replaces: com.infernowolf19.backport162, com.infernowolf19.backport162bbd, com.infernowolf19.extendeddisplayenabler, com.infernowolf19.stagemanagertoggle, com.infernowolf19.speakerpicker, com.infernowolf19.audiorouteprobe, com.infernowolf19.switcherdismissfix
+Architecture: iphoneos-arm64
+Version: 0.1.0+57.f038b0a
+Installed-Size: 15656
+Filename: debs/com.infernowolf19.backport27_0.1.0+57.f038b0a_iphoneos-arm64.deb
+Size: 3317466
+MD5sum: dac8960ec68f63e2cb7d96ccf7961f38
+SHA1: 40d7c7f512e18c335b415398fc3a7ad9528d004c
+SHA256: c74919f6225875a7d3eb4b3f1f55d7d49b92cffef1436155eb89041fc5773b82
+
+Package: com.infernowolf19.backport27
+Name: Backport27
+Description: Faithful backport of iPadOS 27.3.1 (24C101) Extended Display, Stage Manager, and Windowed Mode — plus affected daemons and clients (SpringBoard, backboardd, pointeruid, audio routing, UIKit, AVKit) — to iPadOS 16.0 (20A8372). Reboot userspace after installing.
+ .
  Build 56, commit 347ef2e: Backport27 ext6-ext9 81-class passes (+680m/+560 hooks, 291/291 Unicorn) + 1:1 SUIWK/SpringBoardDisplay/UIKit-MenuBar IPC
 Maintainer: infernowolf19
 Author: infernowolf19
