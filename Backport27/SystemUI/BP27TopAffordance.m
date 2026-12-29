@@ -156,6 +156,24 @@ static BOOL bp27_is_double_tap_zoom_enabled(void) {
                                            CFSTR("com.apple.springboard"), NULL) != 0;
 }
 
+static BOOL bp27_toggle_zoom_on_vc(UIViewController *vc, NSString *source) {
+    if (!vc) return NO;
+    BP27_SetTiledZoneForBundle(nil, -1);
+    UIAction *act = BP27_GetObjIvar(vc, "_maximizationAction");
+    id delegate = [vc respondsToSelector:@selector(delegate)] ? ((id (*)(id, SEL))objc_msgSend)(vc, @selector(delegate)) : nil;
+    SEL haSel = NSSelectorFromString(@"_topAffordanceViewController:handleActionType:transitionSource:");
+    if (delegate && [delegate respondsToSelector:haSel]) {
+        BP27_Log("topaff", @"double-tap zoom (%@) -> delegate handleActionType:9 (title=%@)",
+                 source, [act respondsToSelector:@selector(title)] ? act.title : @"?");
+        ((void (*)(id, SEL, id, long long, long long))objc_msgSend)(delegate, haSel, vc, 9LL, 1LL);
+        return YES;
+    }
+    BP27_Log("topaff", @"double-tap zoom (%@) -> _maximizationAction title=%@",
+             source, [act respondsToSelector:@selector(title)] ? act.title : @"?");
+    bp27_fire_ui_action(vc, "_maximizationAction");
+    return YES;
+}
+
 static BOOL bp27_fire_double_tap_zoom_active(NSString *source, CGPoint ptInBar) {
     if (!bp27_is_double_tap_zoom_enabled()) return NO;
     // Ignore double taps on the traffic-lights region itself (LTR leading 0..124 / RTL trailing).
@@ -178,9 +196,7 @@ static BOOL bp27_fire_double_tap_zoom_active(NSString *source, CGPoint ptInBar) 
         if (!best && vc.view.alpha > 0.05) best = vc;
     }
     if (!best) return NO;
-    BP27_Log("topaff", @"double-tap top bar (%@ @ %.0f,%.0f) -> _maximizationAction", source, ptInBar.x, ptInBar.y);
-    bp27_fire_ui_action(best, "_maximizationAction");
-    return YES;
+    return bp27_toggle_zoom_on_vc(best, [NSString stringWithFormat:@"%@ @ %.0f,%.0f", source, ptInBar.x, ptInBar.y]);
 }
 
 static IMP gOrigViewDidLoad;
@@ -465,11 +481,7 @@ shouldRecognizeSimultaneouslyWithGestureRecognizer:(UIGestureRecognizer *)other 
     if (!BP27_SwitchEnabled("top_affordance") || BP27_CurrentLiveMode() == BP27WindowingModeOff) return;
     if (!CFPreferencesGetAppBooleanValue(CFSTR("SBFlexibleWindowingDoubleTapTopOfWindowToZoomEnabled"),
                                          CFSTR("com.apple.springboard"), NULL)) return;
-    UIAction *act = BP27_GetObjIvar(self.affordanceVC, "_maximizationAction");
-    BP27_Log("topaff", @"double-tap top of window -> _maximizationAction title=%@ (view=%@)",
-             [act respondsToSelector:@selector(title)] ? act.title : @"?",
-             NSStringFromClass(gr.view.class));
-    if (self.affordanceVC) bp27_fire_ui_action(self.affordanceVC, "_maximizationAction");
+    bp27_toggle_zoom_on_vc(self.affordanceVC, NSStringFromClass(gr.view.class));
 }
 - (void)windowControlsViewController:(BP27WindowControlsViewController *)controller didSelectTilingZone:(BP27TilingZone)zone {
     (void)controller;
@@ -533,7 +545,9 @@ static void bp27_apply_leading_sb_shift(UIView *sbHostView, BOOL active) {
             if ([cv isKindOfClass:[UIView class]]) {
                 if (fabs(cv.transform.tx - tx) > 0.5) {
                     cv.transform = active ? CGAffineTransformMakeTranslation(tx, 0.0) : CGAffineTransformIdentity;
-                    BP27_Log("topaff", @"shifted _UIStatusBar leading contentView tx=%.0f", tx);
+                    BP27_Log("topaff", @"shifted _UIStatusBar leading contentView tx=%.0f frame=%.0f,%.0f %.0fx%.0f winH=%d sbA=%.2f",
+                             tx, cv.frame.origin.x, cv.frame.origin.y, cv.frame.size.width, cv.frame.size.height,
+                             modern.window.hidden ? 1 : 0, modern.alpha);
                 }
                 return;
             }

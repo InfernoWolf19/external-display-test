@@ -200,12 +200,12 @@ id BP27_ApplyLiveAutoLayoutToModel(id model, CGRect containerBounds, id dragging
         gTiledBundleID = nil;
         gTiledZone = -1;
     }
-    if (!draggingItem && layoutItems.count == 1 && containerBounds.size.width > 900.0) {
+    if (!draggingItem && layoutItems.count == 1 && containerBounds.size.width > 400.0) {
         BP27AutoLayoutItem *only = layoutItems[0];
         BOOL pinned = NO;
+        BOOL wideStrip = (mode == BP27WindowingModeStageManager && !hideStrips && stripVis && containerBounds.size.width > 900.0);
         if (gTiledBundleID.length && gTiledZone > 0 && [only.identifier containsString:gTiledBundleID]) {
-            double stripClear = (mode == BP27WindowingModeStageManager && !hideStrips && stripVis)
-                ? MAX(cfg.stripWidth + 16.0, 120.0) : 12.0;
+            double stripClear = wideStrip ? MAX(cfg.stripWidth + 16.0, 120.0) : 12.0;
             double topClear = 24.0;
             double botClear = (!hideDock && dockVis) ? 104.0 : 12.0;
             pinned = bp27_apply_tiled_zone_center(only, containerBounds, stripClear, topClear, botClear, gTiledZone);
@@ -215,7 +215,7 @@ id BP27_ApplyLiveAutoLayoutToModel(id model, CGRect containerBounds, id dragging
                                                only.size.width, only.size.height);
             }
         }
-        if (!pinned && mode == BP27WindowingModeStageManager && !hideStrips && stripVis) {
+        if (!pinned && wideStrip) {
             double stripClear = MAX(cfg.stripWidth + 16.0, 120.0);
             double maxRight = CGRectGetMaxX(containerBounds) - 12.0;
             double left = only.position.x - only.size.width * 0.5;
