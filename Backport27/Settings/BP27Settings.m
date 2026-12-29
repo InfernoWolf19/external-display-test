@@ -1,24 +1,17 @@
 // BP27Settings.m - Native Settings.app (com.apple.Preferences) integration for Backport27.
-// Lazily hooks DisplayAndBrightnessSettings.framework when loaded:
-//   1. Bypasses 16.0's SBChamoisWindowingEverEnabled first-run education gate in
-//      -[DBSMultitaskingContinuousExposeController setContinuousExposeEnabled:specifier:]
-//      (matching iPadOS 27.3.1, where chamoisEverEnabled was removed).
-//   2. Adds native iPadOS 27.3.1 Multitasking & Windowing Mode controls inside Apple's own
-//      Settings -> Home Screen & Dock -> Multitasking pane using the exact defaults keys
-//      extracted from iPadOS 27.3.1 (24C101) SBAppSwitcherDefaults:
-//        - SBMedusaMultitaskingEnabled
-//        - SBChamoisWindowingEnabled
-//        - SBFlexibleWindowingDoubleTapTopOfWindowToZoomEnabled
-//        - SBFlexibleWindowingManualStageCreationShouldRestorePreviousOpenWindows
-//        - SBFlexibleWindowingAutomaticStageCreationEnabledExternal
-//        - SBShouldToggleExternalDisplayMirroringWhenWindowManagementStyleUpdates
-//   3. Updates -[DBSHomeScreenPadListController continuousExposeState:] summary to display
-//      "Off", "Windowed Apps", or "Stage Manager".
+// Replaces the generic text radio list with a native Apple-style 3-card VISUAL preview picker
+// directly inside Settings -> Home Screen & Dock -> Multitasking:
+//   - Full Screen Apps (0): chamois=NO,  medusa=NO
+//   - Windowed Apps    (1): chamois=YES, medusa=YES, hideStrips=YES, hideDock=YES (live free-form stage + traffic lights)
+//   - Stage Manager    (2): chamois=YES, medusa=YES, restores Stage Manager strip/dock prefs
+//
+// Also bypasses 16.0's SBChamoisWindowingEverEnabled first-run education gate, exposes the real
+// 27.3.1 SBAppSwitcherDefaults option switches, and updates the Home Screen & Dock summary cell.
 //
 // Kill switches (checked at call time, cached 1 s, no respring needed):
 //   <jbroot>/tmp/Backport27.off.all
-//   <jbroot>/tmp/Backport27.off.smtoggle         (education bypass)
-//   <jbroot>/tmp/Backport27.off.native_settings  (27.3.1 native Settings rows)
+//   <jbroot>/tmp/Backport27.off.smtoggle
+//   <jbroot>/tmp/Backport27.off.native_settings
 
 #import <Foundation/Foundation.h>
 #import <UIKit/UIKit.h>
@@ -39,12 +32,15 @@ static CFStringRef const kSBDomain = CFSTR("com.apple.springboard");
 static NSString *const kEnablementChangedNotif = @"DBSMultitaskingContinuousExposeEnablementChanged";
 static const char *const kModeChangedDarwin = "com.infernowolf19.backport27.windowing_mode_changed";
 
-// Exact keys verified from iPadOS 27.3.1 (24C101) SBAppSwitcherDefaults _bindAndRegisterDefaults.
+static CFStringRef const kKeyLiveMode = CFSTR("BP27WindowingMode");
 static CFStringRef const kKeyChamoisEnabled = CFSTR("SBChamoisWindowingEnabled");
 static CFStringRef const kKeyMedusaEnabled = CFSTR("SBMedusaMultitaskingEnabled");
+static CFStringRef const kKeyHideStrips = CFSTR("SBChamoisHideStrips");
+static CFStringRef const kKeyHideDock = CFSTR("SBChamoisHideDock");
+static CFStringRef const kKeyStageHideStrips = CFSTR("BP27StageManagerHideStrips");
+static CFStringRef const kKeyStageHideDock = CFSTR("BP27StageManagerHideDock");
 static CFStringRef const kKeyPrevNonStage = CFSTR("BP27PreviousNonStageWindowingMode");
-static NSString *const kKeyHideStrips = @"SBChamoisHideStrips";
-static NSString *const kKeyHideDock = @"SBChamoisHideDock";
+
 static NSString *const kKeyHideStripsExt = @"SBChamoisHideStripsExternal";
 static NSString *const kKeyHideDockExt = @"SBChamoisHideDockExternal";
 static NSString *const kKeyDoubleTapZoom = @"SBFlexibleWindowingDoubleTapTopOfWindowToZoomEnabled";
@@ -52,21 +48,22 @@ static NSString *const kKeyRestoreWindows = @"SBFlexibleWindowingManualStageCrea
 static NSString *const kKeyAutoStageExternal = @"SBFlexibleWindowingAutomaticStageCreationEnabledExternal";
 static NSString *const kKeySyncMirroring = @"SBShouldToggleExternalDisplayMirroringWhenWindowManagementStyleUpdates";
 
-static os_log_t gLog;
-static BOOL gHookedDBS;
-static char gTmpDir[900];
-
-static IMP gOrigSetCEEnabled;
-static IMP gOrigSpecifiers;
-static IMP gOrigDidSelectRow;
-static IMP gOrigCEState;
-
-// Windowing mode constants (matching iPadOS 27.3.1 Multitasking & Gestures choices).
 typedef NS_ENUM(NSInteger, BP27WindowingMode) {
     BP27WindowingModeOff = 0,
     BP27WindowingModeWindowed = 1,
     BP27WindowingModeStageManager = 2,
 };
+
+static os_log_t gLog;
+static BOOL gHookedDBS;
+static char gTmpDir[900];
+static Class gPickerCellClass;
+
+static IMP gOrigSetCEEnabled;
+static IMP gOrigSpecifiers;
+static IMP gOrigCellForRow;
+static IMP gOrigHeightForRow;
+static IMP gOrigCEState;
 
 static bool bp27s_flag_off(const char *name, uint64_t *next, bool *last) {
     uint64_t now = clock_gettime_nsec_np(CLOCK_UPTIME_RAW);
@@ -104,205 +101,362 @@ static void bp27s_set_pref_bool(CFStringRef key, BOOL value) {
 }
 
 static BP27WindowingMode bp27s_current_mode(void) {
-    BOOL chamois = bp27s_pref_bool(kKeyChamoisEnabled, NO);
-    BOOL medusa = bp27s_pref_bool(kKeyMedusaEnabled, NO);
-    if (chamois && !medusa) {
-        // Canonical conflict repair: matches BP27WindowingModeCoordinator resolveFromMedusa:chamois:
-        bp27s_set_pref_bool(kKeyMedusaEnabled, YES);
-        return BP27WindowingModeStageManager;
+    Boolean exists = false;
+    CFIndex val = CFPreferencesGetAppIntegerValue(kKeyLiveMode, kSBDomain, &exists);
+    if (exists) {
+        if (val == BP27WindowingModeWindowed) return BP27WindowingModeWindowed;
+        if (val == BP27WindowingModeStageManager) return BP27WindowingModeStageManager;
+        return BP27WindowingModeOff;
     }
-    if (chamois) return BP27WindowingModeStageManager;
-    return medusa ? BP27WindowingModeWindowed : BP27WindowingModeOff;
+    BOOL chamois = bp27s_pref_bool(kKeyChamoisEnabled, NO);
+    return chamois ? BP27WindowingModeStageManager : BP27WindowingModeOff;
 }
 
 static void bp27s_apply_mode(BP27WindowingMode mode) {
-    BP27WindowingMode fromMode = bp27s_current_mode();
+    BP27WindowingMode prev = bp27s_current_mode();
+    // Save user's Stage Manager strip/dock preferences when leaving Stage Manager.
+    if (prev == BP27WindowingModeStageManager && mode != BP27WindowingModeStageManager) {
+        bp27s_set_pref_bool(kKeyStageHideStrips, bp27s_pref_bool(kKeyHideStrips, NO));
+        bp27s_set_pref_bool(kKeyStageHideDock, bp27s_pref_bool(kKeyHideDock, NO));
+    }
     if (mode != BP27WindowingModeStageManager) {
         CFPreferencesSetAppValue(kKeyPrevNonStage, (__bridge CFNumberRef)@(mode), kSBDomain);
-    } else if (fromMode != BP27WindowingModeStageManager) {
-        CFPreferencesSetAppValue(kKeyPrevNonStage, (__bridge CFNumberRef)@(fromMode), kSBDomain);
+    } else if (prev != BP27WindowingModeStageManager) {
+        CFPreferencesSetAppValue(kKeyPrevNonStage, (__bridge CFNumberRef)@(prev), kSBDomain);
     }
-    BOOL medusa = (mode != BP27WindowingModeOff);
-    BOOL chamois = (mode == BP27WindowingModeStageManager);
-    bp27s_set_pref_bool(kKeyMedusaEnabled, medusa);
-    bp27s_set_pref_bool(kKeyChamoisEnabled, chamois);
+
+    CFPreferencesSetAppValue(kKeyLiveMode, (__bridge CFNumberRef)@(mode), kSBDomain);
+    if (mode == BP27WindowingModeOff) {
+        bp27s_set_pref_bool(kKeyMedusaEnabled, NO);
+        bp27s_set_pref_bool(kKeyChamoisEnabled, NO);
+    } else if (mode == BP27WindowingModeWindowed) {
+        // LIVE free-form windowing: keep 16.0 multi-window host ON with strip & dock hidden.
+        bp27s_set_pref_bool(kKeyMedusaEnabled, YES);
+        bp27s_set_pref_bool(kKeyHideStrips, YES);
+        bp27s_set_pref_bool(kKeyHideDock, YES);
+        bp27s_set_pref_bool(kKeyChamoisEnabled, YES);
+    } else {
+        // Stage Manager: multi-window host ON with saved strip/dock visibility restored.
+        bp27s_set_pref_bool(kKeyMedusaEnabled, YES);
+        bp27s_set_pref_bool(kKeyHideStrips, bp27s_pref_bool(kKeyStageHideStrips, NO));
+        bp27s_set_pref_bool(kKeyHideDock, bp27s_pref_bool(kKeyStageHideDock, NO));
+        bp27s_set_pref_bool(kKeyChamoisEnabled, YES);
+    }
+    CFPreferencesAppSynchronize(kSBDomain);
+
     [[NSNotificationCenter defaultCenter] postNotificationName:kEnablementChangedNotif object:nil];
     notify_post(kModeChangedDarwin);
-    os_log(gLog, "Backport27Settings: applied windowing mode %ld (medusa=%d chamois=%d)",
-           (long)mode, medusa ? 1 : 0, chamois ? 1 : 0);
+    os_log(gLog, "Backport27Settings: applied live visual mode %ld", (long)mode);
 }
 
-// Dynamic PSSpecifier builders (no hard link requirement against private Preferences.framework).
-static id bp27s_group_specifier(NSString *name, NSString *specId, NSString *footer, BOOL isRadioGroup) {
-    Class PSSpec = NSClassFromString(@"PSSpecifier");
-    if (!PSSpec) return nil;
-    id spec = ((id (*)(id, SEL, id, id))objc_msgSend)(
-        PSSpec, @selector(groupSpecifierWithID:name:), specId, name);
-    if (!spec) return nil;
-    if (footer.length) {
-        ((void (*)(id, SEL, id, id))objc_msgSend)(
-            spec, @selector(setProperty:forKey:), footer, @"footerText");
+// ------------------------------------------------------------------ Visual 3-card preview picker
+
+@interface BP27MultitaskingOptionCard : UIControl
+@property (nonatomic) BP27WindowingMode mode;
+@property (nonatomic, strong) UIView *screenView;
+@property (nonatomic, strong) UIView *checkBadge;
+@property (nonatomic, strong) UIImageView *checkIcon;
+@property (nonatomic, strong) UILabel *titleLabel;
+@property (nonatomic, strong) NSArray<UIView *> *animatedPieces;
+- (instancetype)initWithMode:(BP27WindowingMode)mode title:(NSString *)title;
+- (void)updateSelected:(BOOL)selected animated:(BOOL)animated;
+@end
+
+@implementation BP27MultitaskingOptionCard
+
+- (UIView *)_miniWindow:(CGRect)f color:(UIColor *)c dots:(BOOL)dots {
+    UIView *w = [[UIView alloc] initWithFrame:f];
+    w.backgroundColor = c;
+    w.layer.cornerRadius = 3.5;
+    w.layer.borderColor = [[UIColor whiteColor] colorWithAlphaComponent:0.55].CGColor;
+    w.layer.borderWidth = 0.5;
+    w.layer.shadowColor = [UIColor blackColor].CGColor;
+    w.layer.shadowOpacity = 0.22f;
+    w.layer.shadowRadius = 2.0;
+    w.layer.shadowOffset = CGSizeMake(0, 1);
+    if (dots) {
+        NSArray<UIColor *> *cols = @[
+            [UIColor systemRedColor],
+            [UIColor systemYellowColor],
+            [UIColor systemGreenColor],
+        ];
+        for (NSUInteger i = 0; i < 3; i++) {
+            UIView *d = [[UIView alloc] initWithFrame:CGRectMake(3.0 + i * 4.2, 2.8, 2.6, 2.6)];
+            d.backgroundColor = cols[i];
+            d.layer.cornerRadius = 1.3;
+            [w addSubview:d];
+        }
     }
-    if (isRadioGroup) {
-        ((void (*)(id, SEL, id, id))objc_msgSend)(
-            spec, @selector(setProperty:forKey:), @YES, @"isRadioGroup");
+    return w;
+}
+
+- (void)_buildPreviewForMode:(BP27WindowingMode)mode {
+    CAGradientLayer *bg = [CAGradientLayer layer];
+    bg.frame = CGRectMake(0, 0, 86, 62);
+    bg.cornerRadius = 7.0;
+    if (mode == BP27WindowingModeOff) {
+        bg.colors = @[(id)[UIColor colorWithRed:0.18 green:0.46 blue:0.88 alpha:1].CGColor,
+                      (id)[UIColor colorWithRed:0.42 green:0.24 blue:0.78 alpha:1].CGColor];
+    } else if (mode == BP27WindowingModeWindowed) {
+        bg.colors = @[(id)[UIColor colorWithRed:0.12 green:0.58 blue:0.78 alpha:1].CGColor,
+                      (id)[UIColor colorWithRed:0.20 green:0.32 blue:0.72 alpha:1].CGColor];
+    } else {
+        bg.colors = @[(id)[UIColor colorWithRed:0.26 green:0.34 blue:0.74 alpha:1].CGColor,
+                      (id)[UIColor colorWithRed:0.58 green:0.26 blue:0.66 alpha:1].CGColor];
     }
-    return spec;
+    [self.screenView.layer addSublayer:bg];
+
+    NSMutableArray<UIView *> *pieces = [NSMutableArray array];
+    if (mode == BP27WindowingModeOff) {
+        UIView *full = [self _miniWindow:CGRectMake(4, 4, 78, 54) color:[UIColor systemBackgroundColor] dots:NO];
+        UIView *bar = [[UIView alloc] initWithFrame:CGRectMake(28, 53, 30, 2)];
+        bar.backgroundColor = [UIColor tertiaryLabelColor];
+        bar.layer.cornerRadius = 1.0;
+        [full addSubview:bar];
+        [self.screenView addSubview:full];
+        [pieces addObject:full];
+    } else if (mode == BP27WindowingModeWindowed) {
+        UIView *w1 = [self _miniWindow:CGRectMake(6, 7, 46, 36) color:[[UIColor systemBackgroundColor] colorWithAlphaComponent:0.94] dots:YES];
+        UIView *w2 = [self _miniWindow:CGRectMake(32, 13, 48, 38) color:[UIColor systemBackgroundColor] dots:YES];
+        UIView *w3 = [self _miniWindow:CGRectMake(14, 24, 38, 28) color:[UIColor secondarySystemBackgroundColor] dots:YES];
+        [self.screenView addSubview:w1];
+        [self.screenView addSubview:w2];
+        [self.screenView addSubview:w3];
+        [pieces addObjectsFromArray:@[w1, w2, w3]];
+    } else {
+        // Stage Manager: 3 stacked recent apps on left strip + main stage window + dock.
+        for (NSInteger i = 0; i < 3; i++) {
+            UIView *st = [self _miniWindow:CGRectMake(4, 9 + i * 14, 15, 11) color:[[UIColor systemBackgroundColor] colorWithAlphaComponent:0.88] dots:NO];
+            st.layer.transform = CATransform3DMakeRotation(0.18, 0, 1, 0);
+            [self.screenView addSubview:st];
+            [pieces addObject:st];
+        }
+        UIView *mainW = [self _miniWindow:CGRectMake(24, 8, 56, 38) color:[UIColor systemBackgroundColor] dots:YES];
+        [self.screenView addSubview:mainW];
+        [pieces addObject:mainW];
+        UIView *dock = [[UIView alloc] initWithFrame:CGRectMake(22, 51, 44, 6)];
+        dock.backgroundColor = [[UIColor whiteColor] colorWithAlphaComponent:0.55];
+        dock.layer.cornerRadius = 3.0;
+        [self.screenView addSubview:dock];
+    }
+    self.animatedPieces = pieces;
 }
 
-static id bp27s_radio_item(NSString *title, NSString *specId, id target) {
-    Class PSSpec = NSClassFromString(@"PSSpecifier");
-    if (!PSSpec) return nil;
-    // PSListItemCell = 3
-    id spec = ((id (*)(id, SEL, id, id, SEL, SEL, Class, NSInteger, Class, BOOL))objc_msgSend)(
-        PSSpec,
-        @selector(preferenceSpecifierNamed:target:set:get:detail:cell:edit:),
-        title, target, NULL, NULL, Nil, 3, Nil, NO);
-    if (!spec) return nil;
-    ((void (*)(id, SEL, id, id))objc_msgSend)(
-        spec, @selector(setProperty:forKey:), specId, @"id");
-    return spec;
+- (instancetype)initWithMode:(BP27WindowingMode)mode title:(NSString *)title {
+    self = [super initWithFrame:CGRectZero];
+    if (!self) return nil;
+    _mode = mode;
+
+    _screenView = [[UIView alloc] initWithFrame:CGRectZero];
+    _screenView.userInteractionEnabled = NO;
+    _screenView.layer.cornerRadius = 9.0;
+    _screenView.layer.borderWidth = 2.0;
+    _screenView.layer.borderColor = [UIColor separatorColor].CGColor;
+    _screenView.clipsToBounds = YES;
+    _screenView.translatesAutoresizingMaskIntoConstraints = NO;
+    [self addSubview:_screenView];
+    [self _buildPreviewForMode:mode];
+
+    _titleLabel = [UILabel new];
+    _titleLabel.text = title;
+    _titleLabel.font = [UIFont systemFontOfSize:12.0 weight:UIFontWeightMedium];
+    _titleLabel.textColor = [UIColor labelColor];
+    _titleLabel.textAlignment = NSTextAlignmentCenter;
+    _titleLabel.numberOfLines = 2;
+    _titleLabel.translatesAutoresizingMaskIntoConstraints = NO;
+    [self addSubview:_titleLabel];
+
+    _checkBadge = [UIView new];
+    _checkBadge.userInteractionEnabled = NO;
+    _checkBadge.layer.cornerRadius = 11.0;
+    _checkBadge.layer.borderWidth = 1.5;
+    _checkBadge.layer.borderColor = [UIColor tertiaryLabelColor].CGColor;
+    _checkBadge.translatesAutoresizingMaskIntoConstraints = NO;
+    [self addSubview:_checkBadge];
+
+    _checkIcon = [[UIImageView alloc] initWithImage:[UIImage systemImageNamed:@"checkmark"]];
+    _checkIcon.tintColor = [UIColor whiteColor];
+    _checkIcon.contentMode = UIViewContentModeScaleAspectFit;
+    _checkIcon.translatesAutoresizingMaskIntoConstraints = NO;
+    [_checkBadge addSubview:_checkIcon];
+
+    [NSLayoutConstraint activateConstraints:@[
+        [_screenView.topAnchor constraintEqualToAnchor:self.topAnchor constant:12.0],
+        [_screenView.centerXAnchor constraintEqualToAnchor:self.centerXAnchor],
+        [_screenView.widthAnchor constraintEqualToConstant:86.0],
+        [_screenView.heightAnchor constraintEqualToConstant:62.0],
+
+        [_titleLabel.topAnchor constraintEqualToAnchor:_screenView.bottomAnchor constant:10.0],
+        [_titleLabel.leadingAnchor constraintEqualToAnchor:self.leadingAnchor constant:2.0],
+        [_titleLabel.trailingAnchor constraintEqualToAnchor:self.trailingAnchor constant:-2.0],
+        [_titleLabel.heightAnchor constraintGreaterThanOrEqualToConstant:30.0],
+
+        [_checkBadge.topAnchor constraintEqualToAnchor:_titleLabel.bottomAnchor constant:8.0],
+        [_checkBadge.centerXAnchor constraintEqualToAnchor:self.centerXAnchor],
+        [_checkBadge.widthAnchor constraintEqualToConstant:22.0],
+        [_checkBadge.heightAnchor constraintEqualToConstant:22.0],
+        [_checkBadge.bottomAnchor constraintEqualToAnchor:self.bottomAnchor constant:-12.0],
+
+        [_checkIcon.centerXAnchor constraintEqualToAnchor:_checkBadge.centerXAnchor],
+        [_checkIcon.centerYAnchor constraintEqualToAnchor:_checkBadge.centerYAnchor],
+        [_checkIcon.widthAnchor constraintEqualToConstant:12.0],
+        [_checkIcon.heightAnchor constraintEqualToConstant:12.0],
+    ]];
+    return self;
 }
 
-static id bp27s_switch_specifier(NSString *title, NSString *key, BOOL defaultVal, id target) {
-    Class PSSpec = NSClassFromString(@"PSSpecifier");
-    if (!PSSpec) return nil;
-    // PSSwitchCell = 6
-    id spec = ((id (*)(id, SEL, id, id, SEL, SEL, Class, NSInteger, Class, BOOL))objc_msgSend)(
-        PSSpec,
-        @selector(preferenceSpecifierNamed:target:set:get:detail:cell:edit:),
-        title, target,
-        @selector(setPreferenceValue:specifier:),
-        @selector(readPreferenceValue:),
-        Nil, 6, Nil, NO);
-    if (!spec) return nil;
-    ((void (*)(id, SEL, id, id))objc_msgSend)(
-        spec, @selector(setProperty:forKey:), @"com.apple.springboard", @"defaults");
-    ((void (*)(id, SEL, id, id))objc_msgSend)(
-        spec, @selector(setProperty:forKey:), key, @"key");
-    ((void (*)(id, SEL, id, id))objc_msgSend)(
-        spec, @selector(setProperty:forKey:), @(defaultVal), @"default");
-    ((void (*)(id, SEL, id, id))objc_msgSend)(
-        spec, @selector(setProperty:forKey:), [@"BP27_OPT_" stringByAppendingString:key], @"id");
-    return spec;
+- (void)updateSelected:(BOOL)selected animated:(BOOL)animated {
+    self.selected = selected;
+    UIColor *accent = [UIColor systemBlueColor];
+    self.screenView.layer.borderColor = (selected ? accent : [UIColor separatorColor]).CGColor;
+    self.screenView.layer.borderWidth = selected ? 2.5 : 1.0;
+    self.checkBadge.backgroundColor = selected ? accent : [UIColor clearColor];
+    self.checkBadge.layer.borderColor = (selected ? accent : [UIColor tertiaryLabelColor]).CGColor;
+    self.checkIcon.hidden = !selected;
+    self.titleLabel.textColor = selected ? [UIColor labelColor] : [UIColor secondaryLabelColor];
+
+    if (animated && selected) {
+        [UIView animateWithDuration:0.18 delay:0 options:UIViewAnimationOptionCurveEaseOut animations:^{
+            for (UIView *v in self.animatedPieces) {
+                v.transform = CGAffineTransformMakeScale(1.04, 1.04);
+            }
+        } completion:^(BOOL finished) {
+            (void)finished;
+            [UIView animateWithDuration:0.28 delay:0 usingSpringWithDamping:0.65 initialSpringVelocity:0.3 options:0 animations:^{
+                for (UIView *v in self.animatedPieces) {
+                    v.transform = CGAffineTransformIdentity;
+                }
+            } completion:nil];
+        }];
+    }
 }
+
+@end
+
+@interface BP27MultitaskingCardPickerCell : UITableViewCell
+@property (nonatomic, strong) NSArray<BP27MultitaskingOptionCard *> *cards;
+@property (nonatomic, weak) id settingsController;
+@end
+
+@implementation BP27MultitaskingCardPickerCell
+
+- (instancetype)initWithStyle:(UITableViewCellStyle)style reuseIdentifier:(NSString *)reuseIdentifier {
+    self = [super initWithStyle:style reuseIdentifier:reuseIdentifier];
+    if (!self) return nil;
+    self.selectionStyle = UITableViewCellSelectionStyleNone;
+    self.backgroundColor = [UIColor secondarySystemGroupedBackgroundColor];
+
+    BP27MultitaskingOptionCard *cOff = [[BP27MultitaskingOptionCard alloc] initWithMode:BP27WindowingModeOff title:@"Full Screen\nApps"];
+    BP27MultitaskingOptionCard *cWin = [[BP27MultitaskingOptionCard alloc] initWithMode:BP27WindowingModeWindowed title:@"Windowed\nApps"];
+    BP27MultitaskingOptionCard *cSM  = [[BP27MultitaskingOptionCard alloc] initWithMode:BP27WindowingModeStageManager title:@"Stage\nManager"];
+    _cards = @[cOff, cWin, cSM];
+
+    UIStackView *stack = [[UIStackView alloc] initWithArrangedSubviews:_cards];
+    stack.axis = UILayoutConstraintAxisHorizontal;
+    stack.distribution = UIStackViewDistributionFillEqually;
+    stack.alignment = UIStackViewAlignmentTop;
+    stack.spacing = 6.0;
+    stack.translatesAutoresizingMaskIntoConstraints = NO;
+    [self.contentView addSubview:stack];
+
+    [NSLayoutConstraint activateConstraints:@[
+        [stack.topAnchor constraintEqualToAnchor:self.contentView.topAnchor constant:4.0],
+        [stack.bottomAnchor constraintEqualToAnchor:self.contentView.bottomAnchor constant:-4.0],
+        [stack.leadingAnchor constraintEqualToAnchor:self.contentView.leadingAnchor constant:10.0],
+        [stack.trailingAnchor constraintEqualToAnchor:self.contentView.trailingAnchor constant:-10.0],
+    ]];
+
+    for (BP27MultitaskingOptionCard *card in _cards) {
+        [card addTarget:self action:@selector(cardTapped:) forControlEvents:UIControlEventTouchUpInside];
+    }
+    [self refreshAnimated:NO];
+    return self;
+}
+
+- (void)refreshAnimated:(BOOL)animated {
+    BP27WindowingMode cur = bp27s_current_mode();
+    for (BP27MultitaskingOptionCard *card in _cards) {
+        [card updateSelected:(card.mode == cur) animated:(animated && card.mode == cur)];
+    }
+}
+
+- (void)cardTapped:(BP27MultitaskingOptionCard *)sender {
+    UIImpactFeedbackGenerator *h = [[UIImpactFeedbackGenerator alloc] initWithStyle:UIImpactFeedbackStyleLight];
+    [h impactOccurred];
+    bp27s_apply_mode(sender.mode);
+    [self refreshAnimated:YES];
+    id ctrl = self.settingsController;
+    if (ctrl && [ctrl respondsToSelector:@selector(reloadSpecifiers)]) {
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.18 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+            ((void (*)(id, SEL))objc_msgSend)(ctrl, @selector(reloadSpecifiers));
+        });
+    }
+}
+
+@end
+
+// ------------------------------------------------------------------ Dynamic PSSpecifier builders
 
 static NSString *bp27s_spec_id(id spec) {
     if (!spec || ![spec respondsToSelector:@selector(propertyForKey:)]) return nil;
     return ((id (*)(id, SEL, id))objc_msgSend)(spec, @selector(propertyForKey:), @"id");
 }
 
-static void bp27s_update_radio_selection(id controller, NSArray *specs) {
-    BP27WindowingMode mode = bp27s_current_mode();
-    NSString *selectedId = @"BP27_MODE_WINDOWED";
-    if (mode == BP27WindowingModeOff) selectedId = @"BP27_MODE_OFF";
-    else if (mode == BP27WindowingModeStageManager) selectedId = @"BP27_MODE_STAGE";
-
-    id group = nil;
-    id checked = nil;
-    for (id spec in specs) {
-        NSString *sid = bp27s_spec_id(spec);
-        if ([sid isEqualToString:@"BP27_MODE_GROUP"]) group = spec;
-        else if ([sid isEqualToString:selectedId]) checked = spec;
+static id bp27s_group_specifier(NSString *name, NSString *specId, NSString *footer) {
+    Class PSSpec = NSClassFromString(@"PSSpecifier");
+    if (!PSSpec) return nil;
+    id spec = ((id (*)(id, SEL, id, id))objc_msgSend)(PSSpec, @selector(groupSpecifierWithID:name:), specId, name);
+    if (spec && footer.length) {
+        ((void (*)(id, SEL, id, id))objc_msgSend)(spec, @selector(setProperty:forKey:), footer, @"footerText");
     }
-    if (group && checked) {
-        ((void (*)(id, SEL, id, id))objc_msgSend)(
-            group, @selector(setProperty:forKey:), checked, @"radioGroupCheckedSpecifier");
-    }
-    (void)controller;
+    return spec;
 }
 
-static NSArray *bp27s_build_extra_specifiers(id controller) {
-    NSMutableArray *extra = [NSMutableArray array];
-
-    id modeGroup = bp27s_group_specifier(
-        @"Windowing Mode (iPadOS 27.3.1)",
-        @"BP27_MODE_GROUP",
-        @"Uses iPadOS 27.3.1 SBAppSwitcherDefaults keys (SBMedusaMultitaskingEnabled & SBChamoisWindowingEnabled). "
-         "Stage Manager runs natively via the bypassed education gate; Windowed Apps sets the 27.3.1 mode flag for Backport27 as its SBWindowing engine is lifted.",
-        YES);
-    if (modeGroup) {
-        id offItem = bp27s_radio_item(@"Off", @"BP27_MODE_OFF", controller);
-        id winItem = bp27s_radio_item(@"Windowed Apps", @"BP27_MODE_WINDOWED", controller);
-        id smItem = bp27s_radio_item(@"Stage Manager", @"BP27_MODE_STAGE", controller);
-        if (offItem && winItem && smItem) {
-            [extra addObject:modeGroup];
-            [extra addObject:offItem];
-            [extra addObject:winItem];
-            [extra addObject:smItem];
-            bp27s_update_radio_selection(controller, extra);
-        }
+static id bp27s_picker_specifier(id target) {
+    Class PSSpec = NSClassFromString(@"PSSpecifier");
+    if (!PSSpec) return nil;
+    // PSStaticTextCell = 4, replaced in tableView:cellForRowAtIndexPath: with BP27MultitaskingCardPickerCell
+    id spec = ((id (*)(id, SEL, id, id, SEL, SEL, Class, NSInteger, Class, BOOL))objc_msgSend)(
+        PSSpec,
+        @selector(preferenceSpecifierNamed:target:set:get:detail:cell:edit:),
+        @"", target, NULL, NULL, Nil, 4, Nil, NO);
+    if (spec) {
+        ((void (*)(id, SEL, id, id))objc_msgSend)(spec, @selector(setProperty:forKey:), @"BP27_VISUAL_PICKER", @"id");
+        ((void (*)(id, SEL, id, id))objc_msgSend)(spec, @selector(setProperty:forKey:), @(166.0), @"height");
     }
-
-    id optGroup = bp27s_group_specifier(
-        @"Windowing Options (iPadOS 27.3.1)",
-        @"BP27_OPT_GROUP",
-        @"Stored natively in com.apple.springboard under exact iPadOS 27.3.1 (24C101) defaults keys.",
-        NO);
-    if (optGroup) {
-        id s1 = bp27s_switch_specifier(@"Double-Tap Window Top to Zoom", kKeyDoubleTapZoom, NO, controller);
-        id s2 = bp27s_switch_specifier(@"Restore Previous Windows", kKeyRestoreWindows, YES, controller);
-        id s3 = bp27s_switch_specifier(@"Auto-Create Stage on External Display", kKeyAutoStageExternal, NO, controller);
-        id s4 = bp27s_switch_specifier(@"Sync Mirroring on Mode Change", kKeySyncMirroring, YES, controller);
-        if (s1 && s2 && s3 && s4) {
-            [extra addObject:optGroup];
-            [extra addObject:s1];
-            [extra addObject:s2];
-            [extra addObject:s3];
-            [extra addObject:s4];
-        }
-    }
-
-    id dispGroup = bp27s_group_specifier(
-        @"Strip & Dock Visibility (iPadOS 27.3.1)",
-        @"BP27_VIS_GROUP",
-        @"Controls Recent Apps strip and Dock auto-hide on built-in and external displays.",
-        NO);
-    if (dispGroup) {
-        id v1 = bp27s_switch_specifier(@"Hide Recent Apps (Built-In)", kKeyHideStrips, NO, controller);
-        id v2 = bp27s_switch_specifier(@"Hide Dock (Built-In)", kKeyHideDock, NO, controller);
-        id v3 = bp27s_switch_specifier(@"Hide Recent Apps (External)", kKeyHideStripsExt, NO, controller);
-        id v4 = bp27s_switch_specifier(@"Hide Dock (External)", kKeyHideDockExt, NO, controller);
-        if (v1 && v2 && v3 && v4) {
-            [extra addObject:dispGroup];
-            [extra addObject:v1];
-            [extra addObject:v2];
-            [extra addObject:v3];
-            [extra addObject:v4];
-        }
-    }
-
-    return extra;
+    return spec;
 }
 
-// Hook: -[DBSMultitaskingContinuousExposeController setContinuousExposeEnabled:specifier:]
+static id bp27s_switch_specifier(NSString *title, NSString *key, BOOL defaultVal, id target) {
+    Class PSSpec = NSClassFromString(@"PSSpecifier");
+    if (!PSSpec) return nil;
+    id spec = ((id (*)(id, SEL, id, id, SEL, SEL, Class, NSInteger, Class, BOOL))objc_msgSend)(
+        PSSpec,
+        @selector(preferenceSpecifierNamed:target:set:get:detail:cell:edit:),
+        title, target, @selector(setPreferenceValue:specifier:), @selector(readPreferenceValue:), Nil, 6, Nil, NO);
+    if (!spec) return nil;
+    ((void (*)(id, SEL, id, id))objc_msgSend)(spec, @selector(setProperty:forKey:), @"com.apple.springboard", @"defaults");
+    ((void (*)(id, SEL, id, id))objc_msgSend)(spec, @selector(setProperty:forKey:), key, @"key");
+    ((void (*)(id, SEL, id, id))objc_msgSend)(spec, @selector(setProperty:forKey:), @(defaultVal), @"default");
+    ((void (*)(id, SEL, id, id))objc_msgSend)(spec, @selector(setProperty:forKey:), [@"BP27_OPT_" stringByAppendingString:key], @"id");
+    return spec;
+}
+
+// ------------------------------------------------------------------ DisplayAndBrightnessSettings hooks
+
 static void bp27s_setContinuousExposeEnabled(id self, SEL _cmd, id value, id specifier) {
     if (!bp27s_on("smtoggle")) {
         ((void (*)(id, SEL, id, id))gOrigSetCEEnabled)(self, _cmd, value, specifier);
         return;
     }
+    (void)specifier;
     BOOL enabled = [value boolValue];
-    // Write SBChamoisWindowingEnabled directly (never touch EverEnabled / education sheet).
-    SEL setPrefSel = @selector(setPreferenceValue:specifier:);
-    if ([self respondsToSelector:setPrefSel]) {
-        ((void (*)(id, SEL, id, id))objc_msgSend)(self, setPrefSel, value, specifier);
-    } else {
-        bp27s_set_pref_bool(kKeyChamoisEnabled, enabled);
-    }
-    if (enabled) {
-        bp27s_set_pref_bool(kKeyMedusaEnabled, YES);
-    }
-    [[NSNotificationCenter defaultCenter] postNotificationName:kEnablementChangedNotif object:nil];
-    notify_post(kModeChangedDarwin);
-
-    // Keep our 27.3.1 radio selection in sync if native settings rows are present.
-    if (bp27s_on("native_settings") && [self respondsToSelector:@selector(reloadSpecifiers)]) {
+    bp27s_apply_mode(enabled ? BP27WindowingModeStageManager : BP27WindowingModeOff);
+    if ([self respondsToSelector:@selector(reloadSpecifiers)]) {
         ((void (*)(id, SEL))objc_msgSend)(self, @selector(reloadSpecifiers));
     }
-    os_log(gLog, "Backport27Settings: switch wrote SBChamoisWindowingEnabled=%d (education gate bypassed)", enabled ? 1 : 0);
 }
 
-// Hook: -[DBSMultitaskingContinuousExposeController specifiers]
 static id bp27s_specifiers(id self, SEL _cmd) {
     id origSpecs = ((id (*)(id, SEL))gOrigSpecifiers)(self, _cmd);
     if (!bp27s_on("native_settings") || ![origSpecs isKindOfClass:[NSArray class]]) {
@@ -310,45 +464,81 @@ static id bp27s_specifiers(id self, SEL _cmd) {
     }
     NSArray *arr = (NSArray *)origSpecs;
     for (id spec in arr) {
-        if ([bp27s_spec_id(spec) isEqualToString:@"BP27_MODE_GROUP"]) {
-            bp27s_update_radio_selection(self, arr);
+        if ([bp27s_spec_id(spec) isEqualToString:@"BP27_VISUAL_PICKER"]) {
             return origSpecs;
         }
     }
-    NSMutableArray *combined = [arr mutableCopy];
-    [combined addObjectsFromArray:bp27s_build_extra_specifiers(self)];
+
+    NSMutableArray *combined = [NSMutableArray array];
+    id modeGroup = bp27s_group_specifier(
+        @"Multitasking",
+        @"BP27_VISUAL_GROUP",
+        @"Choose how apps open and resize on iPad. Windowed Apps uses full-screen free-form overlapping windows with traffic-light controls and no forced strip. Stage Manager adds the Recent Apps strip.");
+    id picker = bp27s_picker_specifier(self);
+    if (modeGroup && picker) {
+        [combined addObject:modeGroup];
+        [combined addObject:picker];
+    }
+
+    // Keep Apple's stock Stage Manager layout preview cell (Recent Apps / Dock).
+    for (id spec in arr) {
+        NSString *sid = bp27s_spec_id(spec);
+        if ([sid isEqualToString:@"CONTINUOUS-EXPOSE-ENABLED-ON-IPAD"] || [sid isEqualToString:@"CONTINUOUS-EXPOSE-"]) {
+            continue;
+        }
+        [combined addObject:spec];
+    }
+
+    id optGroup = bp27s_group_specifier(
+        @"Windowing Options (iPadOS 27.3.1)",
+        @"BP27_OPT_GROUP",
+        @"Stored under exact iPadOS 27.3.1 defaults keys in com.apple.springboard.");
+    if (optGroup) {
+        id s1 = bp27s_switch_specifier(@"Double-Tap Window Top to Zoom", kKeyDoubleTapZoom, NO, self);
+        id s2 = bp27s_switch_specifier(@"Restore Previous Windows", kKeyRestoreWindows, YES, self);
+        id s3 = bp27s_switch_specifier(@"Auto-Create Stage on External Display", kKeyAutoStageExternal, NO, self);
+        id s4 = bp27s_switch_specifier(@"Sync Mirroring on Mode Change", kKeySyncMirroring, YES, self);
+        id s5 = bp27s_switch_specifier(@"Hide Recent Apps (External)", kKeyHideStripsExt, NO, self);
+        id s6 = bp27s_switch_specifier(@"Hide Dock (External)", kKeyHideDockExt, NO, self);
+        if (s1 && s2 && s3 && s4 && s5 && s6) {
+            [combined addObject:optGroup];
+            [combined addObjectsFromArray:@[s1, s2, s3, s4, s5, s6]];
+        }
+    }
 
     Ivar iv = class_getInstanceVariable([self class], "_specifiers");
     if (!iv) iv = class_getInstanceVariable(class_getSuperclass([self class]), "_specifiers");
-    if (iv) {
-        object_setIvar(self, iv, combined);
-    }
+    if (iv) object_setIvar(self, iv, combined);
     return combined;
 }
 
-// Hook: -[PSListController tableView:didSelectRowAtIndexPath:] installed on DBSMultitaskingContinuousExposeController
-static void bp27s_didSelectRow(id self, SEL _cmd, UITableView *tableView, NSIndexPath *indexPath) {
+static UITableViewCell *bp27s_cellForRow(id self, SEL _cmd, UITableView *tv, NSIndexPath *indexPath) {
     if (bp27s_on("native_settings") && [self respondsToSelector:@selector(specifierAtIndexPath:)]) {
         id spec = ((id (*)(id, SEL, id))objc_msgSend)(self, @selector(specifierAtIndexPath:), indexPath);
-        NSString *sid = bp27s_spec_id(spec);
-        if ([sid hasPrefix:@"BP27_MODE_"]) {
-            BP27WindowingMode mode = BP27WindowingModeWindowed;
-            if ([sid isEqualToString:@"BP27_MODE_OFF"]) mode = BP27WindowingModeOff;
-            else if ([sid isEqualToString:@"BP27_MODE_STAGE"]) mode = BP27WindowingModeStageManager;
-            bp27s_apply_mode(mode);
-            [tableView deselectRowAtIndexPath:indexPath animated:YES];
-            if ([self respondsToSelector:@selector(reloadSpecifiers)]) {
-                ((void (*)(id, SEL))objc_msgSend)(self, @selector(reloadSpecifiers));
+        if ([bp27s_spec_id(spec) isEqualToString:@"BP27_VISUAL_PICKER"]) {
+            static NSString *const reuse = @"BP27MultitaskingCardPickerCell";
+            BP27MultitaskingCardPickerCell *cell = [tv dequeueReusableCellWithIdentifier:reuse];
+            if (!cell) {
+                cell = [[BP27MultitaskingCardPickerCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:reuse];
             }
-            return;
+            cell.settingsController = self;
+            [cell refreshAnimated:NO];
+            return cell;
         }
     }
-    if (gOrigDidSelectRow) {
-        ((void (*)(id, SEL, id, id))gOrigDidSelectRow)(self, _cmd, tableView, indexPath);
-    }
+    return ((id (*)(id, SEL, id, id))gOrigCellForRow)(self, _cmd, tv, indexPath);
 }
 
-// Hook: -[DBSHomeScreenPadListController continuousExposeState:]
+static CGFloat bp27s_heightForRow(id self, SEL _cmd, UITableView *tv, NSIndexPath *indexPath) {
+    if (bp27s_on("native_settings") && [self respondsToSelector:@selector(specifierAtIndexPath:)]) {
+        id spec = ((id (*)(id, SEL, id))objc_msgSend)(self, @selector(specifierAtIndexPath:), indexPath);
+        if ([bp27s_spec_id(spec) isEqualToString:@"BP27_VISUAL_PICKER"]) {
+            return 166.0;
+        }
+    }
+    return gOrigHeightForRow ? ((CGFloat (*)(id, SEL, id, id))gOrigHeightForRow)(self, _cmd, tv, indexPath) : UITableViewAutomaticDimension;
+}
+
 static id bp27s_continuousExposeState(id self, SEL _cmd, id specifier) {
     if (!bp27s_on("native_settings")) {
         return ((id (*)(id, SEL, id))gOrigCEState)(self, _cmd, specifier);
@@ -357,15 +547,14 @@ static id bp27s_continuousExposeState(id self, SEL _cmd, id specifier) {
         case BP27WindowingModeStageManager: return @"Stage Manager";
         case BP27WindowingModeWindowed:     return @"Windowed Apps";
         case BP27WindowingModeOff:
-        default:                            return @"Off";
+        default:                            return @"Full Screen Apps";
     }
 }
 
 static void bp27s_replace(Class cls, SEL sel, IMP imp, const char *types, IMP *outOrig) {
     Method m = class_getInstanceMethod(cls, sel);
     if (m) {
-        IMP old = method_getImplementation(m);
-        if (outOrig) *outOrig = old;
+        if (outOrig) *outOrig = method_getImplementation(m);
         if (!class_addMethod(cls, sel, imp, method_getTypeEncoding(m) ?: types)) {
             method_setImplementation(m, imp);
         }
@@ -380,20 +569,24 @@ static void bp27s_install_if_ready(void) {
         Class dbsCtrl = objc_getClass("DBSMultitaskingContinuousExposeController");
         if (!dbsCtrl) return;
         gHookedDBS = YES;
+        gPickerCellClass = [BP27MultitaskingCardPickerCell class];
+        (void)gPickerCellClass;
 
         bp27s_replace(dbsCtrl, @selector(setContinuousExposeEnabled:specifier:),
                       (IMP)bp27s_setContinuousExposeEnabled, "v@:@@", &gOrigSetCEEnabled);
         bp27s_replace(dbsCtrl, @selector(specifiers),
                       (IMP)bp27s_specifiers, "@@:", &gOrigSpecifiers);
-        bp27s_replace(dbsCtrl, @selector(tableView:didSelectRowAtIndexPath:),
-                      (IMP)bp27s_didSelectRow, "v@:@@", &gOrigDidSelectRow);
+        bp27s_replace(dbsCtrl, @selector(tableView:cellForRowAtIndexPath:),
+                      (IMP)bp27s_cellForRow, "@@:@@", &gOrigCellForRow);
+        bp27s_replace(dbsCtrl, @selector(tableView:heightForRowAtIndexPath:),
+                      (IMP)bp27s_heightForRow, "d@:@@", &gOrigHeightForRow);
 
         Class hsPadCtrl = objc_getClass("DBSHomeScreenPadListController");
         if (hsPadCtrl && class_getInstanceMethod(hsPadCtrl, @selector(continuousExposeState:))) {
             bp27s_replace(hsPadCtrl, @selector(continuousExposeState:),
                           (IMP)bp27s_continuousExposeState, "@@:@", &gOrigCEState);
         }
-        os_log(gLog, "Backport27Settings: hooked DisplayAndBrightnessSettings (education bypass + native 27.3.1 multitasking rows)");
+        os_log(gLog, "Backport27Settings: installed 3-card visual Multitasking picker + education bypass");
     }
 }
 
@@ -403,9 +596,7 @@ static void bp27s_image_added(const struct mach_header *mh, intptr_t slide) {
     Dl_info info;
     if (!dladdr(mh, &info) || !info.dli_fname) return;
     if (strstr(info.dli_fname, "DisplayAndBrightnessSettings")) {
-        dispatch_async(dispatch_get_main_queue(), ^{
-            bp27s_install_if_ready();
-        });
+        dispatch_async(dispatch_get_main_queue(), ^{ bp27s_install_if_ready(); });
     }
 }
 
@@ -418,14 +609,8 @@ __attribute__((constructor)) static void bp27_settings_init(void) {
         char build[64] = {0};
         size_t len = sizeof(build) - 1;
         (void)sysctlbyname("kern.osversion", build, &len, NULL, 0);
-        if (![kTargetBuild isEqualToString:[NSString stringWithUTF8String:build]]) {
-            os_log(gLog, "Backport27Settings: skipping build %s (expected 20A8372)", build);
-            return;
-        }
-        if (!bp27s_on("all")) {
-            os_log(gLog, "Backport27Settings: disabled by Backport27.off.all");
-            return;
-        }
+        if (![kTargetBuild isEqualToString:[NSString stringWithUTF8String:build]]) return;
+        if (!bp27s_on("all")) return;
 
         bp27s_install_if_ready();
         if (gHookedDBS) return;

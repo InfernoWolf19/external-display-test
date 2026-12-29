@@ -43,33 +43,22 @@ static BOOL bp27_external_display_connected(void) {
     return ids.count > 1;
 }
 
+extern BP27WindowingMode BP27_CurrentLiveMode(void);
+
 void BP27_RegisterWindowingAdapter(void) {
     if (!BP27_SwitchEnabled("window_manager")) return;
 
-    BP27WindowingModeCoordinator *coord = BP27_SharedModeCoordinator();
-    BP27ModeResolution initial = [coord syncAndRepairConflicts];
-    if (initial.conflictRepaired) {
-        BP27_Log("adapter", @"repaired conflicting windowing flags on startup -> %@ (medusa=%d chamois=%d)",
-                 [BP27WindowingModeCoordinator displayNameForMode:initial.mode],
-                 initial.medusaMultitaskingEnabled ? 1 : 0,
-                 initial.chamoisWindowingEnabled ? 1 : 0);
-    }
-
+    BP27WindowingMode live = BP27_CurrentLiveMode();
     int tok = 0;
     notify_register_dispatch("com.infernowolf19.backport27.windowing_mode_changed", &tok, dispatch_get_main_queue(), ^(int token) {
         (void)token;
-        BP27ModeResolution res = [coord syncAndRepairConflicts];
+        BP27WindowingMode m = BP27_CurrentLiveMode();
         BOOL extConnected = bp27_external_display_connected();
-        BP27_Log("adapter", @"mode synced: %@ (medusa=%d chamois=%d flex=%d classicSplit=%d ext=%d)",
-                 [BP27WindowingModeCoordinator displayNameForMode:res.mode],
-                 res.medusaMultitaskingEnabled ? 1 : 0,
-                 res.chamoisWindowingEnabled ? 1 : 0,
-                 res.usesFlexibleWindowing ? 1 : 0,
-                 res.allowsClassicSplitView ? 1 : 0,
-                 extConnected ? 1 : 0);
+        BP27_Log("adapter", @"live mode synced: %@ (ext=%d)",
+                 [BP27WindowingModeCoordinator displayNameForMode:m], extConnected ? 1 : 0);
     });
 
     (void)BP27_SharedLayoutController();
-    BP27_Log("adapter", @"windowing adapter registered (initial mode=%@)",
-             [BP27WindowingModeCoordinator displayNameForMode:initial.mode]);
+    BP27_Log("adapter", @"windowing adapter registered (initial live mode=%@)",
+             [BP27WindowingModeCoordinator displayNameForMode:live]);
 }

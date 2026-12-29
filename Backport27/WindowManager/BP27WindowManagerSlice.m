@@ -6,6 +6,7 @@
 
 extern void BP27_RegisterSwitcherAnimations(void);
 extern void BP27_RegisterWindowingAdapter(void);
+extern void BP27_RegisterSwitcherLiveFixes(void);
 
 void BP27_RegisterWindowManagerSlice(void) {
     if (!BP27_SwitchEnabled("window_manager")) {
@@ -14,5 +15,6 @@ void BP27_RegisterWindowManagerSlice(void) {
     }
     BP27_RegisterSwitcherAnimations();
     BP27_RegisterWindowingAdapter();
-    BP27_Log("wm", @"Slice 4 FlexibleWindowing layout engine + coordinator + 27.3.1 switcher animations registered");
+    BP27_RegisterSwitcherLiveFixes();
+    BP27_Log("wm", @"Slice 4 live Windowed Apps + Stage Manager engine + 27.3.1 switcher animations registered");
 }

@@ -1,42 +1,47 @@
-// BP27TopAffordance.m - Verified hooks on 16.0's real SBTopAffordanceViewController.
+// BP27TopAffordance.m - LIVE hooks on 16.0's real SBTopAffordanceViewController.
 // In iPadOS 27.3.1, Apple removed SBTopAffordanceDotsView and unified SBTopAffordanceViewController
 // with SWKWindowControlsViewController (SystemUIWindowingKit).
 //
-// What this file does safely (kill switch: Backport27.off.top_affordance):
-//   1. Tracks live SBTopAffordanceViewController instances (weak NSHashTable) and refreshes their
-//      context menu whenever BP27WindowingModeCoordinator transitions between Off / Windowed Apps /
-//      Stage Manager — eliminating stale Split View vs Stage Manager menu conflicts.
-//   2. Exposes opt-in traffic-light replacement (Backport27.enable.top_affordance_traffic_lights):
-//      when enabled, mounts BP27WindowControlsViewController STRICTLY inside active
-//      SBTopAffordanceViewController instances (hiding _dotsView and forwarding taps directly to
-//      the window's real delegate `topAffordanceViewController:handleActionType:` — NEVER pasted
-//      onto app-switcher cards or Settings rows).
+// Live behavior (kill switch: Backport27.off.top_affordance):
+//   1. Automatically mounts real traffic-light window controls (Close / Minimize / Full Screen /
+//      Left Half / Right Half) inside live SBTopAffordanceViewController windows whenever in
+//      Windowed Apps mode (or opt-in Backport27.enable.top_affordance_traffic_lights in Stage Manager).
+//      Every button fires the window's REAL stock UIAction (_closeAction, _removeFromSetAction,
+//      _fullScreenAction, _leftSplitAction, _rightSplitAction, _maximizationAction) — NEVER fake
+//      overlays pasted onto app-switcher cards!
+//   2. Tracks live SBTopAffordanceViewController instances and refreshes their menus & controls
+//      immediately when switching Full Screen Apps <-> Windowed Apps <-> Stage Manager.
 //
 // Zero hardcoded addresses. Zero dealloc/.cxx_destruct hooks.
 
 #import "Compat/BP27Compat.h"
 #import "WindowControls/BP27WindowControls.h"
+#import "WindowManager/BP27WindowingModeCoordinator.h"
 #import <UIKit/UIKit.h>
 #import <objc/message.h>
 #import <objc/runtime.h>
 #include <notify.h>
 #include <unistd.h>
 
-// Verified 16.0 SBTopAffordanceActionType values used by SBMedusaDecoratedDeviceApplicationSceneViewController.
-// Forwarding through the real delegate keeps animations, scenes, and undo/layout state 100% native.
+extern BP27WindowingMode BP27_CurrentLiveMode(void);
+
 static const void *kBP27ControlsVCKey = &kBP27ControlsVCKey;
 static const void *kBP27ControlsWrapperKey = &kBP27ControlsWrapperKey;
 static const void *kBP27LastMenuArgsKey = &kBP27LastMenuArgsKey;
+static const void *kBP27BridgeKey = &kBP27BridgeKey;
 
 static NSHashTable<UIViewController *> *gLiveAffordances;
 static IMP gOrigViewDidLoad;
 static IMP gOrigUpdateMenu;
 static IMP gOrigSetHidden;
 
-static BOOL bp27_top_affordance_traffic_lights_enabled(void) {
+static BOOL bp27_should_show_traffic_lights(void) {
+    if (!BP27_SwitchEnabled("top_affordance")) return NO;
+    BP27WindowingMode mode = BP27_CurrentLiveMode();
+    if (mode == BP27WindowingModeWindowed) return YES;
     char p[1024];
     snprintf(p, sizeof(p), "%s/Backport27.enable.top_affordance_traffic_lights", BP27_TmpDir());
-    return access(p, F_OK) == 0;
+    return (mode == BP27WindowingModeStageManager) && (access(p, F_OK) == 0);
 }
 
 static void bp27_fire_ui_action(UIViewController *vc, const char *ivarName) {
@@ -74,12 +79,10 @@ static void bp27_fire_ui_action(UIViewController *vc, const char *ivarName) {
 }
 @end
 
-static const void *kBP27BridgeKey = &kBP27BridgeKey;
-
 static void bp27_sync_traffic_lights(UIViewController *vc) {
     if (!vc.isViewLoaded) return;
     UIView *dotsView = BP27_GetObjIvar(vc, "_dotsView");
-    BOOL wantTrafficLights = BP27_SwitchEnabled("top_affordance") && bp27_top_affordance_traffic_lights_enabled();
+    BOOL wantTrafficLights = bp27_should_show_traffic_lights();
     BP27WindowControlsWrapperView *wrapper = objc_getAssociatedObject(vc, kBP27ControlsWrapperKey);
 
     if (!wantTrafficLights) {
@@ -96,10 +99,13 @@ static void bp27_sync_traffic_lights(UIViewController *vc) {
         controls.placement = BP27WindowControlPlacementLeading;
         wrapper = [[BP27WindowControlsWrapperView alloc] initWithWindowControlsView:controls.view];
         wrapper.translatesAutoresizingMaskIntoConstraints = NO;
+        vc.view.clipsToBounds = NO;
         [vc.view addSubview:wrapper];
         [NSLayoutConstraint activateConstraints:@[
             [wrapper.leadingAnchor constraintEqualToAnchor:vc.view.leadingAnchor constant:12.0],
             [wrapper.centerYAnchor constraintEqualToAnchor:vc.view.centerYAnchor],
+            [wrapper.widthAnchor constraintEqualToConstant:84.0],
+            [wrapper.heightAnchor constraintEqualToConstant:42.0],
         ]];
         objc_setAssociatedObject(vc, kBP27BridgeKey, bridge, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
         objc_setAssociatedObject(vc, kBP27ControlsVCKey, controls, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
@@ -112,9 +118,7 @@ static void bp27_sync_traffic_lights(UIViewController *vc) {
 static void bp27_ta_viewDidLoad(UIViewController *self, SEL _cmd) {
     ((void (*)(id, SEL))gOrigViewDidLoad)(self, _cmd);
     if (!BP27_SwitchEnabled("top_affordance")) return;
-    if (gLiveAffordances) {
-        [gLiveAffordances addObject:self];
-    }
+    if (gLiveAffordances) [gLiveAffordances addObject:self];
     bp27_sync_traffic_lights(self);
 }
 
@@ -135,7 +139,7 @@ static void bp27_ta_setHidden(UIViewController *self, SEL _cmd, BOOL hidden) {
     ((void (*)(id, SEL, BOOL))gOrigSetHidden)(self, _cmd, hidden);
     BP27WindowControlsWrapperView *wrapper = objc_getAssociatedObject(self, kBP27ControlsWrapperKey);
     if (wrapper) {
-        wrapper.hidden = hidden || !bp27_top_affordance_traffic_lights_enabled();
+        wrapper.hidden = hidden || !bp27_should_show_traffic_lights();
     }
 }
 
@@ -167,17 +171,16 @@ void BP27_RegisterTopAffordanceSlice(void) {
     gLiveAffordances = [NSHashTable weakObjectsHashTable];
 
     SEL vdl = @selector(viewDidLoad);
-    if (class_getInstanceMethod(cls, vdl)) {
+    if (class_getInstanceMethod(cls, vdl))
         BP27_ReplaceMethod(cls, vdl, (IMP)bp27_ta_viewDidLoad, "v@:", &gOrigViewDidLoad);
-    }
+
     SEL upd = NSSelectorFromString(@"updateContextMenuWithLayoutRole:spaceConfiguration:floatingConfiguration:interfaceOrientation:isZoomed:");
-    if (class_getInstanceMethod(cls, upd)) {
+    if (class_getInstanceMethod(cls, upd))
         BP27_ReplaceMethod(cls, upd, (IMP)bp27_ta_updateContextMenu, "v@:qqqqB", &gOrigUpdateMenu);
-    }
+
     SEL hid = @selector(setHidden:);
-    if (class_getInstanceMethod(cls, hid)) {
+    if (class_getInstanceMethod(cls, hid))
         BP27_ReplaceMethod(cls, hid, (IMP)bp27_ta_setHidden, "v@:B", &gOrigSetHidden);
-    }
 
     int tok = 0;
     notify_register_dispatch("com.infernowolf19.backport27.windowing_mode_changed", &tok, dispatch_get_main_queue(), ^(int token) {
@@ -185,5 +188,5 @@ void BP27_RegisterTopAffordanceSlice(void) {
         bp27_refresh_all_affordances();
     });
 
-    BP27_Log("topaff", @"registered SBTopAffordanceViewController slice (mode-refresh + opt-in real-action traffic lights)");
+    BP27_Log("topaff", @"registered live SBTopAffordanceViewController slice (auto traffic lights in Windowed Apps)");
 }

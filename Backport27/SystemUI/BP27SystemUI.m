@@ -17,6 +17,7 @@
 #include <string.h>
 
 extern BP27WindowingModeCoordinator *BP27_SharedModeCoordinator(void);
+extern BP27WindowingMode BP27_CurrentLiveMode(void);
 
 static NSString *const kBP27ChamoisEnabledKey = @"SBChamoisWindowingEnabled";
 static NSString *const kBP27MedusaEnabledKey = @"SBMedusaMultitaskingEnabled";
@@ -45,9 +46,9 @@ static BOOL bp27_cc_isEverEnabled(id self, SEL _cmd) {
     return NO;
 }
 
-// Routes CC toggle through BP27WindowingModeCoordinator so turning Stage Manager ON always sets
-// medusa=YES+chamois=YES (bypassing EverEnabled / SpringBoardEducation), and turning it OFF
-// restores the user's previous non-stage mode (Windowed Apps or Off) cleanly without conflicts.
+// Routes CC toggle through BP27WindowingModeCoordinator + BP27WindowingMode so turning Stage Manager ON
+// enters mode 2 (strip visible), and turning it OFF returns cleanly to the previous non-stage mode
+// (Windowed Apps = mode 1 w/ strip+dock hidden, or Full Screen Apps = mode 0) with zero respring!
 static void bp27_cc_setContinuousExposeEnabled(id self, SEL _cmd, BOOL enabled) {
     if (!BP27_SwitchEnabled("smtoggle")) {
         ((void (*)(id, SEL, BOOL))gOrigCCSetContinuousExposeEnabled)(self, _cmd, enabled);
@@ -63,19 +64,41 @@ static void bp27_cc_setContinuousExposeEnabled(id self, SEL _cmd, BOOL enabled) 
         ((void (*)(id, SEL, BOOL))gOrigCCSetContinuousExposeEnabled)(self, _cmd, enabled);
         return;
     }
-    BP27WindowingModeCoordinator *coord = BP27_SharedModeCoordinator();
-    BOOL didApply = NO;
-    BP27ModeResolution res = [coord toggleStageManagerEnabled:enabled externalDisplayConnected:NO didApply:&didApply];
-    if (didApply) {
-        [defaults setBool:res.medusaMultitaskingEnabled forKey:kBP27MedusaEnabledKey];
-        [defaults setBool:res.chamoisWindowingEnabled forKey:kBP27ChamoisEnabledKey];
-        notify_post("com.infernowolf19.backport27.windowing_mode_changed");
+    BP27WindowingMode curLive = BP27_CurrentLiveMode();
+    BP27WindowingMode target = BP27WindowingModeOff;
+    if (curLive == BP27WindowingModeStageManager) {
+        Boolean prevExists = false;
+        CFIndex pv = CFPreferencesGetAppIntegerValue(CFSTR("BP27PreviousNonStageWindowingMode"), CFSTR("com.apple.springboard"), &prevExists);
+        target = (prevExists && pv == BP27WindowingModeWindowed) ? BP27WindowingModeWindowed : BP27WindowingModeOff;
+        // Save current Stage Manager strip/dock prefs before leaving.
+        BOOL curHS = [defaults boolForKey:@"SBChamoisHideStrips"];
+        BOOL curHD = [defaults boolForKey:@"SBChamoisHideDock"];
+        CFPreferencesSetAppValue(CFSTR("BP27StageManagerHideStrips"), curHS ? kCFBooleanTrue : kCFBooleanFalse, CFSTR("com.apple.springboard"));
+        CFPreferencesSetAppValue(CFSTR("BP27StageManagerHideDock"), curHD ? kCFBooleanTrue : kCFBooleanFalse, CFSTR("com.apple.springboard"));
+    } else {
+        CFPreferencesSetAppValue(CFSTR("BP27PreviousNonStageWindowingMode"), (__bridge CFNumberRef)@(curLive), CFSTR("com.apple.springboard"));
+        target = enabled ? BP27WindowingModeStageManager : curLive;
     }
-    BP27_DebugLog("sysui", @"CC toggle(%d) -> mode=%@ (medusa=%d chamois=%d, education bypassed)",
-                  enabled ? 1 : 0,
-                  [BP27WindowingModeCoordinator displayNameForMode:res.mode],
-                  res.medusaMultitaskingEnabled ? 1 : 0,
-                  res.chamoisWindowingEnabled ? 1 : 0);
+
+    CFPreferencesSetAppValue(CFSTR("BP27WindowingMode"), (__bridge CFNumberRef)@(target), CFSTR("com.apple.springboard"));
+    CFPreferencesAppSynchronize(CFSTR("com.apple.springboard"));
+
+    BOOL wantChamois = (target != BP27WindowingModeOff);
+    BOOL wantHideStrips = (target == BP27WindowingModeWindowed)
+        ? YES
+        : CFPreferencesGetAppBooleanValue(CFSTR("BP27StageManagerHideStrips"), CFSTR("com.apple.springboard"), NULL);
+    BOOL wantHideDock = (target == BP27WindowingModeWindowed)
+        ? YES
+        : CFPreferencesGetAppBooleanValue(CFSTR("BP27StageManagerHideDock"), CFSTR("com.apple.springboard"), NULL);
+    [defaults setBool:wantChamois forKey:kBP27MedusaEnabledKey];
+    [defaults setBool:wantHideStrips forKey:@"SBChamoisHideStrips"];
+    [defaults setBool:wantHideDock forKey:@"SBChamoisHideDock"];
+    [defaults setBool:wantChamois forKey:kBP27ChamoisEnabledKey];
+    notify_post("com.infernowolf19.backport27.windowing_mode_changed");
+
+    BP27_DebugLog("sysui", @"CC toggle(%d) from=%ld -> live mode=%@ (education bypassed)",
+                  enabled ? 1 : 0, (long)curLive,
+                  [BP27WindowingModeCoordinator displayNameForMode:target]);
 }
 
 static void bp27_install_cc_hooks_if_ready(void) {
