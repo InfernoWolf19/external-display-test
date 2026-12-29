@@ -1322,6 +1322,27 @@ Package: com.infernowolf19.backport27
 Name: Backport27
 Description: Faithful backport of iPadOS 27.3.1 (24C101) Extended Display, Stage Manager, and Windowed Mode — plus affected daemons and clients (SpringBoard, backboardd, pointeruid, audio routing, UIKit, AVKit) — to iPadOS 16.0 (20A8372). Reboot userspace after installing.
  .
+ Build 60, commit 0e4aa8a: Backport27: eliminate 27.3.1-only selector boot crashes (scrub 728 fns + forwarding-safe lift27_msg_fix guard) & add final domain sweep ext20-ext23 (+477m/+334 hooks, 261/261 Unicorn)
+Maintainer: infernowolf19
+Author: infernowolf19
+Section: Tweaks
+Depends: mobilesubstrate
+Recommends: preferenceloader
+Conflicts: com.infernowolf19.backport162, com.infernowolf19.backport162bbd, com.infernowolf19.extendeddisplayenabler, com.infernowolf19.stagemanagertoggle, com.infernowolf19.speakerpicker, com.infernowolf19.audiorouteprobe, com.infernowolf19.switcherdismissfix
+Replaces: com.infernowolf19.backport162, com.infernowolf19.backport162bbd, com.infernowolf19.extendeddisplayenabler, com.infernowolf19.stagemanagertoggle, com.infernowolf19.speakerpicker, com.infernowolf19.audiorouteprobe, com.infernowolf19.switcherdismissfix
+Architecture: iphoneos-arm64
+Version: 0.1.0+60.0e4aa8a
+Installed-Size: 15804
+Filename: debs/com.infernowolf19.backport27_0.1.0+60.0e4aa8a_iphoneos-arm64.deb
+Size: 3387864
+MD5sum: 02c5ce3fd16b1b0bf98ade35ff897c46
+SHA1: f33597618cb3a93a8ea44c59a38361764de86a00
+SHA256: 886f8b3451a86a1daa681d4c85964ba6f9b016969af01b34b26944de66e275f7
+
+Package: com.infernowolf19.backport27
+Name: Backport27
+Description: Faithful backport of iPadOS 27.3.1 (24C101) Extended Display, Stage Manager, and Windowed Mode — plus affected daemons and clients (SpringBoard, backboardd, pointeruid, audio routing, UIKit, AVKit) — to iPadOS 16.0 (20A8372). Reboot userspace after installing.
+ .
  Build 59, commit 3d0974f: Backport27: deep crash audit (scrub 31 unsafe fns/-12 hooks: post-CALLSUPER/CALLMSG raw ivars, CFG-escaped ADRP, block closures, float ABI) + add ext18-ext19 (+343m/+279 hooks, 36/36 Unicorn)
 Maintainer: infernowolf19
 Author: infernowolf19

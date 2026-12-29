@@ -965,6 +965,15 @@
   "subject": "Backport27: Slice 4 FlexibleWindowing core engine and host geometry tests",
   "version": "0.1.0+6.b34bed4"
  },
+ "com.infernowolf19.backport27:0.1.0+60.0e4aa8a": {
+  "date": "2026-12-29T12:14:03Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+60.0e4aa8a_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 60,
+  "sha": "0e4aa8a2161751ad121f730b1578cae958eacf0f",
+  "subject": "Backport27: eliminate 27.3.1-only selector boot crashes (scrub 728 fns + forwarding-safe lift27_msg_fix guard) & add final domain sweep ext20-ext23 (+477m/+334 hooks, 261/261 Unicorn)",
+  "version": "0.1.0+60.0e4aa8a"
+ },
  "com.infernowolf19.backport27:0.1.0+7.6b883d4": {
   "date": "2026-12-28T23:28:22Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+7.6b883d4_iphoneos-arm64.deb",
