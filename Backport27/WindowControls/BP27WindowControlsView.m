@@ -39,6 +39,33 @@
 
 @end
 
+// Exact tables decoded from 24C101 SystemUIWindowingKit (0x2bbdfa2f0 / 0x2bbdfa318):
+//   InteractionState: 0=dim, 1=compact, 2=hover, 3=active
+//   capsule width   : {41.0, 41.0, 92.0, 116.0}
+//   capsule height  : {22.0, 22.0, 36.0, 44.0}
+static const double kBP27WCWidthByState[4]  = { 41.0, 41.0, 92.0, 116.0 };
+static const double kBP27WCHeightByState[4] = { 22.0, 22.0, 36.0,  44.0 };
+static const double kBP27WCHoverTimeoutSec  = 2.5;
+
+// Exact translation formula decoded from 24C101 0x2bbdf8058.
+static CGPoint bp27_wc_state_translation(double baseW, double baseH,
+                                         double curW, double curH,
+                                         CGPoint cornerOffset) {
+    if (baseW == curW && baseH == curH) return CGPointZero;
+    double halfW = (curW - baseW) * 0.5;
+    double dx = halfW - cornerOffset.x;
+    double tx = (dx <= 0.0) ? (halfW * 3.0 / 5.0) : (dx + 8.0);
+    double halfH = (curH - baseH) * 0.5;
+    double dy = halfH - cornerOffset.y;
+    double ty = (dy > 0.0) ? (dy + 8.0) : 0.0;
+    double d3 = tx - cornerOffset.x;
+    double d1 = ty - dy;
+    if (d1 < d3) {
+        return CGPointMake(tx + (d1 - d3), ty);
+    }
+    return CGPointMake(tx, ty + (d3 - d1));
+}
+
 // ------------------------------------------------------------------ BP27WindowControlView
 
 @interface BP27WindowControlView ()
@@ -46,16 +73,20 @@
 @property (nonatomic, strong) UIImageView *glyphView;
 @property (nonatomic) BOOL hoverActive;
 @property (nonatomic) BOOL pressActive;
+@property (nonatomic, strong) NSLayoutConstraint *widthConstraint;
+@property (nonatomic, strong) NSLayoutConstraint *heightConstraint;
+@property (nonatomic, copy, nullable) dispatch_block_t hoverTimeoutTask;
 @end
 
 @implementation BP27WindowControlView
 
-static UIColor *bp27_dot_color(BP27WindowControlVariant v, BOOL active) {
-    if (!active) return [UIColor colorWithWhite:0.65 alpha:0.55];
+static UIColor *bp27_dot_color(BP27WindowControlVariant v, BOOL active, BOOL dim) {
+    if (!active || dim) return [UIColor colorWithWhite:0.65 alpha:dim ? 0.42 : 0.55];
     switch (v) {
         case BP27WindowControlVariantClose:    return [UIColor colorWithRed:1.00 green:0.37 blue:0.34 alpha:1.0];
         case BP27WindowControlVariantMinimize: return [UIColor colorWithRed:1.00 green:0.74 blue:0.18 alpha:1.0];
-        case BP27WindowControlVariantZoom:     return [UIColor colorWithRed:0.15 green:0.79 blue:0.25 alpha:1.0];
+        case BP27WindowControlVariantZoom:
+        case BP27WindowControlVariantUnzoom:   return [UIColor colorWithRed:0.15 green:0.79 blue:0.25 alpha:1.0];
     }
 }
 
@@ -64,6 +95,7 @@ static NSString *bp27_dot_symbol(BP27WindowControlVariant v) {
         case BP27WindowControlVariantClose:    return @"xmark";
         case BP27WindowControlVariantMinimize: return @"minus";
         case BP27WindowControlVariantZoom:     return @"arrow.up.left.and.arrow.down.right";
+        case BP27WindowControlVariantUnzoom:   return @"arrow.down.right.and.arrow.up.left";
     }
 }
 
@@ -72,6 +104,7 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
         case BP27WindowControlVariantClose:    return @"Close window";
         case BP27WindowControlVariantMinimize: return @"Minimize window";
         case BP27WindowControlVariantZoom:     return @"Tile or full screen window";
+        case BP27WindowControlVariantUnzoom:   return @"Exit full screen or restore window";
     }
 }
 
@@ -81,6 +114,7 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
         _variant = variant;
         _enabled = YES;
         _windowFocused = YES;
+        _interactionState = BP27WindowControlsInteractionStateCompact;
         self.translatesAutoresizingMaskIntoConstraints = NO;
         self.isAccessibilityElement = YES;
         self.accessibilityTraits = UIAccessibilityTraitButton;
@@ -88,7 +122,7 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
 
         _circleView = [[UIView alloc] initWithFrame:self.bounds];
         _circleView.userInteractionEnabled = NO;
-        _circleView.backgroundColor = bp27_dot_color(variant, YES);
+        _circleView.backgroundColor = bp27_dot_color(variant, YES, NO);
         _circleView.layer.cornerRadius = 7.0;
         _circleView.layer.borderWidth = 0.5;
         _circleView.layer.borderColor = [[UIColor blackColor] colorWithAlphaComponent:0.18].CGColor;
@@ -102,10 +136,9 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
         _glyphView.userInteractionEnabled = NO;
         [self addSubview:_glyphView];
 
-        [NSLayoutConstraint activateConstraints:@[
-            [self.widthAnchor constraintEqualToConstant:14.0],
-            [self.heightAnchor constraintEqualToConstant:14.0],
-        ]];
+        _widthConstraint = [self.widthAnchor constraintEqualToConstant:14.0];
+        _heightConstraint = [self.heightAnchor constraintEqualToConstant:14.0];
+        [NSLayoutConstraint activateConstraints:@[_widthConstraint, _heightConstraint]];
 
         UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(_handleTap:)];
         [self addGestureRecognizer:tap];
@@ -118,6 +151,43 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
     return self;
 }
 
+- (void)setVariant:(BP27WindowControlVariant)variant {
+    if (_variant == variant) return;
+    _variant = variant;
+    self.accessibilityLabel = bp27_dot_label(variant);
+    UIImageSymbolConfiguration *symCfg = [UIImageSymbolConfiguration configurationWithPointSize:7.5 weight:UIImageSymbolWeightBold];
+    _glyphView.image = [UIImage systemImageNamed:bp27_dot_symbol(variant) withConfiguration:symCfg];
+    _circleView.backgroundColor = bp27_dot_color(_variant, _windowFocused && _enabled, _interactionState == BP27WindowControlsInteractionStateDim);
+}
+
+- (void)dealloc {
+    if (_hoverTimeoutTask) dispatch_block_cancel(_hoverTimeoutTask);
+}
+
+- (void)_cancelHoverTimeout {
+    if (_hoverTimeoutTask) {
+        dispatch_block_cancel(_hoverTimeoutTask);
+        _hoverTimeoutTask = nil;
+    }
+}
+
+- (void)_scheduleHoverTimeout {
+    [self _cancelHoverTimeout];
+    __weak typeof(self) weakSelf = self;
+    dispatch_block_t task = dispatch_block_create(0, ^{
+        __strong typeof(weakSelf) s = weakSelf;
+        if (!s) return;
+        s.hoverTimeoutTask = nil;
+        if (s.hoverActive && !s.pressActive) {
+            s.hoverActive = NO;
+            [s updateGlyphVisibilityAnimated:YES];
+        }
+    });
+    _hoverTimeoutTask = task;
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(kBP27WCHoverTimeoutSec * NSEC_PER_SEC)),
+                   dispatch_get_main_queue(), task);
+}
+
 - (void)layoutSubviews {
     [super layoutSubviews];
     _circleView.frame = self.bounds;
@@ -127,24 +197,35 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
 
 - (void)setWindowFocused:(BOOL)focused {
     _windowFocused = focused;
-    _circleView.backgroundColor = bp27_dot_color(_variant, focused && _enabled);
+    BOOL dim = (_interactionState == BP27WindowControlsInteractionStateDim) || !focused;
+    _circleView.backgroundColor = bp27_dot_color(_variant, _enabled, dim);
 }
 
 - (void)setEnabled:(BOOL)enabled {
     _enabled = enabled;
-    _circleView.backgroundColor = bp27_dot_color(_variant, _windowFocused && enabled);
+    BOOL dim = (_interactionState == BP27WindowControlsInteractionStateDim) || !_windowFocused;
+    _circleView.backgroundColor = bp27_dot_color(_variant, enabled, dim);
     self.alpha = enabled ? 1.0 : 0.45;
 }
 
 - (void)updateGlyphVisibilityAnimated:(BOOL)animated {
-    BOOL show = _enabled && (_interactionState != BP27WindowControlsInteractionStateCollapsed || _hoverActive || _pressActive);
+    BOOL expanded = (_interactionState >= BP27WindowControlsInteractionStateHover);
+    BOOL dim = (_interactionState == BP27WindowControlsInteractionStateDim) || !_windowFocused;
+    BOOL show = _enabled && (expanded || _hoverActive || _pressActive);
+    CGFloat dot = (_interactionState == BP27WindowControlsInteractionStateActive) ? 20.0
+                : (_interactionState == BP27WindowControlsInteractionStateHover)  ? 16.0
+                : 10.0;
     BP27WindowControlsPrototypeSettings *st = [BP27WindowControlsPrototypeSettings sharedSettings];
     CGFloat targetAlpha = show ? 1.0 : 0.0;
+    UIColor *targetColor = bp27_dot_color(_variant, _enabled, dim && !expanded);
     CGAffineTransform targetXform = _pressActive
         ? CGAffineTransformMakeScale(st.bounceScale, st.bounceScale)
         : CGAffineTransformIdentity;
+    _widthConstraint.constant = dot;
+    _heightConstraint.constant = dot;
     if (!animated) {
         _glyphView.alpha = targetAlpha;
+        _circleView.backgroundColor = targetColor;
         _circleView.transform = targetXform;
         return;
     }
@@ -153,24 +234,31 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
     [UIView animateWithDuration:dur delay:0.0 usingSpringWithDamping:damp initialSpringVelocity:0.0
                         options:UIViewAnimationOptionBeginFromCurrentState | UIViewAnimationOptionAllowUserInteraction
                      animations:^{
+        [self layoutIfNeeded];
         self->_glyphView.alpha = targetAlpha;
+        self->_circleView.backgroundColor = targetColor;
         self->_circleView.transform = targetXform;
     } completion:nil];
 }
 
 - (void)_handleTap:(UITapGestureRecognizer *)gr {
     if (gr.state == UIGestureRecognizerStateEnded && _enabled && _tapHandler) {
+        [self _cancelHoverTimeout];
         _tapHandler(self);
     }
 }
 
 - (void)_handleHover:(UIHoverGestureRecognizer *)gr API_AVAILABLE(ios(13.4)) {
-    _hoverActive = (gr.state == UIGestureRecognizerStateBegan || gr.state == UIGestureRecognizerStateChanged);
+    BOOL active = (gr.state == UIGestureRecognizerStateBegan || gr.state == UIGestureRecognizerStateChanged);
+    _hoverActive = active;
+    if (active) [self _scheduleHoverTimeout];
+    else [self _cancelHoverTimeout];
     [self updateGlyphVisibilityAnimated:YES];
 }
 
 - (void)touchesBegan:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event {
     [super touchesBegan:touches withEvent:event];
+    [self _cancelHoverTimeout];
     _pressActive = YES;
     [self updateGlyphVisibilityAnimated:YES];
 }
@@ -199,6 +287,11 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
 @property (nonatomic, strong) BP27WindowControlView *zoomControl;
 @property (nonatomic, strong) UIContextMenuInteraction *menuInteraction;
 @property (nonatomic, strong, nullable) UIHoverGestureRecognizer *hoverGR;
+@property (nonatomic, strong) NSLayoutConstraint *stackLeading;
+@property (nonatomic, strong) NSLayoutConstraint *stackTrailing;
+@property (nonatomic, readwrite) BP27WindowControlsInteractionState lastCollapsedInteractionState;
+@property (nonatomic) BOOL hasPreContextMenuState;
+@property (nonatomic) BP27WindowControlsInteractionState preContextMenuLaunchInteractionState;
 @property (nonatomic) BOOL presentingMenu;
 @property (nonatomic) BOOL hasAppliedStyle;
 @property (nonatomic) BOOL lastDarkStyle;
@@ -207,17 +300,20 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
 @implementation BP27WindowControlsView
 
 - (instancetype)initWithElements:(BP27WCElements)elements placement:(NSUInteger)placement {
-    self = [super initWithFrame:CGRectMake(0, 0, 72, 28)];
+    self = [super initWithFrame:CGRectMake(0, 0, kBP27WCWidthByState[1], kBP27WCHeightByState[1])];
     if (self) {
         _elements = elements;
         _placement = placement;
         _windowFocused = YES;
         _supportsHoverInteractions = YES;
-        _interactionState = BP27WindowControlsInteractionStateCollapsed;
+        _interactionState = BP27WindowControlsInteractionStateCompact;
+        _lastCollapsedInteractionState = BP27WindowControlsInteractionStateCompact;
+        _distribution = BP27HorizontalDistributionEqualSpaceBetweenItemsOnly;
         _adaptiveStyle = UIUserInterfaceStyleUnspecified;
 
+        // Clean 16.0 material backdrop (Liquid Glass / CoreMaterial3D intentionally skipped).
         _containerView = [[UIVisualEffectView alloc] initWithEffect:[UIBlurEffect effectWithStyle:UIBlurEffectStyleSystemThinMaterial]];
-        _containerView.layer.cornerRadius = 14.0;
+        _containerView.layer.cornerRadius = kBP27WCHeightByState[1] * 0.5;
         _containerView.layer.masksToBounds = YES;
         _containerView.layer.borderWidth = 0.5;
         _containerView.layer.borderColor = [[UIColor whiteColor] colorWithAlphaComponent:0.28].CGColor;
@@ -226,13 +322,16 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
         _stackView = [UIStackView new];
         _stackView.axis = UILayoutConstraintAxisHorizontal;
         _stackView.alignment = UIStackViewAlignmentCenter;
-        _stackView.spacing = 7.0;
+        _stackView.distribution = UIStackViewDistributionEqualSpacing;
+        _stackView.spacing = 4.0;
         _stackView.translatesAutoresizingMaskIntoConstraints = NO;
         [_containerView.contentView addSubview:_stackView];
 
+        _stackLeading = [_stackView.leadingAnchor constraintEqualToAnchor:_containerView.contentView.leadingAnchor constant:5.0];
+        _stackTrailing = [_stackView.trailingAnchor constraintEqualToAnchor:_containerView.contentView.trailingAnchor constant:-5.0];
         [NSLayoutConstraint activateConstraints:@[
-            [_stackView.leadingAnchor constraintEqualToAnchor:_containerView.contentView.leadingAnchor constant:8.0],
-            [_stackView.trailingAnchor constraintEqualToAnchor:_containerView.contentView.trailingAnchor constant:-8.0],
+            _stackLeading,
+            _stackTrailing,
             [_stackView.centerYAnchor constraintEqualToAnchor:_containerView.contentView.centerYAnchor],
         ]];
 
@@ -296,6 +395,24 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
     [self setNeedsLayout];
 }
 
+- (void)setDistribution:(BP27HorizontalDistribution)distribution {
+    _distribution = distribution;
+    switch (distribution) {
+        case BP27HorizontalDistributionEqualCentering:
+            _stackView.distribution = UIStackViewDistributionEqualCentering;
+            break;
+        case BP27HorizontalDistributionSpaceEvenly:
+        case BP27HorizontalDistributionSpaceAround:
+            _stackView.distribution = UIStackViewDistributionFillEqually;
+            break;
+        case BP27HorizontalDistributionEqualSpaceBetweenItemsOnly:
+        default:
+            _stackView.distribution = UIStackViewDistributionEqualSpacing;
+            break;
+    }
+    [self setNeedsLayout];
+}
+
 - (void)setElements:(BP27WCElements)elements {
     _elements = elements;
     [self _rebuildStack];
@@ -315,11 +432,31 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
     (void)size;
     NSUInteger n = _stackView.arrangedSubviews.count;
     if (n == 0) return CGSizeZero;
-    BOOL expanded = (_interactionState != BP27WindowControlsInteractionStateCollapsed);
-    CGFloat spacing = expanded ? 8.0 : 6.0;
-    CGFloat padX = expanded ? 9.0 : 7.0;
-    CGFloat h = expanded ? 28.0 : 24.0;
-    return CGSizeMake(padX * 2.0 + n * 14.0 + (n - 1) * spacing, h);
+    NSUInteger idx = MIN((NSUInteger)_interactionState, 3UL);
+    double baseW = kBP27WCWidthByState[idx];
+    double baseH = kBP27WCHeightByState[idx];
+    if (n < 3) {
+        baseW = round(baseW * ((double)n / 3.0) + 12.0);
+    }
+    return CGSizeMake(baseW, baseH);
+}
+
+// Exact 24C101 0x2bbdf8058 translation offset for expanded hover/active states.
+- (CGPoint)translationForInteractionState:(BP27WindowControlsInteractionState)state {
+    NSUInteger idx = MIN((NSUInteger)state, 3UL);
+    return bp27_wc_state_translation(kBP27WCWidthByState[1], kBP27WCHeightByState[1],
+                                     kBP27WCWidthByState[idx], kBP27WCHeightByState[idx],
+                                     _cornerOffset);
+}
+
+// Exact 24C101 0x2bbdf8a58 menuAttachmentPointForConfiguration:.
+- (CGPoint)menuAttachmentPointForConfiguration:(UIContextMenuConfiguration *)configuration {
+    (void)configuration;
+    if (_placement == 1) {
+        return CGPointMake(0.0, 24.0);
+    }
+    CGPoint tr = [self translationForInteractionState:_interactionState];
+    return CGPointMake(0.0, CGRectGetMaxY(self.bounds) - tr.y + kBP27WCHeightByState[3] + 8.0);
 }
 
 - (void)layoutSubviews {
@@ -335,18 +472,42 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
     return [_containerView pointInside:local withEvent:event];
 }
 
+// Exact 24C101 0x2bbdf7810 accessibilityPerformEscape.
+- (BOOL)accessibilityPerformEscape {
+    if (_presentingMenu) {
+        [self dismissMenuIfPresented];
+    } else if (_interactionState > BP27WindowControlsInteractionStateCompact) {
+        [self setInteractionState:_lastCollapsedInteractionState animated:YES];
+    }
+    return YES;
+}
+
 - (void)setInteractionState:(BP27WindowControlsInteractionState)state animated:(BOOL)animated {
+    if (state <= BP27WindowControlsInteractionStateCompact) {
+        _lastCollapsedInteractionState = state;
+    }
     _interactionState = state;
     _closeControl.interactionState = state;
     _minimizeControl.interactionState = state;
     _zoomControl.interactionState = state;
     BP27WindowControlsPrototypeSettings *st = [BP27WindowControlsPrototypeSettings sharedSettings];
-    BOOL expanded = (state != BP27WindowControlsInteractionStateCollapsed);
+    CGFloat padX = (state == BP27WindowControlsInteractionStateActive) ? 14.0
+                 : (state == BP27WindowControlsInteractionStateHover)  ? 10.0
+                 : 5.0;
+    CGFloat spacing = (state == BP27WindowControlsInteractionStateActive) ? 10.0
+                    : (state == BP27WindowControlsInteractionStateHover)  ? 8.0
+                    : 4.0;
+    BOOL useTapSpring = (state == BP27WindowControlsInteractionStateActive || _presentingMenu);
+    double resp = useTapSpring ? st.tapMorphResponse : st.hoverMorphResponse;
+    double damp = useTapSpring ? st.tapMorphDampingRatio : st.hoverMorphDampingRatio;
     void (^apply)(void) = ^{
-        self->_stackView.spacing = expanded ? 8.0 : 6.0;
+        self->_stackLeading.constant = padX;
+        self->_stackTrailing.constant = -padX;
+        self->_stackView.spacing = spacing;
         self->_containerView.transform = self->_highlightedState
             ? CGAffineTransformMakeScale(1.04, 1.04)
             : CGAffineTransformIdentity;
+        [self setNeedsLayout];
         [self layoutIfNeeded];
         [self->_closeControl updateGlyphVisibilityAnimated:NO];
         [self->_minimizeControl updateGlyphVisibilityAnimated:NO];
@@ -356,26 +517,43 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
         apply();
         return;
     }
-    [UIView animateWithDuration:st.hoverMorphResponse delay:0.0
-         usingSpringWithDamping:st.hoverMorphDampingRatio initialSpringVelocity:0.0
+    [UIView animateWithDuration:resp delay:0.0
+         usingSpringWithDamping:damp initialSpringVelocity:0.0
                         options:UIViewAnimationOptionBeginFromCurrentState | UIViewAnimationOptionAllowUserInteraction
                      animations:apply completion:nil];
 }
 
 - (void)setWindowFocused:(BOOL)focused animated:(BOOL)animated {
     _windowFocused = focused;
+    BP27WindowControlsInteractionState collapsed = focused
+        ? BP27WindowControlsInteractionStateCompact
+        : BP27WindowControlsInteractionStateDim;
+    _lastCollapsedInteractionState = collapsed;
     void (^apply)(void) = ^{
         self->_closeControl.windowFocused = focused;
         self->_minimizeControl.windowFocused = focused;
         self->_zoomControl.windowFocused = focused;
+        if (self->_interactionState <= BP27WindowControlsInteractionStateCompact) {
+            self->_interactionState = collapsed;
+            self->_closeControl.interactionState = collapsed;
+            self->_minimizeControl.interactionState = collapsed;
+            self->_zoomControl.interactionState = collapsed;
+        }
     };
     if (animated) [UIView animateWithDuration:0.18 animations:apply];
     else apply();
 }
 
+// Mirrors 24C101 0x2bbded604: toggles dim (0) <-> compact (1) only when not hovered/active.
 - (void)setHighlightedIfNeeded:(BOOL)highlighted animated:(BOOL)animated {
     _highlightedState = highlighted;
-    [self setInteractionState:_interactionState animated:animated];
+    if (_interactionState > BP27WindowControlsInteractionStateCompact) return;
+    BP27WindowControlsInteractionState target = highlighted
+        ? BP27WindowControlsInteractionStateCompact
+        : BP27WindowControlsInteractionStateDim;
+    if (_interactionState != target) {
+        [self setInteractionState:target animated:animated];
+    }
 }
 
 - (void)_applyAdaptiveColors {
@@ -414,30 +592,38 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
         [_menuInteraction dismissMenu];
         _presentingMenu = NO;
     }
-    _interactionState = BP27WindowControlsInteractionStateCollapsed;
+    _hasPreContextMenuState = NO;
+    _interactionState = BP27WindowControlsInteractionStateCompact;
+    _lastCollapsedInteractionState = BP27WindowControlsInteractionStateCompact;
     _highlightedState = NO;
-    _closeControl.hoverActive = NO;
-    _closeControl.pressActive = NO;
-    _closeControl.interactionState = BP27WindowControlsInteractionStateCollapsed;
-    _minimizeControl.hoverActive = NO;
-    _minimizeControl.pressActive = NO;
-    _minimizeControl.interactionState = BP27WindowControlsInteractionStateCollapsed;
-    _zoomControl.hoverActive = NO;
-    _zoomControl.pressActive = NO;
-    _zoomControl.interactionState = BP27WindowControlsInteractionStateCollapsed;
+    for (BP27WindowControlView *c in @[_closeControl, _minimizeControl, _zoomControl]) {
+        [c _cancelHoverTimeout];
+        c.hoverActive = NO;
+        c.pressActive = NO;
+        c.interactionState = BP27WindowControlsInteractionStateCompact;
+        [c updateGlyphVisibilityAnimated:NO];
+    }
     [_containerView.layer removeAllAnimations];
     _containerView.transform = CGAffineTransformIdentity;
-    _stackView.spacing = 6.0;
-    [_closeControl updateGlyphVisibilityAnimated:NO];
-    [_minimizeControl updateGlyphVisibilityAnimated:NO];
-    [_zoomControl updateGlyphVisibilityAnimated:NO];
+    _stackLeading.constant = 5.0;
+    _stackTrailing.constant = -5.0;
+    _stackView.spacing = 4.0;
     [self setNeedsLayout];
 }
 
+// Mirrors 24C101 0x2bbdf64f8 / 0x2bbdf6780 state machine exactly:
+//   Began (state == 1): if current <= compact (1), promote to hover (2).
+//   Ended (state == 3): only if current == hover (2), restore lastCollapsedInteractionState.
 - (void)_handleHover:(UIHoverGestureRecognizer *)gr API_AVAILABLE(ios(13.4)) {
-    BOOL inside = (gr.state == UIGestureRecognizerStateBegan || gr.state == UIGestureRecognizerStateChanged);
-    [self setInteractionState:inside ? BP27WindowControlsInteractionStateHovered : BP27WindowControlsInteractionStateCollapsed
-                     animated:YES];
+    if (gr.state == UIGestureRecognizerStateBegan) {
+        if (_interactionState <= BP27WindowControlsInteractionStateCompact) {
+            [self setInteractionState:BP27WindowControlsInteractionStateHover animated:YES];
+        }
+    } else if (gr.state == UIGestureRecognizerStateEnded || gr.state == UIGestureRecognizerStateCancelled) {
+        if (_interactionState == BP27WindowControlsInteractionStateHover) {
+            [self setInteractionState:_lastCollapsedInteractionState animated:YES];
+        }
+    }
 }
 
 #pragma mark - UIContextMenuInteractionDelegate
@@ -460,8 +646,10 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
  willDisplayMenuForConfiguration:(UIContextMenuConfiguration *)configuration
                         animator:(id<UIContextMenuInteractionAnimating>)animator {
     [super contextMenuInteraction:interaction willDisplayMenuForConfiguration:configuration animator:animator];
+    _preContextMenuLaunchInteractionState = _interactionState;
+    _hasPreContextMenuState = YES;
     _presentingMenu = YES;
-    [self setInteractionState:BP27WindowControlsInteractionStateExpanded animated:YES];
+    [self setInteractionState:BP27WindowControlsInteractionStateActive animated:YES];
 }
 
 - (void)contextMenuInteraction:(UIContextMenuInteraction *)interaction
@@ -469,7 +657,12 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
                        animator:(id<UIContextMenuInteractionAnimating>)animator {
     [super contextMenuInteraction:interaction willEndForConfiguration:configuration animator:animator];
     _presentingMenu = NO;
-    [self setInteractionState:BP27WindowControlsInteractionStateCollapsed animated:YES];
+    BP27WindowControlsInteractionState restore = _hasPreContextMenuState
+        ? _preContextMenuLaunchInteractionState
+        : _lastCollapsedInteractionState;
+    _hasPreContextMenuState = NO;
+    if (restore > BP27WindowControlsInteractionStateHover) restore = _lastCollapsedInteractionState;
+    [self setInteractionState:restore animated:YES];
 }
 
 @end

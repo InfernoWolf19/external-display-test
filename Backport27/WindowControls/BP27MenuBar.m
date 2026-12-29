@@ -12,6 +12,7 @@
 
 extern void BP27_LiftRegisterClassAlias(NSString *name27, Class targetCls) __attribute__((weak_import));
 extern BP27WindowingMode BP27_CurrentLiveMode(void);
+extern BOOL BP27_TopAffordanceApplyTilingZone(BP27TilingZone zone);
 
 // ------------------------------------------------------------------ Settings & Domain
 
@@ -418,7 +419,9 @@ extern BP27WindowingMode BP27_CurrentLiveMode(void);
 
 // ------------------------------------------------------------------ System Service & Manager
 
-@implementation BP27MenuBarSystemService
+@implementation BP27MenuBarSystemService {
+    int _actionToken;
+}
 + (instancetype)sharedService {
     static BP27MenuBarSystemService *s;
     static dispatch_once_t once;
@@ -427,7 +430,23 @@ extern BP27WindowingMode BP27_CurrentLiveMode(void);
 }
 - (void)dispatchCommandIdentifier:(NSString *)identifier forBundleIdentifier:(NSString *)bundleID {
     (void)bundleID;
-    BP27_DebugLog("menubar", @"command dispatched: %@", identifier);
+    uint64_t code = 0;
+    if ([identifier isEqualToString:@"file.newWindow"]) code = 1;
+    else if ([identifier isEqualToString:@"file.close"]) code = 2;
+    else if ([identifier isEqualToString:@"edit.undo"]) code = 3;
+    else if ([identifier isEqualToString:@"edit.redo"]) code = 4;
+    else if ([identifier isEqualToString:@"edit.copy"]) code = 5;
+    else if ([identifier isEqualToString:@"edit.paste"]) code = 6;
+    if (code > 0) {
+        if (_actionToken == 0) {
+            notify_register_check("com.infernowolf19.backport27.menubar.action", &_actionToken);
+        }
+        if (_actionToken != 0) {
+            notify_set_state(_actionToken, code);
+            notify_post("com.infernowolf19.backport27.menubar.action");
+        }
+    }
+    BP27_DebugLog("menubar", @"command dispatched via IPC: %@ (code=%llu)", identifier, code);
 }
 @end
 
@@ -536,7 +555,37 @@ static const void *kBP27MBActivationKey = &kBP27MBActivationKey;
 }
 
 - (void)setMenuBarVisible:(BOOL)visible animated:(BOOL)animated source:(NSString *)source {
-    if (visible) [_invMetric recordInvocationFromSource:source ?: @"unknown"];
+    if (visible) {
+        [_invMetric recordInvocationFromSource:source ?: @"unknown"];
+        // Refresh frontmost application name live via verified 16.0 SBMainWorkspace -> mainWindowScene -> layoutStateProvider -> layoutState -> elements.
+        Class wsCls = objc_getClass("SBMainWorkspace");
+        SEL sharedSel = NSSelectorFromString(@"sharedInstance");
+        if (wsCls && [wsCls respondsToSelector:sharedSel]) {
+            id ws = ((id (*)(id, SEL))objc_msgSend)(wsCls, sharedSel);
+            SEL mwsSel = NSSelectorFromString(@"mainWindowScene");
+            id mws = (ws && [ws respondsToSelector:mwsSel]) ? ((id (*)(id, SEL))objc_msgSend)(ws, mwsSel) : nil;
+            SEL lspSel = NSSelectorFromString(@"layoutStateProvider");
+            id lsp = (mws && [mws respondsToSelector:lspSel]) ? ((id (*)(id, SEL))objc_msgSend)(mws, lspSel) : nil;
+            SEL lsSel = NSSelectorFromString(@"layoutState");
+            id ls = (lsp && [lsp respondsToSelector:lsSel]) ? ((id (*)(id, SEL))objc_msgSend)(lsp, lsSel) : nil;
+            SEL elSel = NSSelectorFromString(@"elements");
+            NSSet *els = (ls && [ls respondsToSelector:elSel]) ? ((id (*)(id, SEL))objc_msgSend)(ls, elSel) : nil;
+            for (id el in els) {
+                if ([el respondsToSelector:@selector(uniqueIdentifier)]) {
+                    NSString *uid = ((id (*)(id, SEL))objc_msgSend)(el, @selector(uniqueIdentifier));
+                    if ([uid isKindOfClass:[NSString class]] && uid.length) {
+                        NSString *clean = [uid hasPrefix:@"sceneID:"] ? [uid substringFromIndex:8] : uid;
+                        NSRange dash = [clean rangeOfString:@"-"];
+                        if (dash.location != NSNotFound) clean = [clean substringToIndex:dash.location];
+                        if (clean.length) {
+                            [self updateActiveApplicationBundleIdentifier:clean];
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+    }
     _menuBarVisible = visible;
     [_activeVC setBarRevealed:visible animated:animated];
 }
@@ -548,7 +597,8 @@ static const void *kBP27MBActivationKey = &kBP27MBActivationKey;
 - (void)menuBarViewController:(BP27MenuBarViewController *)controller didSelectTilingZone:(BP27TilingZone)zone {
     (void)controller;
     [self setMenuBarVisible:NO animated:YES source:@"tilingAction"];
-    BP27_DebugLog("menubar", @"menu bar tiling zone selected: %ld", (long)zone);
+    BOOL fired = BP27_TopAffordanceApplyTilingZone(zone);
+    BP27_DebugLog("menubar", @"menu bar tiling zone selected: %ld (fired=%d)", (long)zone, fired ? 1 : 0);
 }
 
 - (void)menuBarViewController:(BP27MenuBarViewController *)controller didSelectCommandIdentifier:(NSString *)identifier {

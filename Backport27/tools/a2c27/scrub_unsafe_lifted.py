@@ -23,6 +23,7 @@ MISSING_160_GSYMS = {
     "_STUIBackgroundActivityIdentifiersForStyleOverrides",
     "_CAFrameRateRangeMake",
     "_NSIntersectionRange",
+    "_OUTLINED_FUNCTION_0",
     "_OUTLINED_FUNCTION_2",
     "_SBSwitcherShelfPresentationAttributesMake",
     "_NSRequestConcreteImplementation",
@@ -63,6 +64,10 @@ PAIRS = [
     ("BP27Ext3Lift.gen.c",  "ext3_manifest.json"),
     ("BP27Ext4Lift.gen.c",  "ext4_manifest.json"),
     ("BP27Ext5Lift.gen.c",  "ext5_manifest.json"),
+    ("BP27Ext6Lift.gen.c",  "ext6_manifest.json"),
+    ("BP27Ext7Lift.gen.c",  "ext7_manifest.json"),
+    ("BP27Ext8Lift.gen.c",  "ext8_manifest.json"),
+    ("BP27Ext9Lift.gen.c",  "ext9_manifest.json"),
 ]
 
 

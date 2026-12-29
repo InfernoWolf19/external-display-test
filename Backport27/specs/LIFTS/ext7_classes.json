@@ -1,0 +1,22 @@
+[
+  "SBCrossblurDosidoSwitcherModifier",
+  "SBGridSwipeUpGestureSwitcherModifier",
+  "SBFluidSwitcherPanGestureRecognizer",
+  "SBAppSwitcherSnapshotCacheEntry",
+  "SBWindowDeleteSwitcherModifier",
+  "SBSwitcherShelf",
+  "SBSwitcherScrollViewAttributes",
+  "SBSwipeToKillSwitcherModifierEvent",
+  "SBSceneResizeTransitionSwitcherModifier",
+  "SBPlusSwitcherPageContentView",
+  "SBFluidSwitcherIconOverlayView",
+  "SBAppExposeToFullScreenSwitcherModifier",
+  "SBWindowDeclineSwitcherModifier",
+  "SBWindowCommitSwitcherModifier",
+  "SBShelfSwitcherModifier",
+  "SBOverridePreferredFrameSwitcherModifier",
+  "SBHomeGestureToHomeSwitcherModifier",
+  "SBGridSwitcherModifier",
+  "SBGestureSwitcherModifier",
+  "SBGestureRootSwitcherModifier"
+]

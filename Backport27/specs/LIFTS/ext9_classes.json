@@ -1,0 +1,22 @@
+[
+  "SBSplitDisplayItemPulseTransitionSwitcherModifier",
+  "SBHomeToSwitcherSwitcherModifier",
+  "SBHomeScreenContinuousExposeSwitcherModifier",
+  "SBHomeGestureToZoomDownSwitcherModifier",
+  "SBHomeGestureToMixedGridSwitcherSwitcherModifier",
+  "SBGestureInitiatedIconZoomAnimationAttributesSwitcherModifier",
+  "SBAppSwitcherServiceSet",
+  "SBSwitcherToAppExposeSwitcherModifier",
+  "SBSwitcherModelRemovalResults",
+  "SBScrunchGestureSwitcherModifierEvent",
+  "SBScrollSwitcherModifierEvent",
+  "SBRouteToMixedGridSwitcherModifier",
+  "SBMixedGridHomeGestureRootSwitcherModifier",
+  "SBInsertionSwitcherModifier",
+  "SBHomeGrabberRotationView",
+  "SBHighlightSwitcherModifier",
+  "SBFluidSwitcherGestureExclusionCompositeShape",
+  "SBEntityRemovalSlideOffscreenSwitcherModifier",
+  "SBEntityRemovalCrossblurSwitcherModifier",
+  "SBContinuousExposeWindowDragDestinationSwitcherModifier"
+]

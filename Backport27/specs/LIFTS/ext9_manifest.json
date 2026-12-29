@@ -1,0 +1,1572 @@
+[
+  {
+    "cls": "SBHomeScreenContinuousExposeSwitcherModifier",
+    "sel": "frameForIndex:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBHomeScreenContinuousExposeSwitcherModifier_frameForIndex",
+    "sig": "x,x,x",
+    "ret": "rect",
+    "arg_types": [
+      "unsigned long long"
+    ],
+    "va": "0x22aaf7654",
+    "insns": 129,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHomeScreenContinuousExposeSwitcherModifier",
+    "sel": "isContainerStatusBarVisible",
+    "is_class": false,
+    "cname": "bp27_ext9_SBHomeScreenContinuousExposeSwitcherModifier_isContainerStatusBarVisible",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22aaf7894",
+    "insns": 2,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHomeScreenContinuousExposeSwitcherModifier",
+    "sel": "isLayoutRoleSelectable:inAppLayout:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBHomeScreenContinuousExposeSwitcherModifier_isLayoutRoleSelectable_inAppLayout",
+    "sig": "x,x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "long long",
+      "id"
+    ],
+    "va": "0x22aaf7884",
+    "insns": 2,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHomeScreenContinuousExposeSwitcherModifier",
+    "sel": "isScrollEnabled",
+    "is_class": false,
+    "cname": "bp27_ext9_SBHomeScreenContinuousExposeSwitcherModifier_isScrollEnabled",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22aaf788c",
+    "insns": 2,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHomeScreenContinuousExposeSwitcherModifier",
+    "sel": "shadowStyleForLayoutRole:inAppLayout:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBHomeScreenContinuousExposeSwitcherModifier_shadowStyleForLayoutRole_inAppLayout",
+    "sig": "x,x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "long long",
+      "id"
+    ],
+    "va": "0x22aaf786c",
+    "insns": 2,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHomeScreenContinuousExposeSwitcherModifier",
+    "sel": "shouldAllowContentViewTouchesForLayoutRole:inAppLayout:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBHomeScreenContinuousExposeSwitcherModifier_shouldAllowContentViewTouchesForLayoutRole_inAppLayout",
+    "sig": "x,x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "long long",
+      "id"
+    ],
+    "va": "0x22aaf787c",
+    "insns": 2,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHomeScreenContinuousExposeSwitcherModifier",
+    "sel": "titleAndIconOpacityForIndex:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBHomeScreenContinuousExposeSwitcherModifier_titleAndIconOpacityForIndex",
+    "sig": "x,x,x",
+    "ret": "d",
+    "arg_types": [
+      "unsigned long long"
+    ],
+    "va": "0x22aaf785c",
+    "insns": 2,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHomeScreenContinuousExposeSwitcherModifier",
+    "sel": "titleOpacityForIndex:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBHomeScreenContinuousExposeSwitcherModifier_titleOpacityForIndex",
+    "sig": "x,x,x",
+    "ret": "d",
+    "arg_types": [
+      "unsigned long long"
+    ],
+    "va": "0x22aaf7864",
+    "insns": 2,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHomeScreenContinuousExposeSwitcherModifier",
+    "sel": "touchBehaviorForLayoutRole:inAppLayout:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBHomeScreenContinuousExposeSwitcherModifier_touchBehaviorForLayoutRole_inAppLayout",
+    "sig": "x,x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "long long",
+      "id"
+    ],
+    "va": "0x22aaf7874",
+    "insns": 2,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHomeGestureToZoomDownSwitcherModifier",
+    "sel": "completesWhenChildrenComplete",
+    "is_class": false,
+    "cname": "bp27_ext9_SBHomeGestureToZoomDownSwitcherModifier_completesWhenChildrenComplete",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a33ecf4",
+    "insns": 2,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHomeGestureToZoomDownSwitcherModifier",
+    "sel": "homeScreenBackdropBlurType",
+    "is_class": false,
+    "cname": "bp27_ext9_SBHomeGestureToZoomDownSwitcherModifier_homeScreenBackdropBlurType",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a31e304",
+    "insns": 2,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHomeGestureToZoomDownSwitcherModifier",
+    "sel": "isHomeScreenContentRequired",
+    "is_class": false,
+    "cname": "bp27_ext9_SBHomeGestureToZoomDownSwitcherModifier_isHomeScreenContentRequired",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a31e2fc",
+    "insns": 2,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHomeGestureToZoomDownSwitcherModifier",
+    "sel": "isSwitcherWindowUserInteractionEnabled",
+    "is_class": false,
+    "cname": "bp27_ext9_SBHomeGestureToZoomDownSwitcherModifier_isSwitcherWindowUserInteractionEnabled",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a31e314",
+    "insns": 2,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHomeGestureToZoomDownSwitcherModifier",
+    "sel": "isSwitcherWindowVisible",
+    "is_class": false,
+    "cname": "bp27_ext9_SBHomeGestureToZoomDownSwitcherModifier_isSwitcherWindowVisible",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a31e30c",
+    "insns": 2,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHomeGestureToZoomDownSwitcherModifier",
+    "sel": "isWallpaperRequiredForSwitcher",
+    "is_class": false,
+    "cname": "bp27_ext9_SBHomeGestureToZoomDownSwitcherModifier_isWallpaperRequiredForSwitcher",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a31e2ec",
+    "insns": 2,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHomeGestureToZoomDownSwitcherModifier",
+    "sel": "wallpaperStyle",
+    "is_class": false,
+    "cname": "bp27_ext9_SBHomeGestureToZoomDownSwitcherModifier_wallpaperStyle",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a31e2f4",
+    "insns": 2,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHomeToSwitcherSwitcherModifier",
+    "sel": "_dismissForEmptySwitcherResponseName",
+    "is_class": false,
+    "cname": "bp27_ext9_SBHomeToSwitcherSwitcherModifier__dismissForEmptySwitcherResponseName",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a436c64",
+    "insns": 14,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHomeToSwitcherSwitcherModifier",
+    "sel": "appLayoutToScrollToDuringTransition",
+    "is_class": false,
+    "cname": "bp27_ext9_SBHomeToSwitcherSwitcherModifier_appLayoutToScrollToDuringTransition",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a436c5c",
+    "insns": 2,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHomeToSwitcherSwitcherModifier",
+    "sel": "containerStatusBarAnimationDuration",
+    "is_class": false,
+    "cname": "bp27_ext9_SBHomeToSwitcherSwitcherModifier_containerStatusBarAnimationDuration",
+    "sig": "x,x",
+    "ret": "d",
+    "arg_types": [],
+    "va": "0x22a4367a8",
+    "insns": 43,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHomeToSwitcherSwitcherModifier",
+    "sel": "direction",
+    "is_class": false,
+    "cname": "bp27_ext9_SBHomeToSwitcherSwitcherModifier_direction",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a436c9c",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHomeToSwitcherSwitcherModifier",
+    "sel": "handleTimerEvent:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBHomeToSwitcherSwitcherModifier_handleTimerEvent",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a436adc",
+    "insns": 69,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHomeToSwitcherSwitcherModifier",
+    "sel": "isEffectivelyHome",
+    "is_class": false,
+    "cname": "bp27_ext9_SBHomeToSwitcherSwitcherModifier_isEffectivelyHome",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a436bf0",
+    "insns": 27,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHomeToSwitcherSwitcherModifier",
+    "sel": "multitaskingModifier",
+    "is_class": false,
+    "cname": "bp27_ext9_SBHomeToSwitcherSwitcherModifier_multitaskingModifier",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a436cb0",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHomeToSwitcherSwitcherModifier",
+    "sel": "transitionWillBegin",
+    "is_class": false,
+    "cname": "bp27_ext9_SBHomeToSwitcherSwitcherModifier_transitionWillBegin",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a436854",
+    "insns": 84,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHomeToSwitcherSwitcherModifier",
+    "sel": "transitionWillUpdate",
+    "is_class": false,
+    "cname": "bp27_ext9_SBHomeToSwitcherSwitcherModifier_transitionWillUpdate",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a4369a4",
+    "insns": 78,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSplitDisplayItemPulseTransitionSwitcherModifier",
+    "sel": "appLayout",
+    "is_class": false,
+    "cname": "bp27_ext9_SBSplitDisplayItemPulseTransitionSwitcherModifier_appLayout",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22aad1c28",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSplitDisplayItemPulseTransitionSwitcherModifier",
+    "sel": "backgroundOpacityForIndex:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBSplitDisplayItemPulseTransitionSwitcherModifier_backgroundOpacityForIndex",
+    "sig": "x,x,x",
+    "ret": "d",
+    "arg_types": [
+      "unsigned long long"
+    ],
+    "va": "0x22aad1b08",
+    "insns": 42,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSplitDisplayItemPulseTransitionSwitcherModifier",
+    "sel": "completesWhenChildrenComplete",
+    "is_class": false,
+    "cname": "bp27_ext9_SBSplitDisplayItemPulseTransitionSwitcherModifier_completesWhenChildrenComplete",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22aad1528",
+    "insns": 2,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSplitDisplayItemPulseTransitionSwitcherModifier",
+    "sel": "handleTransitionEvent:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBSplitDisplayItemPulseTransitionSwitcherModifier_handleTransitionEvent",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22aad1464",
+    "insns": 49,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSplitDisplayItemPulseTransitionSwitcherModifier",
+    "sel": "layoutRole",
+    "is_class": false,
+    "cname": "bp27_ext9_SBSplitDisplayItemPulseTransitionSwitcherModifier_layoutRole",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22aad1c3c",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSplitDisplayItemPulseTransitionSwitcherModifier",
+    "sel": "visibleHomeAffordanceLayoutElements",
+    "is_class": false,
+    "cname": "bp27_ext9_SBSplitDisplayItemPulseTransitionSwitcherModifier_visibleHomeAffordanceLayoutElements",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22aad1530",
+    "insns": 37,
+    "exists_160": true
+  },
+  {
+    "cls": "SBAppSwitcherServiceSet",
+    "sel": "copyWithZone:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBAppSwitcherServiceSet_copyWithZone",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "struct _NSZone *"
+    ],
+    "va": "0x22a95a498",
+    "insns": 18,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHomeGestureToMixedGridSwitcherSwitcherModifier",
+    "sel": "_dismissForEmptySwitcherResponseName",
+    "is_class": false,
+    "cname": "bp27_ext9_SBHomeGestureToMixedGridSwitcherSwitcherModifier__dismissForEmptySwitcherResponseName",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a70eebc",
+    "insns": 14,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHomeGestureToMixedGridSwitcherSwitcherModifier",
+    "sel": "_firstFloatingAppLayout:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBHomeGestureToMixedGridSwitcherSwitcherModifier__firstFloatingAppLayout",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a70f190",
+    "insns": 80,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHomeGestureToMixedGridSwitcherSwitcherModifier",
+    "sel": "_newMixedGridModifier",
+    "is_class": false,
+    "cname": "bp27_ext9_SBHomeGestureToMixedGridSwitcherSwitcherModifier__newMixedGridModifier",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a70f43c",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBGestureInitiatedIconZoomAnimationAttributesSwitcherModifier",
+    "sel": "animationAttributesForLayoutElement:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBGestureInitiatedIconZoomAnimationAttributesSwitcherModifier_animationAttributesForLayoutElement",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a31d55c",
+    "insns": 88,
+    "exists_160": true
+  },
+  {
+    "cls": "SBGestureInitiatedIconZoomAnimationAttributesSwitcherModifier",
+    "sel": "handleTimerEvent:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBGestureInitiatedIconZoomAnimationAttributesSwitcherModifier_handleTimerEvent",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a345d48",
+    "insns": 63,
+    "exists_160": true
+  },
+  {
+    "cls": "SBGestureInitiatedIconZoomAnimationAttributesSwitcherModifier",
+    "sel": "initWithAppLayout:gestureEdge:liftOffVelocity:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBGestureInitiatedIconZoomAnimationAttributesSwitcherModifier_initWithAppLayout_gestureEdge_liftOffVelocity",
+    "sig": "x,x,x,x,d,d",
+    "ret": "x",
+    "arg_types": [
+      "id",
+      "unsigned long long",
+      "struct CGPoint { double x0; double x1; }"
+    ],
+    "va": "0x22a33e59c",
+    "insns": 44,
+    "exists_160": true
+  },
+  {
+    "cls": "SBGestureInitiatedIconZoomAnimationAttributesSwitcherModifier",
+    "sel": "scaleForIndex:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBGestureInitiatedIconZoomAnimationAttributesSwitcherModifier_scaleForIndex",
+    "sig": "x,x,x",
+    "ret": "d",
+    "arg_types": [
+      "unsigned long long"
+    ],
+    "va": "0x22a31d180",
+    "insns": 87,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSwitcherToAppExposeSwitcherModifier",
+    "sel": "_newAppExposeModifier",
+    "is_class": false,
+    "cname": "bp27_ext9_SBSwitcherToAppExposeSwitcherModifier__newAppExposeModifier",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a83dd0c",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSwitcherToAppExposeSwitcherModifier",
+    "sel": "_offsetForPushingCardsOffscreenAtIndex:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBSwitcherToAppExposeSwitcherModifier__offsetForPushingCardsOffscreenAtIndex",
+    "sig": "x,x,x",
+    "ret": "d",
+    "arg_types": [
+      "unsigned long long"
+    ],
+    "va": "0x22a83dc7c",
+    "insns": 36,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSwitcherToAppExposeSwitcherModifier",
+    "sel": "animationAttributesForLayoutElement:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBSwitcherToAppExposeSwitcherModifier_animationAttributesForLayoutElement",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a83dbc8",
+    "insns": 45,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSwitcherToAppExposeSwitcherModifier",
+    "sel": "frameForIndex:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBSwitcherToAppExposeSwitcherModifier_frameForIndex",
+    "sig": "x,x,x",
+    "ret": "rect",
+    "arg_types": [
+      "unsigned long long"
+    ],
+    "va": "0x22a83da84",
+    "insns": 49,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSwitcherToAppExposeSwitcherModifier",
+    "sel": "handleTimerEvent:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBSwitcherToAppExposeSwitcherModifier_handleTimerEvent",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a83d7c8",
+    "insns": 145,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSwitcherToAppExposeSwitcherModifier",
+    "sel": "transitionWillBegin",
+    "is_class": false,
+    "cname": "bp27_ext9_SBSwitcherToAppExposeSwitcherModifier_transitionWillBegin",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a83d68c",
+    "insns": 79,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSwitcherToAppExposeSwitcherModifier",
+    "sel": "transitionWillUpdate",
+    "is_class": false,
+    "cname": "bp27_ext9_SBSwitcherToAppExposeSwitcherModifier_transitionWillUpdate",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a83da0c",
+    "insns": 30,
+    "exists_160": true
+  },
+  {
+    "cls": "SBSwitcherToAppExposeSwitcherModifier",
+    "sel": "visibleAppLayouts",
+    "is_class": false,
+    "cname": "bp27_ext9_SBSwitcherToAppExposeSwitcherModifier_visibleAppLayouts",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a83db48",
+    "insns": 32,
+    "exists_160": true
+  },
+  {
+    "cls": "SBScrunchGestureSwitcherModifierEvent",
+    "sel": "absoluteScale",
+    "is_class": false,
+    "cname": "bp27_ext9_SBScrunchGestureSwitcherModifierEvent_absoluteScale",
+    "sig": "x,x",
+    "ret": "d",
+    "arg_types": [],
+    "va": "0x22abb7884",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBScrunchGestureSwitcherModifierEvent",
+    "sel": "centroid",
+    "is_class": false,
+    "cname": "bp27_ext9_SBScrunchGestureSwitcherModifierEvent_centroid",
+    "sig": "x,x",
+    "ret": "point",
+    "arg_types": [],
+    "va": "0x22abb785c",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBScrunchGestureSwitcherModifierEvent",
+    "sel": "copyWithZone:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBScrunchGestureSwitcherModifierEvent_copyWithZone",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "struct _NSZone *"
+    ],
+    "va": "0x22abb7790",
+    "insns": 41,
+    "exists_160": true
+  },
+  {
+    "cls": "SBScrunchGestureSwitcherModifierEvent",
+    "sel": "initialCentroid",
+    "is_class": false,
+    "cname": "bp27_ext9_SBScrunchGestureSwitcherModifierEvent_initialCentroid",
+    "sig": "x,x",
+    "ret": "point",
+    "arg_types": [],
+    "va": "0x22abb7834",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBScrunchGestureSwitcherModifierEvent",
+    "sel": "setAbsoluteScale:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBScrunchGestureSwitcherModifierEvent_setAbsoluteScale",
+    "sig": "x,x,d",
+    "ret": "v",
+    "arg_types": [
+      "double"
+    ],
+    "va": "0x22abb7898",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBScrunchGestureSwitcherModifierEvent",
+    "sel": "setCentroid:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBScrunchGestureSwitcherModifierEvent_setCentroid",
+    "sig": "x,x,d,d",
+    "ret": "v",
+    "arg_types": [
+      "struct CGPoint { double x0; double x1; }"
+    ],
+    "va": "0x22abb7870",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBScrunchGestureSwitcherModifierEvent",
+    "sel": "setInitialCentroid:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBScrunchGestureSwitcherModifierEvent_setInitialCentroid",
+    "sig": "x,x,d,d",
+    "ret": "v",
+    "arg_types": [
+      "struct CGPoint { double x0; double x1; }"
+    ],
+    "va": "0x22abb7848",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBScrunchGestureSwitcherModifierEvent",
+    "sel": "setTranslationWithoutScale:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBScrunchGestureSwitcherModifierEvent_setTranslationWithoutScale",
+    "sig": "x,x,d,d",
+    "ret": "v",
+    "arg_types": [
+      "struct CGPoint { double x0; double x1; }"
+    ],
+    "va": "0x22abb78c0",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBScrunchGestureSwitcherModifierEvent",
+    "sel": "translationWithoutScale",
+    "is_class": false,
+    "cname": "bp27_ext9_SBScrunchGestureSwitcherModifierEvent_translationWithoutScale",
+    "sig": "x,x",
+    "ret": "point",
+    "arg_types": [],
+    "va": "0x22abb78ac",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBScrunchGestureSwitcherModifierEvent",
+    "sel": "type",
+    "is_class": false,
+    "cname": "bp27_ext9_SBScrunchGestureSwitcherModifierEvent_type",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22abb7788",
+    "insns": 2,
+    "exists_160": true
+  },
+  {
+    "cls": "SBScrollSwitcherModifierEvent",
+    "sel": "contentOffset",
+    "is_class": false,
+    "cname": "bp27_ext9_SBScrollSwitcherModifierEvent_contentOffset",
+    "sig": "x,x",
+    "ret": "point",
+    "arg_types": [],
+    "va": "0x22a7abcf0",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBScrollSwitcherModifierEvent",
+    "sel": "copyWithZone:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBScrollSwitcherModifierEvent_copyWithZone",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "struct _NSZone *"
+    ],
+    "va": "0x22a31168c",
+    "insns": 35,
+    "exists_160": true
+  },
+  {
+    "cls": "SBScrollSwitcherModifierEvent",
+    "sel": "descriptionBuilderWithMultilinePrefix:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBScrollSwitcherModifierEvent_descriptionBuilderWithMultilinePrefix",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a7abbf4",
+    "insns": 63,
+    "exists_160": true
+  },
+  {
+    "cls": "SBScrollSwitcherModifierEvent",
+    "sel": "initWithContentOffset:phase:userInitiated:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBScrollSwitcherModifierEvent_initWithContentOffset_phase_userInitiated",
+    "sig": "x,x,d,d,x,x",
+    "ret": "x",
+    "arg_types": [
+      "struct CGPoint { double x0; double x1; }",
+      "unsigned long long",
+      "_Bool"
+    ],
+    "va": "0x22a7abb60",
+    "insns": 35,
+    "exists_160": true
+  },
+  {
+    "cls": "SBScrollSwitcherModifierEvent",
+    "sel": "isUserInitiated",
+    "is_class": false,
+    "cname": "bp27_ext9_SBScrollSwitcherModifierEvent_isUserInitiated",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a7abd40",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBScrollSwitcherModifierEvent",
+    "sel": "phase",
+    "is_class": false,
+    "cname": "bp27_ext9_SBScrollSwitcherModifierEvent_phase",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a7abd18",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBScrollSwitcherModifierEvent",
+    "sel": "setContentOffset:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBScrollSwitcherModifierEvent_setContentOffset",
+    "sig": "x,x,d,d",
+    "ret": "v",
+    "arg_types": [
+      "struct CGPoint { double x0; double x1; }"
+    ],
+    "va": "0x22a7abd04",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBScrollSwitcherModifierEvent",
+    "sel": "setPhase:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBScrollSwitcherModifierEvent_setPhase",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "unsigned long long"
+    ],
+    "va": "0x22a7abd2c",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBScrollSwitcherModifierEvent",
+    "sel": "setUserInitiated:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBScrollSwitcherModifierEvent_setUserInitiated",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "_Bool"
+    ],
+    "va": "0x22a7abd54",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBScrollSwitcherModifierEvent",
+    "sel": "type",
+    "is_class": false,
+    "cname": "bp27_ext9_SBScrollSwitcherModifierEvent_type",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a7abbec",
+    "insns": 2,
+    "exists_160": true
+  },
+  {
+    "cls": "SBRouteToMixedGridSwitcherModifier",
+    "sel": "handleTransitionEvent:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBRouteToMixedGridSwitcherModifier_handleTransitionEvent",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22abd7cbc",
+    "insns": 41,
+    "exists_160": true
+  },
+  {
+    "cls": "SBRouteToMixedGridSwitcherModifier",
+    "sel": "initWithTransitionID:mixedGridModifier:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBRouteToMixedGridSwitcherModifier_initWithTransitionID_mixedGridModifier",
+    "sig": "x,x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id",
+      "id"
+    ],
+    "va": "0x22abd7c28",
+    "insns": 37,
+    "exists_160": true
+  },
+  {
+    "cls": "SBRouteToMixedGridSwitcherModifier",
+    "sel": "reversesFloatingCardDirection",
+    "is_class": false,
+    "cname": "bp27_ext9_SBRouteToMixedGridSwitcherModifier_reversesFloatingCardDirection",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22abd7d74",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBRouteToMixedGridSwitcherModifier",
+    "sel": "setReversesFloatingCardDirection:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBRouteToMixedGridSwitcherModifier_setReversesFloatingCardDirection",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "_Bool"
+    ],
+    "va": "0x22abd7d60",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBMixedGridHomeGestureRootSwitcherModifier",
+    "sel": "_newMultitaskingModifier",
+    "is_class": false,
+    "cname": "bp27_ext9_SBMixedGridHomeGestureRootSwitcherModifier__newMultitaskingModifier",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a58eb10",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBMixedGridHomeGestureRootSwitcherModifier",
+    "sel": "canTransitionWithoutGestureModifier",
+    "is_class": false,
+    "cname": "bp27_ext9_SBMixedGridHomeGestureRootSwitcherModifier_canTransitionWithoutGestureModifier",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a58eb08",
+    "insns": 2,
+    "exists_160": true
+  },
+  {
+    "cls": "SBMixedGridHomeGestureRootSwitcherModifier",
+    "sel": "completesWhenChildrenComplete",
+    "is_class": false,
+    "cname": "bp27_ext9_SBMixedGridHomeGestureRootSwitcherModifier_completesWhenChildrenComplete",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a58e47c",
+    "insns": 2,
+    "exists_160": true
+  },
+  {
+    "cls": "SBMixedGridHomeGestureRootSwitcherModifier",
+    "sel": "gestureChildModifierForGestureEvent:activeTransitionModifier:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBMixedGridHomeGestureRootSwitcherModifier_gestureChildModifierForGestureEvent_activeTransitionModifier",
+    "sig": "x,x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id",
+      "id"
+    ],
+    "va": "0x22a58e48c",
+    "insns": 34,
+    "exists_160": true
+  },
+  {
+    "cls": "SBMixedGridHomeGestureRootSwitcherModifier",
+    "sel": "gestureType",
+    "is_class": false,
+    "cname": "bp27_ext9_SBMixedGridHomeGestureRootSwitcherModifier_gestureType",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a58e484",
+    "insns": 2,
+    "exists_160": true
+  },
+  {
+    "cls": "SBMixedGridHomeGestureRootSwitcherModifier",
+    "sel": "wantsAsynchronousSurfaceRetentionAssertion",
+    "is_class": false,
+    "cname": "bp27_ext9_SBMixedGridHomeGestureRootSwitcherModifier_wantsAsynchronousSurfaceRetentionAssertion",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a58eb00",
+    "insns": 2,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHomeGrabberRotationView",
+    "sel": "_addWrapperViewWithOrientation:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBHomeGrabberRotationView__addWrapperViewWithOrientation",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "long long"
+    ],
+    "va": "0x22a898c0c",
+    "insns": 47,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHomeGrabberRotationView",
+    "sel": "grabberView",
+    "is_class": false,
+    "cname": "bp27_ext9_SBHomeGrabberRotationView_grabberView",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a2a2eec",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHomeGrabberRotationView",
+    "sel": "initWithFrame:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBHomeGrabberRotationView_initWithFrame",
+    "sig": "x,x,d,d,d,d",
+    "ret": "x",
+    "arg_types": [
+      "struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; }"
+    ],
+    "va": "0x22a89833c",
+    "insns": 2,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHomeGrabberRotationView",
+    "sel": "initWithFrame:settings:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBHomeGrabberRotationView_initWithFrame_settings",
+    "sig": "x,x,d,d,d,d,x",
+    "ret": "x",
+    "arg_types": [
+      "struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; }",
+      "id"
+    ],
+    "va": "0x22a898344",
+    "insns": 2,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHomeGrabberRotationView",
+    "sel": "layoutSubviews",
+    "is_class": false,
+    "cname": "bp27_ext9_SBHomeGrabberRotationView_layoutSubviews",
+    "sig": "x,x",
+    "ret": "v",
+    "arg_types": [],
+    "va": "0x22a89834c",
+    "insns": 94,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHomeGrabberRotationView",
+    "sel": "orientation",
+    "is_class": false,
+    "cname": "bp27_ext9_SBHomeGrabberRotationView_orientation",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a898cc8",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHomeGrabberRotationView",
+    "sel": "setOrientation:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBHomeGrabberRotationView_setOrientation",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "long long"
+    ],
+    "va": "0x22a8984c4",
+    "insns": 3,
+    "exists_160": true
+  },
+  {
+    "cls": "SBInsertionSwitcherModifier",
+    "sel": "animationAttributesForLayoutElement:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBInsertionSwitcherModifier_animationAttributesForLayoutElement",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22ac78b74",
+    "insns": 48,
+    "exists_160": true
+  },
+  {
+    "cls": "SBInsertionSwitcherModifier",
+    "sel": "clipsToUnobscuredMarginAtIndex:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBInsertionSwitcherModifier_clipsToUnobscuredMarginAtIndex",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "unsigned long long"
+    ],
+    "va": "0x22ac78c34",
+    "insns": 2,
+    "exists_160": true
+  },
+  {
+    "cls": "SBInsertionSwitcherModifier",
+    "sel": "opacityForLayoutRole:inAppLayout:atIndex:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBInsertionSwitcherModifier_opacityForLayoutRole_inAppLayout_atIndex",
+    "sig": "x,x,x,x,x",
+    "ret": "d",
+    "arg_types": [
+      "long long",
+      "id",
+      "unsigned long long"
+    ],
+    "va": "0x22ac78c3c",
+    "insns": 53,
+    "exists_160": true
+  },
+  {
+    "cls": "SBInsertionSwitcherModifier",
+    "sel": "phase",
+    "is_class": false,
+    "cname": "bp27_ext9_SBInsertionSwitcherModifier_phase",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22ac78e8c",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBInsertionSwitcherModifier",
+    "sel": "scrollViewContentOffset",
+    "is_class": false,
+    "cname": "bp27_ext9_SBInsertionSwitcherModifier_scrollViewContentOffset",
+    "sig": "x,x",
+    "ret": "point",
+    "arg_types": [],
+    "va": "0x22ac78950",
+    "insns": 26,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHighlightSwitcherModifier",
+    "sel": "animationAttributesForLayoutElement:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBHighlightSwitcherModifier_animationAttributesForLayoutElement",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a4f39b0",
+    "insns": 47,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHighlightSwitcherModifier",
+    "sel": "handleHighlightEvent:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBHighlightSwitcherModifier_handleHighlightEvent",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a4f3854",
+    "insns": 87,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHighlightSwitcherModifier",
+    "sel": "initWithLayoutRole:inAppLayout:listensForHighlightEvents:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBHighlightSwitcherModifier_initWithLayoutRole_inAppLayout_listensForHighlightEvents",
+    "sig": "x,x,x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "long long",
+      "id",
+      "_Bool"
+    ],
+    "va": "0x22a4f3768",
+    "insns": 59,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHighlightSwitcherModifier",
+    "sel": "setStylesCornerRadii:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBHighlightSwitcherModifier_setStylesCornerRadii",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "_Bool"
+    ],
+    "va": "0x22a4f3f30",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHighlightSwitcherModifier",
+    "sel": "shouldAccessoryDrawShadowForAppLayout:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBHighlightSwitcherModifier_shouldAccessoryDrawShadowForAppLayout",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a4f3a6c",
+    "insns": 37,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHighlightSwitcherModifier",
+    "sel": "stylesCornerRadii",
+    "is_class": false,
+    "cname": "bp27_ext9_SBHighlightSwitcherModifier_stylesCornerRadii",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a4f3f1c",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBHighlightSwitcherModifier",
+    "sel": "topMostLayoutElements",
+    "is_class": false,
+    "cname": "bp27_ext9_SBHighlightSwitcherModifier_topMostLayoutElements",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a4f3c64",
+    "insns": 83,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureExclusionCompositeShape",
+    "sel": "exclusionCompositeShapeWithRects:allowHorizontalSwipes:",
+    "is_class": true,
+    "cname": "bp27_ext9_SBFluidSwitcherGestureExclusionCompositeShape_exclusionCompositeShapeWithRects_allowHorizontalSwipes",
+    "sig": "x,x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id",
+      "_Bool"
+    ],
+    "va": "0x22abab498",
+    "insns": 28,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureExclusionCompositeShape",
+    "sel": "debugView",
+    "is_class": false,
+    "cname": "bp27_ext9_SBFluidSwitcherGestureExclusionCompositeShape_debugView",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22abab508",
+    "insns": 34,
+    "exists_160": true
+  },
+  {
+    "cls": "SBFluidSwitcherGestureExclusionCompositeShape",
+    "sel": "setRects:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBFluidSwitcherGestureExclusionCompositeShape_setRects",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22abab7c8",
+    "insns": 3,
+    "exists_160": true
+  },
+  {
+    "cls": "SBEntityRemovalSlideOffscreenSwitcherModifier",
+    "sel": "_layoutSettings",
+    "is_class": false,
+    "cname": "bp27_ext9_SBEntityRemovalSlideOffscreenSwitcherModifier__layoutSettings",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a511df0",
+    "insns": 32,
+    "exists_160": true
+  },
+  {
+    "cls": "SBEntityRemovalSlideOffscreenSwitcherModifier",
+    "sel": "animationAttributesForLayoutElement:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBEntityRemovalSlideOffscreenSwitcherModifier_animationAttributesForLayoutElement",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a511cfc",
+    "insns": 61,
+    "exists_160": true
+  },
+  {
+    "cls": "SBEntityRemovalSlideOffscreenSwitcherModifier",
+    "sel": "didMoveToParentModifier:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBEntityRemovalSlideOffscreenSwitcherModifier_didMoveToParentModifier",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a510fd4",
+    "insns": 60,
+    "exists_160": true
+  },
+  {
+    "cls": "SBEntityRemovalSlideOffscreenSwitcherModifier",
+    "sel": "handleTimerEvent:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBEntityRemovalSlideOffscreenSwitcherModifier_handleTimerEvent",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a5112a0",
+    "insns": 64,
+    "exists_160": true
+  },
+  {
+    "cls": "SBEntityRemovalSlideOffscreenSwitcherModifier",
+    "sel": "initWithTransitionID:appLayout:direction:animationSettings:multitaskingModifier:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBEntityRemovalSlideOffscreenSwitcherModifier_initWithTransitionID_appLayout_direction_animationSettings_multitaskingModifier",
+    "sig": "x,x,x,x,x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id",
+      "id",
+      "unsigned long long",
+      "id",
+      "id"
+    ],
+    "va": "0x22a510e9c",
+    "insns": 78,
+    "exists_160": true
+  },
+  {
+    "cls": "SBEntityRemovalSlideOffscreenSwitcherModifier",
+    "sel": "scaleForIndex:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBEntityRemovalSlideOffscreenSwitcherModifier_scaleForIndex",
+    "sig": "x,x,x",
+    "ret": "d",
+    "arg_types": [
+      "unsigned long long"
+    ],
+    "va": "0x22a5115c8",
+    "insns": 55,
+    "exists_160": true
+  },
+  {
+    "cls": "SBEntityRemovalSlideOffscreenSwitcherModifier",
+    "sel": "visibleAppLayouts",
+    "is_class": false,
+    "cname": "bp27_ext9_SBEntityRemovalSlideOffscreenSwitcherModifier_visibleAppLayouts",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a5113a0",
+    "insns": 32,
+    "exists_160": true
+  },
+  {
+    "cls": "SBEntityRemovalCrossblurSwitcherModifier",
+    "sel": "animationAttributesForLayoutElement:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBEntityRemovalCrossblurSwitcherModifier_animationAttributesForLayoutElement",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a813f94",
+    "insns": 78,
+    "exists_160": true
+  },
+  {
+    "cls": "SBEntityRemovalCrossblurSwitcherModifier",
+    "sel": "didMoveToParentModifier:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBEntityRemovalCrossblurSwitcherModifier_didMoveToParentModifier",
+    "sig": "x,x,x",
+    "ret": "v",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a8133c0",
+    "insns": 43,
+    "exists_160": true
+  },
+  {
+    "cls": "SBEntityRemovalCrossblurSwitcherModifier",
+    "sel": "frameForIndex:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBEntityRemovalCrossblurSwitcherModifier_frameForIndex",
+    "sig": "x,x,x",
+    "ret": "rect",
+    "arg_types": [
+      "unsigned long long"
+    ],
+    "va": "0x22a8138c8",
+    "insns": 77,
+    "exists_160": true
+  },
+  {
+    "cls": "SBEntityRemovalCrossblurSwitcherModifier",
+    "sel": "handleTimerEvent:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBEntityRemovalCrossblurSwitcherModifier_handleTimerEvent",
+    "sig": "x,x,x",
+    "ret": "x",
+    "arg_types": [
+      "id"
+    ],
+    "va": "0x22a813690",
+    "insns": 64,
+    "exists_160": true
+  },
+  {
+    "cls": "SBEntityRemovalCrossblurSwitcherModifier",
+    "sel": "opacityForLayoutRole:inAppLayout:atIndex:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBEntityRemovalCrossblurSwitcherModifier_opacityForLayoutRole_inAppLayout_atIndex",
+    "sig": "x,x,x,x,x",
+    "ret": "d",
+    "arg_types": [
+      "long long",
+      "id",
+      "unsigned long long"
+    ],
+    "va": "0x22a8141d0",
+    "insns": 53,
+    "exists_160": true
+  },
+  {
+    "cls": "SBEntityRemovalCrossblurSwitcherModifier",
+    "sel": "scaleForIndex:",
+    "is_class": false,
+    "cname": "bp27_ext9_SBEntityRemovalCrossblurSwitcherModifier_scaleForIndex",
+    "sig": "x,x,x",
+    "ret": "d",
+    "arg_types": [
+      "unsigned long long"
+    ],
+    "va": "0x22a8139fc",
+    "insns": 59,
+    "exists_160": true
+  },
+  {
+    "cls": "SBEntityRemovalCrossblurSwitcherModifier",
+    "sel": "transitionDidEnd",
+    "is_class": false,
+    "cname": "bp27_ext9_SBEntityRemovalCrossblurSwitcherModifier_transitionDidEnd",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a813790",
+    "insns": 46,
+    "exists_160": true
+  },
+  {
+    "cls": "SBEntityRemovalCrossblurSwitcherModifier",
+    "sel": "visibleAppLayouts",
+    "is_class": false,
+    "cname": "bp27_ext9_SBEntityRemovalCrossblurSwitcherModifier_visibleAppLayouts",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a813848",
+    "insns": 32,
+    "exists_160": true
+  },
+  {
+    "cls": "SBContinuousExposeWindowDragDestinationSwitcherModifier",
+    "sel": "destinationDelegate",
+    "is_class": false,
+    "cname": "bp27_ext9_SBContinuousExposeWindowDragDestinationSwitcherModifier_destinationDelegate",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a61ab0c",
+    "insns": 13,
+    "exists_160": true
+  },
+  {
+    "cls": "SBContinuousExposeWindowDragDestinationSwitcherModifier",
+    "sel": "initialAppLayout",
+    "is_class": false,
+    "cname": "bp27_ext9_SBContinuousExposeWindowDragDestinationSwitcherModifier_initialAppLayout",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a61aaf8",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBContinuousExposeWindowDragDestinationSwitcherModifier",
+    "sel": "proposedAppLayout",
+    "is_class": false,
+    "cname": "bp27_ext9_SBContinuousExposeWindowDragDestinationSwitcherModifier_proposedAppLayout",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a61ab54",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBContinuousExposeWindowDragDestinationSwitcherModifier",
+    "sel": "proposedDestination",
+    "is_class": false,
+    "cname": "bp27_ext9_SBContinuousExposeWindowDragDestinationSwitcherModifier_proposedDestination",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a61ab40",
+    "insns": 5,
+    "exists_160": true
+  },
+  {
+    "cls": "SBContinuousExposeWindowDragDestinationSwitcherModifier",
+    "sel": "selectedDisplayItem",
+    "is_class": false,
+    "cname": "bp27_ext9_SBContinuousExposeWindowDragDestinationSwitcherModifier_selectedDisplayItem",
+    "sig": "x,x",
+    "ret": "x",
+    "arg_types": [],
+    "va": "0x22a61aae4",
+    "insns": 5,
+    "exists_160": true
+  }
+]

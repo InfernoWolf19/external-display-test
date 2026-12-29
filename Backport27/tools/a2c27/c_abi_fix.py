@@ -183,6 +183,14 @@ EXACT_FN_RET = {
     "__SBApplicationClassicModeIsClassic": "x",
     "__SBStatusBarStyleFromLegacyStyle": "x",
     "__WallpaperStyleForBackgroundStyle": "x",
+    # ext6-ext9 verified AAPCS64 return kinds
+    "_CGRectOffset": "rect",
+    "_SBFAngleForRotationFromInterfaceOrientationToInterfaceOrientation": "d",
+    "_SBFloatRoundForMainScreenScale": "d",
+    "_SBLayoutRoleDescription": "x",
+    "_SBLayoutRoleIsValidForSplitView": "x",
+    "_SBStringFromGesturePhase": "x",
+    "__SBUpdateTouchHistoryWithCoalescedTouches": "v",
 }
 
 

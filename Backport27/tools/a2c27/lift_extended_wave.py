@@ -245,13 +245,17 @@ def _worker(args):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--tag", default="ext", choices=["ext", "ext2", "ext3", "ext4", "ext5"])
+    ap.add_argument("--tag", required=True)
+    ap.add_argument("--classes-file", default="")
     ap.add_argument("--max-insns", type=int, default=220)
     args = ap.parse_args()
     tag = args.tag
     tag_cap = tag.capitalize()
     cls_map = {"ext": EXT_CLASSES, "ext2": EXT2_CLASSES, "ext3": EXT3_CLASSES, "ext4": EXT4_CLASSES, "ext5": EXT5_CLASSES}
-    cls_list = cls_map[tag]
+    if args.classes_file:
+        cls_list = json.loads(pathlib.Path(args.classes_file).read_text())
+    else:
+        cls_list = cls_map[tag]
     max_insns = args.max_insns
     already = _collect_existing_hooks(skip_file=f"BP27{tag_cap}Hooks.m")
     jobs = [(c, max_insns, f"bp27_{tag}", already) for c in cls_list]

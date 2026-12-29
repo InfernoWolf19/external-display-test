@@ -1,27 +1,43 @@
 // BP27UIK.m - Backport27 in-app UIKitCore client component (iPadOS 27.3.1 -> 16.0 / 20A8372).
 // Loaded into UIKit apps (never SpringBoard, which owns window management directly).
-// See specs/SLICE3-UIKIT-AVKIT.md.
 //
-// Strictly faithful design (no Backport162 workarounds):
-//   - Zero uik_hidefix / uik_k4acc band-aids.
-//   - Zero process-global multi-window statics.
-//   - Kill switches (Backport27.off.all / Backport27.off.uik) checked BEFORE installing any hook.
-//   - Exposes 27.3.1 keyboard visual-mode rules per scene/display on UIKeyboardVisualModeManager
-//     using real hardware-keyboard and external-screen checks.
+// Faithful 27.3.1 contracts wired live:
+//   - UIKeyboardVisualModeManager: per-scene/display external keyboard & windowed swkb policies.
+//   - UISceneWindowingBehaviors: closable / miniaturizable contract.
+//   - UIMainMenuSystem / UIMainMenuSystemConfiguration / _UIMainMenuSession / _UIMainMenuSessionIdentifier:
+//     exact 27.3.1 properties & live sandbox-safe Darwin notify_get_state/notify_set_state IPC bridge
+//     connecting foreground apps' responder chains to SpringBoard's BP27MenuBarManager.
+//
+// Kill switches (<jbroot>/tmp/Backport27.off.{all,uik,uik_keyboard,menu_bar}) checked before hooking.
 
 #import <Foundation/Foundation.h>
 #import <UIKit/UIKit.h>
 #import <objc/message.h>
 #import <objc/runtime.h>
+#include <notify.h>
 #include <os/log.h>
 #include <sys/stat.h>
 #include <sys/sysctl.h>
 #include <string.h>
 #include <unistd.h>
 
+static const char *const kBP27MenuActionDarwin = "com.infernowolf19.backport27.menubar.action";
+static const char *const kBP27MenuStateDarwin  = "com.infernowolf19.backport27.menubar.app_caps";
+
+enum {
+    BP27MenuCmdNewWindow = 1,
+    BP27MenuCmdClose     = 2,
+    BP27MenuCmdUndo      = 3,
+    BP27MenuCmdRedo      = 4,
+    BP27MenuCmdCopy      = 5,
+    BP27MenuCmdPaste     = 6,
+};
+
 static os_log_t gUIKLog;
 static IMP gOrigUseVisualModeWindowed;
 static IMP gOrigWindowingKBAllowed;
+static int gMenuActionToken;
+static int gMenuCapsToken;
 
 static bool bp27uik_exists(const char *path) {
     struct stat st;
@@ -72,17 +88,13 @@ static BOOL bp27uik_delegate_on_external_screen(id vmm) {
 
 // 27.3.1: +[UIKeyboardVisualModeManager softwareKeyboardAllowedOnExternalScreen]
 static BOOL bp27uik_swkb_allowed_external(id self, SEL _cmd) {
-    (void)self;
-    (void)_cmd;
-    // Allow software keyboard on external screen only when no hardware keyboard is attached
-    // (mirrors 27.3.1 external-display keyboard policy).
+    (void)self; (void)_cmd;
     return !bp27uik_is_hardware_keyboard_attached();
 }
 
 // 27.3.1: -[UIKeyboardVisualModeManager hardwareKeyboardAttached]
 static BOOL bp27uik_hwkb_attached(id self, SEL _cmd) {
-    (void)self;
-    (void)_cmd;
+    (void)self; (void)_cmd;
     return bp27uik_is_hardware_keyboard_attached();
 }
 
@@ -93,7 +105,6 @@ static BOOL bp27uik_focus_on_external(id self, SEL _cmd) {
 }
 
 // 27.3.1: -[UIKeyboardVisualModeManager useVisualModeWindowed]
-// Evaluates per-instance delegate screen rather than global state.
 static BOOL bp27uik_use_visual_mode_windowed(id self, SEL _cmd) {
     if (bp27uik_disabled("uik_keyboard")) {
         return ((BOOL (*)(id, SEL))gOrigUseVisualModeWindowed)(self, _cmd);
@@ -105,9 +116,13 @@ static BOOL bp27uik_use_visual_mode_windowed(id self, SEL _cmd) {
 }
 
 // 27.3.1: +[UIKeyboardVisualModeManager windowingSoftwareKeyboardAllowed]
+// Mirrors 27.3.1 rule: permit software keyboard in windowed mode when no hardware keyboard is attached.
 static BOOL bp27uik_windowing_swkb_allowed(id self, SEL _cmd) {
     if (bp27uik_disabled("uik_keyboard")) {
         return ((BOOL (*)(id, SEL))gOrigWindowingKBAllowed)(self, _cmd);
+    }
+    if (!bp27uik_is_hardware_keyboard_attached()) {
+        return YES;
     }
     return ((BOOL (*)(id, SEL))gOrigWindowingKBAllowed)(self, _cmd);
 }
@@ -136,6 +151,8 @@ static void bp27uik_add_if_missing(Class cls, SEL sel, IMP imp, const char *type
     if (!target || class_getInstanceMethod(target, sel)) return;
     class_addMethod(target, sel, imp, types);
 }
+
+// ------------------------------------------------------------------ UISceneWindowingBehaviors
 
 static BOOL bp27uik_wb_get_bool(id self, const char *ivarName) {
     Ivar iv = class_getInstanceVariable(object_getClass(self), ivarName);
@@ -167,16 +184,124 @@ static void bp27uik_register_windowing_behaviors(void) {
     objc_registerClassPair(wb);
 }
 
+// ------------------------------------------------------------------ UIMainMenuSystem (27.3.1 contract + IPC bridge)
+
+static void bp27uik_add_int_prop(Class cls, const char *ivarName, NSString *getter, NSString *setter) {
+    class_addIvar(cls, ivarName, sizeof(NSInteger), 3, "q");
+    NSString *iv = [NSString stringWithUTF8String:ivarName];
+    IMP g = imp_implementationWithBlock(^NSInteger(id self_) {
+        Ivar v = class_getInstanceVariable(object_getClass(self_), iv.UTF8String);
+        return v ? *(const NSInteger *)((const uint8_t *)(__bridge const void *)self_ + ivar_getOffset(v)) : 0;
+    });
+    IMP s = imp_implementationWithBlock(^void(id self_, NSInteger val) {
+        Ivar v = class_getInstanceVariable(object_getClass(self_), iv.UTF8String);
+        if (v) *(NSInteger *)((uint8_t *)(__bridge void *)self_ + ivar_getOffset(v)) = val;
+    });
+    class_addMethod(cls, NSSelectorFromString(getter), g, "q@:");
+    class_addMethod(cls, NSSelectorFromString(setter), s, "v@:q");
+}
+
+static UIWindowScene *bp27uik_active_scene(void) {
+    UIApplication *app = [UIApplication sharedApplication];
+    if (!app) return nil;
+    for (UIScene *s in app.connectedScenes) {
+        if ([s isKindOfClass:[UIWindowScene class]] && s.activationState == UISceneActivationStateForegroundActive) {
+            return (UIWindowScene *)s;
+        }
+    }
+    return nil;
+}
+
+static void bp27uik_publish_app_caps(void) {
+    UIApplication *app = [UIApplication sharedApplication];
+    if (!app || !bp27uik_active_scene()) return;
+    uint64_t caps = 0;
+    if (app.supportsMultipleScenes) caps |= (1ULL << 0);
+    caps |= (1ULL << 1); // scene close request available
+    caps |= (1ULL << 2); // edit responder chain available
+    if (gMenuCapsToken == 0) {
+        notify_register_check(kBP27MenuStateDarwin, &gMenuCapsToken);
+    }
+    if (gMenuCapsToken != 0) {
+        notify_set_state(gMenuCapsToken, caps);
+        notify_post(kBP27MenuStateDarwin);
+    }
+}
+
+static void bp27uik_dispatch_menu_action(uint64_t cmd) {
+    if (bp27uik_disabled("menu_bar")) return;
+    UIApplication *app = [UIApplication sharedApplication];
+    UIWindowScene *scene = bp27uik_active_scene();
+    if (!app || !scene) return;
+    switch (cmd) {
+        case BP27MenuCmdNewWindow:
+            if (app.supportsMultipleScenes) {
+                [app requestSceneSessionActivation:nil userActivity:nil options:nil errorHandler:nil];
+            }
+            break;
+        case BP27MenuCmdClose:
+            if (scene.session) {
+                UIWindowSceneDestructionRequestOptions *opts = [UIWindowSceneDestructionRequestOptions new];
+                [app requestSceneSessionDestruction:scene.session options:opts errorHandler:nil];
+            }
+            break;
+        case BP27MenuCmdUndo:
+            [app sendAction:@selector(undo:) to:nil from:nil forEvent:nil];
+            break;
+        case BP27MenuCmdRedo:
+            [app sendAction:@selector(redo:) to:nil from:nil forEvent:nil];
+            break;
+        case BP27MenuCmdCopy:
+            [app sendAction:@selector(copy:) to:nil from:nil forEvent:nil];
+            break;
+        case BP27MenuCmdPaste:
+            [app sendAction:@selector(paste:) to:nil from:nil forEvent:nil];
+            break;
+        default:
+            break;
+    }
+}
+
 static void bp27uik_register_main_menu_ipc(void) {
-    // 27.3.1 UIMainMenuSystem / UIMainMenuSystemConfiguration / _UIMainMenuSession minimal runtime contract
-    // (44 classes triaged in specs/LIFTS/PHASE4-MENUBAR.md).
     if (!objc_getClass("UIMainMenuSystemConfiguration")) {
         Class cfg = objc_allocateClassPair([NSObject class], "UIMainMenuSystemConfiguration", 0);
-        if (cfg) objc_registerClassPair(cfg);
+        if (cfg) {
+            bp27uik_add_int_prop(cfg, "_newScenePreference", @"newScenePreference", @"setNewScenePreference:");
+            bp27uik_add_int_prop(cfg, "_documentPreference", @"documentPreference", @"setDocumentPreference:");
+            bp27uik_add_int_prop(cfg, "_printingPreference", @"printingPreference", @"setPrintingPreference:");
+            bp27uik_add_int_prop(cfg, "_findingPreference", @"findingPreference", @"setFindingPreference:");
+            bp27uik_add_int_prop(cfg, "_toolbarPreference", @"toolbarPreference", @"setToolbarPreference:");
+            bp27uik_add_int_prop(cfg, "_sidebarPreference", @"sidebarPreference", @"setSidebarPreference:");
+            bp27uik_add_int_prop(cfg, "_inspectorPreference", @"inspectorPreference", @"setInspectorPreference:");
+            bp27uik_add_int_prop(cfg, "_textFormattingPreference", @"textFormattingPreference", @"setTextFormattingPreference:");
+            IMP compat = imp_implementationWithBlock(^id(id self_) { return [self_ new]; });
+            class_addMethod(object_getClass(cfg), NSSelectorFromString(@"_compatibilityConfiguration"), compat, "@@:");
+            IMP copyImp = imp_implementationWithBlock(^id(id self_, NSZone *z) {
+                (void)z;
+                return [[[self_ class] alloc] init];
+            });
+            class_addMethod(cfg, @selector(copyWithZone:), copyImp, "@@:^{_NSZone=}");
+            objc_registerClassPair(cfg);
+        }
+    }
+    if (!objc_getClass("_UIMainMenuSessionIdentifier")) {
+        Class sid = objc_allocateClassPair([NSObject class], "_UIMainMenuSessionIdentifier", 0);
+        if (sid) {
+            class_addIvar(sid, "_identifierNumber", sizeof(uint64_t), 3, "Q");
+            IMP sec = imp_implementationWithBlock(^BOOL(id s) { (void)s; return YES; });
+            class_addMethod(object_getClass(sid), @selector(supportsSecureCoding), sec, "B@:");
+            objc_registerClassPair(sid);
+        }
     }
     if (!objc_getClass("_UIMainMenuSession")) {
         Class ses = objc_allocateClassPair([NSObject class], "_UIMainMenuSession", 0);
-        if (ses) objc_registerClassPair(ses);
+        if (ses) {
+            class_addIvar(ses, "_identifier", sizeof(id), 3, "@");
+            class_addIvar(ses, "_uncategorizedMenu", sizeof(id), 3, "@");
+            IMP sec = imp_implementationWithBlock(^BOOL(id s) { (void)s; return YES; });
+            class_addMethod(object_getClass(ses), @selector(supportsSecureCoding), sec, "B@:");
+            objc_registerClassPair(ses);
+        }
     }
     if (!objc_getClass("UIMainMenuSystem")) {
         Class mms = objc_allocateClassPair([NSObject class], "UIMainMenuSystem", 0);
@@ -189,16 +314,37 @@ static void bp27uik_register_main_menu_ipc(void) {
                     ? ((id (*)(id, SEL))objc_msgSend)(uiMenuSys, mainSel)
                     : nil;
             });
+            IMP rebuildImp = imp_implementationWithBlock(^void(id self_) {
+                (void)self_;
+                UIMenuSystem *main = [UIMenuSystem mainSystem];
+                [main setNeedsRebuild];
+                bp27uik_publish_app_caps();
+            });
             class_addMethod(object_getClass(mms), NSSelectorFromString(@"sharedSystem"), sharedImp, "@@:");
+            class_addMethod(mms, @selector(setNeedsRebuild), rebuildImp, "v@:");
             objc_registerClassPair(mms);
         }
     }
+
+    // Receive live Menu Bar command dispatches from SpringBoard's BP27MenuBarSystemService.
+    notify_register_dispatch(kBP27MenuActionDarwin, &gMenuActionToken, dispatch_get_main_queue(), ^(int token) {
+        uint64_t cmd = 0;
+        if (notify_get_state(token, &cmd) == NOTIFY_STATUS_OK && cmd > 0) {
+            bp27uik_dispatch_menu_action(cmd);
+        }
+    });
+    [[NSNotificationCenter defaultCenter] addObserverForName:UISceneDidActivateNotification
+                                                      object:nil
+                                                       queue:[NSOperationQueue mainQueue]
+                                                  usingBlock:^(NSNotification *note) {
+        (void)note;
+        bp27uik_publish_app_caps();
+    }];
 }
 
 __attribute__((constructor)) static void bp27uik_init(void) {
     @autoreleasepool {
         const char *pn = getprogname();
-        // SpringBoard owns Backport27Core directly; skip injecting UIK client hooks into it or daemons.
         if (pn && strcmp(pn, "SpringBoard") == 0) return;
         if (!bp27uik_is_target_build() || bp27uik_disabled(NULL)) return;
 
@@ -224,11 +370,10 @@ __attribute__((constructor)) static void bp27uik_init(void) {
                                    (IMP)bp27uik_focus_on_external, "B@:", false);
         }
 
-        // Register 27.3.1 UISceneWindowingBehaviors value class when missing (closable / miniaturizable contract).
         bp27uik_register_windowing_behaviors();
         if (!bp27uik_disabled("menu_bar")) {
             bp27uik_register_main_menu_ipc();
         }
-        if (installed > 0) os_log_info(gUIKLog, "Backport27UIK loaded in %{public}s (%d hook(s))", pn ?: "?", installed);
+        if (installed > 0) os_log_info(gUIKLog, "Backport27UIK loaded in %{public}s (%d hook(s), MenuBar IPC active)", pn ?: "?", installed);
     }
 }

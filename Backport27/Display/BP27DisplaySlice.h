@@ -17,6 +17,13 @@ void BP27_RegisterDisplaySlice(void);
 // Callback hook invoked by ExtendedDisplayController on disconnect so KeyboardFocus clears stale scene refs.
 void BP27_KeyboardFocusDidDisconnectDisplayUUID(NSString *displayUUID);
 
+// SpringBoardDisplay 27.3.1 live defaults + scale mapping helpers (implemented in BP27DisplayScale.m).
+void BP27_DisplayRecordConnectedDisplay(id displayConfig);
+void BP27_DisplayRecordDisconnectedDisplayUUID(NSString *displayUUID);
+double BP27_DisplayPreferredContentScale(void);
+void BP27_DisplaySetCloningTargetUUID(NSString *targetUUID);
+NSString *BP27_DisplayCloningTargetUUID(void);
+
 #ifdef __cplusplus
 }
 #endif

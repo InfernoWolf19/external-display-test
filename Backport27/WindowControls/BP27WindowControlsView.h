@@ -16,12 +16,26 @@ typedef NS_ENUM(NSUInteger, BP27WindowControlVariant) {
     BP27WindowControlVariantClose = 0,
     BP27WindowControlVariantMinimize = 1,
     BP27WindowControlVariantZoom = 2,
+    BP27WindowControlVariantUnzoom = 3,
 };
 
+// Exact 4-state enum from 27.3.1 SystemUIWindowingKit.WindowControlsView.InteractionState.
 typedef NS_ENUM(NSUInteger, BP27WindowControlsInteractionState) {
-    BP27WindowControlsInteractionStateCollapsed = 0,
-    BP27WindowControlsInteractionStateHovered = 1,
-    BP27WindowControlsInteractionStateExpanded = 2,
+    BP27WindowControlsInteractionStateDim       = 0,
+    BP27WindowControlsInteractionStateCompact   = 1,
+    BP27WindowControlsInteractionStateHover     = 2,
+    BP27WindowControlsInteractionStateActive    = 3,
+    BP27WindowControlsInteractionStateCollapsed = BP27WindowControlsInteractionStateCompact,
+    BP27WindowControlsInteractionStateHovered   = BP27WindowControlsInteractionStateHover,
+    BP27WindowControlsInteractionStateExpanded  = BP27WindowControlsInteractionStateActive,
+};
+
+// Exact 4-case enum from 27.3.1 SystemUIWindowingKit.HorizontalDistribution.
+typedef NS_ENUM(NSUInteger, BP27HorizontalDistribution) {
+    BP27HorizontalDistributionEqualCentering             = 0,
+    BP27HorizontalDistributionSpaceEvenly                = 1,
+    BP27HorizontalDistributionSpaceAround                = 2,
+    BP27HorizontalDistributionEqualSpaceBetweenItemsOnly = 3,
 };
 
 typedef NS_OPTIONS(NSUInteger, BP27WCElements) {
@@ -56,7 +70,7 @@ typedef NS_OPTIONS(NSUInteger, BP27WCElements) {
 @end
 
 @interface BP27WindowControlView : UIView
-@property (nonatomic, readonly) BP27WindowControlVariant variant;
+@property (nonatomic) BP27WindowControlVariant variant;
 @property (nonatomic) BOOL enabled;
 @property (nonatomic) BOOL inMenuBar;
 @property (nonatomic, getter=isWindowFocused) BOOL windowFocused;
@@ -72,6 +86,8 @@ typedef NS_OPTIONS(NSUInteger, BP27WCElements) {
 @property (nonatomic) CGPoint cornerOffset;
 @property (nonatomic) BOOL supportsHoverInteractions;
 @property (nonatomic) BP27WindowControlsInteractionState interactionState;
+@property (nonatomic, readonly) BP27WindowControlsInteractionState lastCollapsedInteractionState;
+@property (nonatomic) BP27HorizontalDistribution distribution;
 @property (nonatomic, getter=isWindowFocused) BOOL windowFocused;
 @property (nonatomic) BOOL highlightedState;
 @property (nonatomic) UIUserInterfaceStyle adaptiveStyle;
@@ -82,6 +98,8 @@ typedef NS_OPTIONS(NSUInteger, BP27WCElements) {
 - (void)setWindowFocused:(BOOL)focused animated:(BOOL)animated;
 - (void)setHighlightedIfNeeded:(BOOL)highlighted animated:(BOOL)animated;
 - (void)updateAdaptiveStyle:(UIUserInterfaceStyle)style adaptive:(BOOL)adaptive;
+- (CGPoint)menuAttachmentPointForConfiguration:(nullable UIContextMenuConfiguration *)configuration;
+- (CGPoint)translationForInteractionState:(BP27WindowControlsInteractionState)state;
 - (void)dismissMenuIfPresented;
 - (void)resetInteractionState;
 @end

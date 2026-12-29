@@ -1,0 +1,23 @@
+[
+  "SBFullScreenToHomeCenterZoomDownSwitcherModifier",
+  "SBFluidSwitcherPageContentViewProvider",
+  "SBDragAndDropGestureSwitcherModifierEvent",
+  "SBDeckToFullScreenSwitcherModifier",
+  "SBSplitDisplayItemSwitcherModifier",
+  "SBMedusaHostedKeyboardWindow",
+  "SBHomeGestureToSwitcherSwitcherModifier",
+  "SBDosidoSwitcherModifier",
+  "SBAppSwitcherPageShadowView",
+  "SBUISwitcherAnimationController",
+  "SBRemovalSwitcherModifier",
+  "SBMixedGridToFullScreenSwitcherModifier",
+  "SBHomeToGridSwitcherModifier",
+  "SBHomeGestureFinalDestinationSwitcherModifier",
+  "SBFloatingDockBehaviorAssertion",
+  "SBBannerUnfurlToFullScreenSwitcherModifier",
+  "SBAppSwitcherModel",
+  "SBReduceMotionDeckSwitcherModifier",
+  "SBFullScreenFluidSwitcherRootSwitcherModifier",
+  "SBFluidSwitcherSpaceTitleItem",
+  "SBFluidSwitcherGesture"
+]

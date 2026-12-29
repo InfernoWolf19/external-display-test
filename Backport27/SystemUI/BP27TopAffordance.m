@@ -214,8 +214,8 @@ static void bp27_attach_wrapper_to_host(UIViewController *vc, BP27WindowControls
     NSArray<NSLayoutConstraint *> *constraints = @[
         hPin,
         vPin,
-        [wrapper.widthAnchor constraintEqualToConstant:96.0],
-        [wrapper.heightAnchor constraintEqualToConstant:30.0],
+        [wrapper.widthAnchor constraintEqualToConstant:124.0],
+        [wrapper.heightAnchor constraintEqualToConstant:48.0],
     ];
     [NSLayoutConstraint activateConstraints:constraints];
     objc_setAssociatedObject(vc, kBP27WrapperConstraintsKey, constraints, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
@@ -455,6 +455,20 @@ static void bp27_refresh_all_affordances(void) {
         bp27_sync_traffic_lights(vc);
     }
     BP27_DebugLog("topaff", @"refreshed %lu live SBTopAffordanceViewController instance(s)", (unsigned long)snapshot.count);
+}
+
+BOOL BP27_TopAffordanceApplyTilingZone(BP27TilingZone zone) {
+    if (!BP27_SwitchEnabled("top_affordance") || !gLiveAffordances) return NO;
+    for (UIViewController *vc in gLiveAffordances.allObjects) {
+        if (!vc || bp27_is_affordance_hidden(vc)) continue;
+        switch (zone) {
+            case BP27TilingZoneFullScreen: bp27_fire_ui_action(vc, "_fullScreenAction"); return YES;
+            case BP27TilingZoneLeftHalf:   bp27_fire_ui_action(vc, "_leftSplitAction"); return YES;
+            case BP27TilingZoneRightHalf:  bp27_fire_ui_action(vc, "_rightSplitAction"); return YES;
+            default:                       bp27_fire_ui_action(vc, "_maximizationAction"); return YES;
+        }
+    }
+    return NO;
 }
 
 void BP27_RegisterTopAffordanceSlice(void) {

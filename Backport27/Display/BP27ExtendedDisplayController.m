@@ -20,6 +20,7 @@ static BOOL bp27_has_valid_scale(CGSize sz) {
 static void bp27_hook_connect(id self, SEL _cmd, id controller, id displayConfig) {
     ((void (*)(id, SEL, id, id))gOrigConnect)(self, _cmd, controller, displayConfig);
     if (!BP27_SwitchEnabled("display_policy")) return;
+    BP27_DisplayRecordConnectedDisplay(displayConfig);
     id identity = BP27_GetObjIvar(self, "_displayIdentity");
     NSString *uuid = [identity respondsToSelector:@selector(displayIdentifier)]
         ? ((id (*)(id, SEL))objc_msgSend)(identity, @selector(displayIdentifier))
@@ -34,18 +35,25 @@ static void bp27_hook_disconnect(id self, SEL _cmd, id controller, id sceneManag
         : nil;
     ((void (*)(id, SEL, id, id))gOrigDisconnect)(self, _cmd, controller, sceneManager);
     if (BP27_SwitchEnabled("display_policy")) {
+        BP27_DisplayRecordDisconnectedDisplayUUID(uuid);
         BP27_KeyboardFocusDidDisconnectDisplayUUID(uuid);
         BP27_DebugLog("display", @"extended display disconnected (id=%@)", uuid ?: identity);
     }
 }
 
 // Guards 16.0 scale mapping against degenerate (0 / NaN) logical scales when connecting unusual external displays,
-// falling back to 1.0x1.0 (matching SBDDisplayScaleMapping safe default).
+// and honors exact 27.3.1 SBExtendedDisplayContentsScaleAndDontFileRadars override when configured.
 static CGSize bp27_hook_preferredLogicalScale(id self, SEL _cmd, id controller) {
     CGSize sz = ((CGSize (*)(id, SEL, id))gOrigPreferredLogicalScale)(self, _cmd, controller);
-    if (BP27_SwitchEnabled("display_scale") && !bp27_has_valid_scale(sz)) {
-        BP27_Anomaly("display", @"invalid preferred logical scale (%.2f x %.2f); clamping to 1.0 x 1.0", sz.width, sz.height);
-        return CGSizeMake(1.0, 1.0);
+    if (BP27_SwitchEnabled("display_scale")) {
+        double ovr = BP27_DisplayPreferredContentScale();
+        if (ovr >= 1.0 && ovr <= 3.0) {
+            return CGSizeMake(ovr, ovr);
+        }
+        if (!bp27_has_valid_scale(sz)) {
+            BP27_Anomaly("display", @"invalid preferred logical scale (%.2f x %.2f); clamping to 1.0 x 1.0", sz.width, sz.height);
+            return CGSizeMake(1.0, 1.0);
+        }
     }
     return sz;
 }

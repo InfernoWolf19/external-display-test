@@ -1,0 +1,22 @@
+[
+  "SBCycleContinuousExposeGroupAppLayoutsSwitcherModifier",
+  "SBAppSwitcherServicePageContentView",
+  "SBSwitcherKeyboardSuppressionMode",
+  "SBRouteToAppExposeSwitcherModifier",
+  "SBRotationSwitcherModifier",
+  "SBPIPRestoreToFullScreenSwitcherModifier",
+  "SBMainDisplayLayoutStateManager",
+  "SBFluidSwitcherSpaceTitleItemController",
+  "SBFloatingDockWindowLevelAssertion",
+  "SBDeckContinuityToFullScreenSwitcherModifier",
+  "SBAppPlatterDragPreviewDelayCleanupAssertion",
+  "SBWindowSceneManager",
+  "SBSplitDisplayItemCrossblurSwitcherModifier",
+  "SBHomeScreenZoomSwitcherModifier",
+  "SBFluidSwitcherContentView",
+  "SBDeckSwitcherViewController",
+  "SBCoplanarSwitcherModifier",
+  "SBChainableModifierEvent",
+  "SBTraitsSwitcherLiveOverlayPolicySpecifier",
+  "SBSwitcherViewController"
+]
