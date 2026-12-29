@@ -524,6 +524,15 @@
   "subject": "Backport27: Unicorn-proven _isStripVisible (RTL) and 27.3.1 home-gesture spring physics",
   "version": "0.1.0+13.b761375"
  },
+ "com.infernowolf19.backport27:0.1.0+14.7f963b0": {
+  "date": "2026-12-29T00:06:29Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+14.7f963b0_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 14,
+  "sha": "7f963b028985dc5822033eb24f1a865975ad8b8a",
+  "subject": "Backport27: port CC/Settings EverEnabled bypass + native 27.3.1 multitasking Settings UI",
+  "version": "0.1.0+14.7f963b0"
+ },
  "com.infernowolf19.backport27:0.1.0+3.500ac47": {
   "date": "2026-12-28T23:14:21Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+3.500ac47_iphoneos-arm64.deb",
