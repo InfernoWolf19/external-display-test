@@ -722,6 +722,15 @@
   "subject": "Backport27 Milestone A: fix clock overlap, close blur leak, 120Hz UIBlurEffect lag, CC enabled state, strip & Settings polarity/cleanup",
   "version": "0.1.0+35.0b9b1e6"
  },
+ "com.infernowolf19.backport27:0.1.0+36.4036f4d": {
+  "date": "2026-12-29T01:43:35Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+36.4036f4d_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 36,
+  "sha": "4036f4d4a91fd1e1bb38aa161f06bcb30c38837a",
+  "subject": "Backport27 Milestone B: wire full lifted 27.3.1 AutoLayout pipeline live into SpringBoard & fix BP27LiftRT UAF",
+  "version": "0.1.0+36.4036f4d"
+ },
  "com.infernowolf19.backport27:0.1.0+4.93b11c2": {
   "date": "2026-12-28T23:19:12Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+4.93b11c2_iphoneos-arm64.deb",
