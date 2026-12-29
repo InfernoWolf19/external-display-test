@@ -70,7 +70,7 @@ Class delta: `16.0` has `7` classes (`SBTopAffordanceDotView`, `SBTopAffordanceD
 | `_updateCompactedFramesForSpace:` (`0x22a677adc`) | Exact clamp + `switcherPileCompactingFactor` (`0.6`) pull + `screenScale` rounding | `VERIFIED` (`BP27FlexibleLayout.m` + test #9) |
 | `_updateExposeFramesForSpace:` (`0x22a678604`) | Calls `_clusterForExposeWithRects:`; grid approximation in place | `PARTIAL` |
 | Live `SBWindowing*` modifier bridge into SpringBoard | Connected via coordinator + adapter (`BP27WindowingAdapter.m`) | `PARTIAL` (adapter wired; full `SBWindowingModifier*` tree lift pending) |
-| `maximumNumberOfAppsOnStage = 4` (16.0) vs unlimited (27.3.1) | Removed in 27.3.1; 16.0 `SBLayoutRole` bounds not yet lifted | `MISSING` (kept safe at stock 4 until audited) |
+| `maximumNumberOfAppsOnStage = 4` (16.0) vs unlimited (27.3.1) | Proven `_SBLayoutRoleMaskAppLayout = 0x3f6` (`7` non-center roles `1,2,5..9` valid in 16.0) | `VERIFIED` / `NEEDS DEVICE TEST` (`BP27SwitcherLiveFixes.m` raises Windowed Apps to `7`) |
 
 ## 7. Extended Display & Supporting Daemons (blocked on external display for live verification)
 | Component | Status |

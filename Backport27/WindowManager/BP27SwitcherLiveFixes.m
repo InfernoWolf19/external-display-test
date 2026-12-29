@@ -31,6 +31,7 @@ static IMP gOrigPreferStripHidden;
 static IMP gOrigPreferDockHidden;
 static IMP gOrigAllowTrueMax;
 static IMP gOrigRejectDrops;
+static IMP gOrigMaxAppsOnStage;
 static IMP gOrigLayoutAttrs;
 static IMP gOrigModelForPreferred;
 static IMP gOrigChamoisEverEnabled;
@@ -79,6 +80,15 @@ static BOOL bp27_rejectDropsWhenFull(id self, SEL _cmd) {
         return NO;
     }
     return ((BOOL (*)(id, SEL))gOrigRejectDrops)(self, _cmd);
+}
+
+// Verified against 16.0 dsc160 _SBLayoutRoleMaskAppLayout (0x1c63e7f5c = 0x3f6 -> roles 1,2,4,5,6,7,8,9):
+// 7 non-center stage roles (1,2,5,6,7,8,9) are natively valid in 16.0, whereas 27.3.1 removed the 4-app cap.
+static unsigned long long bp27_maxAppsOnStage(id self, SEL _cmd) {
+    if (BP27_SwitchEnabled("window_manager") && BP27_CurrentLiveMode() == BP27WindowingModeWindowed) {
+        return 7ULL;
+    }
+    return ((unsigned long long (*)(id, SEL))gOrigMaxAppsOnStage)(self, _cmd);
 }
 
 static id bp27_layoutAttrsForContainerBounds(id self, SEL _cmd,
@@ -204,6 +214,7 @@ void BP27_RegisterSwitcherLiveFixes(void) {
         SEL sDock = NSSelectorFromString(@"_shouldPreferDockHiddenForWindowScene:");
         SEL sMax = NSSelectorFromString(@"allowTrueMaximizeForAllApps");
         SEL sRej = NSSelectorFromString(@"rejectDropsWhenStageIsFull");
+        SEL sMaxApps = NSSelectorFromString(@"maximumNumberOfAppsOnStage");
         SEL sLayout = NSSelectorFromString(@"layoutAttributesForContainerBounds:nativeContainerReferencePixelBounds:interfaceOrientation:floatingDockHeight:statusBarHeight:requiresFullScreen:prefersStripHidden:prefersDockHidden:isEmbeddedDisplay:");
 
         if (class_getInstanceMethod(chSettings, sStrip))
@@ -214,11 +225,13 @@ void BP27_RegisterSwitcherLiveFixes(void) {
             BP27_ReplaceMethod(chSettings, sMax, (IMP)bp27_allowTrueMaximize, "B@:", &gOrigAllowTrueMax);
         if (class_getInstanceMethod(chSettings, sRej))
             BP27_ReplaceMethod(chSettings, sRej, (IMP)bp27_rejectDropsWhenFull, "B@:", &gOrigRejectDrops);
+        if (class_getInstanceMethod(chSettings, sMaxApps))
+            BP27_ReplaceMethod(chSettings, sMaxApps, (IMP)bp27_maxAppsOnStage, "Q@:", &gOrigMaxAppsOnStage);
         if (class_getInstanceMethod(chSettings, sLayout))
             BP27_ReplaceMethod(chSettings, sLayout, (IMP)bp27_layoutAttrsForContainerBounds,
                                "@@:{CGRect={CGPoint=dd}{CGSize=dd}}{CGRect={CGPoint=dd}{CGSize=dd}}qddBBBB",
                                &gOrigLayoutAttrs);
-        BP27_Log("livewm", @"hooked SBSwitcherChamoisSettings (5 live selectors for Windowed Apps + Stage Manager)");
+        BP27_Log("livewm", @"hooked SBSwitcherChamoisSettings (6 live selectors incl. 7-window cap proven from _SBLayoutRoleMaskAppLayout=0x3f6)");
     } else {
         BP27_Anomaly("livewm", @"SBSwitcherChamoisSettings missing");
     }
