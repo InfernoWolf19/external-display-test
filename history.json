@@ -479,15 +479,6 @@
   "subject": "DELTA-SWEEP Pass 9: the 2239 SpringBoard methods that exist only in 16.2 (1577 relevant): verdicts PORTED / NEEDED / CHAIN / UNREACHED / NOCALLER with the caller scan",
   "version": "0.7.9+415.85c4342"
  },
- "com.infernowolf19.backport27:0.1.0+15.1857794": {
-  "date": "2026-12-29T00:09:54Z",
-  "file": "debs/com.infernowolf19.backport27_0.1.0+15.1857794_iphoneos-arm64.deb",
-  "package": "com.infernowolf19.backport27",
-  "run": 15,
-  "sha": "18577942d14e7e43e5f163ffe982b2c27c8d4025",
-  "subject": "Backport27: Unicorn-proven _stageAreaForBoundingBox:, _boundingBoxForSpace:, and homeScreenOpacitySettings",
-  "version": "0.1.0+15.1857794"
- },
  "com.infernowolf19.backport27:0.1.0+16.b8d12ae": {
   "date": "2026-12-29T00:11:53Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+16.b8d12ae_iphoneos-arm64.deb",
@@ -1018,5 +1009,14 @@
   "sha": "6c06a987da0e336c50292295869776e9bd164574",
   "subject": "Anchor Move & Resize menu to full window so short windows do not clip menu rows",
   "version": "0.1.0+75.6c06a98"
+ },
+ "com.infernowolf19.backport27:0.1.0+76.0fdbdb2": {
+  "date": "2026-12-29T21:17:20Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+76.0fdbdb2_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 76,
+  "sha": "0fdbdb2c3bf8f72b812d38316cbd0dcb4bf36d69",
+  "subject": "Enable Portrait single-window tiling pinning, route double-tap zoom via delegate handleActionType:9, log statusBar leading frame",
+  "version": "0.1.0+76.0fdbdb2"
  }
 }
