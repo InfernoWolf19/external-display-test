@@ -108,7 +108,7 @@ id BP27_ApplyLiveAutoLayoutToModel(id model, CGRect containerBounds, id dragging
         space.stageArea = stage;
     }
 
-    // 3. Run lifted 27.3.1 _snapPositionOfItem:ifNecessaryInSpace:... on dragged item if present.
+    // Also run lifted 27.3.1 _snapSizeOfItem:ifNecessaryForSpace:... alongside position snap when dragging.
     if (draggingItem) {
         NSUInteger di = [rawItems indexOfObject:draggingItem];
         if (di != NSNotFound && di < layoutItems.count) {
@@ -133,6 +133,7 @@ id BP27_ApplyLiveAutoLayoutToModel(id model, CGRect containerBounds, id dragging
         ? [((NSDictionary *(*)(id, SEL))objc_msgSend)(model, @selector(fullyOccludedForItems)) mutableCopy] : nil;
 
     BOOL anyDelta = NO;
+    NSMutableString *deltaDesc = [NSMutableString string];
     for (BP27AutoLayoutItem *li in layoutItems) {
         id raw = keyToRaw[li.identifier];
         if (!raw) continue;
@@ -141,6 +142,10 @@ id BP27_ApplyLiveAutoLayoutToModel(id model, CGRect containerBounds, id dragging
             if (fabs(origC.x - li.position.x) > 0.5 || fabs(origC.y - li.position.y) > 0.5) {
                 centers[raw] = [NSValue valueWithCGPoint:li.position];
                 anyDelta = YES;
+                if (deltaDesc.length < 240) {
+                    [deltaDesc appendFormat:@" %@:(%.0f,%.0f)->(%.0f,%.0f)",
+                     li.identifier, origC.x, origC.y, li.position.x, li.position.y];
+                }
             }
         }
         if (partial) partial[raw] = @(li.isOverlapped);
@@ -162,12 +167,13 @@ id BP27_ApplyLiveAutoLayoutToModel(id model, CGRect containerBounds, id dragging
 
     if (anyDelta || !gLastChanged) {
         gLastChanged = anyDelta;
-        BP27_Log("lift27", @"27.3.1 AutoLayout LIVE (n=%lu occ=%.2f groups=%lu strip=%d dock=%d moved=%d box=%.0f,%.0f %.0fx%.0f)",
+        BP27_Log("lift27", @"27.3.1 AutoLayout LIVE (n=%lu occ=%.2f groups=%lu strip=%d dock=%d moved=%d box=%.0f,%.0f %.0fx%.0f)%@",
                  (unsigned long)layoutItems.count, space.occupiedAreaPercentage,
                  (unsigned long)space.groups.count, stripVis ? 1 : 0, dockVis ? 1 : 0,
                  anyDelta ? 1 : 0,
                  space.boundingBox.origin.x, space.boundingBox.origin.y,
-                 space.boundingBox.size.width, space.boundingBox.size.height);
+                 space.boundingBox.size.width, space.boundingBox.size.height,
+                 deltaDesc);
     }
     return model;
 }
