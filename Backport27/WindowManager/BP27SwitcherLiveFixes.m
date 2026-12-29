@@ -37,6 +37,11 @@ static IMP gOrigModelForPreferred;
 static IMP gOrigChamoisEverEnabled;
 static IMP gOrigSetupLiveOverlay;
 static IMP gOrigSnapSceneEntity;
+static IMP gOrigTransWillBegin;
+static IMP gOrigTransDidEnd;
+static IMP gOrigHandleTimer;
+static NSHashTable *gLiveEmptyTransitions;
+static id gLastEmptyDismissEvent;
 
 // Reads the authoritative live mode written by BP27Settings.m / BP27SystemUI.m (0=Off, 1=Windowed, 2=StageManager).
 BP27WindowingMode BP27_CurrentLiveMode(void) {
@@ -164,16 +169,74 @@ static void bp27_setupLiveOverlay(id self, SEL _cmd, id appLayout, id container,
     ((void (*)(id, SEL, BOOL))objc_msgSend)(presence, setAutoSel, wants);
 }
 
-// Fixes 16.0 disconnect crash (Backport162 G1D.x g1d_snapguard): guard nil/missing scene entity
-// during snapshot cache lookup when migrating or disconnecting an external display.
+// Fixes 16.0 disconnect crash (Backport162 G1D.x g1d_snapguard): matches 16.2+ check
+// (return nil when delegate's sceneHandleProviderForImageCache: is nil instead of asserting).
 static id bp27_snapSceneEntity(id self, SEL _cmd, id displayItem) {
     if (!displayItem) return nil;
-    @try {
-        return ((id (*)(id, SEL, id))gOrigSnapSceneEntity)(self, _cmd, displayItem);
-    } @catch (NSException *ex) {
-        BP27_Anomaly("livewm", @"guarded snapshot cache lookup exception: %@", ex.reason ?: ex.name);
+    id delegate = BP27_GetObjIvar(self, "_delegate");
+    SEL provSel = NSSelectorFromString(@"sceneHandleProviderForImageCache:");
+    if (!delegate || ([delegate respondsToSelector:provSel] && !((id (*)(id, SEL, id))objc_msgSend)(delegate, provSel, self))) {
+        BP27_DebugLog("livewm", @"snapshot cache skipped entity lookup (no sceneHandleProvider)");
         return nil;
     }
+    return ((id (*)(id, SEL, id))gOrigSnapSceneEntity)(self, _cmd, displayItem);
+}
+
+// Fixes 16.0 empty-switcher stuck state (device-confirmed in Backport162 G1D.x g1d_emptydismiss):
+// when the DismissForEmptySwitcher-* timer fires after its transition modifier has already ended,
+// return SBDismissForEmptySwitcherSwitcherEventResponse so the switcher dismisses cleanly.
+static BOOL bp27_is_empty_transition(id modifier) {
+    NSString *clsName = NSStringFromClass(object_getClass(modifier));
+    return [clsName isEqualToString:@"SBHomeToSwitcherSwitcherModifier"] ||
+           [clsName isEqualToString:@"SBForcePressToSwitcherSwitcherModifier"] ||
+           [clsName isEqualToString:@"SBHomeGestureToSwitcherSwitcherModifier"];
+}
+
+static id bp27_transWillBegin(id self, SEL _cmd) {
+    id r = ((id (*)(id, SEL))gOrigTransWillBegin)(self, _cmd);
+    if (BP27_SwitchEnabled("window_manager") && bp27_is_empty_transition(self)) {
+        @synchronized ([BP27WindowingModeCoordinator class]) {
+            if (!gLiveEmptyTransitions) gLiveEmptyTransitions = [NSHashTable weakObjectsHashTable];
+            [gLiveEmptyTransitions addObject:self];
+        }
+    }
+    return r;
+}
+
+static id bp27_transDidEnd(id self, SEL _cmd) {
+    id r = ((id (*)(id, SEL))gOrigTransDidEnd)(self, _cmd);
+    @synchronized ([BP27WindowingModeCoordinator class]) {
+        [gLiveEmptyTransitions removeObject:self];
+    }
+    return r;
+}
+
+static id bp27_handleTimerEvent(id self, SEL _cmd, id event) {
+    id r = ((id (*)(id, SEL, id))gOrigHandleTimer)(self, _cmd, event);
+    if (!BP27_SwitchEnabled("window_manager") || !event || event == gLastEmptyDismissEvent) return r;
+    if (![event respondsToSelector:@selector(reason)]) return r;
+    NSString *reason = ((id (*)(id, SEL))objc_msgSend)(event, @selector(reason));
+    if (![reason isKindOfClass:[NSString class]] || ![reason hasPrefix:@"DismissForEmptySwitcher-"]) return r;
+    @synchronized ([BP27WindowingModeCoordinator class]) {
+        if (gLiveEmptyTransitions.count > 0) return r;
+    }
+    NSUInteger n = 1;
+    if ([self respondsToSelector:@selector(appLayouts)]) {
+        NSArray *layouts = ((NSArray *(*)(id, SEL))objc_msgSend)(self, @selector(appLayouts));
+        n = layouts.count;
+    }
+    if (n > 0) return r;
+    Class respCls = objc_getClass("SBDismissForEmptySwitcherSwitcherEventResponse");
+    id resp = respCls ? [[respCls alloc] init] : nil;
+    if (!resp) return r;
+    gLastEmptyDismissEvent = event;
+    BP27_DebugLog("livewm", @"empty switcher auto-dismissed after transition ended (%@)", reason);
+    Class chainCls = objc_getClass("SBSwitcherModifierEventResponse");
+    SEL appendSel = NSSelectorFromString(@"responseByAppendingResponse:toResponse:");
+    if (chainCls && [chainCls respondsToSelector:appendSel]) {
+        return ((id (*)(id, SEL, id, id))objc_msgSend)(chainCls, appendSel, resp, r);
+    }
+    return resp;
 }
 
 // Notifies SpringBoard's live BSDefaultObserver (SBSwitcherController._chamoisDefaultsObserver) so mode
@@ -268,7 +331,26 @@ void BP27_RegisterSwitcherLiveFixes(void) {
         SEL sEnt = NSSelectorFromString(@"_representedApplicationSceneEntityForDisplayItem:");
         if (class_getInstanceMethod(snapCache, sEnt)) {
             BP27_ReplaceMethod(snapCache, sEnt, (IMP)bp27_snapSceneEntity, "@@:@", &gOrigSnapSceneEntity);
-            BP27_Log("livewm", @"hooked SBAppSwitcherSnapshotImageCache (disconnect crash guard)");
+            BP27_Log("livewm", @"hooked SBAppSwitcherSnapshotImageCache (delegate sceneHandleProvider guard)");
+        }
+    }
+
+    Class transMod = objc_getClass("SBTransitionSwitcherModifier");
+    if (transMod) {
+        SEL sBeg = @selector(transitionWillBegin);
+        SEL sEnd = @selector(transitionDidEnd);
+        if (class_getInstanceMethod(transMod, sBeg))
+            BP27_ReplaceMethod(transMod, sBeg, (IMP)bp27_transWillBegin, "@@:", &gOrigTransWillBegin);
+        if (class_getInstanceMethod(transMod, sEnd))
+            BP27_ReplaceMethod(transMod, sEnd, (IMP)bp27_transDidEnd, "@@:", &gOrigTransDidEnd);
+    }
+
+    Class swMod = objc_getClass("SBSwitcherModifier");
+    if (swMod) {
+        SEL sTimer = NSSelectorFromString(@"handleTimerEvent:");
+        if (class_getInstanceMethod(swMod, sTimer)) {
+            BP27_ReplaceMethod(swMod, sTimer, (IMP)bp27_handleTimerEvent, "@@:@", &gOrigHandleTimer);
+            BP27_Log("livewm", @"hooked SBSwitcherModifier handleTimerEvent: (empty-switcher stuck dismiss fix)");
         }
     }
 

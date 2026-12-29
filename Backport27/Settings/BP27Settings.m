@@ -480,10 +480,14 @@ static id bp27s_specifiers(id self, SEL _cmd) {
         [combined addObject:picker];
     }
 
-    // Keep Apple's stock Stage Manager layout preview cell (Recent Apps / Dock).
+    // Keep Apple's stock Stage Manager layout preview cell (Recent Apps / Dock) ONLY when in Stage Manager mode.
+    BOOL inStageManager = (bp27s_current_mode() == BP27WindowingModeStageManager);
     for (id spec in arr) {
         NSString *sid = bp27s_spec_id(spec);
         if ([sid isEqualToString:@"CONTINUOUS-EXPOSE-ENABLED-ON-IPAD"] || [sid isEqualToString:@"CONTINUOUS-EXPOSE-"]) {
+            continue;
+        }
+        if (!inStageManager && ([sid isEqualToString:@"CONTINUOUS-EXPOSE-LAYOUT"] || [sid isEqualToString:@"CONTINUOUS-EXPOSE-LAYOUT-CHOOSER"])) {
             continue;
         }
         [combined addObject:spec];
