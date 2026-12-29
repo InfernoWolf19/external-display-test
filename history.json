@@ -920,6 +920,15 @@
   "subject": "Backport27 ext4+ext5 50-class passes (+1279m/+1084 hooks, 381/381 Unicorn, 122 ABI fixes)",
   "version": "0.1.0+55.3e28211"
  },
+ "com.infernowolf19.backport27:0.1.0+56.347ef2e": {
+  "date": "2026-12-29T11:14:39Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+56.347ef2e_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 56,
+  "sha": "347ef2e17459b14a16d8454eae057d9c9692184a",
+  "subject": "Backport27 ext6-ext9 81-class passes (+680m/+560 hooks, 291/291 Unicorn) + 1:1 SUIWK/SpringBoardDisplay/UIKit-MenuBar IPC",
+  "version": "0.1.0+56.347ef2e"
+ },
  "com.infernowolf19.backport27:0.1.0+6.b34bed4": {
   "date": "2026-12-28T23:26:54Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+6.b34bed4_iphoneos-arm64.deb",
