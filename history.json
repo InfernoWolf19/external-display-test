@@ -983,6 +983,15 @@
   "subject": "Backport27: fix universal a2c27 [Xn, Xm, lsl #N] dropped-shift crash across 93 fns + intercept non-exported log preflight symbols",
   "version": "0.1.0+61.535250b"
  },
+ "com.infernowolf19.backport27:0.1.0+62.9fbf2fe": {
+  "date": "2026-12-29T12:27:15Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+62.9fbf2fe_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 62,
+  "sha": "9fbf2fe6d1af1897b4b88f870bbc6d8c46f4804b",
+  "subject": "Backport27: fix SBFluidSwitcherViewController loadView infinite-recursion stack overflow (+2 class-specific 16.0 selector mismatches)",
+  "version": "0.1.0+62.9fbf2fe"
+ },
  "com.infernowolf19.backport27:0.1.0+7.6b883d4": {
   "date": "2026-12-28T23:28:22Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+7.6b883d4_iphoneos-arm64.deb",

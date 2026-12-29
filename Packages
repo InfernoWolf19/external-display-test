@@ -1322,6 +1322,27 @@ Package: com.infernowolf19.backport27
 Name: Backport27
 Description: Faithful backport of iPadOS 27.3.1 (24C101) Extended Display, Stage Manager, and Windowed Mode — plus affected daemons and clients (SpringBoard, backboardd, pointeruid, audio routing, UIKit, AVKit) — to iPadOS 16.0 (20A8372). Reboot userspace after installing.
  .
+ Build 62, commit 9fbf2fe: Backport27: fix SBFluidSwitcherViewController loadView infinite-recursion stack overflow (+2 class-specific 16.0 selector mismatches)
+Maintainer: infernowolf19
+Author: infernowolf19
+Section: Tweaks
+Depends: mobilesubstrate
+Recommends: preferenceloader
+Conflicts: com.infernowolf19.backport162, com.infernowolf19.backport162bbd, com.infernowolf19.extendeddisplayenabler, com.infernowolf19.stagemanagertoggle, com.infernowolf19.speakerpicker, com.infernowolf19.audiorouteprobe, com.infernowolf19.switcherdismissfix
+Replaces: com.infernowolf19.backport162, com.infernowolf19.backport162bbd, com.infernowolf19.extendeddisplayenabler, com.infernowolf19.stagemanagertoggle, com.infernowolf19.speakerpicker, com.infernowolf19.audiorouteprobe, com.infernowolf19.switcherdismissfix
+Architecture: iphoneos-arm64
+Version: 0.1.0+62.9fbf2fe
+Installed-Size: 15804
+Filename: debs/com.infernowolf19.backport27_0.1.0+62.9fbf2fe_iphoneos-arm64.deb
+Size: 3385868
+MD5sum: 12e7e4b04721f0c6562b6ad4582cde69
+SHA1: 792a78d48c090f504c83ece3f5043b2085a04242
+SHA256: 5b86b824666319271b216f5cf75ddea159a019eb16802a552637c37d16ce7e5a
+
+Package: com.infernowolf19.backport27
+Name: Backport27
+Description: Faithful backport of iPadOS 27.3.1 (24C101) Extended Display, Stage Manager, and Windowed Mode — plus affected daemons and clients (SpringBoard, backboardd, pointeruid, audio routing, UIKit, AVKit) — to iPadOS 16.0 (20A8372). Reboot userspace after installing.
+ .
  Build 61, commit 535250b: Backport27: fix universal a2c27 [Xn, Xm, lsl #N] dropped-shift crash across 93 fns + intercept non-exported log preflight symbols
 Maintainer: infernowolf19
 Author: infernowolf19
