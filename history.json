@@ -659,6 +659,15 @@
   "subject": "Backport27 Phase 1: full 17/17 SBFlexibleWindowingAutoLayoutController lift (4556 insns, 912/912 Unicorn bit-exact) + live BP27LiftRT wiring",
   "version": "0.1.0+28.965b4d4"
  },
+ "com.infernowolf19.backport27:0.1.0+29.89bc943": {
+  "date": "2026-12-29T00:58:28Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+29.89bc943_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 29,
+  "sha": "89bc943d8c30ffe1049c5f632115698e293b61ba",
+  "subject": "Backport27 Phase 2: 24-class SBWindowing* tree + 17/17 + 8/8 block-complete AutoLayout lift (4985 insns, 0 raw ptrs)",
+  "version": "0.1.0+29.89bc943"
+ },
  "com.infernowolf19.backport27:0.1.0+3.500ac47": {
   "date": "2026-12-28T23:14:21Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+3.500ac47_iphoneos-arm64.deb",
