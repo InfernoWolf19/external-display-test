@@ -41,7 +41,7 @@ Class delta: `16.0` has `7` classes (`SBTopAffordanceDotView`, `SBTopAffordanceD
 |---|---|---|---|
 | `_setTopAffordanceTransitionDefaultValues` springs | `0x1c5f104c8` | `0x22a44dac8` | `VERIFIED` (13/13 keys identical — 0 diffs) |
 | `SBTopAffordanceViewController` logic / hit-testing / presence / actions | 16.0 dots menu (`hitTestExtend = 20pt` identical) | `SWKWindowControls` + `SBTopAffordanceControlling` | `VERIFIED` / `NEEDS DEVICE TEST` (`BP27TopAffordance.m` 6 live hooks + `BP27WindowControlsView.{h,m}` exact `27.3.1` springs `0.72/0.30`, `0.86/0.15`, `bounceScale=0.96`; see `specs/LIFTS/PHASE3-TOP-AFFORDANCE.md`) |
-| Traffic-light `SBWindowControlsWrapperView` + `SBMenuBarManager` | Absent | 21 `SBMenuBar*` + `SystemUIWindowingKit` | `PARTIAL` (standalone classes exist in `WindowControls/`, **disabled behind opt-in `live_overlay`** until Phase 3/4 lifts wire them into live `SBTopAffordanceViewController` / `SBMenuBarManager`) |
+| Traffic-light `SBWindowControlsWrapperView` + `SBMenuBarManager` | Absent | 21 `SBMenuBar*` + `SystemUIWindowingKit` | `VERIFIED` / `NEEDS DEVICE TEST` (Phase 3 `BP27WindowControlsView` + Phase 4 **all 21 `SBMenuBar*` classes** wired live via `BP27LiveWiring.m` center strip; old `live_overlay` retired; `UIMainMenuSystem` entry registered in `BP27UIK`; full cross-process `UIMenuBuilder` IPC still partial — see `specs/LIFTS/PHASE4-MENUBAR.md`) |
 
 ## 5. `SBFluidSwitcher*` Transitions, Gestures & Item Container (`33` shared classes, `+6 / -2`)
 | Item | 16.0 | 27.3.1 | Status |

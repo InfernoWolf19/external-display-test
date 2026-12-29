@@ -167,6 +167,34 @@ static void bp27uik_register_windowing_behaviors(void) {
     objc_registerClassPair(wb);
 }
 
+static void bp27uik_register_main_menu_ipc(void) {
+    // 27.3.1 UIMainMenuSystem / UIMainMenuSystemConfiguration / _UIMainMenuSession minimal runtime contract
+    // (44 classes triaged in specs/LIFTS/PHASE4-MENUBAR.md).
+    if (!objc_getClass("UIMainMenuSystemConfiguration")) {
+        Class cfg = objc_allocateClassPair([NSObject class], "UIMainMenuSystemConfiguration", 0);
+        if (cfg) objc_registerClassPair(cfg);
+    }
+    if (!objc_getClass("_UIMainMenuSession")) {
+        Class ses = objc_allocateClassPair([NSObject class], "_UIMainMenuSession", 0);
+        if (ses) objc_registerClassPair(ses);
+    }
+    if (!objc_getClass("UIMainMenuSystem")) {
+        Class mms = objc_allocateClassPair([NSObject class], "UIMainMenuSystem", 0);
+        if (mms) {
+            IMP sharedImp = imp_implementationWithBlock(^id(id self_) {
+                (void)self_;
+                Class uiMenuSys = objc_getClass("UIMenuSystem");
+                SEL mainSel = NSSelectorFromString(@"mainSystem");
+                return (uiMenuSys && [uiMenuSys respondsToSelector:mainSel])
+                    ? ((id (*)(id, SEL))objc_msgSend)(uiMenuSys, mainSel)
+                    : nil;
+            });
+            class_addMethod(object_getClass(mms), NSSelectorFromString(@"sharedSystem"), sharedImp, "@@:");
+            objc_registerClassPair(mms);
+        }
+    }
+}
+
 __attribute__((constructor)) static void bp27uik_init(void) {
     @autoreleasepool {
         const char *pn = getprogname();
@@ -198,6 +226,9 @@ __attribute__((constructor)) static void bp27uik_init(void) {
 
         // Register 27.3.1 UISceneWindowingBehaviors value class when missing (closable / miniaturizable contract).
         bp27uik_register_windowing_behaviors();
+        if (!bp27uik_disabled("menu_bar")) {
+            bp27uik_register_main_menu_ipc();
+        }
         if (installed > 0) os_log_info(gUIKLog, "Backport27UIK loaded in %{public}s (%d hook(s))", pn ?: "?", installed);
     }
 }
