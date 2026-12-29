@@ -122,7 +122,7 @@ double bp27_mc_home_cardScale(uint64_t a0, uint64_t a1) {
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
     X[31] = (uint64_t)(X[31] + (-48LL));
-    { uint64_t a_ = (X[31] + (-48LL)); ST64(a_, VR[9][0]); ST64(a_+8, VR[8][0]); }
+    { uint64_t a_ = X[31]; ST64(a_, VR[9][0]); ST64(a_+8, VR[8][0]); }
     { uint64_t a_ = (X[31] + (16LL)); ST64(a_, X[20]); ST64(a_ + 8, X[19]); }
     { uint64_t a_ = (X[31] + (32LL)); ST64(a_, X[29]); ST64(a_ + 8, X[30]); }
     X[29] = (uint64_t)(X[31] + (32LL));

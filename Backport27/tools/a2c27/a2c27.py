@@ -696,9 +696,12 @@ def emit_func(ver: str, start: int, end: int, cname: str, sig: list, ret_kind: s
                         body.append(f"    {wx(rd, f'(uint64_t)GSYM(LIFT27_GSYM, {idx(gsyms, gsym_i, sym)})')}")
                         adrp_base.pop(rd, None)
                         continue
-            # Regular load
-            ea = mem_addr(ins, mem)
-            emit_writeback(ins, mem)
+            # Regular load (avoid double-applying pre-index disp after writeback!)
+            if ins.writeback and mem.mem.disp != 0:
+                emit_writeback(ins, mem)
+                ea = rx(ins.reg_name(mem.mem.base))
+            else:
+                ea = mem_addr(ins, mem)
             vi = vreg_idx(rd)
             if vi is not None:
                 if rd.startswith("q"):
@@ -731,8 +734,11 @@ def emit_func(ver: str, start: int, end: int, cname: str, sig: list, ret_kind: s
         if m in ("str", "stur", "stlr", "strb", "strh"):
             rd = ins.reg_name(ops[0].reg)
             mem = ops[1]
-            ea = mem_addr(ins, mem)
-            emit_writeback(ins, mem)
+            if ins.writeback and mem.mem.disp != 0:
+                emit_writeback(ins, mem)
+                ea = rx(ins.reg_name(mem.mem.base))
+            else:
+                ea = mem_addr(ins, mem)
             vi = vreg_idx(rd)
             if vi is not None:
                 if rd.startswith("q"):
@@ -758,8 +764,11 @@ def emit_func(ver: str, start: int, end: int, cname: str, sig: list, ret_kind: s
         if m in ("ldp", "stp"):
             r1, r2 = ins.reg_name(ops[0].reg), ins.reg_name(ops[1].reg)
             mem = ops[2]
-            ea = mem_addr(ins, mem)
-            emit_writeback(ins, mem)
+            if ins.writeback and mem.mem.disp != 0:
+                emit_writeback(ins, mem)
+                ea = rx(ins.reg_name(mem.mem.base))
+            else:
+                ea = mem_addr(ins, mem)
             v1 = vreg_idx(r1)
             if v1 is not None:
                 v2 = vreg_idx(r2)

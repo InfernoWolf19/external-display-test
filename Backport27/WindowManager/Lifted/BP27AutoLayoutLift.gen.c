@@ -36,7 +36,7 @@ void bp27_blk_bbox_enum(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3) {
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2; X[3] = a3;
     X[31] = (uint64_t)(X[31] + (-64LL));
-    { uint64_t a_ = (X[31] + (-64LL)); ST64(a_, VR[11][0]); ST64(a_+8, VR[10][0]); }
+    { uint64_t a_ = X[31]; ST64(a_, VR[11][0]); ST64(a_+8, VR[10][0]); }
     { uint64_t a_ = (X[31] + (16LL)); ST64(a_, VR[9][0]); ST64(a_+8, VR[8][0]); }
     { uint64_t a_ = (X[31] + (32LL)); ST64(a_, X[20]); ST64(a_ + 8, X[19]); }
     { uint64_t a_ = (X[31] + (48LL)); ST64(a_, X[29]); ST64(a_ + 8, X[30]); }
@@ -233,7 +233,7 @@ uint64_t bp27_blk_expose_b2(uint64_t a0, uint64_t a1) {
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
     X[31] = (uint64_t)(X[31] + (-16LL));
-    { uint64_t a_ = (X[31] + (-16LL)); ST64(a_, X[29]); ST64(a_ + 8, X[30]); }
+    { uint64_t a_ = X[31]; ST64(a_, X[29]); ST64(a_ + 8, X[30]); }
     X[29] = (uint64_t)(X[31]);
     X[9] = (uint64_t)(LD64((X[0] + (40LL))));
     { uint64_t a_ = X[9], b_ = (1LL), r_ = a_ - b_; lift27_set_nzcv_sub64(a_, b_, r_, &N, &Z, &C, &V); }
@@ -280,7 +280,7 @@ L_22a679d14:
     X[0] = (uint64_t)(LD64((X[0] + (32LL))));
     X[8] = (uint64_t)(X[0]);
     X[8] = (uint64_t)(X[8] + (16LL));
-    X[9] = (uint64_t)(LD64((X[8] + (16LL))));
+    X[9] = (uint64_t)(LD64(X[8]));
     CALLPTR(LIFT27_CALLPTR(X[9], 0, 0), x);
     X[0] = (uint64_t)(uint32_t)(0x2ULL);
     { uint64_t a_ = X[31]; X[29] = (uint64_t)(LD64(a_)); X[30] = (uint64_t)(LD64(a_ + 8)); }
@@ -501,7 +501,7 @@ uint64_t bp27_blk_expose_b5(uint64_t a0, uint64_t a1) {
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
     X[31] = (uint64_t)(X[31] + (-32LL));
-    { uint64_t a_ = (X[31] + (-32LL)); ST64(a_, X[20]); ST64(a_ + 8, X[19]); }
+    { uint64_t a_ = X[31]; ST64(a_, X[20]); ST64(a_ + 8, X[19]); }
     { uint64_t a_ = (X[31] + (16LL)); ST64(a_, X[29]); ST64(a_ + 8, X[30]); }
     X[29] = (uint64_t)(X[31] + (16LL));
     X[19] = (uint64_t)(X[0]);
@@ -616,7 +616,7 @@ L_22a67a078:
     X[0] = (uint64_t)(LD64((X[19] + (32LL))));
     X[8] = (uint64_t)(X[0]);
     X[8] = (uint64_t)(X[8] + (16LL));
-    X[9] = (uint64_t)(LD64((X[8] + (16LL))));
+    X[9] = (uint64_t)(LD64(X[8]));
     CALLPTR(LIFT27_CALLPTR(X[9], 0, 0), x);
     X[8] = (uint64_t)(LD64((X[19] + (72LL))));
     if (X[8] == 0ULL) goto L_22a67a0bc;
@@ -760,7 +760,7 @@ uint64_t bp27_al_spaceByPerformingFlexibleAutoLayout(uint64_t a0, uint64_t a1, u
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2; X[3] = a3; X[4] = a4; X[5] = a5; X[6] = a6;
     X[31] = (uint64_t)(X[31] + (-160LL));
-    { uint64_t a_ = (X[31] + (-160LL)); ST64(a_, VR[15][0]); ST64(a_+8, VR[14][0]); }
+    { uint64_t a_ = X[31]; ST64(a_, VR[15][0]); ST64(a_+8, VR[14][0]); }
     { uint64_t a_ = (X[31] + (16LL)); ST64(a_, VR[13][0]); ST64(a_+8, VR[12][0]); }
     { uint64_t a_ = (X[31] + (32LL)); ST64(a_, VR[11][0]); ST64(a_+8, VR[10][0]); }
     { uint64_t a_ = (X[31] + (48LL)); ST64(a_, VR[9][0]); ST64(a_+8, VR[8][0]); }
@@ -2262,7 +2262,7 @@ uint64_t bp27_al_snapSizeToRect(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t 
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2; X[3] = a3; X[4] = a4; X[5] = a5; X[6] = a6; X[7] = a7; VR[0][0] = DB(f0); VR[0][1] = 0ULL; VR[1][0] = DB(f1); VR[1][1] = 0ULL; VR[2][0] = DB(f2); VR[2][1] = 0ULL; VR[3][0] = DB(f3); VR[3][1] = 0ULL;
     X[31] = (uint64_t)(X[31] + (-128LL));
-    { uint64_t a_ = (X[31] + (-128LL)); ST64(a_, VR[15][0]); ST64(a_+8, VR[14][0]); }
+    { uint64_t a_ = X[31]; ST64(a_, VR[15][0]); ST64(a_+8, VR[14][0]); }
     { uint64_t a_ = (X[31] + (16LL)); ST64(a_, VR[13][0]); ST64(a_+8, VR[12][0]); }
     { uint64_t a_ = (X[31] + (32LL)); ST64(a_, VR[11][0]); ST64(a_+8, VR[10][0]); }
     { uint64_t a_ = (X[31] + (48LL)); ST64(a_, VR[9][0]); ST64(a_+8, VR[8][0]); }
@@ -3522,7 +3522,7 @@ Lift27Rect bp27_al_boundingBoxForSpace(uint64_t a0, uint64_t a1, uint64_t a2, ui
     X[0] = (uint64_t)(X[19]);
     CALLFN(LIFT27_GSYM, 2, x);
     X[31] = (uint64_t)(X[31] + (-64LL));
-    { uint64_t a_ = (X[31] + (-64LL)); ST64(a_, VR[11][0]); ST64(a_+8, VR[10][0]); }
+    { uint64_t a_ = X[31]; ST64(a_, VR[11][0]); ST64(a_+8, VR[10][0]); }
     { uint64_t a_ = (X[31] + (16LL)); ST64(a_, VR[9][0]); ST64(a_+8, VR[8][0]); }
     { uint64_t a_ = (X[31] + (32LL)); ST64(a_, X[20]); ST64(a_ + 8, X[19]); }
     { uint64_t a_ = (X[31] + (48LL)); ST64(a_, X[29]); ST64(a_ + 8, X[30]); }
@@ -3809,7 +3809,7 @@ uint64_t bp27_al_isStripVisible(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t 
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2; X[3] = a3; VR[0][0] = DB(f0); VR[0][1] = 0ULL; VR[1][0] = DB(f1); VR[1][1] = 0ULL; VR[2][0] = DB(f2); VR[2][1] = 0ULL; VR[3][0] = DB(f3); VR[3][1] = 0ULL; VR[4][0] = DB(f4); VR[4][1] = 0ULL;
     X[31] = (uint64_t)(X[31] + (-96LL));
-    { uint64_t a_ = (X[31] + (-96LL)); ST64(a_, VR[11][0]); ST64(a_+8, VR[10][0]); }
+    { uint64_t a_ = X[31]; ST64(a_, VR[11][0]); ST64(a_+8, VR[10][0]); }
     { uint64_t a_ = (X[31] + (16LL)); ST64(a_, VR[9][0]); ST64(a_+8, VR[8][0]); }
     { uint64_t a_ = (X[31] + (32LL)); ST64(a_, X[24]); ST64(a_ + 8, X[23]); }
     { uint64_t a_ = (X[31] + (48LL)); ST64(a_, X[22]); ST64(a_ + 8, X[21]); }
@@ -3919,7 +3919,7 @@ Lift27Rect bp27_al_stageAreaForBoundingBox(uint64_t a0, uint64_t a1, uint64_t a2
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2; X[3] = a3; VR[0][0] = DB(f0); VR[0][1] = 0ULL; VR[1][0] = DB(f1); VR[1][1] = 0ULL; VR[2][0] = DB(f2); VR[2][1] = 0ULL; VR[3][0] = DB(f3); VR[3][1] = 0ULL; VR[4][0] = DB(f4); VR[4][1] = 0ULL;
     X[31] = (uint64_t)(X[31] + (-128LL));
-    { uint64_t a_ = (X[31] + (-128LL)); ST64(a_, VR[15][0]); ST64(a_+8, VR[14][0]); }
+    { uint64_t a_ = X[31]; ST64(a_, VR[15][0]); ST64(a_+8, VR[14][0]); }
     { uint64_t a_ = (X[31] + (16LL)); ST64(a_, VR[13][0]); ST64(a_+8, VR[12][0]); }
     { uint64_t a_ = (X[31] + (32LL)); ST64(a_, VR[11][0]); ST64(a_+8, VR[10][0]); }
     { uint64_t a_ = (X[31] + (48LL)); ST64(a_, VR[9][0]); ST64(a_+8, VR[8][0]); }
@@ -4043,7 +4043,7 @@ uint64_t bp27_al_isDockVisible(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2; X[3] = a3; VR[0][0] = DB(f0); VR[0][1] = 0ULL; VR[1][0] = DB(f1); VR[1][1] = 0ULL; VR[2][0] = DB(f2); VR[2][1] = 0ULL; VR[3][0] = DB(f3); VR[3][1] = 0ULL;
     X[31] = (uint64_t)(X[31] + (-80LL));
-    { uint64_t a_ = (X[31] + (-80LL)); ST64(a_, VR[11][0]); ST64(a_+8, VR[10][0]); }
+    { uint64_t a_ = X[31]; ST64(a_, VR[11][0]); ST64(a_+8, VR[10][0]); }
     { uint64_t a_ = (X[31] + (16LL)); ST64(a_, VR[9][0]); ST64(a_+8, VR[8][0]); }
     { uint64_t a_ = (X[31] + (32LL)); ST64(a_, X[22]); ST64(a_ + 8, X[21]); }
     { uint64_t a_ = (X[31] + (48LL)); ST64(a_, X[20]); ST64(a_ + 8, X[19]); }
@@ -5103,7 +5103,7 @@ void bp27_al_clusterForExpose(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2; X[3] = a3; X[4] = a4; VR[0][0] = DB(f0); VR[0][1] = 0ULL; VR[1][0] = DB(f1); VR[1][1] = 0ULL; VR[2][0] = DB(f2); VR[2][1] = 0ULL; VR[3][0] = DB(f3); VR[3][1] = 0ULL; VR[4][0] = DB(f4); VR[4][1] = 0ULL; VR[5][0] = DB(f5); VR[5][1] = 0ULL; VR[6][0] = DB(f6); VR[6][1] = 0ULL;
     X[31] = (uint64_t)(X[31] + (-160LL));
-    { uint64_t a_ = (X[31] + (-160LL)); ST64(a_, VR[15][0]); ST64(a_+8, VR[14][0]); }
+    { uint64_t a_ = X[31]; ST64(a_, VR[15][0]); ST64(a_+8, VR[14][0]); }
     { uint64_t a_ = (X[31] + (16LL)); ST64(a_, VR[13][0]); ST64(a_+8, VR[12][0]); }
     { uint64_t a_ = (X[31] + (32LL)); ST64(a_, VR[11][0]); ST64(a_+8, VR[10][0]); }
     { uint64_t a_ = (X[31] + (48LL)); ST64(a_, VR[9][0]); ST64(a_+8, VR[8][0]); }
@@ -5360,7 +5360,7 @@ L_22a679124:
     X[20] = (uint64_t)(X[0]);
     X[8] = (uint64_t)(X[0]);
     X[8] = (uint64_t)(X[8] + (16LL));
-    X[9] = (uint64_t)(LD64((X[8] + (16LL))));
+    X[9] = (uint64_t)(LD64(X[8]));
     CALLPTR(LIFT27_CALLPTR(X[9], 0, 0), x);
     X[0] = (uint64_t)(LD64((X[31] + (112LL))));
     X[1] = (uint64_t)(uint32_t)(0x1ULL);

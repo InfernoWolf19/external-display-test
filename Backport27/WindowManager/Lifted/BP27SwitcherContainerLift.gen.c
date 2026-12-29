@@ -62,7 +62,7 @@ double bp27_sw_hv_multiWinAlpha(uint64_t a0, uint64_t a1, uint64_t a2) {
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
     X[31] = (uint64_t)(X[31] + (-32LL));
-    { uint64_t a_ = (X[31] + (-32LL)); ST64(a_, X[20]); ST64(a_ + 8, X[19]); }
+    { uint64_t a_ = X[31]; ST64(a_, X[20]); ST64(a_ + 8, X[19]); }
     { uint64_t a_ = (X[31] + (16LL)); ST64(a_, X[29]); ST64(a_ + 8, X[30]); }
     X[29] = (uint64_t)(X[31] + (16LL));
     X[19] = (uint64_t)(X[0]);
@@ -110,7 +110,7 @@ double bp27_sw_hv_subtitleAlpha(uint64_t a0, uint64_t a1, uint64_t a2) {
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
     X[31] = (uint64_t)(X[31] + (-32LL));
-    { uint64_t a_ = (X[31] + (-32LL)); ST64(a_, X[20]); ST64(a_ + 8, X[19]); }
+    { uint64_t a_ = X[31]; ST64(a_, X[20]); ST64(a_ + 8, X[19]); }
     { uint64_t a_ = (X[31] + (16LL)); ST64(a_, X[29]); ST64(a_ + 8, X[30]); }
     X[29] = (uint64_t)(X[31] + (16LL));
     X[19] = (uint64_t)(X[0]);
@@ -190,7 +190,7 @@ uint64_t bp27_sw_cv_canBecomeFocused(uint64_t a0, uint64_t a1) {
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
     X[31] = (uint64_t)(X[31] + (-32LL));
-    { uint64_t a_ = (X[31] + (-32LL)); ST64(a_, X[20]); ST64(a_ + 8, X[19]); }
+    { uint64_t a_ = X[31]; ST64(a_, X[20]); ST64(a_ + 8, X[19]); }
     { uint64_t a_ = (X[31] + (16LL)); ST64(a_, X[29]); ST64(a_ + 8, X[30]); }
     X[29] = (uint64_t)(X[31] + (16LL));
     X[1] = (uint64_t)SEL(LIFT27_SELS, 0); CALLMSG(x);
