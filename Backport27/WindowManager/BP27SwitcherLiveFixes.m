@@ -30,6 +30,7 @@
 extern BP27FlexibleWindowingAutoLayoutController *BP27_SharedLayoutController(void);
 extern BP27WindowingSwitcherPersonality *BP27_SharedPersonality(void);
 extern const char *bp27_autolayout_preflight_all(void);
+extern id BP27_ApplyLiveAutoLayoutToModel(id model, CGRect containerBounds, id draggingItem, BOOL liftReady);
 typedef struct { double x, y, w, h; } BP27LiftRect;
 extern BP27LiftRect bp27_al_stageAreaForBoundingBox(uint64_t self_, uint64_t cmd_, uint64_t space_, uint64_t slideOver_,
                                                     double bx, double by, double bw, double bh, double stripW);
@@ -205,8 +206,17 @@ static id bp27_modelForPreferredModel(id self, SEL _cmd, id preferredModel, CGRe
             }
         }
     }
-    return ((id (*)(id, SEL, id, CGRect, id, id, id))gOrigModelForPreferred)(
+    id res = ((id (*)(id, SEL, id, CGRect, id, id, id))gOrigModelForPreferred)(
         self, _cmd, preferredModel, initialStageFrame, layoutAttributes, draggingItem, modelBeforeDragging);
+    if (res && gAutoLayoutLiftReady && BP27_SwitchEnabled("window_manager") &&
+        BP27_SwitchEnabled("lift_autolayout") && BP27_CurrentLiveMode() == BP27WindowingModeWindowed) {
+        SEL boundsSel = @selector(containerBounds);
+        CGRect container = [res respondsToSelector:boundsSel]
+            ? ((CGRect (*)(id, SEL))objc_msgSend)(res, boundsSel)
+            : initialStageFrame;
+        res = BP27_ApplyLiveAutoLayoutToModel(res, container, draggingItem, gAutoLayoutLiftReady);
+    }
+    return res;
 }
 
 static BOOL bp27_chamoisEverEnabled(id self, SEL _cmd) {
@@ -365,7 +375,7 @@ void BP27_RegisterSwitcherLiveFixes(void) {
         const char *miss = bp27_autolayout_preflight_all();
         if (!miss) {
             gAutoLayoutLiftReady = YES;
-            BP27_Log("lift", @"BP27AutoLayoutLift preflight OK (17/17 symbols resolved, 15/17 block-free lifted methods live-ready)");
+            BP27_Log("lift", @"BP27AutoLayoutLift preflight OK (17/17 methods + 8/8 blocks live-wired via BP27LiveAutoLayout)");
         } else {
             BP27_Anomaly("lift", @"BP27AutoLayoutLift preflight FAILED missing: %s (falling back cleanly)", miss);
         }

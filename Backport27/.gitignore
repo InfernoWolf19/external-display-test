@@ -2,3 +2,4 @@
 packages/
 *.deb
 *.dSYM/
+.DS_Store

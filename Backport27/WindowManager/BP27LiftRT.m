@@ -143,7 +143,7 @@ static const void *bp27_CGRegionCreateWithRect(CGRect rect) {
 
 static const void *bp27_SBSafeAutoreleasedRegionFromCGRect(CGRect rect) {
     BP27LiftRegion *r = (CGRectIsEmpty(rect) || CGRectIsNull(rect)) ? bp27_region_make(NULL, 0) : bp27_region_make(&rect, 1);
-    return (__bridge const void *)r;
+    return CFAutorelease(CFBridgingRetain(r));
 }
 
 static bool bp27_CGRegionIsEmpty(const void *region) {

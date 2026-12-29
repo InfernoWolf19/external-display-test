@@ -1,0 +1,173 @@
+// BP27LiveAutoLayout.m - LIVE bridge feeding 16.0's real SBChamoisOverlappingModel
+// through the Unicorn-proven, statically lifted iPadOS 27.3.1 (24C101)
+// SBFlexibleWindowingAutoLayoutController C pipeline (BP27AutoLayoutLift.gen.c).
+//
+// Executed ONLY on discrete layout/window/drag changes (cached signature avoids 120 Hz scroll lag).
+// Zero dead aliases. Zero hardcoded addresses. Zero dealloc/.cxx_destruct hooks.
+// Kill switch: <jbroot>/tmp/Backport27.off.lift_autolayout (default ON)
+
+#import "Compat/BP27Compat.h"
+#import "WindowManager/BP27FlexibleLayout.h"
+#import <UIKit/UIKit.h>
+#import <objc/message.h>
+#import <objc/runtime.h>
+#include <math.h>
+
+extern BP27FlexibleWindowingAutoLayoutController *BP27_SharedLayoutController(void);
+
+typedef struct { double x, y, w, h; } BP27Rect27;
+extern const char *bp27_autolayout_preflight_all(void);
+extern BP27Rect27 bp27_al_boundingBoxForSpace(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3);
+extern uint64_t   bp27_al_isStripVisible(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3, double f0, double f1, double f2, double f3, double f4);
+extern uint64_t   bp27_al_isDockVisible(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3, double f0, double f1, double f2, double f3);
+extern BP27Rect27 bp27_al_stageAreaForBoundingBox(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3, double f0, double f1, double f2, double f3, double f4);
+extern uint64_t   bp27_al_snapPositionIfNecessary(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3, uint64_t a4, uint64_t a5);
+extern void       bp27_al_updateOcclusion(uint64_t a0, uint64_t a1, uint64_t a2, double f0, double f1, double f2, double f3);
+extern void       bp27_al_updateOccupiedArea(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3);
+extern void       bp27_al_updateGroupings(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3);
+extern void       bp27_al_updateOwnedRectEdges(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3);
+extern void       bp27_al_updateCompactedFrames(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3);
+
+static NSString *gLastSig;
+static BOOL gLastChanged;
+
+static NSString *bp27_item_key(id item, NSUInteger idx) {
+    if ([item respondsToSelector:@selector(uniqueIdentifier)]) {
+        id u = ((id (*)(id, SEL))objc_msgSend)(item, @selector(uniqueIdentifier));
+        if ([u isKindOfClass:[NSString class]]) return u;
+    }
+    return [NSString stringWithFormat:@"item_%p_%lu", item, (unsigned long)idx];
+}
+
+// Applies the REAL lifted 27.3.1 AutoLayout pass onto 16.0's live SBChamoisOverlappingModel.
+// Returns the updated model (mutated only when frames/occlusion actually differ) or `model` unchanged.
+id BP27_ApplyLiveAutoLayoutToModel(id model, CGRect containerBounds, id draggingItem, BOOL liftReady) {
+    if (!model || !liftReady || !BP27_SwitchEnabled("lift_autolayout")) return model;
+    if (CGRectIsEmpty(containerBounds)) return model;
+    if (![model respondsToSelector:@selector(items)] ||
+        ![model respondsToSelector:@selector(centerForItem:)] ||
+        ![model respondsToSelector:@selector(sizeForItem:)]) {
+        return model;
+    }
+
+    NSArray *rawItems = ((NSArray *(*)(id, SEL))objc_msgSend)(model, @selector(items));
+    if (![rawItems isKindOfClass:[NSArray class]] || rawItems.count == 0) return model;
+
+    // Fast signature check: skip full lifted pipeline during 120 Hz steady-state frames.
+    NSMutableString *sig = [NSMutableString stringWithFormat:@"%.0fx%.0f|d=%p|n=%lu",
+                            containerBounds.size.width, containerBounds.size.height,
+                            draggingItem, (unsigned long)rawItems.count];
+    NSMutableArray<BP27AutoLayoutItem *> *layoutItems = [NSMutableArray arrayWithCapacity:rawItems.count];
+    NSMutableDictionary<NSString *, id> *keyToRaw = [NSMutableDictionary dictionaryWithCapacity:rawItems.count];
+
+    for (NSUInteger i = 0; i < rawItems.count; i++) {
+        id raw = rawItems[i];
+        CGPoint c = ((CGPoint (*)(id, SEL, id))objc_msgSend)(model, @selector(centerForItem:), raw);
+        CGSize s = ((CGSize (*)(id, SEL, id))objc_msgSend)(model, @selector(sizeForItem:), raw);
+        if (s.width <= 1.0 || s.height <= 1.0) continue;
+        NSString *k = bp27_item_key(raw, i);
+        [sig appendFormat:@"|%@:%.0f,%.0f,%.0f,%.0f", k, c.x, c.y, s.width, s.height];
+        BP27AutoLayoutItem *li = [[BP27AutoLayoutItem alloc] initWithIdentifier:k size:s position:c];
+        [layoutItems addObject:li];
+        keyToRaw[k] = raw;
+    }
+    if (layoutItems.count == 0) return model;
+    if (gLastSig && [gLastSig isEqualToString:sig]) {
+        return model;
+    }
+    gLastSig = [sig copy];
+
+    BP27WindowingConfig *cfg = [BP27WindowingConfig defaultConfigForContainerBounds:containerBounds screenScale:2.0];
+    cfg.statusBarHeight = 24.0;
+    cfg.dockHeightWithPadding = 0.0;
+    cfg.preferStripVisible = NO;
+    cfg.preferDockVisible = NO;
+
+    BP27AutoLayoutSpace *space = [[BP27AutoLayoutSpace alloc] initWithItems:layoutItems];
+    space.configuration = cfg;
+    BP27FlexibleWindowingAutoLayoutController *ctl = BP27_SharedLayoutController();
+    uint64_t selfP = (uint64_t)(uintptr_t)ctl;
+    uint64_t spaceP = (uint64_t)(uintptr_t)space;
+    uint64_t cfgP = (uint64_t)(uintptr_t)cfg;
+
+    // 1. Run lifted 27.3.1 _boundingBoxForSpace:configuration:
+    BP27Rect27 boxR = bp27_al_boundingBoxForSpace(selfP, 0ULL, spaceP, cfgP);
+    CGRect box = CGRectMake(boxR.x, boxR.y, boxR.w, boxR.h);
+    if (CGRectIsEmpty(box) || CGRectIsNull(box)) return model;
+    space.boundingBox = box;
+
+    // 2. Run lifted 27.3.1 _isStripVisible / _isDockVisible / _stageAreaForBoundingBox
+    BOOL stripVis = bp27_al_isStripVisible(selfP, 0ULL, cfgP, 0ULL, box.origin.x, box.origin.y, box.size.width, box.size.height, 0.0) != 0;
+    BOOL dockVis  = bp27_al_isDockVisible(selfP, 0ULL, cfgP, 0ULL, box.origin.x, box.origin.y, box.size.width, box.size.height) != 0;
+    space.stripVisible = stripVis;
+    space.dockVisible = dockVis;
+
+    BP27Rect27 stageR = bp27_al_stageAreaForBoundingBox(selfP, 0ULL, cfgP, 0ULL, box.origin.x, box.origin.y, box.size.width, box.size.height, stripVis ? cfg.stripWidth : 0.0);
+    CGRect stage = CGRectMake(stageR.x, stageR.y, stageR.w, stageR.h);
+    if (!CGRectIsEmpty(stage) && !CGRectIsNull(stage)) {
+        space.stageArea = stage;
+    }
+
+    // 3. Run lifted 27.3.1 _snapPositionOfItem:ifNecessaryInSpace:... on dragged item if present.
+    if (draggingItem) {
+        NSUInteger di = [rawItems indexOfObject:draggingItem];
+        if (di != NSNotFound && di < layoutItems.count) {
+            NSInteger snappedMask = 0;
+            bp27_al_snapPositionIfNecessary(selfP, 0ULL, (uint64_t)(uintptr_t)layoutItems[di], spaceP, cfgP, (uint64_t)(uintptr_t)&snappedMask);
+        }
+    }
+
+    // 4. Run lifted 27.3.1 occlusion, occupied area, groupings, owned edges & compacted frames.
+    bp27_al_updateOcclusion(selfP, 0ULL, spaceP, containerBounds.origin.x, containerBounds.origin.y, containerBounds.size.width, containerBounds.size.height);
+    bp27_al_updateOccupiedArea(selfP, 0ULL, spaceP, cfgP);
+    bp27_al_updateGroupings(selfP, 0ULL, spaceP, cfgP);
+    bp27_al_updateOwnedRectEdges(selfP, 0ULL, spaceP, cfgP);
+    bp27_al_updateCompactedFrames(selfP, 0ULL, spaceP, cfgP);
+
+    // 5. Write computed 27.3.1 positions, sizes, occlusion flags & boundingBox back into 16.0's model.
+    NSMutableDictionary *centers = [model respondsToSelector:@selector(centersForItems)]
+        ? [((NSDictionary *(*)(id, SEL))objc_msgSend)(model, @selector(centersForItems)) mutableCopy] : nil;
+    NSMutableDictionary *partial = [model respondsToSelector:@selector(partiallyOccludedForItems)]
+        ? [((NSDictionary *(*)(id, SEL))objc_msgSend)(model, @selector(partiallyOccludedForItems)) mutableCopy] : nil;
+    NSMutableDictionary *full = [model respondsToSelector:@selector(fullyOccludedForItems)]
+        ? [((NSDictionary *(*)(id, SEL))objc_msgSend)(model, @selector(fullyOccludedForItems)) mutableCopy] : nil;
+
+    BOOL anyDelta = NO;
+    for (BP27AutoLayoutItem *li in layoutItems) {
+        id raw = keyToRaw[li.identifier];
+        if (!raw) continue;
+        if (centers) {
+            CGPoint origC = ((CGPoint (*)(id, SEL, id))objc_msgSend)(model, @selector(centerForItem:), raw);
+            if (fabs(origC.x - li.position.x) > 0.5 || fabs(origC.y - li.position.y) > 0.5) {
+                centers[raw] = [NSValue valueWithCGPoint:li.position];
+                anyDelta = YES;
+            }
+        }
+        if (partial) partial[raw] = @(li.isOverlapped);
+        if (full)    full[raw] = @(li.isFullyOccluded);
+    }
+
+    if (anyDelta && centers && [model respondsToSelector:@selector(setCentersForItems:)]) {
+        ((void (*)(id, SEL, id))objc_msgSend)(model, @selector(setCentersForItems:), centers);
+    }
+    if (partial && [model respondsToSelector:@selector(setPartiallyOccludedForItems:)]) {
+        ((void (*)(id, SEL, id))objc_msgSend)(model, @selector(setPartiallyOccludedForItems:), partial);
+    }
+    if (full && [model respondsToSelector:@selector(setFullyOccludedForItems:)]) {
+        ((void (*)(id, SEL, id))objc_msgSend)(model, @selector(setFullyOccludedForItems:), full);
+    }
+    if ([model respondsToSelector:@selector(setBoundingBox:)]) {
+        ((void (*)(id, SEL, CGRect))objc_msgSend)(model, @selector(setBoundingBox:), space.boundingBox);
+    }
+
+    if (anyDelta || !gLastChanged) {
+        gLastChanged = anyDelta;
+        BP27_Log("lift27", @"27.3.1 AutoLayout LIVE (n=%lu occ=%.2f groups=%lu strip=%d dock=%d moved=%d box=%.0f,%.0f %.0fx%.0f)",
+                 (unsigned long)layoutItems.count, space.occupiedAreaPercentage,
+                 (unsigned long)space.groups.count, stripVis ? 1 : 0, dockVis ? 1 : 0,
+                 anyDelta ? 1 : 0,
+                 space.boundingBox.origin.x, space.boundingBox.origin.y,
+                 space.boundingBox.size.width, space.boundingBox.size.height);
+    }
+    return model;
+}

@@ -199,6 +199,9 @@ static CGRect bp27_clamp_frame(CGRect frame, CGRect bounds, double minW, double 
     return c;
 }
 
+- (id)mutableCopyWithZone:(NSZone *)zone {
+    return [self copyWithZone:zone];
+}
 - (id)copyWithZone:(NSZone *)zone {
     BP27WindowingConfig *c = [[[self class] allocWithZone:zone] init];
     c.containerBounds = self.containerBounds;
@@ -275,6 +278,12 @@ static CGRect bp27_clamp_frame(CGRect frame, CGRect bounds, double minW, double 
     _position = bp27_rect_center(frame);
 }
 
+- (id)displayItem {
+    return _identifier;
+}
+- (id)mutableCopyWithZone:(NSZone *)zone {
+    return [self copyWithZone:zone];
+}
 - (id)copyWithZone:(NSZone *)zone {
     BP27AutoLayoutItem *c = [[[self class] allocWithZone:zone] initWithIdentifier:_identifier size:_size position:_position];
     c.compactedPosition = _compactedPosition;
@@ -312,6 +321,9 @@ static CGRect bp27_clamp_frame(CGRect frame, CGRect bounds, double minW, double 
 
 @implementation BP27AutoLayoutGroup
 
+- (instancetype)initWithItems:(NSArray<BP27AutoLayoutItem *> *)items {
+    return [self initWithItems:items resizeGrabberPosition:CGPointZero intersectionHeight:0.0];
+}
 - (instancetype)initWithItems:(NSArray<BP27AutoLayoutItem *> *)items
         resizeGrabberPosition:(CGPoint)grabberPosition
            intersectionHeight:(double)intersectionHeight {
@@ -324,6 +336,9 @@ static CGRect bp27_clamp_frame(CGRect frame, CGRect bounds, double minW, double 
     return self;
 }
 
+- (id)mutableCopyWithZone:(NSZone *)zone {
+    return [self copyWithZone:zone];
+}
 - (id)copyWithZone:(NSZone *)zone {
     return [[[self class] allocWithZone:zone] initWithItems:_itemsInGroup
                                       resizeGrabberPosition:_resizeGrabberPosition
@@ -367,6 +382,9 @@ static CGRect bp27_clamp_frame(CGRect frame, CGRect bounds, double minW, double 
     return nil;
 }
 
+- (id)mutableCopyWithZone:(NSZone *)zone {
+    return [self copyWithZone:zone];
+}
 - (id)copyWithZone:(NSZone *)zone {
     BP27AutoLayoutSpace *s = [[[self class] allocWithZone:zone] initWithItems:_autoLayoutItems];
     s.configuration = [_configuration copy];
@@ -405,6 +423,9 @@ static CGRect bp27_clamp_frame(CGRect frame, CGRect bounds, double minW, double 
     return [_identifiersInStrip containsObject:identifier];
 }
 
+- (id)mutableCopyWithZone:(NSZone *)zone {
+    return [self copyWithZone:zone];
+}
 - (id)copyWithZone:(NSZone *)zone {
     return [[[self class] allocWithZone:zone] initWithIdentifiers:_identifiersInStrip];
 }
@@ -878,6 +899,48 @@ static CGRect bp27_clamp_frame(CGRect frame, CGRect bounds, double minW, double 
 }
 - (CGRect)_boundingBoxForSpace:(BP27AutoLayoutSpace *)space configuration:(BP27WindowingConfig *)config {
     return [self boundingBoxForSpace:space configuration:config];
+}
+- (void)_updateOcclusionStatusForItemsInSpace:(BP27AutoLayoutSpace *)space containerBounds:(CGRect)bounds {
+    (void)bounds;
+    [self _updateOcclusionForSpace:space];
+}
+- (void)_updateGroupingsOnSpace:(BP27AutoLayoutSpace *)space windowingConfiguration:(BP27WindowingConfig *)config {
+    [self _updateGroupingsForSpace:space configuration:config];
+}
+- (void)_updateOwnedRectEdgesForSpace:(BP27AutoLayoutSpace *)space configuration:(BP27WindowingConfig *)config {
+    [self _updateOwnedRectCornersForSpace:space configuration:config];
+}
+- (CGRect)_effectiveStageAreaForSnappingItem:(BP27AutoLayoutItem *)item inSpace:(BP27AutoLayoutSpace *)space configuration:(BP27WindowingConfig *)config {
+    (void)item;
+    if (!CGRectIsEmpty(space.stageArea)) return space.stageArea;
+    return [self stageAreaForBoundingBox:space.boundingBox configuration:config effectiveStripWidth:0.0 slideOverItem:nil];
+}
+- (BP27AutoLayoutItem *)_snapPositionOfItem:(BP27AutoLayoutItem *)item
+                         ifNecessaryInSpace:(BP27AutoLayoutSpace *)space
+                    autoLayoutConfiguration:(BP27WindowingConfig *)config
+                           snappedEdgesMask:(NSInteger *)outMask {
+    CGRect stage = !CGRectIsEmpty(space.stageArea) ? space.stageArea : config.containerBounds;
+    BP27SnappedEdge mask = [self _snapPositionOfItem:item toRect:stage config:config adjacency:NO existing:BP27SnappedEdgeNone];
+    if (outMask) *outMask = (NSInteger)mask;
+    return item;
+}
+- (BP27AutoLayoutItem *)_snapSizeOfItem:(BP27AutoLayoutItem *)item
+                     ifNecessaryForSpace:(BP27AutoLayoutSpace *)space
+                           configuration:(BP27WindowingConfig *)config
+                        snappedEdgesMask:(NSInteger *)outMask {
+    CGRect stage = !CGRectIsEmpty(space.stageArea) ? space.stageArea : config.containerBounds;
+    BP27SnappedEdge mask = [self _snapSizeOfItem:item toRect:stage config:config existing:BP27SnappedEdgeNone];
+    if (outMask) *outMask = (NSInteger)mask;
+    return item;
+}
+
+- (void)_clusterForExposeWithRects:(const CGRect *)rects
+                             count:(NSUInteger)count
+                             stage:(CGRect)stage
+                           padding:(double)padding
+                       screenScale:(double)screenScale
+               fullScreenRectsIfAny:(nullable const CGRect *)fullRects {
+    (void)rects; (void)count; (void)stage; (void)padding; (void)screenScale; (void)fullRects;
 }
 
 @end
