@@ -1258,7 +1258,7 @@ def emit_func(ver: str, start: int, end: int, cname: str, sig: list, ret_kind: s
         f"{c_ret} {cname}({', '.join(c_params) if c_params else 'void'}) {{",
         "    uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};",
         "    int N = 0, Z = 0, C = 0, V = 0;",
-        "    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);",
+        "    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);",
         "    X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);",
         "    LIFT27_ENTRY();",
         "    " + " ".join(inits),

@@ -21,7 +21,7 @@ const char *bp27_ext7_SBAppSwitcherSnapshotCacheEntry_role_preflight(void) { ret
 uint64_t bp27_ext7_SBAppSwitcherSnapshotCacheEntry_role(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -88,7 +88,7 @@ const char *bp27_ext7_SBSwitcherShelf_copyWithZone_preflight(void) { return LIFT
 uint64_t bp27_ext7_SBSwitcherShelf_copyWithZone(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -120,7 +120,7 @@ const char *bp27_ext7_SBSwitcherShelf_descriptionBuilderWithMultilinePrefix_pref
 uint64_t bp27_ext7_SBSwitcherShelf_descriptionBuilderWithMultilinePrefix(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -152,7 +152,7 @@ const char *bp27_ext7_SBSwitcherShelf_descriptionWithMultilinePrefix_preflight(v
 uint64_t bp27_ext7_SBSwitcherShelf_descriptionWithMultilinePrefix(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -203,7 +203,7 @@ const char *bp27_ext7_SBSwitcherShelf_switcherLayoutElementType_preflight(void) 
 uint64_t bp27_ext7_SBSwitcherShelf_switcherLayoutElementType(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -241,7 +241,7 @@ const char *bp27_ext7_SBWindowDeleteSwitcherModifier_appLayoutsToEnsureExistForM
 uint64_t bp27_ext7_SBWindowDeleteSwitcherModifier_appLayoutsToEnsureExistForMainTransitionEvent(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -303,7 +303,7 @@ const char *bp27_ext7_SBWindowDeleteSwitcherModifier_dimmingAlphaForLayoutRole_i
 double bp27_ext7_SBWindowDeleteSwitcherModifier_dimmingAlphaForLayoutRole_inAppLayout(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2; X[3] = a3;
@@ -389,7 +389,7 @@ const char *bp27_ext7_SBWindowDeleteSwitcherModifier_opacityForLayoutRole_inAppL
 double bp27_ext7_SBWindowDeleteSwitcherModifier_opacityForLayoutRole_inAppLayout_atIndex(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3, uint64_t a4) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2; X[3] = a3; X[4] = a4;
@@ -487,7 +487,7 @@ const char *bp27_ext7_SBWindowDeleteSwitcherModifier_transitionWillUpdate_prefli
 uint64_t bp27_ext7_SBWindowDeleteSwitcherModifier_transitionWillUpdate(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -566,7 +566,7 @@ const char *bp27_ext7_SBCrossblurDosidoSwitcherModifier__layoutSettings_prefligh
 uint64_t bp27_ext7_SBCrossblurDosidoSwitcherModifier__layoutSettings(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -623,7 +623,7 @@ const char *bp27_ext7_SBCrossblurDosidoSwitcherModifier__opacitySettings_preflig
 uint64_t bp27_ext7_SBCrossblurDosidoSwitcherModifier__opacitySettings(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -683,7 +683,7 @@ const char *bp27_ext7_SBCrossblurDosidoSwitcherModifier_appLayoutsToCacheSnapsho
 uint64_t bp27_ext7_SBCrossblurDosidoSwitcherModifier_appLayoutsToCacheSnapshots(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -733,7 +733,7 @@ const char *bp27_ext7_SBCrossblurDosidoSwitcherModifier_topMostLayoutElements_pr
 uint64_t bp27_ext7_SBCrossblurDosidoSwitcherModifier_topMostLayoutElements(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -796,7 +796,7 @@ const char *bp27_ext7_SBCrossblurDosidoSwitcherModifier_transitionDidEnd_preflig
 uint64_t bp27_ext7_SBCrossblurDosidoSwitcherModifier_transitionDidEnd(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -898,7 +898,7 @@ const char *bp27_ext7_SBCrossblurDosidoSwitcherModifier_visibleAppLayouts_prefli
 uint64_t bp27_ext7_SBCrossblurDosidoSwitcherModifier_visibleAppLayouts(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -950,7 +950,7 @@ const char *bp27_ext7_SBGridSwipeUpGestureSwitcherModifier__performBlockByApplyC
 void bp27_ext7_SBGridSwipeUpGestureSwitcherModifier__performBlockByApplyContentViewScaleToSwitcherViewBounds(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -999,7 +999,7 @@ const char *bp27_ext7_SBGridSwipeUpGestureSwitcherModifier_didMoveToParentModifi
 void bp27_ext7_SBGridSwipeUpGestureSwitcherModifier_didMoveToParentModifier(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -1050,7 +1050,7 @@ const char *bp27_ext7_SBGridSwipeUpGestureSwitcherModifier_finalResponseForGestu
 uint64_t bp27_ext7_SBGridSwipeUpGestureSwitcherModifier_finalResponseForGestureEvent(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -1128,7 +1128,7 @@ const char *bp27_ext7_SBGridSwipeUpGestureSwitcherModifier_homeScreenBackdropBlu
 uint64_t bp27_ext7_SBGridSwipeUpGestureSwitcherModifier_homeScreenBackdropBlurType(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -1163,7 +1163,7 @@ const char *bp27_ext7_SBGridSwipeUpGestureSwitcherModifier_isHomeScreenContentRe
 uint64_t bp27_ext7_SBGridSwipeUpGestureSwitcherModifier_isHomeScreenContentRequired(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -1195,7 +1195,7 @@ const char *bp27_ext7_SBGridSwipeUpGestureSwitcherModifier_isSwitcherWindowUserI
 uint64_t bp27_ext7_SBGridSwipeUpGestureSwitcherModifier_isSwitcherWindowUserInteractionEnabled(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -1227,7 +1227,7 @@ const char *bp27_ext7_SBGridSwipeUpGestureSwitcherModifier_isSwitcherWindowVisib
 uint64_t bp27_ext7_SBGridSwipeUpGestureSwitcherModifier_isSwitcherWindowVisible(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -1259,7 +1259,7 @@ const char *bp27_ext7_SBGridSwipeUpGestureSwitcherModifier_isWallpaperRequiredFo
 uint64_t bp27_ext7_SBGridSwipeUpGestureSwitcherModifier_isWallpaperRequiredForSwitcher(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -1291,7 +1291,7 @@ const char *bp27_ext7_SBGridSwipeUpGestureSwitcherModifier_scrollViewContentOffs
 Lift27Point bp27_ext7_SBGridSwipeUpGestureSwitcherModifier_scrollViewContentOffset(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -1387,7 +1387,7 @@ const char *bp27_ext7_SBGridSwipeUpGestureSwitcherModifier_switcherViewBounds_pr
 Lift27Rect bp27_ext7_SBGridSwipeUpGestureSwitcherModifier_switcherViewBounds(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -1470,7 +1470,7 @@ const char *bp27_ext7_SBGridSwipeUpGestureSwitcherModifier_wallpaperStyle_prefli
 uint64_t bp27_ext7_SBGridSwipeUpGestureSwitcherModifier_wallpaperStyle(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -1502,7 +1502,7 @@ const char *bp27_ext7_SBSwitcherScrollViewAttributes_contentSize_preflight(void)
 Lift27Size bp27_ext7_SBSwitcherScrollViewAttributes_contentSize(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -1534,7 +1534,7 @@ const char *bp27_ext7_SBSwitcherScrollViewAttributes_copyWithZone_preflight(void
 uint64_t bp27_ext7_SBSwitcherScrollViewAttributes_copyWithZone(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -1583,7 +1583,7 @@ const char *bp27_ext7_SBSwitcherScrollViewAttributes_interpageSpacingForPaging_p
 Lift27Size bp27_ext7_SBSwitcherScrollViewAttributes_interpageSpacingForPaging(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -1615,7 +1615,7 @@ const char *bp27_ext7_SBSwitcherScrollViewAttributes_mutableCopyWithZone_preflig
 uint64_t bp27_ext7_SBSwitcherScrollViewAttributes_mutableCopyWithZone(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -1664,7 +1664,7 @@ const char *bp27_ext7_SBSwitcherScrollViewAttributes_pagingOrigin_preflight(void
 Lift27Point bp27_ext7_SBSwitcherScrollViewAttributes_pagingOrigin(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -1696,7 +1696,7 @@ const char *bp27_ext7_SBSwitcherScrollViewAttributes_setContentSize_preflight(vo
 void bp27_ext7_SBSwitcherScrollViewAttributes_setContentSize(uint64_t a0, uint64_t a1, double f0, double f1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; VR[0][0] = DB(f0); VR[0][1] = 0ULL; VR[1][0] = DB(f1); VR[1][1] = 0ULL;
@@ -1728,7 +1728,7 @@ const char *bp27_ext7_SBSwitcherScrollViewAttributes_setInterpageSpacingForPagin
 void bp27_ext7_SBSwitcherScrollViewAttributes_setInterpageSpacingForPaging(uint64_t a0, uint64_t a1, double f0, double f1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; VR[0][0] = DB(f0); VR[0][1] = 0ULL; VR[1][0] = DB(f1); VR[1][1] = 0ULL;
@@ -1760,7 +1760,7 @@ const char *bp27_ext7_SBSwitcherScrollViewAttributes_setPagingOrigin_preflight(v
 void bp27_ext7_SBSwitcherScrollViewAttributes_setPagingOrigin(uint64_t a0, uint64_t a1, double f0, double f1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; VR[0][0] = DB(f0); VR[0][1] = 0ULL; VR[1][0] = DB(f1); VR[1][1] = 0ULL;
@@ -1792,7 +1792,7 @@ const char *bp27_ext7_SBFluidSwitcherPanGestureRecognizer_averageTouchPathAngleO
 double bp27_ext7_SBFluidSwitcherPanGestureRecognizer_averageTouchPathAngleOverTimeDuration(uint64_t a0, uint64_t a1, double f0) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; VR[0][0] = DB(f0); VR[0][1] = 0ULL;
@@ -1828,7 +1828,7 @@ const char *bp27_ext7_SBFluidSwitcherPanGestureRecognizer_averageTouchVelocityOv
 Lift27Point bp27_ext7_SBFluidSwitcherPanGestureRecognizer_averageTouchVelocityOverTimeDuration(uint64_t a0, uint64_t a1, double f0) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; VR[0][0] = DB(f0); VR[0][1] = 0ULL;
@@ -1864,7 +1864,7 @@ const char *bp27_ext7_SBFluidSwitcherPanGestureRecognizer_conformsToSBGestureRec
 void bp27_ext7_SBFluidSwitcherPanGestureRecognizer_conformsToSBGestureRecognizerTouchHistoryProviding(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -1895,7 +1895,7 @@ const char *bp27_ext7_SBFluidSwitcherPanGestureRecognizer_initialTouchLocation_p
 Lift27Point bp27_ext7_SBFluidSwitcherPanGestureRecognizer_initialTouchLocation(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -1930,7 +1930,7 @@ const char *bp27_ext7_SBFluidSwitcherPanGestureRecognizer_installedAsSystemGestu
 uint64_t bp27_ext7_SBFluidSwitcherPanGestureRecognizer_installedAsSystemGesture(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -1965,7 +1965,7 @@ const char *bp27_ext7_SBFluidSwitcherPanGestureRecognizer_peakSpeed_preflight(vo
 double bp27_ext7_SBFluidSwitcherPanGestureRecognizer_peakSpeed(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -2004,7 +2004,7 @@ const char *bp27_ext7_SBFluidSwitcherPanGestureRecognizer_setInstalledAsSystemGe
 void bp27_ext7_SBFluidSwitcherPanGestureRecognizer_setInstalledAsSystemGesture(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -2039,7 +2039,7 @@ const char *bp27_ext7_SBFluidSwitcherPanGestureRecognizer_setSwitcherViewControl
 void bp27_ext7_SBFluidSwitcherPanGestureRecognizer_setSwitcherViewController(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -2075,7 +2075,7 @@ const char *bp27_ext7_SBFluidSwitcherPanGestureRecognizer_setTouchHistory_prefli
 void bp27_ext7_SBFluidSwitcherPanGestureRecognizer_setTouchHistory(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -2111,7 +2111,7 @@ const char *bp27_ext7_SBFluidSwitcherPanGestureRecognizer_switcherViewController
 uint64_t bp27_ext7_SBFluidSwitcherPanGestureRecognizer_switcherViewController(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -2156,7 +2156,7 @@ const char *bp27_ext7_SBFluidSwitcherPanGestureRecognizer_touchHistory_preflight
 uint64_t bp27_ext7_SBFluidSwitcherPanGestureRecognizer_touchHistory(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -2191,7 +2191,7 @@ const char *bp27_ext7_SBFluidSwitcherPanGestureRecognizer_touchesBegan_withEvent
 void bp27_ext7_SBFluidSwitcherPanGestureRecognizer_touchesBegan_withEvent(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2; X[3] = a3;
@@ -2293,7 +2293,7 @@ const char *bp27_ext7_SBFluidSwitcherPanGestureRecognizer_touchesEnded_withEvent
 void bp27_ext7_SBFluidSwitcherPanGestureRecognizer_touchesEnded_withEvent(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2; X[3] = a3;
@@ -2387,7 +2387,7 @@ const char *bp27_ext7_SBFluidSwitcherPanGestureRecognizer_touchesMoved_withEvent
 void bp27_ext7_SBFluidSwitcherPanGestureRecognizer_touchesMoved_withEvent(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2; X[3] = a3;
@@ -2484,7 +2484,7 @@ const char *bp27_ext7_SBSceneResizeTransitionSwitcherModifier_frameForLayoutRole
 Lift27Rect bp27_ext7_SBSceneResizeTransitionSwitcherModifier_frameForLayoutRole_inAppLayout_withBounds(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3, double f0, double f1, double f2, double f3) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2; X[3] = a3; VR[0][0] = DB(f0); VR[0][1] = 0ULL; VR[1][0] = DB(f1); VR[1][1] = 0ULL; VR[2][0] = DB(f2); VR[2][1] = 0ULL; VR[3][0] = DB(f3); VR[3][1] = 0ULL;
@@ -2583,7 +2583,7 @@ const char *bp27_ext7_SBSceneResizeTransitionSwitcherModifier_handleSceneReadyEv
 uint64_t bp27_ext7_SBSceneResizeTransitionSwitcherModifier_handleSceneReadyEvent(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -2651,7 +2651,7 @@ const char *bp27_ext7_SBSceneResizeTransitionSwitcherModifier_isLayoutRoleMatchM
 uint64_t bp27_ext7_SBSceneResizeTransitionSwitcherModifier_isLayoutRoleMatchMovedToScene_inAppLayout(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2; X[3] = a3;
@@ -2724,7 +2724,7 @@ const char *bp27_ext7_SBSceneResizeTransitionSwitcherModifier_opacityForLayoutRo
 double bp27_ext7_SBSceneResizeTransitionSwitcherModifier_opacityForLayoutRole_inAppLayout_atIndex(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3, uint64_t a4) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2; X[3] = a3; X[4] = a4;
@@ -2803,7 +2803,7 @@ const char *bp27_ext7_SBSceneResizeTransitionSwitcherModifier_selectedAppLayout_
 uint64_t bp27_ext7_SBSceneResizeTransitionSwitcherModifier_selectedAppLayout(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -2838,7 +2838,7 @@ const char *bp27_ext7_SBSceneResizeTransitionSwitcherModifier_setSelectedAppLayo
 void bp27_ext7_SBSceneResizeTransitionSwitcherModifier_setSelectedAppLayout(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -2877,7 +2877,7 @@ const char *bp27_ext7_SBSwipeToKillSwitcherModifierEvent_appLayout_preflight(voi
 uint64_t bp27_ext7_SBSwipeToKillSwitcherModifierEvent_appLayout(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -2912,7 +2912,7 @@ const char *bp27_ext7_SBSwipeToKillSwitcherModifierEvent_copyWithZone_preflight(
 uint64_t bp27_ext7_SBSwipeToKillSwitcherModifierEvent_copyWithZone(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -3001,7 +3001,7 @@ const char *bp27_ext7_SBSwipeToKillSwitcherModifierEvent_decelerationTargetProgr
 double bp27_ext7_SBSwipeToKillSwitcherModifierEvent_decelerationTargetProgress(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -3036,7 +3036,7 @@ const char *bp27_ext7_SBSwipeToKillSwitcherModifierEvent_descriptionBuilderWithM
 uint64_t bp27_ext7_SBSwipeToKillSwitcherModifierEvent_descriptionBuilderWithMultilinePrefix(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -3139,7 +3139,7 @@ const char *bp27_ext7_SBSwipeToKillSwitcherModifierEvent_initWithLayoutRole_inAp
 uint64_t bp27_ext7_SBSwipeToKillSwitcherModifierEvent_initWithLayoutRole_inAppLayout_progress_translation(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3, double f0, double f1, double f2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2; X[3] = a3; VR[0][0] = DB(f0); VR[0][1] = 0ULL; VR[1][0] = DB(f1); VR[1][1] = 0ULL; VR[2][0] = DB(f2); VR[2][1] = 0ULL;
@@ -3220,7 +3220,7 @@ const char *bp27_ext7_SBSwipeToKillSwitcherModifierEvent_isDragging_preflight(vo
 uint64_t bp27_ext7_SBSwipeToKillSwitcherModifierEvent_isDragging(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -3255,7 +3255,7 @@ const char *bp27_ext7_SBSwipeToKillSwitcherModifierEvent_layoutRole_preflight(vo
 uint64_t bp27_ext7_SBSwipeToKillSwitcherModifierEvent_layoutRole(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -3290,7 +3290,7 @@ const char *bp27_ext7_SBSwipeToKillSwitcherModifierEvent_progress_preflight(void
 double bp27_ext7_SBSwipeToKillSwitcherModifierEvent_progress(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -3325,7 +3325,7 @@ const char *bp27_ext7_SBSwipeToKillSwitcherModifierEvent_setDecelerationTargetPr
 void bp27_ext7_SBSwipeToKillSwitcherModifierEvent_setDecelerationTargetProgress(uint64_t a0, uint64_t a1, double f0) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; VR[0][0] = DB(f0); VR[0][1] = 0ULL;
@@ -3360,7 +3360,7 @@ const char *bp27_ext7_SBSwipeToKillSwitcherModifierEvent_setDragging_preflight(v
 void bp27_ext7_SBSwipeToKillSwitcherModifierEvent_setDragging(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -3395,7 +3395,7 @@ const char *bp27_ext7_SBSwipeToKillSwitcherModifierEvent_setProgress_preflight(v
 void bp27_ext7_SBSwipeToKillSwitcherModifierEvent_setProgress(uint64_t a0, uint64_t a1, double f0) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; VR[0][0] = DB(f0); VR[0][1] = 0ULL;
@@ -3430,7 +3430,7 @@ const char *bp27_ext7_SBSwipeToKillSwitcherModifierEvent_setTranslation_prefligh
 void bp27_ext7_SBSwipeToKillSwitcherModifierEvent_setTranslation(uint64_t a0, uint64_t a1, double f0, double f1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; VR[0][0] = DB(f0); VR[0][1] = 0ULL; VR[1][0] = DB(f1); VR[1][1] = 0ULL;
@@ -3465,7 +3465,7 @@ const char *bp27_ext7_SBSwipeToKillSwitcherModifierEvent_translation_preflight(v
 Lift27Point bp27_ext7_SBSwipeToKillSwitcherModifierEvent_translation(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -3500,7 +3500,7 @@ const char *bp27_ext7_SBSwipeToKillSwitcherModifierEvent_type_preflight(void) { 
 uint64_t bp27_ext7_SBSwipeToKillSwitcherModifierEvent_type(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -3532,7 +3532,7 @@ const char *bp27_ext7_SBPlusSwitcherPageContentView_cornerRadius_preflight(void)
 double bp27_ext7_SBPlusSwitcherPageContentView_cornerRadius(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -3568,7 +3568,7 @@ const char *bp27_ext7_SBPlusSwitcherPageContentView_invalidate_preflight(void) {
 void bp27_ext7_SBPlusSwitcherPageContentView_invalidate(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -3599,7 +3599,7 @@ const char *bp27_ext7_SBPlusSwitcherPageContentView_layoutSubviews_preflight(voi
 void bp27_ext7_SBPlusSwitcherPageContentView_layoutSubviews(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -3674,7 +3674,7 @@ const char *bp27_ext7_SBPlusSwitcherPageContentView_maskedCorners_preflight(void
 uint64_t bp27_ext7_SBPlusSwitcherPageContentView_maskedCorners(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -3723,7 +3723,7 @@ const char *bp27_ext7_SBPlusSwitcherPageContentView_setCornerRadius_preflight(vo
 void bp27_ext7_SBPlusSwitcherPageContentView_setCornerRadius(uint64_t a0, uint64_t a1, double f0) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; VR[0][0] = DB(f0); VR[0][1] = 0ULL;
@@ -3759,7 +3759,7 @@ const char *bp27_ext7_SBPlusSwitcherPageContentView_setMaskedCorners_preflight(v
 void bp27_ext7_SBPlusSwitcherPageContentView_setMaskedCorners(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -3819,7 +3819,7 @@ const char *bp27_ext7_SBWindowDeclineSwitcherModifier_appLayoutsToEnsureExistFor
 uint64_t bp27_ext7_SBWindowDeclineSwitcherModifier_appLayoutsToEnsureExistForMainTransitionEvent(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -3881,7 +3881,7 @@ const char *bp27_ext7_SBWindowDeclineSwitcherModifier_dimmingAlphaForLayoutRole_
 double bp27_ext7_SBWindowDeclineSwitcherModifier_dimmingAlphaForLayoutRole_inAppLayout(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2; X[3] = a3;
@@ -3970,7 +3970,7 @@ const char *bp27_ext7_SBWindowDeclineSwitcherModifier_opacityForLayoutRole_inApp
 double bp27_ext7_SBWindowDeclineSwitcherModifier_opacityForLayoutRole_inAppLayout_atIndex(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3, uint64_t a4) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2; X[3] = a3; X[4] = a4;
@@ -4060,7 +4060,7 @@ const char *bp27_ext7_SBAppExposeToFullScreenSwitcherModifier__isEffectivelyFull
 uint64_t bp27_ext7_SBAppExposeToFullScreenSwitcherModifier__isEffectivelyFullScreen(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -4130,7 +4130,7 @@ const char *bp27_ext7_SBAppExposeToFullScreenSwitcherModifier__newAppExposeModif
 uint64_t bp27_ext7_SBAppExposeToFullScreenSwitcherModifier__newAppExposeModifier(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -4166,7 +4166,7 @@ const char *bp27_ext7_SBAppExposeToFullScreenSwitcherModifier__performBlockBySim
 void bp27_ext7_SBAppExposeToFullScreenSwitcherModifier__performBlockBySimulatingPreTransitionState(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -4219,7 +4219,7 @@ const char *bp27_ext7_SBAppExposeToFullScreenSwitcherModifier_appLayouts_preflig
 uint64_t bp27_ext7_SBAppExposeToFullScreenSwitcherModifier_appLayouts(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -4282,7 +4282,7 @@ const char *bp27_ext7_SBAppExposeToFullScreenSwitcherModifier_plusButtonAlpha_pr
 double bp27_ext7_SBAppExposeToFullScreenSwitcherModifier_plusButtonAlpha(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -4323,7 +4323,7 @@ const char *bp27_ext7_SBAppExposeToFullScreenSwitcherModifier_transitionDidEnd_p
 uint64_t bp27_ext7_SBAppExposeToFullScreenSwitcherModifier_transitionDidEnd(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -4400,7 +4400,7 @@ const char *bp27_ext7_SBAppExposeToFullScreenSwitcherModifier_transitionWillBegi
 uint64_t bp27_ext7_SBAppExposeToFullScreenSwitcherModifier_transitionWillBegin(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -4600,7 +4600,7 @@ const char *bp27_ext7_SBWindowCommitSwitcherModifier_appLayoutsToEnsureExistForM
 uint64_t bp27_ext7_SBWindowCommitSwitcherModifier_appLayoutsToEnsureExistForMainTransitionEvent(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -4662,7 +4662,7 @@ const char *bp27_ext7_SBWindowCommitSwitcherModifier_dimmingAlphaForLayoutRole_i
 double bp27_ext7_SBWindowCommitSwitcherModifier_dimmingAlphaForLayoutRole_inAppLayout(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2; X[3] = a3;
@@ -4751,7 +4751,7 @@ const char *bp27_ext7_SBWindowCommitSwitcherModifier_opacityForLayoutRole_inAppL
 double bp27_ext7_SBWindowCommitSwitcherModifier_opacityForLayoutRole_inAppLayout_atIndex(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3, uint64_t a4) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2; X[3] = a3; X[4] = a4;
@@ -4844,7 +4844,7 @@ const char *bp27_ext7_SBFluidSwitcherIconOverlayView__currentFadeValue_preflight
 double bp27_ext7_SBFluidSwitcherIconOverlayView__currentFadeValue(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -4939,7 +4939,7 @@ const char *bp27_ext7_SBFluidSwitcherIconOverlayView__setCrossfadeViewsAlpha_pre
 void bp27_ext7_SBFluidSwitcherIconOverlayView__setCrossfadeViewsAlpha(uint64_t a0, uint64_t a1, double f0) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; VR[0][0] = DB(f0); VR[0][1] = 0ULL;
@@ -5042,7 +5042,7 @@ const char *bp27_ext7_SBFluidSwitcherIconOverlayView_cornerRadius_preflight(void
 double bp27_ext7_SBFluidSwitcherIconOverlayView_cornerRadius(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -5077,7 +5077,7 @@ const char *bp27_ext7_SBFluidSwitcherIconOverlayView_crossfadeViewFrame_prefligh
 Lift27Rect bp27_ext7_SBFluidSwitcherIconOverlayView_crossfadeViewFrame(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -5113,7 +5113,7 @@ const char *bp27_ext7_SBFluidSwitcherIconOverlayView_iconView_preflight(void) { 
 uint64_t bp27_ext7_SBFluidSwitcherIconOverlayView_iconView(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -5149,7 +5149,7 @@ const char *bp27_ext7_SBFluidSwitcherIconOverlayView_setCornerRadius_preflight(v
 void bp27_ext7_SBFluidSwitcherIconOverlayView_setCornerRadius(uint64_t a0, uint64_t a1, double f0) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; VR[0][0] = DB(f0); VR[0][1] = 0ULL;
@@ -5190,7 +5190,7 @@ const char *bp27_ext7_SBHomeGestureToHomeSwitcherModifier_frameForIndex_prefligh
 Lift27Rect bp27_ext7_SBHomeGestureToHomeSwitcherModifier_frameForIndex(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -5244,7 +5244,7 @@ const char *bp27_ext7_SBHomeGestureToHomeSwitcherModifier_homeScreenBackdropBlur
 uint64_t bp27_ext7_SBHomeGestureToHomeSwitcherModifier_homeScreenBackdropBlurType(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -5276,7 +5276,7 @@ const char *bp27_ext7_SBHomeGestureToHomeSwitcherModifier_initWithTransitionID_s
 uint64_t bp27_ext7_SBHomeGestureToHomeSwitcherModifier_initWithTransitionID_showingOrAnimatingCardsForFlyIn(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2; X[3] = a3;
@@ -5328,7 +5328,7 @@ const char *bp27_ext7_SBHomeGestureToHomeSwitcherModifier_isHomeScreenContentReq
 uint64_t bp27_ext7_SBHomeGestureToHomeSwitcherModifier_isHomeScreenContentRequired(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -5360,7 +5360,7 @@ const char *bp27_ext7_SBHomeGestureToHomeSwitcherModifier_isSwitcherWindowUserIn
 uint64_t bp27_ext7_SBHomeGestureToHomeSwitcherModifier_isSwitcherWindowUserInteractionEnabled(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -5392,7 +5392,7 @@ const char *bp27_ext7_SBHomeGestureToHomeSwitcherModifier_isSwitcherWindowVisibl
 uint64_t bp27_ext7_SBHomeGestureToHomeSwitcherModifier_isSwitcherWindowVisible(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -5424,7 +5424,7 @@ const char *bp27_ext7_SBHomeGestureToHomeSwitcherModifier_isWallpaperRequiredFor
 uint64_t bp27_ext7_SBHomeGestureToHomeSwitcherModifier_isWallpaperRequiredForSwitcher(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -5456,7 +5456,7 @@ const char *bp27_ext7_SBHomeGestureToHomeSwitcherModifier_opacityForLayoutRole_i
 double bp27_ext7_SBHomeGestureToHomeSwitcherModifier_opacityForLayoutRole_inAppLayout_atIndex(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3, uint64_t a4) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2; X[3] = a3; X[4] = a4;
@@ -5494,7 +5494,7 @@ const char *bp27_ext7_SBHomeGestureToHomeSwitcherModifier_transactionCompletionO
 uint64_t bp27_ext7_SBHomeGestureToHomeSwitcherModifier_transactionCompletionOptions(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -5549,7 +5549,7 @@ const char *bp27_ext7_SBHomeGestureToHomeSwitcherModifier_wallpaperStyle_preflig
 uint64_t bp27_ext7_SBHomeGestureToHomeSwitcherModifier_wallpaperStyle(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -5581,7 +5581,7 @@ const char *bp27_ext7_SBOverridePreferredFrameSwitcherModifier_displayItem_prefl
 uint64_t bp27_ext7_SBOverridePreferredFrameSwitcherModifier_displayItem(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -5616,7 +5616,7 @@ const char *bp27_ext7_SBOverridePreferredFrameSwitcherModifier_initWithNewPrefer
 uint64_t bp27_ext7_SBOverridePreferredFrameSwitcherModifier_initWithNewPreferredFrame_forDisplayItem(uint64_t a0, uint64_t a1, double f0, double f1, double f2, double f3, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; VR[0][0] = DB(f0); VR[0][1] = 0ULL; VR[1][0] = DB(f1); VR[1][1] = 0ULL; VR[2][0] = DB(f2); VR[2][1] = 0ULL; VR[3][0] = DB(f3); VR[3][1] = 0ULL; X[2] = a2;
@@ -5680,7 +5680,7 @@ const char *bp27_ext7_SBOverridePreferredFrameSwitcherModifier_newPreferredCente
 Lift27Point bp27_ext7_SBOverridePreferredFrameSwitcherModifier_newPreferredCenter(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -5715,7 +5715,7 @@ const char *bp27_ext7_SBOverridePreferredFrameSwitcherModifier_newPreferredSize_
 Lift27Size bp27_ext7_SBOverridePreferredFrameSwitcherModifier_newPreferredSize(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -5750,7 +5750,7 @@ const char *bp27_ext7_SBOverridePreferredFrameSwitcherModifier_setNewPreferredCe
 void bp27_ext7_SBOverridePreferredFrameSwitcherModifier_setNewPreferredCenter(uint64_t a0, uint64_t a1, double f0, double f1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; VR[0][0] = DB(f0); VR[0][1] = 0ULL; VR[1][0] = DB(f1); VR[1][1] = 0ULL;
@@ -5785,7 +5785,7 @@ const char *bp27_ext7_SBOverridePreferredFrameSwitcherModifier_setNewPreferredFr
 void bp27_ext7_SBOverridePreferredFrameSwitcherModifier_setNewPreferredFrame(uint64_t a0, uint64_t a1, double f0, double f1, double f2, double f3) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; VR[0][0] = DB(f0); VR[0][1] = 0ULL; VR[1][0] = DB(f1); VR[1][1] = 0ULL; VR[2][0] = DB(f2); VR[2][1] = 0ULL; VR[3][0] = DB(f3); VR[3][1] = 0ULL;
@@ -5832,7 +5832,7 @@ const char *bp27_ext7_SBOverridePreferredFrameSwitcherModifier_setNewPreferredSi
 void bp27_ext7_SBOverridePreferredFrameSwitcherModifier_setNewPreferredSize(uint64_t a0, uint64_t a1, double f0, double f1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; VR[0][0] = DB(f0); VR[0][1] = 0ULL; VR[1][0] = DB(f1); VR[1][1] = 0ULL;
@@ -5867,7 +5867,7 @@ const char *bp27_ext7_SBShelfSwitcherModifier__responseForDismissingIfNeededGest
 uint64_t bp27_ext7_SBShelfSwitcherModifier__responseForDismissingIfNeededGestureInitiated(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -5933,7 +5933,7 @@ const char *bp27_ext7_SBShelfSwitcherModifier_handleGestureEvent_preflight(void)
 uint64_t bp27_ext7_SBShelfSwitcherModifier_handleGestureEvent(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -6000,7 +6000,7 @@ const char *bp27_ext7_SBShelfSwitcherModifier_handleTransitionEvent_preflight(vo
 uint64_t bp27_ext7_SBShelfSwitcherModifier_handleTransitionEvent(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -6125,7 +6125,7 @@ const char *bp27_ext7_SBShelfSwitcherModifier_shelf_preflight(void) { return LIF
 uint64_t bp27_ext7_SBShelfSwitcherModifier_shelf(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -6169,7 +6169,7 @@ const char *bp27_ext7_SBGestureSwitcherModifier_clipsToUnobscuredMarginAtIndex_p
 uint64_t bp27_ext7_SBGestureSwitcherModifier_clipsToUnobscuredMarginAtIndex(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -6201,7 +6201,7 @@ const char *bp27_ext7_SBGestureSwitcherModifier_descriptionBuilderWithMultilineP
 uint64_t bp27_ext7_SBGestureSwitcherModifier_descriptionBuilderWithMultilinePrefix(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -6268,7 +6268,7 @@ const char *bp27_ext7_SBGestureSwitcherModifier_gesturePhase_preflight(void) { r
 uint64_t bp27_ext7_SBGestureSwitcherModifier_gesturePhase(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -6303,7 +6303,7 @@ const char *bp27_ext7_SBGestureSwitcherModifier_handleEvent_preflight(void) { re
 uint64_t bp27_ext7_SBGestureSwitcherModifier_handleEvent(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -6418,7 +6418,7 @@ const char *bp27_ext7_SBGestureSwitcherModifier_initWithGestureID_preflight(void
 uint64_t bp27_ext7_SBGestureSwitcherModifier_initWithGestureID(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -6483,7 +6483,7 @@ const char *bp27_ext7_SBGestureSwitcherModifier_isItemResizingAllowedForLayoutRo
 uint64_t bp27_ext7_SBGestureSwitcherModifier_isItemResizingAllowedForLayoutRole_inAppLayout(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2; X[3] = a3;
@@ -6515,7 +6515,7 @@ const char *bp27_ext7_SBGestureSwitcherModifier_isPreparingLayout_preflight(void
 uint64_t bp27_ext7_SBGestureSwitcherModifier_isPreparingLayout(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -6552,7 +6552,7 @@ const char *bp27_ext7_SBGestureSwitcherModifier_isUpdatingLayout_preflight(void)
 uint64_t bp27_ext7_SBGestureSwitcherModifier_isUpdatingLayout(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -6590,7 +6590,7 @@ const char *bp27_ext7_SBGestureSwitcherModifier_maskedCornersForIndex_preflight(
 uint64_t bp27_ext7_SBGestureSwitcherModifier_maskedCornersForIndex(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -6622,7 +6622,7 @@ const char *bp27_ext7_SBGestureSwitcherModifier_visibleMarginForItemContainerAtI
 double bp27_ext7_SBGestureSwitcherModifier_visibleMarginForItemContainerAtIndex(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -6664,7 +6664,7 @@ const char *bp27_ext7_SBGridSwitcherModifier_activityModeForAppLayout_preflight(
 uint64_t bp27_ext7_SBGridSwitcherModifier_activityModeForAppLayout(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -6716,7 +6716,7 @@ const char *bp27_ext7_SBGridSwitcherModifier_containerViewBounds_preflight(void)
 Lift27Rect bp27_ext7_SBGridSwitcherModifier_containerViewBounds(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -6774,7 +6774,7 @@ const char *bp27_ext7_SBGridSwitcherModifier_didMoveToParentModifier_preflight(v
 void bp27_ext7_SBGridSwitcherModifier_didMoveToParentModifier(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -6873,7 +6873,7 @@ const char *bp27_ext7_SBGridSwitcherModifier_foregroundAppLayouts_preflight(void
 uint64_t bp27_ext7_SBGridSwitcherModifier_foregroundAppLayouts(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -6922,7 +6922,7 @@ const char *bp27_ext7_SBGridSwitcherModifier_handleScrollEvent_preflight(void) {
 uint64_t bp27_ext7_SBGridSwitcherModifier_handleScrollEvent(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -7012,7 +7012,7 @@ const char *bp27_ext7_SBGridSwitcherModifier_handleSwipeToKillEvent_preflight(vo
 uint64_t bp27_ext7_SBGridSwitcherModifier_handleSwipeToKillEvent(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -7109,7 +7109,7 @@ const char *bp27_ext7_SBGridSwitcherModifier_handleTapOutsideToDismissEvent_pref
 uint64_t bp27_ext7_SBGridSwitcherModifier_handleTapOutsideToDismissEvent(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -7199,7 +7199,7 @@ const char *bp27_ext7_SBGridSwitcherModifier_jetsamModeForAppLayout_preflight(vo
 uint64_t bp27_ext7_SBGridSwitcherModifier_jetsamModeForAppLayout(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -7251,7 +7251,7 @@ const char *bp27_ext7_SBGridSwitcherModifier_topMostLayoutElements_preflight(voi
 uint64_t bp27_ext7_SBGridSwitcherModifier_topMostLayoutElements(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -7316,7 +7316,7 @@ const char *bp27_ext7_SBGestureRootSwitcherModifier_canTransitionWithoutGestureM
 uint64_t bp27_ext7_SBGestureRootSwitcherModifier_canTransitionWithoutGestureModifier(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -7348,7 +7348,7 @@ const char *bp27_ext7_SBGestureRootSwitcherModifier_completesWhenChildrenComplet
 uint64_t bp27_ext7_SBGestureRootSwitcherModifier_completesWhenChildrenComplete(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -7389,7 +7389,7 @@ const char *bp27_ext7_SBGestureRootSwitcherModifier_handleRemovalEvent_preflight
 uint64_t bp27_ext7_SBGestureRootSwitcherModifier_handleRemovalEvent(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -7466,7 +7466,7 @@ const char *bp27_ext7_SBGestureRootSwitcherModifier_selectedAppLayout_preflight(
 uint64_t bp27_ext7_SBGestureRootSwitcherModifier_selectedAppLayout(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -7504,7 +7504,7 @@ const char *bp27_ext7_SBGestureRootSwitcherModifier_transitionModifier_preflight
 uint64_t bp27_ext7_SBGestureRootSwitcherModifier_transitionModifier(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;

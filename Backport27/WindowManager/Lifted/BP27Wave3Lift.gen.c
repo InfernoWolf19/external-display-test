@@ -21,7 +21,7 @@ const char *bp27_wave3_SBContinuousExposeRootSwitcherModifier_focusedAppModifier
 uint64_t bp27_wave3_SBContinuousExposeRootSwitcherModifier_focusedAppModifierForUpdateFocusedAppLayoutEvent(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -84,7 +84,7 @@ const char *bp27_wave3_SBContinuousExposeRootSwitcherModifier_highlightModifierF
 uint64_t bp27_wave3_SBContinuousExposeRootSwitcherModifier_highlightModifierForHighlightEvent(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -161,7 +161,7 @@ const char *bp27_wave3_SBContinuousExposeRootSwitcherModifier_insertionModifierF
 uint64_t bp27_wave3_SBContinuousExposeRootSwitcherModifier_insertionModifierForInsertionEvent(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -193,7 +193,7 @@ const char *bp27_wave3_SBContinuousExposeRootSwitcherModifier_lowEndHardwareModi
 uint64_t bp27_wave3_SBContinuousExposeRootSwitcherModifier_lowEndHardwareModifier(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -225,7 +225,7 @@ const char *bp27_wave3_SBContinuousExposeRootSwitcherModifier_reduceMotionModifi
 uint64_t bp27_wave3_SBContinuousExposeRootSwitcherModifier_reduceMotionModifierForReduceMotionChangedEvent(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -257,7 +257,7 @@ const char *bp27_wave3_SBContinuousExposeRootSwitcherModifier_removalModifierFor
 uint64_t bp27_wave3_SBContinuousExposeRootSwitcherModifier_removalModifierForRemovalEvent(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -330,7 +330,7 @@ const char *bp27_wave3_SBContinuousExposeRootSwitcherModifier_shouldUseWallpaper
 uint64_t bp27_wave3_SBContinuousExposeRootSwitcherModifier_shouldUseWallpaperGradientTreatment(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -362,7 +362,7 @@ const char *bp27_wave3_SBContinuousExposeRootSwitcherModifier_swipeToKillModifie
 uint64_t bp27_wave3_SBContinuousExposeRootSwitcherModifier_swipeToKillModifierForSwipeToKillEvent(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -433,7 +433,7 @@ const char *bp27_wave3_SBContinuousExposeRootSwitcherModifier_shouldScaleContent
 uint64_t bp27_wave3_SBContinuousExposeRootSwitcherModifier_shouldScaleContentToFillBoundsAtIndex(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -465,7 +465,7 @@ const char *bp27_wave3_SBContinuousExposeRootSwitcherModifier_shouldUseNonunifor
 uint64_t bp27_wave3_SBContinuousExposeRootSwitcherModifier_shouldUseNonuniformSnapshotScalingForLayoutRole_inAppLayout(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2; X[3] = a3;
@@ -503,7 +503,7 @@ const char *bp27_wave3_SBContinuousExposeAppToAppModifier_asyncRenderingDisabled
 uint64_t bp27_wave3_SBContinuousExposeAppToAppModifier_asyncRenderingDisabled(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -568,7 +568,7 @@ const char *bp27_wave3_SBContinuousExposeAppToAppModifier_fromAppLayout_prefligh
 uint64_t bp27_wave3_SBContinuousExposeAppToAppModifier_fromAppLayout(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -603,7 +603,7 @@ const char *bp27_wave3_SBContinuousExposeAppToAppModifier_fromDisplayItemLayoutA
 uint64_t bp27_wave3_SBContinuousExposeAppToAppModifier_fromDisplayItemLayoutAttributesMap(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -638,7 +638,7 @@ const char *bp27_wave3_SBContinuousExposeAppToAppModifier_fromInterfaceOrientati
 uint64_t bp27_wave3_SBContinuousExposeAppToAppModifier_fromInterfaceOrientation(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -673,7 +673,7 @@ const char *bp27_wave3_SBContinuousExposeAppToAppModifier_isContinuousExposeConf
 uint64_t bp27_wave3_SBContinuousExposeAppToAppModifier_isContinuousExposeConfigurationChangeTransition(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -708,7 +708,7 @@ const char *bp27_wave3_SBContinuousExposeAppToAppModifier_setContinuousExposeCon
 void bp27_wave3_SBContinuousExposeAppToAppModifier_setContinuousExposeConfigurationChangeTransition(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -743,7 +743,7 @@ const char *bp27_wave3_SBContinuousExposeAppToAppModifier_toAppLayout_preflight(
 uint64_t bp27_wave3_SBContinuousExposeAppToAppModifier_toAppLayout(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -778,7 +778,7 @@ const char *bp27_wave3_SBContinuousExposeAppToAppModifier_toDisplayItemLayoutAtt
 uint64_t bp27_wave3_SBContinuousExposeAppToAppModifier_toDisplayItemLayoutAttributesMap(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -813,7 +813,7 @@ const char *bp27_wave3_SBContinuousExposeAppToAppModifier_toInterfaceOrientation
 uint64_t bp27_wave3_SBContinuousExposeAppToAppModifier_toInterfaceOrientation(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -857,7 +857,7 @@ const char *bp27_wave3_SBContinuousExposeToHomeSwitcherModifier_footerViewIconAl
 uint64_t bp27_wave3_SBContinuousExposeToHomeSwitcherModifier_footerViewIconAlignmentForAppLayout(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -889,7 +889,7 @@ const char *bp27_wave3_SBContinuousExposeStripRevealGestureWorkspaceTransaction_
 uint64_t bp27_wave3_SBContinuousExposeStripRevealGestureWorkspaceTransaction__gestureType(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -924,7 +924,7 @@ const char *bp27_wave3_SBStripLayoutWindowingModifier__highlightScaleForAppLayou
 double bp27_wave3_SBStripLayoutWindowingModifier__highlightScaleForAppLayout_pileIndex(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2; X[3] = a3;
@@ -999,7 +999,7 @@ const char *bp27_wave3_SBStripLayoutWindowingModifier__stripIdentifierForAppLayo
 uint64_t bp27_wave3_SBStripLayoutWindowingModifier__stripIdentifierForAppLayout(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -1038,7 +1038,7 @@ const char *bp27_wave3_SBStripLayoutWindowingModifier__wallpaperDimmingForAppLay
 double bp27_wave3_SBStripLayoutWindowingModifier__wallpaperDimmingForAppLayout_row_pileIndex(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3, uint64_t a4) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2; X[3] = a3; X[4] = a4;
@@ -1098,7 +1098,7 @@ const char *bp27_wave3_SBExposeWindowingModifier__visibleSwitcherBoundsIncluding
 Lift27Rect bp27_wave3_SBExposeWindowingModifier__visibleSwitcherBoundsIncludingShadow(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -1156,7 +1156,7 @@ const char *bp27_wave3_SBExposeWindowingModifier_activeCornersForTouchResizeForL
 uint64_t bp27_wave3_SBExposeWindowingModifier_activeCornersForTouchResizeForLayoutRole_inAppLayout(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2; X[3] = a3;
@@ -1188,7 +1188,7 @@ const char *bp27_wave3_SBExposeWindowingModifier_activityModeForAppLayout_prefli
 uint64_t bp27_wave3_SBExposeWindowingModifier_activityModeForAppLayout(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -1223,7 +1223,7 @@ const char *bp27_wave3_SBExposeWindowingModifier_adjustedOffsetForOffset_transla
 Lift27Point bp27_wave3_SBExposeWindowingModifier_adjustedOffsetForOffset_translation_startPoint_locationInView_horizontalVelocity_verticalVelocity(uint64_t a0, uint64_t a1, double f0, double f1, double f2, double f3, double f4, double f5, double f6, double f7, uint64_t a2, uint64_t a3) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; VR[0][0] = DB(f0); VR[0][1] = 0ULL; VR[1][0] = DB(f1); VR[1][1] = 0ULL; VR[2][0] = DB(f2); VR[2][1] = 0ULL; VR[3][0] = DB(f3); VR[3][1] = 0ULL; VR[4][0] = DB(f4); VR[4][1] = 0ULL; VR[5][0] = DB(f5); VR[5][1] = 0ULL; VR[6][0] = DB(f6); VR[6][1] = 0ULL; VR[7][0] = DB(f7); VR[7][1] = 0ULL; X[2] = a2; X[3] = a3;
@@ -1254,7 +1254,7 @@ const char *bp27_wave3_SBExposeWindowingModifier_animationAttributesForItem_pref
 uint64_t bp27_wave3_SBExposeWindowingModifier_animationAttributesForItem(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -1330,7 +1330,7 @@ const char *bp27_wave3_SBExposeWindowingModifier_appLayoutContainingAppLayout_pr
 uint64_t bp27_wave3_SBExposeWindowingModifier_appLayoutContainingAppLayout(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -1363,7 +1363,7 @@ const char *bp27_wave3_SBExposeWindowingModifier_appLayoutForReceivingHardwareBu
 uint64_t bp27_wave3_SBExposeWindowingModifier_appLayoutForReceivingHardwareButtonEvents(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -1395,7 +1395,7 @@ const char *bp27_wave3_SBExposeWindowingModifier_backgroundOpacityForIndex_prefl
 double bp27_wave3_SBExposeWindowingModifier_backgroundOpacityForIndex(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -1427,7 +1427,7 @@ const char *bp27_wave3_SBExposeWindowingModifier_canPerformKeyboardShortcutActio
 uint64_t bp27_wave3_SBExposeWindowingModifier_canPerformKeyboardShortcutAction_forBundleIdentifier(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2; X[3] = a3;
@@ -1460,7 +1460,7 @@ const char *bp27_wave3_SBExposeWindowingModifier_clippingFrameForIndex_withBound
 Lift27Rect bp27_wave3_SBExposeWindowingModifier_clippingFrameForIndex_withBounds(uint64_t a0, uint64_t a1, uint64_t a2, double f0, double f1, double f2, double f3) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2; VR[0][0] = DB(f0); VR[0][1] = 0ULL; VR[1][0] = DB(f1); VR[1][1] = 0ULL; VR[2][0] = DB(f2); VR[2][1] = 0ULL; VR[3][0] = DB(f3); VR[3][1] = 0ULL;
@@ -1495,7 +1495,7 @@ const char *bp27_wave3_SBExposeWindowingModifier_clippingFrameForLayoutRole_inAp
 Lift27Rect bp27_wave3_SBExposeWindowingModifier_clippingFrameForLayoutRole_inAppLayout_atIndex_withBounds(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3, uint64_t a4, double f0, double f1, double f2, double f3) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2; X[3] = a3; X[4] = a4; VR[0][0] = DB(f0); VR[0][1] = 0ULL; VR[1][0] = DB(f1); VR[1][1] = 0ULL; VR[2][0] = DB(f2); VR[2][1] = 0ULL; VR[3][0] = DB(f3); VR[3][1] = 0ULL;
@@ -1530,7 +1530,7 @@ const char *bp27_wave3_SBExposeWindowingModifier_clipsToUnobscuredMarginAtIndex_
 uint64_t bp27_wave3_SBExposeWindowingModifier_clipsToUnobscuredMarginAtIndex(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -1562,7 +1562,7 @@ const char *bp27_wave3_SBExposeWindowingModifier_contentPageViewScaleForAppLayou
 double bp27_wave3_SBExposeWindowingModifier_contentPageViewScaleForAppLayout_withScale(uint64_t a0, uint64_t a1, uint64_t a2, double f0) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2; VR[0][0] = DB(f0); VR[0][1] = 0ULL;
@@ -1593,7 +1593,7 @@ const char *bp27_wave3_SBExposeWindowingModifier_destinationAppLayoutForDismissi
 uint64_t bp27_wave3_SBExposeWindowingModifier_destinationAppLayoutForDismissingCurrentMode(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -1651,7 +1651,7 @@ const char *bp27_wave3_SBExposeWindowingModifier_dockProgress_preflight(void) { 
 double bp27_wave3_SBExposeWindowingModifier_dockProgress(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -1683,7 +1683,7 @@ const char *bp27_wave3_SBExposeWindowingModifier_dockUpdateMode_preflight(void) 
 uint64_t bp27_wave3_SBExposeWindowingModifier_dockUpdateMode(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -1715,7 +1715,7 @@ const char *bp27_wave3_SBExposeWindowingModifier_foregroundAppLayouts_preflight(
 uint64_t bp27_wave3_SBExposeWindowingModifier_foregroundAppLayouts(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -1749,7 +1749,7 @@ const char *bp27_wave3_SBExposeWindowingModifier_homeScreenAlpha_preflight(void)
 double bp27_wave3_SBExposeWindowingModifier_homeScreenAlpha(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -1793,7 +1793,7 @@ const char *bp27_wave3_SBHomePeekWindowingModifier_isHomeScreenContentRequired_p
 uint64_t bp27_wave3_SBHomePeekWindowingModifier_isHomeScreenContentRequired(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -1825,7 +1825,7 @@ const char *bp27_wave3_SBHomePeekWindowingModifier_isLayoutRoleSelectable_inAppL
 uint64_t bp27_wave3_SBHomePeekWindowingModifier_isLayoutRoleSelectable_inAppLayout(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2; X[3] = a3;
@@ -1857,7 +1857,7 @@ const char *bp27_wave3_SBHomePeekWindowingModifier_isSwitcherWindowUserInteracti
 uint64_t bp27_wave3_SBHomePeekWindowingModifier_isSwitcherWindowUserInteractionEnabled(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -1889,7 +1889,7 @@ const char *bp27_wave3_SBHomePeekWindowingModifier_isSwitcherWindowVisible_prefl
 uint64_t bp27_wave3_SBHomePeekWindowingModifier_isSwitcherWindowVisible(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -1921,7 +1921,7 @@ const char *bp27_wave3_SBHomePeekWindowingModifier_keyboardSuppressionMode_prefl
 uint64_t bp27_wave3_SBHomePeekWindowingModifier_keyboardSuppressionMode(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -1985,7 +1985,7 @@ const char *bp27_wave3_SBHomePeekWindowingModifier_shouldAllowContentViewTouches
 uint64_t bp27_wave3_SBHomePeekWindowingModifier_shouldAllowContentViewTouchesForLayoutRole_inAppLayout(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2; X[3] = a3;
@@ -2017,7 +2017,7 @@ const char *bp27_wave3_SBHomePeekWindowingModifier_switcherHitTestsAsOpaque_pref
 uint64_t bp27_wave3_SBHomePeekWindowingModifier_switcherHitTestsAsOpaque(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -2052,7 +2052,7 @@ const char *bp27_wave3_SBHomePeekWindowingModifier_transactionCompletionOptions_
 uint64_t bp27_wave3_SBHomePeekWindowingModifier_transactionCompletionOptions(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -2099,7 +2099,7 @@ const char *bp27_wave3_SBAppExposeWindowingModifier_appExposeAccessoryButtonsOve
 uint64_t bp27_wave3_SBAppExposeWindowingModifier_appExposeAccessoryButtonsOverrideUserInterfaceStyle(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -2134,7 +2134,7 @@ const char *bp27_wave3_SBAppExposeWindowingModifier_canPerformKeyboardShortcutAc
 uint64_t bp27_wave3_SBAppExposeWindowingModifier_canPerformKeyboardShortcutAction_forBundleIdentifier(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2; X[3] = a3;
@@ -2167,7 +2167,7 @@ const char *bp27_wave3_SBAppExposeWindowingModifier_groupsWindowsByApp_preflight
 uint64_t bp27_wave3_SBAppExposeWindowingModifier_groupsWindowsByApp(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -2199,7 +2199,7 @@ const char *bp27_wave3_SBAppExposeWindowingModifier_isItemContainerPointerIntera
 uint64_t bp27_wave3_SBAppExposeWindowingModifier_isItemContainerPointerInteractionEnabled(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -2234,7 +2234,7 @@ const char *bp27_wave3_SBAppExposeWindowingModifier_plusButtonAlpha_preflight(vo
 double bp27_wave3_SBAppExposeWindowingModifier_plusButtonAlpha(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -2266,7 +2266,7 @@ const char *bp27_wave3_SBAppExposeWindowingModifier_plusButtonStyle_preflight(vo
 uint64_t bp27_wave3_SBAppExposeWindowingModifier_plusButtonStyle(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -2301,7 +2301,7 @@ const char *bp27_wave3_SBAppExposeWindowingModifier_wantsSpaceAccessoryViewPoint
 uint64_t bp27_wave3_SBAppExposeWindowingModifier_wantsSpaceAccessoryViewPointerInteractionsForAppLayout(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;

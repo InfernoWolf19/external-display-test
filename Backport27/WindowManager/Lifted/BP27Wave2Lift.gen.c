@@ -21,7 +21,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier__centerYOffsetDuringGesture_pr
 double bp27_w2_SBHomeGestureSwitcherModifier__centerYOffsetDuringGesture(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -97,7 +97,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier__coplanarSpacing_preflight(voi
 double bp27_w2_SBHomeGestureSwitcherModifier__coplanarSpacing(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -154,7 +154,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier__cornerRadiusSettings_prefligh
 uint64_t bp27_w2_SBHomeGestureSwitcherModifier__cornerRadiusSettings(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -211,7 +211,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier__distanceYToInSwitcherCardScal
 double bp27_w2_SBHomeGestureSwitcherModifier__distanceYToInSwitcherCardScale(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -265,7 +265,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier__distanceYToMaxTranslation_pre
 double bp27_w2_SBHomeGestureSwitcherModifier__distanceYToMaxTranslation(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -313,7 +313,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier__gestureProgressToMaxTranslati
 double bp27_w2_SBHomeGestureSwitcherModifier__gestureProgressToMaxTranslationForTranslation(uint64_t a0, uint64_t a1, double f0) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; VR[0][0] = DB(f0); VR[0][1] = 0ULL;
@@ -375,7 +375,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier__inSwitcherCenterYOffsetWhenPr
 double bp27_w2_SBHomeGestureSwitcherModifier__inSwitcherCenterYOffsetWhenPresented(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -437,7 +437,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier__isTranslationPastDistanceThre
 uint64_t bp27_w2_SBHomeGestureSwitcherModifier__isTranslationPastDistanceThresholdToUnconditionallyGoHome(uint64_t a0, uint64_t a1, double f0) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; VR[0][0] = DB(f0); VR[0][1] = 0ULL;
@@ -479,7 +479,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier__newDockModifierRequiringVerti
 uint64_t bp27_w2_SBHomeGestureSwitcherModifier__newDockModifierRequiringVerticalSwipeToTrackDock_startingEnvironmentMode(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2; X[3] = a3;
@@ -533,7 +533,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier__preventPositioningCardsOffscr
 uint64_t bp27_w2_SBHomeGestureSwitcherModifier__preventPositioningCardsOffscreenForFlatBottomEdgeSwipe(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -597,7 +597,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier__rubberbandedTranslationForAdj
 Lift27Point bp27_w2_SBHomeGestureSwitcherModifier__rubberbandedTranslationForAdjacentCards(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -694,7 +694,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier__scaleForAdjacentCards_preflig
 double bp27_w2_SBHomeGestureSwitcherModifier__scaleForAdjacentCards(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -754,7 +754,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier__scaleForOffscreenAdjacentCard
 double bp27_w2_SBHomeGestureSwitcherModifier__scaleForOffscreenAdjacentCardsForFlyIn(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -813,7 +813,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier__shouldPositionAdjacentCardsOf
 uint64_t bp27_w2_SBHomeGestureSwitcherModifier__shouldPositionAdjacentCardsOffscreenForFlyIn(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -871,7 +871,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier__shouldResignActiveBasedOnCard
 uint64_t bp27_w2_SBHomeGestureSwitcherModifier__shouldResignActiveBasedOnCardScale(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -930,7 +930,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier__switcherCardScale_preflight(v
 double bp27_w2_SBHomeGestureSwitcherModifier__switcherCardScale(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -977,7 +977,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier__unadjustedGestureTranslation_
 Lift27Point bp27_w2_SBHomeGestureSwitcherModifier__unadjustedGestureTranslation(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -1024,7 +1024,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier__updateFrameOffsetForXRubberba
 void bp27_w2_SBHomeGestureSwitcherModifier__updateFrameOffsetForXRubberbandingForTranslation(uint64_t a0, uint64_t a1, double f0, double f1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; VR[0][0] = DB(f0); VR[0][1] = 0ULL; VR[1][0] = DB(f1); VR[1][1] = 0ULL;
@@ -1111,7 +1111,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier__updateShouldResignActiveWithE
 void bp27_w2_SBHomeGestureSwitcherModifier__updateShouldResignActiveWithEvent(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -1210,7 +1210,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier__updateTranslationAdjustmentFo
 void bp27_w2_SBHomeGestureSwitcherModifier__updateTranslationAdjustmentForGestureFromHomeScreenIfNeededWithEvent(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -1322,7 +1322,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier_currentFinalDestination_prefli
 uint64_t bp27_w2_SBHomeGestureSwitcherModifier_currentFinalDestination(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -1358,7 +1358,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier_dimmingAlphaForLayoutRole_inAp
 double bp27_w2_SBHomeGestureSwitcherModifier_dimmingAlphaForLayoutRole_inAppLayout(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2; X[3] = a3;
@@ -1418,7 +1418,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier_handleHomeGestureSettingsChang
 uint64_t bp27_w2_SBHomeGestureSwitcherModifier_handleHomeGestureSettingsChangedEvent(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -1478,7 +1478,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier_handleRemovalEvent_preflight(v
 uint64_t bp27_w2_SBHomeGestureSwitcherModifier_handleRemovalEvent(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -1573,7 +1573,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier_handleSwitcherSettingsChangedE
 uint64_t bp27_w2_SBHomeGestureSwitcherModifier_handleSwitcherSettingsChangedEvent(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -1633,7 +1633,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier_handleTransitionEvent_prefligh
 uint64_t bp27_w2_SBHomeGestureSwitcherModifier_handleTransitionEvent(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -1703,7 +1703,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier_headerStyleForIndex_preflight(
 uint64_t bp27_w2_SBHomeGestureSwitcherModifier_headerStyleForIndex(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -1754,7 +1754,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier_homeScreenAlpha_preflight(void
 double bp27_w2_SBHomeGestureSwitcherModifier_homeScreenAlpha(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -1857,7 +1857,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier_homeScreenBackdropBlurType_pre
 uint64_t bp27_w2_SBHomeGestureSwitcherModifier_homeScreenBackdropBlurType(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -1913,7 +1913,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier_homeScreenDimmingAlpha_preflig
 double bp27_w2_SBHomeGestureSwitcherModifier_homeScreenDimmingAlpha(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -2027,7 +2027,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier_homeScreenScale_preflight(void
 double bp27_w2_SBHomeGestureSwitcherModifier_homeScreenScale(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -2113,7 +2113,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier_isContainerStatusBarVisible_pr
 uint64_t bp27_w2_SBHomeGestureSwitcherModifier_isContainerStatusBarVisible(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -2185,7 +2185,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier_isContentStatusBarVisibleForIn
 uint64_t bp27_w2_SBHomeGestureSwitcherModifier_isContentStatusBarVisibleForIndex(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -2223,7 +2223,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier_isHitTestBlockingViewVisible_p
 uint64_t bp27_w2_SBHomeGestureSwitcherModifier_isHitTestBlockingViewVisible(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -2258,7 +2258,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier_isHomeScreenContentRequired_pr
 uint64_t bp27_w2_SBHomeGestureSwitcherModifier_isHomeScreenContentRequired(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -2290,7 +2290,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier_isShowingOrAnimatingCardsForFl
 uint64_t bp27_w2_SBHomeGestureSwitcherModifier_isShowingOrAnimatingCardsForFlyIn(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -2335,7 +2335,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier_isSwitcherWindowUserInteractio
 uint64_t bp27_w2_SBHomeGestureSwitcherModifier_isSwitcherWindowUserInteractionEnabled(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -2367,7 +2367,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier_isSwitcherWindowVisible_prefli
 uint64_t bp27_w2_SBHomeGestureSwitcherModifier_isSwitcherWindowVisible(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -2399,7 +2399,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier_isWallpaperRequiredForSwitcher
 uint64_t bp27_w2_SBHomeGestureSwitcherModifier_isWallpaperRequiredForSwitcher(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -2431,7 +2431,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier_laysOutNeighboringCards_prefli
 uint64_t bp27_w2_SBHomeGestureSwitcherModifier_laysOutNeighboringCards(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -2466,7 +2466,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier_liftOffTranslationForGestureEn
 Lift27Point bp27_w2_SBHomeGestureSwitcherModifier_liftOffTranslationForGestureEnd(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -2501,7 +2501,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier_liftOffVelocityForGestureEnd_p
 Lift27Point bp27_w2_SBHomeGestureSwitcherModifier_liftOffVelocityForGestureEnd(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -2536,7 +2536,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier_lighteningAlphaForIndex_prefli
 double bp27_w2_SBHomeGestureSwitcherModifier_lighteningAlphaForIndex(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -2588,7 +2588,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier_opacityForLayoutRole_inAppLayo
 double bp27_w2_SBHomeGestureSwitcherModifier_opacityForLayoutRole_inAppLayout_atIndex(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3, uint64_t a4) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2; X[3] = a3; X[4] = a4;
@@ -2620,7 +2620,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier_preferredStatusBarAxis_preflig
 uint64_t bp27_w2_SBHomeGestureSwitcherModifier_preferredStatusBarAxis(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -2652,7 +2652,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier_providesHomeScreenDimmingAlpha
 uint64_t bp27_w2_SBHomeGestureSwitcherModifier_providesHomeScreenDimmingAlpha(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -2687,7 +2687,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier_scaleForIndex_preflight(void) 
 double bp27_w2_SBHomeGestureSwitcherModifier_scaleForIndex(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -2799,7 +2799,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier_selectedAppLayout_preflight(vo
 uint64_t bp27_w2_SBHomeGestureSwitcherModifier_selectedAppLayout(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -2835,7 +2835,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier_setLaysOutNeighboringCards_pre
 void bp27_w2_SBHomeGestureSwitcherModifier_setLaysOutNeighboringCards(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -2870,7 +2870,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier_setProvidesHomeScreenDimmingAl
 void bp27_w2_SBHomeGestureSwitcherModifier_setProvidesHomeScreenDimmingAlpha(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -2905,7 +2905,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier_shadowOpacityForLayoutRole_atI
 double bp27_w2_SBHomeGestureSwitcherModifier_shadowOpacityForLayoutRole_atIndex(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2; X[3] = a3;
@@ -2958,7 +2958,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier_titleAndIconOpacityForIndex_pr
 double bp27_w2_SBHomeGestureSwitcherModifier_titleAndIconOpacityForIndex(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -3008,7 +3008,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier_titleOpacityForIndex_preflight
 double bp27_w2_SBHomeGestureSwitcherModifier_titleOpacityForIndex(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -3040,7 +3040,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier_wallpaperOverlayAlphaForIndex_
 double bp27_w2_SBHomeGestureSwitcherModifier_wallpaperOverlayAlphaForIndex(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -3092,7 +3092,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier_wallpaperScale_preflight(void)
 double bp27_w2_SBHomeGestureSwitcherModifier_wallpaperScale(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -3166,7 +3166,7 @@ const char *bp27_w2_SBHomeGestureSwitcherModifier_wallpaperStyle_preflight(void)
 uint64_t bp27_w2_SBHomeGestureSwitcherModifier_wallpaperStyle(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -3198,7 +3198,7 @@ const char *bp27_w2_SBHomeGestureRootSwitcherModifier__newMultitaskingModifier_p
 uint64_t bp27_w2_SBHomeGestureRootSwitcherModifier__newMultitaskingModifier(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -3234,7 +3234,7 @@ const char *bp27_w2_SBHomeGestureRootSwitcherModifier_gestureType_preflight(void
 uint64_t bp27_w2_SBHomeGestureRootSwitcherModifier_gestureType(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -3266,7 +3266,7 @@ const char *bp27_w2_SBHomeGestureRootSwitcherModifier_resignsTransitionIntoAppSw
 uint64_t bp27_w2_SBHomeGestureRootSwitcherModifier_resignsTransitionIntoAppSwitcher(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -3301,7 +3301,7 @@ const char *bp27_w2_SBHomeGestureRootSwitcherModifier_setResignsTransitionIntoAp
 void bp27_w2_SBHomeGestureRootSwitcherModifier_setResignsTransitionIntoAppSwitcher(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -3336,7 +3336,7 @@ const char *bp27_w2_SBHomeGestureRootSwitcherModifier_wantsAsynchronousSurfaceRe
 uint64_t bp27_w2_SBHomeGestureRootSwitcherModifier_wantsAsynchronousSurfaceRetentionAssertion(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -3368,7 +3368,7 @@ const char *bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier__isEffectivelyHom
 uint64_t bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier__isEffectivelyHome(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -3438,7 +3438,7 @@ const char *bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier__layoutSettings_p
 uint64_t bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier__layoutSettings(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -3498,7 +3498,7 @@ const char *bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier__normalizedHomeSc
 double bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier__normalizedHomeScreenIconZoomPercentBetweenTopAndBottom(uint64_t a0, uint64_t a1, double f0, double f1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; VR[0][0] = DB(f0); VR[0][1] = 0ULL; VR[1][0] = DB(f1); VR[1][1] = 0ULL;
@@ -3552,7 +3552,7 @@ const char *bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier__normalizedHomeSc
 double bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier__normalizedHomeScreenTargetZoomPercentBetweenCenterAndEdge(uint64_t a0, uint64_t a1, double f0, double f1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; VR[0][0] = DB(f0); VR[0][1] = 0ULL; VR[1][0] = DB(f1); VR[1][1] = 0ULL;
@@ -3596,7 +3596,7 @@ const char *bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_appLayout_preflig
 uint64_t bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_appLayout(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -3631,7 +3631,7 @@ const char *bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_appLayoutsToCache
 uint64_t bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_appLayoutsToCacheSnapshots(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -3663,7 +3663,7 @@ const char *bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_containerLeafAppL
 uint64_t bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_containerLeafAppLayoutForShelf(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -3695,7 +3695,7 @@ const char *bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_descriptionBuilde
 uint64_t bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_descriptionBuilderWithMultilinePrefix(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -3794,7 +3794,7 @@ const char *bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_dockProgress_pref
 double bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_dockProgress(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -3826,7 +3826,7 @@ const char *bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_dockUpdateMode_pr
 uint64_t bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_dockUpdateMode(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -3858,7 +3858,7 @@ const char *bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_dockWindowLevel_p
 double bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_dockWindowLevel(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -3913,7 +3913,7 @@ const char *bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_dockWindowLevelPr
 uint64_t bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_dockWindowLevelPriority(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -3967,7 +3967,7 @@ const char *bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_homeScreenAlpha_p
 double bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_homeScreenAlpha(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -4030,7 +4030,7 @@ const char *bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_homeScreenBackdro
 uint64_t bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_homeScreenBackdropBlurType(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -4070,7 +4070,7 @@ const char *bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_initWithTransitio
 uint64_t bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_initWithTransitionID_targetFrame_appLayout_direction(uint64_t a0, uint64_t a1, uint64_t a2, double f0, double f1, double f2, double f3, uint64_t a3, uint64_t a4) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2; VR[0][0] = DB(f0); VR[0][1] = 0ULL; VR[1][0] = DB(f1); VR[1][1] = 0ULL; VR[2][0] = DB(f2); VR[2][1] = 0ULL; VR[3][0] = DB(f3); VR[3][1] = 0ULL; X[3] = a3; X[4] = a4;
@@ -4122,7 +4122,7 @@ const char *bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_isHomeScreenConte
 uint64_t bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_isHomeScreenContentRequired(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -4154,7 +4154,7 @@ const char *bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_isSwitcherWindowU
 uint64_t bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_isSwitcherWindowUserInteractionEnabled(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -4191,7 +4191,7 @@ const char *bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_isSwitcherWindowV
 uint64_t bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_isSwitcherWindowVisible(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -4223,7 +4223,7 @@ const char *bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_isWallpaperRequir
 uint64_t bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_isWallpaperRequiredForSwitcher(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -4255,7 +4255,7 @@ const char *bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_maskedCornersForI
 uint64_t bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_maskedCornersForIndex(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -4315,7 +4315,7 @@ const char *bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_setShouldMatchMov
 void bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_setShouldMatchMoveToIconView(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -4350,7 +4350,7 @@ const char *bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_setShouldUpdateIc
 void bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_setShouldUpdateIconViewVisibility(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -4385,7 +4385,7 @@ const char *bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_shouldAccelerated
 uint64_t bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_shouldAcceleratedHomeButtonPressBegin(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -4436,7 +4436,7 @@ const char *bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_shouldFireTransit
 uint64_t bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_shouldFireTransitionCompletionInDefaultRunLoopMode(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -4473,7 +4473,7 @@ const char *bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_shouldMatchMoveTo
 uint64_t bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_shouldMatchMoveToIconView(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -4508,7 +4508,7 @@ const char *bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_shouldScaleOverla
 uint64_t bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_shouldScaleOverlayToFillBoundsAtIndex(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -4584,7 +4584,7 @@ const char *bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_shouldUpdateIconV
 uint64_t bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_shouldUpdateIconViewVisibility(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -4625,7 +4625,7 @@ const char *bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_wallpaperScale_pr
 double bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_wallpaperScale(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -4676,7 +4676,7 @@ const char *bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_wallpaperStyle_pr
 uint64_t bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_wallpaperStyle(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -4708,7 +4708,7 @@ const char *bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_wantsDockBehavior
 uint64_t bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_wantsDockBehaviorAssertion(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -4755,7 +4755,7 @@ const char *bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_wantsDockWindowLe
 uint64_t bp27_w2_SBFullScreenToHomeIconZoomSwitcherModifier_wantsDockWindowLevelAssertion(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -4809,7 +4809,7 @@ const char *bp27_w2_SBFullScreenAppLayoutSwitcherModifier_fullScreenFrameForAppL
 Lift27Rect bp27_w2_SBFullScreenAppLayoutSwitcherModifier_fullScreenFrameForAppLayout(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -4851,7 +4851,7 @@ const char *bp27_w2_SBFullScreenAppLayoutSwitcherModifier_homeAffordanceReuseIde
 uint64_t bp27_w2_SBFullScreenAppLayoutSwitcherModifier_homeAffordanceReuseIdentifier(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -4886,7 +4886,7 @@ const char *bp27_w2_SBFullScreenAppLayoutSwitcherModifier_initWithActiveAppLayou
 uint64_t bp27_w2_SBFullScreenAppLayoutSwitcherModifier_initWithActiveAppLayout(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -4919,7 +4919,7 @@ const char *bp27_w2_SBFullScreenAppLayoutSwitcherModifier_setHomeAffordanceReuse
 void bp27_w2_SBFullScreenAppLayoutSwitcherModifier_setHomeAffordanceReuseIdentifier(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -4955,7 +4955,7 @@ const char *bp27_w2_SBFlexibleWindowingWindowDragSwitcherModifier__baseLayoutSet
 uint64_t bp27_w2_SBFlexibleWindowingWindowDragSwitcherModifier__baseLayoutSettings(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -5006,7 +5006,7 @@ const char *bp27_w2_SBFlexibleWindowingWindowDragSwitcherModifier__slideOverCent
 double bp27_w2_SBFlexibleWindowingWindowDragSwitcherModifier__slideOverCenterExitRemainingTimeWithSettledDuration(uint64_t a0, uint64_t a1, double f0) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; VR[0][0] = DB(f0); VR[0][1] = 0ULL;
@@ -5042,7 +5042,7 @@ const char *bp27_w2_SBFlexibleWindowingWindowDragSwitcherModifier_isHitTestBlock
 uint64_t bp27_w2_SBFlexibleWindowingWindowDragSwitcherModifier_isHitTestBlockingViewVisible(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -5074,7 +5074,7 @@ const char *bp27_w2_SBFlexibleWindowingWindowDragSwitcherModifier_isSwitcherWind
 uint64_t bp27_w2_SBFlexibleWindowingWindowDragSwitcherModifier_isSwitcherWindowUserInteractionEnabled(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -5106,7 +5106,7 @@ const char *bp27_w2_SBFlexibleWindowingWindowDragSwitcherModifier_isSwitcherWind
 uint64_t bp27_w2_SBFlexibleWindowingWindowDragSwitcherModifier_isSwitcherWindowVisible(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -5141,7 +5141,7 @@ const char *bp27_w2_SBFlexibleWindowingItemResizeGestureSwitcherModifier_isLayou
 uint64_t bp27_w2_SBFlexibleWindowingItemResizeGestureSwitcherModifier_isLayoutRoleMatchMovedToScene_inAppLayout(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2; X[3] = a3;
@@ -5173,7 +5173,7 @@ const char *bp27_w2_SBFlexibleWindowingItemResizeGestureSwitcherModifier_maskedC
 uint64_t bp27_w2_SBFlexibleWindowingItemResizeGestureSwitcherModifier_maskedCornersForIndex(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -5211,7 +5211,7 @@ const char *bp27_w2_SBFlexibleWindowingHomeGestureSwitcherModifier__coplanarSpac
 double bp27_w2_SBFlexibleWindowingHomeGestureSwitcherModifier__coplanarSpacing(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -5268,7 +5268,7 @@ const char *bp27_w2_SBFlexibleWindowingHomeGestureSwitcherModifier__cornerRadius
 uint64_t bp27_w2_SBFlexibleWindowingHomeGestureSwitcherModifier__cornerRadiusSettings(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -5325,7 +5325,7 @@ const char *bp27_w2_SBFlexibleWindowingHomeGestureSwitcherModifier__distanceYToI
 double bp27_w2_SBFlexibleWindowingHomeGestureSwitcherModifier__distanceYToInSwitcherCardScale(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -5379,7 +5379,7 @@ const char *bp27_w2_SBFlexibleWindowingHomeGestureSwitcherModifier__distanceYToM
 double bp27_w2_SBFlexibleWindowingHomeGestureSwitcherModifier__distanceYToMaxTranslation(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -5427,7 +5427,7 @@ const char *bp27_w2_SBFlexibleWindowingHomeGestureSwitcherModifier__inSwitcherCe
 double bp27_w2_SBFlexibleWindowingHomeGestureSwitcherModifier__inSwitcherCenterYOffsetWhenPresented(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -5486,7 +5486,7 @@ const char *bp27_w2_SBFlexibleWindowingHomeGestureSwitcherModifier__isTranslatio
 uint64_t bp27_w2_SBFlexibleWindowingHomeGestureSwitcherModifier__isTranslationPastDistanceThresholdToUnconditionallyGoHome(uint64_t a0, uint64_t a1, double f0) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; VR[0][0] = DB(f0); VR[0][1] = 0ULL;
@@ -5528,7 +5528,7 @@ const char *bp27_w2_SBFlexibleWindowingHomeGestureSwitcherModifier__newDockModif
 uint64_t bp27_w2_SBFlexibleWindowingHomeGestureSwitcherModifier__newDockModifierRequiringVerticalSwipeToTrackDock_startingEnvironmentMode(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2; X[3] = a3;
@@ -5582,7 +5582,7 @@ const char *bp27_w2_SBFlexibleWindowingHomeGestureSwitcherModifier__scaleForAdja
 double bp27_w2_SBFlexibleWindowingHomeGestureSwitcherModifier__scaleForAdjacentCards(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -5642,7 +5642,7 @@ const char *bp27_w2_SBFlexibleWindowingHomeGestureSwitcherModifier__switcherCard
 double bp27_w2_SBFlexibleWindowingHomeGestureSwitcherModifier__switcherCardScale(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -5689,7 +5689,7 @@ const char *bp27_w2_SBFlexibleWindowingHomeGestureSwitcherModifier_appLayoutToAt
 uint64_t bp27_w2_SBFlexibleWindowingHomeGestureSwitcherModifier_appLayoutToAttachSlideOverTongue(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -5721,7 +5721,7 @@ const char *bp27_w2_SBFlexibleWindowingHomeGestureSwitcherModifier_isHomeScreenC
 uint64_t bp27_w2_SBFlexibleWindowingHomeGestureSwitcherModifier_isHomeScreenContentRequired(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -5753,7 +5753,7 @@ const char *bp27_w2_SBFlexibleWindowingHomeGestureSwitcherModifier_isSwitcherWin
 uint64_t bp27_w2_SBFlexibleWindowingHomeGestureSwitcherModifier_isSwitcherWindowUserInteractionEnabled(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -5785,7 +5785,7 @@ const char *bp27_w2_SBFlexibleWindowingHomeGestureSwitcherModifier_isSwitcherWin
 uint64_t bp27_w2_SBFlexibleWindowingHomeGestureSwitcherModifier_isSwitcherWindowVisible(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -5817,7 +5817,7 @@ const char *bp27_w2_SBFlexibleWindowingHomeGestureSwitcherModifier_isWallpaperRe
 uint64_t bp27_w2_SBFlexibleWindowingHomeGestureSwitcherModifier_isWallpaperRequiredForSwitcher(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -5849,7 +5849,7 @@ const char *bp27_w2_SBFlexibleWindowingHomeGestureSwitcherModifier_opacityForLay
 double bp27_w2_SBFlexibleWindowingHomeGestureSwitcherModifier_opacityForLayoutRole_inAppLayout_atIndex(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3, uint64_t a4) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2; X[3] = a3; X[4] = a4;
@@ -5881,7 +5881,7 @@ const char *bp27_w2_SBFlexibleWindowingHomeGestureSwitcherModifier_preferredStat
 uint64_t bp27_w2_SBFlexibleWindowingHomeGestureSwitcherModifier_preferredStatusBarAxis(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -5913,7 +5913,7 @@ const char *bp27_w2_SBFlexibleWindowingHomeGestureSwitcherModifier_titleOpacityF
 double bp27_w2_SBFlexibleWindowingHomeGestureSwitcherModifier_titleOpacityForIndex(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -5945,7 +5945,7 @@ const char *bp27_w2_SBFlexibleWindowingHomeGestureSwitcherModifier_wallpaperStyl
 uint64_t bp27_w2_SBFlexibleWindowingHomeGestureSwitcherModifier_wallpaperStyle(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -5983,7 +5983,7 @@ const char *bp27_w2_SBFlexibleWindowingArcSwipeSwitcherModifier_homeScreenBackdr
 uint64_t bp27_w2_SBFlexibleWindowingArcSwipeSwitcherModifier_homeScreenBackdropBlurType(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -6015,7 +6015,7 @@ const char *bp27_w2_SBFlexibleWindowingArcSwipeSwitcherModifier_isHomeScreenCont
 uint64_t bp27_w2_SBFlexibleWindowingArcSwipeSwitcherModifier_isHomeScreenContentRequired(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -6047,7 +6047,7 @@ const char *bp27_w2_SBFlexibleWindowingArcSwipeSwitcherModifier_isSwitcherWindow
 uint64_t bp27_w2_SBFlexibleWindowingArcSwipeSwitcherModifier_isSwitcherWindowUserInteractionEnabled(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -6079,7 +6079,7 @@ const char *bp27_w2_SBFlexibleWindowingArcSwipeSwitcherModifier_isSwitcherWindow
 uint64_t bp27_w2_SBFlexibleWindowingArcSwipeSwitcherModifier_isSwitcherWindowVisible(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -6111,7 +6111,7 @@ const char *bp27_w2_SBFlexibleWindowingArcSwipeSwitcherModifier_isWallpaperRequi
 uint64_t bp27_w2_SBFlexibleWindowingArcSwipeSwitcherModifier_isWallpaperRequiredForSwitcher(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -6143,7 +6143,7 @@ const char *bp27_w2_SBFlexibleWindowingArcSwipeSwitcherModifier_opacityForLayout
 double bp27_w2_SBFlexibleWindowingArcSwipeSwitcherModifier_opacityForLayoutRole_inAppLayout_atIndex(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3, uint64_t a4) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2; X[3] = a3; X[4] = a4;
@@ -6178,7 +6178,7 @@ const char *bp27_w2_SBFlexibleWindowingArcSwipeSwitcherModifier_shouldPerformCro
 uint64_t bp27_w2_SBFlexibleWindowingArcSwipeSwitcherModifier_shouldPerformCrossfadeForReduceMotion(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -6210,7 +6210,7 @@ const char *bp27_w2_SBFlexibleWindowingArcSwipeSwitcherModifier_wallpaperStyle_p
 uint64_t bp27_w2_SBFlexibleWindowingArcSwipeSwitcherModifier_wallpaperStyle(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -6242,7 +6242,7 @@ const char *bp27_w2_SBRootWindowingModifier__steadyStateModifier_preflight(void)
 uint64_t bp27_w2_SBRootWindowingModifier__steadyStateModifier(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -6276,7 +6276,7 @@ const char *bp27_w2_SBRootWindowingModifier__updateChildModifiersIfNeeded_prefli
 void bp27_w2_SBRootWindowingModifier__updateChildModifiersIfNeeded(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -6307,7 +6307,7 @@ const char *bp27_w2_SBDefaultWindowingModifier_animationAttributesForItem_prefli
 uint64_t bp27_w2_SBDefaultWindowingModifier_animationAttributesForItem(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -6383,7 +6383,7 @@ const char *bp27_w2_SBDefaultWindowingModifier_dimmingAlphaForItem_preflight(voi
 double bp27_w2_SBDefaultWindowingModifier_dimmingAlphaForItem(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -6418,7 +6418,7 @@ const char *bp27_w2_SBDefaultWindowingModifier_layoutViewModelsIfNeeded_prefligh
 void bp27_w2_SBDefaultWindowingModifier_layoutViewModelsIfNeeded(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -6449,7 +6449,7 @@ const char *bp27_w2_SBDefaultWindowingModifier_opacityForItem_preflight(void) { 
 double bp27_w2_SBDefaultWindowingModifier_opacityForItem(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -6481,7 +6481,7 @@ const char *bp27_w2_SBDefaultWindowingModifier_personalityDebugColorStyleForItem
 uint64_t bp27_w2_SBDefaultWindowingModifier_personalityDebugColorStyleForItem(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -6513,7 +6513,7 @@ const char *bp27_w2_SBDefaultWindowingModifier_perspectiveAngleForItem_preflight
 Lift27Point bp27_w2_SBDefaultWindowingModifier_perspectiveAngleForItem(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -6547,7 +6547,7 @@ const char *bp27_w2_SBDefaultWindowingModifier_spaceAccessoryViewModelForItem_pr
 uint64_t bp27_w2_SBDefaultWindowingModifier_spaceAccessoryViewModelForItem(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -6579,7 +6579,7 @@ const char *bp27_w2_SBDefaultWindowingModifier_supportsHomeAffordanceForItem_pre
 uint64_t bp27_w2_SBDefaultWindowingModifier_supportsHomeAffordanceForItem(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;
@@ -6624,7 +6624,7 @@ const char *bp27_w2_SBDefaultWindowingModifier_visibleItems_preflight(void) { re
 uint64_t bp27_w2_SBDefaultWindowingModifier_visibleItems(uint64_t a0, uint64_t a1) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1;
@@ -6661,7 +6661,7 @@ const char *bp27_w2_SBSplitResizeWindowingModifier_gestureDidUpdate_preflight(vo
 void bp27_w2_SBSplitResizeWindowingModifier_gestureDidUpdate(uint64_t a0, uint64_t a1, uint64_t a2) {
     uint64_t X[32] = {0}; uint64_t VR[32][2] = {{0}};
     int N = 0, Z = 0, C = 0, V = 0;
-    uint8_t stk_[16384]; LIFT27_STKINIT(stk_);
+    uint8_t stk_[2048]; LIFT27_STKINIT(stk_);
     X[31] = (uint64_t)(uintptr_t)(stk_ + sizeof(stk_) - 256);
     LIFT27_ENTRY();
     X[0] = a0; X[1] = a1; X[2] = a2;

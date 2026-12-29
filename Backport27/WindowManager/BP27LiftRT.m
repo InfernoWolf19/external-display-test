@@ -564,31 +564,65 @@ static id bp27_switcherCoordinator(id switcherController) {
     return nil;
 }
 
+static const void *kBP27ContainerStatusBarAssertionKey = &kBP27ContainerStatusBarAssertionKey;
+
 static id bp27_shim_switcherDeviceAppSceneHandleForDisplayItem(id self, SEL _cmd, id displayItem) {
+    static __thread BOOL inFlight = NO;
+    if (inFlight || !displayItem) return nil;
+    inFlight = YES;
+    id res = nil;
+    // Unhooked native 16.0 method on SBMainSwitcherControllerCoordinator (never recurses into SBSwitcherController).
     id coord = bp27_switcherCoordinator(self);
     if (coord && [coord respondsToSelector:_cmd]) {
-        return ((id (*)(id, SEL, id))objc_msgSend)(coord, _cmd, displayItem);
+        res = ((id (*)(id, SEL, id))objc_msgSend)(coord, _cmd, displayItem);
     }
-    return nil;
+    inFlight = NO;
+    return res;
 }
 
 static BOOL bp27_shim_switcherIsInAppStatusBarRequestedHidden(id self, SEL _cmd, id contentController) {
-    id coord = bp27_switcherCoordinator(self);
-    if (coord && [coord respondsToSelector:_cmd]) {
-        return ((BOOL (*)(id, SEL, id))objc_msgSend)(coord, _cmd, contentController);
+    (void)_cmd; (void)contentController;
+    static __thread BOOL inFlight = NO;
+    if (inFlight) return NO;
+    inFlight = YES;
+    // Never forward to switcherCoordinator (its lifted 27.3.1 method forwards back here).
+    // Query native 16.0 -[SBSwitcherController isInAppStatusBarHidden] directly.
+    BOOL hidden = NO;
+    SEL nativeSel = sel_registerName("isInAppStatusBarHidden");
+    if ([self respondsToSelector:nativeSel]) {
+        hidden = ((BOOL (*)(id, SEL))objc_msgSend)(self, nativeSel);
     }
-    SEL fallbackSel = sel_registerName("isInAppStatusBarHidden");
-    if ([self respondsToSelector:fallbackSel]) {
-        return ((BOOL (*)(id, SEL))objc_msgSend)(self, fallbackSel);
-    }
-    return NO;
+    inFlight = NO;
+    return hidden;
 }
 
 static void bp27_shim_switcherSetContainerStatusBarHidden(id self, SEL _cmd, id contentController, BOOL hidden, NSUInteger partsHidden, double duration) {
-    id coord = bp27_switcherCoordinator(self);
-    if (coord && [coord respondsToSelector:_cmd]) {
-        ((void (*)(id, SEL, id, BOOL, NSUInteger, double))objc_msgSend)(coord, _cmd, contentController, hidden, partsHidden, duration);
+    (void)_cmd; (void)contentController; (void)partsHidden;
+    static __thread BOOL inFlight = NO;
+    if (inFlight) return;
+    inFlight = YES;
+    // Never forward to switcherCoordinator (its lifted 27.3.1 method forwards back here).
+    // Drive native 16.0 -[SBSwitcherController requestInAppStatusBarHiddenAssertionForReason:animated:] directly.
+    id existing = objc_getAssociatedObject(self, kBP27ContainerStatusBarAssertionKey);
+    if (hidden) {
+        if (!existing) {
+            SEL reqSel = sel_registerName("requestInAppStatusBarHiddenAssertionForReason:animated:");
+            if ([self respondsToSelector:reqSel]) {
+                id assertion = ((id (*)(id, SEL, id, BOOL))objc_msgSend)(
+                    self, reqSel, @"BP27SwitcherContainerStatusBar", (duration > 0.0));
+                if (assertion) {
+                    objc_setAssociatedObject(self, kBP27ContainerStatusBarAssertionKey, assertion, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+                }
+            }
+        }
+    } else if (existing) {
+        objc_setAssociatedObject(self, kBP27ContainerStatusBarAssertionKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+        SEL invSel = sel_registerName("invalidate");
+        if ([existing respondsToSelector:invSel]) {
+            ((void (*)(id, SEL))objc_msgSend)(existing, invSel);
+        }
     }
+    inFlight = NO;
 }
 
 static BOOL bp27_shim_sceneHandleShouldSkipCrossfadeToLive(id self, SEL _cmd) {

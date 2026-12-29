@@ -3977,11 +3977,8 @@ void BP27_RegisterExtHooks(void) {
         SEL s = NSSelectorFromString(@"animationControllerForTransitionRequest:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_127, "q@:q", &gOrig_Ext_127); installed++; }
     }
-    {
-        Class c = objc_getClass("SBMainSwitcherControllerCoordinator");
-        SEL s = NSSelectorFromString(@"appLayoutsForSwitcherContentController:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_128, "q@:q", &gOrig_Ext_128); installed++; }
-    }
+    /* BP27 crash-fix: keep native 16.0 -[SBMainSwitcherControllerCoordinator appLayoutsForSwitcherContentController:] (27.3.1 forwards to SBSwitcherController selectors absent on 16.0) */
+    (void)bp27_Ext_hook_128; (void)gOrig_Ext_128;
     {
         Class c = objc_getClass("SBMainSwitcherControllerCoordinator");
         SEL s = NSSelectorFromString(@"appSwitcherModel:willAddAppLayout:replacingAppLayouts:removingAppLayouts:");
@@ -4047,61 +4044,37 @@ void BP27_RegisterExtHooks(void) {
         SEL s = NSSelectorFromString(@"hasAppLayoutForDisplayItem:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_141, "q@:q", &gOrig_Ext_141); installed++; }
     }
-    {
-        Class c = objc_getClass("SBMainSwitcherControllerCoordinator");
-        SEL s = NSSelectorFromString(@"isInAppStatusBarRequestedHiddenForSwitcherContentController:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_142, "q@:q", &gOrig_Ext_142); installed++; }
-    }
+    /* BP27 crash-fix: keep native 16.0 -[SBMainSwitcherControllerCoordinator isInAppStatusBarRequestedHiddenForSwitcherContentController:] (27.3.1 forwards to SBSwitcherController selectors absent on 16.0) */
+    (void)bp27_Ext_hook_142; (void)gOrig_Ext_142;
     {
         Class c = objc_getClass("SBMainSwitcherControllerCoordinator");
         SEL s = NSSelectorFromString(@"switcherContentController:bringAppLayoutToFront:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_143, "v@:qq", &gOrig_Ext_143); installed++; }
     }
-    {
-        Class c = objc_getClass("SBMainSwitcherControllerCoordinator");
-        SEL s = NSSelectorFromString(@"switcherContentController:deviceApplicationSceneHandleForDisplayItem:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_144, "q@:qq", &gOrig_Ext_144); installed++; }
-    }
+    /* BP27 crash-fix: keep native 16.0 -[SBMainSwitcherControllerCoordinator switcherContentController:deviceApplicationSceneHandleForDisplayItem:] (27.3.1 forwards to SBSwitcherController selectors absent on 16.0) */
+    (void)bp27_Ext_hook_144; (void)gOrig_Ext_144;
     {
         Class c = objc_getClass("SBMainSwitcherControllerCoordinator");
         SEL s = NSSelectorFromString(@"switcherContentController:displayItemSupportsCenterRole:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_145, "q@:qq", &gOrig_Ext_145); installed++; }
     }
-    {
-        Class c = objc_getClass("SBMainSwitcherControllerCoordinator");
-        SEL s = NSSelectorFromString(@"switcherContentController:frameForCenterItemWithConfiguration:interfaceOrientation:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_146, "{CGRect={CGPoint=dd}{CGSize=dd}}@:qqq", &gOrig_Ext_146); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBMainSwitcherControllerCoordinator");
-        SEL s = NSSelectorFromString(@"switcherContentController:frameForFloatingAppLayoutInInterfaceOrientation:floatingConfiguration:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_147, "{CGRect={CGPoint=dd}{CGSize=dd}}@:qqq", &gOrig_Ext_147); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBMainSwitcherControllerCoordinator");
-        SEL s = NSSelectorFromString(@"switcherContentController:frameForItemWithRole:inMainAppLayout:interfaceOrientation:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_148, "{CGRect={CGPoint=dd}{CGSize=dd}}@:qqqq", &gOrig_Ext_148); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBMainSwitcherControllerCoordinator");
-        SEL s = NSSelectorFromString(@"switcherContentController:setContainerStatusBarHidden:partsHidden:animationDuration:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_149, "v@:qqqd", &gOrig_Ext_149); installed++; }
-    }
+    /* BP27 crash-fix: keep native 16.0 -[SBMainSwitcherControllerCoordinator switcherContentController:frameForCenterItemWithConfiguration:interfaceOrientation:] (27.3.1 forwards to SBSwitcherController selectors absent on 16.0) */
+    (void)bp27_Ext_hook_146; (void)gOrig_Ext_146;
+    /* BP27 crash-fix: keep native 16.0 -[SBMainSwitcherControllerCoordinator switcherContentController:frameForFloatingAppLayoutInInterfaceOrientation:floatingConfiguration:] (27.3.1 forwards to SBSwitcherController selectors absent on 16.0) */
+    (void)bp27_Ext_hook_147; (void)gOrig_Ext_147;
+    /* BP27 crash-fix: keep native 16.0 -[SBMainSwitcherControllerCoordinator switcherContentController:frameForItemWithRole:inMainAppLayout:interfaceOrientation:] (27.3.1 forwards to SBSwitcherController selectors absent on 16.0) */
+    (void)bp27_Ext_hook_148; (void)gOrig_Ext_148;
+    /* BP27 crash-fix: keep native 16.0 -[SBMainSwitcherControllerCoordinator switcherContentController:setContainerStatusBarHidden:partsHidden:animationDuration:] (27.3.1 forwards to SBSwitcherController selectors absent on 16.0) */
+    (void)bp27_Ext_hook_149; (void)gOrig_Ext_149;
     {
         Class c = objc_getClass("SBMainSwitcherControllerCoordinator");
         SEL s = NSSelectorFromString(@"switcherContentController:setWallpaperStyle:");
         if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_150, "v@:qq", &gOrig_Ext_150); installed++; }
     }
-    {
-        Class c = objc_getClass("SBMainSwitcherControllerCoordinator");
-        SEL s = NSSelectorFromString(@"switcherContentController:shouldMorphFromPIPForTransitionContext:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_151, "q@:qq", &gOrig_Ext_151); installed++; }
-    }
-    {
-        Class c = objc_getClass("SBMainSwitcherControllerCoordinator");
-        SEL s = NSSelectorFromString(@"switcherContentController:shouldMorphToPIPForTransitionContext:");
-        if (c && class_getInstanceMethod(c, s)) { BP27_ReplaceMethod(c, s, (IMP)bp27_Ext_hook_152, "q@:qq", &gOrig_Ext_152); installed++; }
-    }
+    /* BP27 crash-fix: keep native 16.0 -[SBMainSwitcherControllerCoordinator switcherContentController:shouldMorphFromPIPForTransitionContext:] (27.3.1 forwards to SBSwitcherController selectors absent on 16.0) */
+    (void)bp27_Ext_hook_151; (void)gOrig_Ext_151;
+    /* BP27 crash-fix: keep native 16.0 -[SBMainSwitcherControllerCoordinator switcherContentController:shouldMorphToPIPForTransitionContext:] (27.3.1 forwards to SBSwitcherController selectors absent on 16.0) */
+    (void)bp27_Ext_hook_152; (void)gOrig_Ext_152;
     {
         Class c = objc_getClass("SBMainSwitcherControllerCoordinator");
         SEL s = NSSelectorFromString(@"switcherContentController:transitionEventForContext:identifier:phase:animated:");
