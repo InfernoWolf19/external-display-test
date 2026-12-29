@@ -58,9 +58,12 @@ static Class gWindowDeleteSuperClass;
 static IMP gOrigContainerPrepareReuse;
 static IMP gOrigHomeGestureLayoutSettings;
 static IMP gOrigHomeToGridOpacity;
+static IMP gOrigHomeToGridBlur;
+static Class gHomeToGridSuper;
 static IMP gOrigCERootTransMod;
 static IMP gOrigCETapOutside;
 static Class gCETapOutsideSuper;
+static IMP gOrigCEDistLead;
 static IMP gOrigSwModHandleEvent;
 static IMP gOrigRootUpdateFloor;
 static IMP gOrigSceneHandleDestroyed;
@@ -532,25 +535,112 @@ static id bp27_homeGestureLayoutSettings(id self, SEL _cmd, id appLayout, id set
 }
 
 // Fixes 16.0 leftover app card flash on left edge after dismissing App Switcher (AUDIT-HOMEFLASH-0.6.8):
-// Hide cards during SBHomeToGridSwitcherModifier direction=0 (switcher->home) when effectively home
-// with SBAppSwitcherContinuousExposeSwitcherModifier.
-static double bp27_homeToGridOpacity(id self, SEL _cmd, long long role, id appLayout, NSUInteger index) {
+// Compute the slide distance against ALL cards' rendered right edges (not just the visible chain
+// starting at count-1), so every card glides smoothly completely off the left edge instead of
+// vanishing on frame 1 or stopping stuck at x=0..360.
+static double bp27_ceDistanceToLeadingEdge(id self, SEL _cmd, NSUInteger idx) {
+    double orig = gOrigCEDistLead
+        ? ((double (*)(id, SEL, NSUInteger))gOrigCEDistLead)(self, _cmd, idx)
+        : 0.0;
+    if (!BP27_SwitchEnabled("window_manager") || !BP27_SwitchEnabled("switcher_animations") ||
+        BP27_CurrentLiveMode() == BP27WindowingModeOff) {
+        return orig;
+    }
+    SEL fSel = @selector(frameForIndex:);
+    SEL sSel = @selector(scaleForIndex:);
+    SEL alSel = @selector(appLayouts);
+    SEL vbSel = NSSelectorFromString(@"switcherViewBounds");
+    SEL rtlSel = NSSelectorFromString(@"isRTLEnabled");
+    SEL hsSel = NSSelectorFromString(@"_horizontalSpacing");
+    if (![self respondsToSelector:fSel] || ![self respondsToSelector:sSel] || ![self respondsToSelector:alSel]) {
+        return orig;
+    }
+    NSArray *layouts = ((NSArray *(*)(id, SEL))objc_msgSend)(self, alSel);
+    NSUInteger count = [layouts isKindOfClass:[NSArray class]] ? layouts.count : 0;
+    if (count == 0) return orig;
+    CGRect bounds = [self respondsToSelector:vbSel]
+        ? ((CGRect (*)(id, SEL))objc_msgSend)(self, vbSel)
+        : CGRectMake(0, 0, 1194, 834);
+    BOOL rtl = [self respondsToSelector:rtlSel] && ((BOOL (*)(id, SEL))objc_msgSend)(self, rtlSel);
+    double gap = [self respondsToSelector:hsSel]
+        ? ((double (*)(id, SEL))objc_msgSend)(self, hsSel)
+        : 48.0;
+    if (!isfinite(gap) || gap < 0.0) gap = 48.0;
+    double best = orig;
+    for (NSUInteger i = 0; i < count; i++) {
+        CGRect f = ((CGRect (*)(id, SEL, NSUInteger))objc_msgSend)(self, fSel, i);
+        double sc = ((double (*)(id, SEL, NSUInteger))objc_msgSend)(self, sSel, i);
+        if (!isfinite(f.origin.x) || !isfinite(f.size.width) || !isfinite(sc) || sc <= 0.0) continue;
+        double cx = CGRectGetMidX(f);
+        double halfW = f.size.width * sc * 0.5;
+        double edge = rtl ? (bounds.size.width - (cx - halfW)) : (cx + halfW);
+        double d = edge + gap;
+        if (isfinite(d) && d > best) best = d;
+    }
+    return best;
+}
+
+// Fixes 1-frame unblurred Home Screen flash on 2->1 switcher dismiss (1a_tapout60 #16 @ 406.3ms):
+// Keep backdrop fully blurred (1.0) during SBHomeToGridSwitcherModifier dir=0 prepare phase (phase<=1),
+// then release to 0.0 during transitionWillUpdate (phase>=2) so the blur fades down smoothly from 1->0.
+static double bp27_homeToGridBackdropBlur(id self, SEL _cmd) {
+    double orig = 0.0;
+    if (gOrigHomeToGridBlur) {
+        orig = ((double (*)(id, SEL))gOrigHomeToGridBlur)(self, _cmd);
+    } else if (gHomeToGridSuper) {
+        struct objc_super sup = { self, gHomeToGridSuper };
+        orig = ((double (*)(struct objc_super *, SEL))objc_msgSendSuper)(&sup, _cmd);
+    }
     if (BP27_SwitchEnabled("window_manager") && BP27_SwitchEnabled("switcher_animations") &&
+        BP27_CurrentLiveMode() != BP27WindowingModeOff) {
+        SEL dirSel = @selector(direction);
+        SEL phSel = @selector(transitionPhase);
+        if ([self respondsToSelector:dirSel] && [self respondsToSelector:phSel]) {
+            long long dir = ((long long (*)(id, SEL))objc_msgSend)(self, dirSel);
+            unsigned long long phase = ((unsigned long long (*)(id, SEL))objc_msgSend)(self, phSel);
+            if (dir == 0 && phase <= 1) return 1.0;
+            if (dir == 0 && phase >= 2) return 0.0;
+            if (dir == 1 && phase <= 1) return 0.0;
+            if (dir == 1 && phase >= 2) return 1.0;
+        }
+    }
+    return orig;
+}
+
+static double bp27_homeToGridOpacity(id self, SEL _cmd, long long role, id appLayout, NSUInteger index) {
+    double orig = ((double (*)(id, SEL, long long, id, NSUInteger))gOrigHomeToGridOpacity)(self, _cmd, role, appLayout, index);
+    if (orig > 0.0 && BP27_SwitchEnabled("window_manager") && BP27_SwitchEnabled("switcher_animations") &&
         BP27_CurrentLiveMode() != BP27WindowingModeOff) {
         SEL dirSel = @selector(direction);
         SEL effSel = NSSelectorFromString(@"isEffectivelyHome");
         SEL mulSel = NSSelectorFromString(@"multitaskingModifier");
+        SEL fSel = @selector(frameForIndex:);
+        SEL sSel = @selector(scaleForIndex:);
+        SEL vbSel = NSSelectorFromString(@"switcherViewBounds");
         if ([self respondsToSelector:dirSel] && [self respondsToSelector:effSel] && [self respondsToSelector:mulSel]) {
             long long dir = ((long long (*)(id, SEL))objc_msgSend)(self, dirSel);
             BOOL effHome = ((BOOL (*)(id, SEL))objc_msgSend)(self, effSel);
             id multi = ((id (*)(id, SEL))objc_msgSend)(self, mulSel);
             Class ceMulti = objc_getClass("SBAppSwitcherContinuousExposeSwitcherModifier");
             if (dir == 0 && effHome && ceMulti && [multi isKindOfClass:ceMulti]) {
+                // Only suppress opacity as a safety net if the slid frame would still sit on screen.
+                if ([self respondsToSelector:fSel] && [self respondsToSelector:sSel] && [self respondsToSelector:vbSel]) {
+                    CGRect f = ((CGRect (*)(id, SEL, NSUInteger))objc_msgSend)(self, fSel, index);
+                    double sc = ((double (*)(id, SEL, NSUInteger))objc_msgSend)(self, sSel, index);
+                    CGRect bounds = ((CGRect (*)(id, SEL))objc_msgSend)(self, vbSel);
+                    if (isfinite(f.origin.x) && isfinite(f.size.width) && isfinite(sc) && sc > 0.0) {
+                        double w = f.size.width * sc, h = f.size.height * sc;
+                        CGRect rendered = CGRectMake(CGRectGetMidX(f) - w * 0.5, CGRectGetMidY(f) - h * 0.5, w, h);
+                        if (!CGRectIntersectsRect(rendered, bounds)) {
+                            return orig; // Already slid fully off-screen: keep visible so it slides smoothly!
+                        }
+                    }
+                }
                 return 0.0;
             }
         }
     }
-    return ((double (*)(id, SEL, long long, id, NSUInteger))gOrigHomeToGridOpacity)(self, _cmd, role, appLayout, index);
+    return orig;
 }
 
 // Fixes stock 16.0 lack of animation when dismissing App Switcher via empty-space tap or
@@ -1107,6 +1197,23 @@ void BP27_RegisterSwitcherLiveFixes(void) {
             BP27_ReplaceMethod(h2g, sOp, (IMP)bp27_homeToGridOpacity, "d@:q@Q", &gOrigHomeToGridOpacity);
             BP27_Log("livewm", @"hooked SBHomeToGridSwitcherModifier opacityForLayoutRole: (dismiss card flash fix)");
         }
+        SEL sBlur = NSSelectorFromString(@"homeScreenBackdropBlurProgress");
+        unsigned int mCount = 0;
+        Method *mlist = class_copyMethodList(h2g, &mCount);
+        BOOL ownBlur = NO;
+        if (mlist) {
+            for (unsigned int i = 0; i < mCount; i++) {
+                if (sel_isEqual(method_getName(mlist[i]), sBlur)) { ownBlur = YES; break; }
+            }
+            free(mlist);
+        }
+        if (ownBlur) {
+            BP27_ReplaceMethod(h2g, sBlur, (IMP)bp27_homeToGridBackdropBlur, "d@:", &gOrigHomeToGridBlur);
+        } else {
+            gHomeToGridSuper = class_getSuperclass(h2g);
+            class_addMethod(h2g, sBlur, (IMP)bp27_homeToGridBackdropBlur, "d@:");
+        }
+        BP27_Log("livewm", @"hooked SBHomeToGridSwitcherModifier homeScreenBackdropBlurProgress (1-frame Home flash fix)");
     }
 
     Class ceRoot = objc_getClass("SBContinuousExposeRootSwitcherModifier");
@@ -1137,6 +1244,11 @@ void BP27_RegisterSwitcherLiveFixes(void) {
             class_addMethod(ceSw, sTap, (IMP)bp27_ceTapOutsideToDismiss, "@@:@");
         }
         BP27_Log("livewm", @"hooked SBAppSwitcherContinuousExposeSwitcherModifier handleTapOutsideToDismissEvent: (tap-empty animated dismiss)");
+        SEL sDist = NSSelectorFromString(@"distanceToLeadingEdgeOfLeadingCardFromTrailingEdgeOfScreenWithVisibleIndexToStartSearch:");
+        if (class_getInstanceMethod(ceSw, sDist)) {
+            BP27_ReplaceMethod(ceSw, sDist, (IMP)bp27_ceDistanceToLeadingEdge, "d@:Q", &gOrigCEDistLead);
+            BP27_Log("livewm", @"hooked SBAppSwitcherContinuousExposeSwitcherModifier distanceToLeadingEdge... (smooth off-screen slide-out)");
+        }
     }
 
     int tok = 0;

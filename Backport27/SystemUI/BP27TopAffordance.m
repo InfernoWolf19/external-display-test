@@ -127,7 +127,7 @@ static void bp27_fire_ui_action(UIViewController *vc, const char *ivarName) {
     }
 }
 
-@interface BP27TopAffordanceControlsBridge : NSObject <BP27WindowControlsViewControllerDelegate>
+@interface BP27TopAffordanceControlsBridge : NSObject <BP27WindowControlsViewControllerDelegate, UIGestureRecognizerDelegate>
 @property (nonatomic, weak) UIViewController *affordanceVC;
 @end
 
@@ -255,6 +255,31 @@ static BOOL bp27_tile_window_to_zone(UIViewController *vc, BP27TilingZone zone) 
 - (void)windowControlsViewControllerDidTapMoveToDisplay:(BP27WindowControlsViewController *)controller {
     (void)controller;
     if (self.affordanceVC) bp27_fire_ui_action(self.affordanceVC, "_moveToDisplayAction");
+}
+- (BOOL)gestureRecognizerShouldBegin:(UIGestureRecognizer *)gr {
+    UIViewController *vc = self.affordanceVC;
+    UIView *host = gr.view;
+    if (!vc || !host) return NO;
+    CGPoint p = [gr locationInView:host];
+    CGFloat maxY = 44.0;
+    UIWindow *win = host.window;
+    if (win) {
+        CGRect inWin = [host convertRect:host.bounds toView:win];
+        CGFloat safeTop = MAX(host.safeAreaInsets.top, win.safeAreaInsets.top);
+        if (safeTop < 24.0) safeTop = 26.0;
+        if (inWin.origin.y < safeTop) maxY = (safeTop - inWin.origin.y) + 42.0;
+    }
+    if (p.y < 0.0 || p.y > maxY) return NO;
+    UIView *wrapper = objc_getAssociatedObject(vc, kBP27ControlsWrapperKey);
+    if (wrapper && !wrapper.hidden && CGRectContainsPoint(CGRectInset(wrapper.frame, -8.0, -8.0), p)) {
+        return NO;
+    }
+    return YES;
+}
+- (BOOL)gestureRecognizer:(UIGestureRecognizer *)gr
+shouldRecognizeSimultaneouslyWithGestureRecognizer:(UIGestureRecognizer *)other {
+    (void)gr; (void)other;
+    return YES;
 }
 - (void)bp27_handleDoubleTapToZoom:(UITapGestureRecognizer *)gr {
     if (gr.state != UIGestureRecognizerStateEnded) return;
@@ -404,13 +429,15 @@ static void bp27_sync_traffic_lights(UIViewController *vc) {
         }
     }
 
-    // Wire real 27.3.1 SBFlexibleWindowingDoubleTapTopOfWindowToZoomEnabled setting live.
+    // Wire real 27.3.1 SBFlexibleWindowingDoubleTapTopOfWindowToZoomEnabled across the full top strip
+    // of host (vc.view itself is only the tiny stock centered pill rect).
     BOOL wantDoubleTap = BP27_SwitchEnabled("top_affordance") &&
                          (BP27_CurrentLiveMode() != BP27WindowingModeOff) &&
                          CFPreferencesGetAppBooleanValue(CFSTR("SBFlexibleWindowingDoubleTapTopOfWindowToZoomEnabled"),
                                                          CFSTR("com.apple.springboard"), NULL);
     UITapGestureRecognizer *dt = objc_getAssociatedObject(vc, kBP27DoubleTapKey);
-    if (wantDoubleTap && !dt) {
+    if (wantDoubleTap && (!dt || dt.view != host)) {
+        if (dt && dt.view) [dt.view removeGestureRecognizer:dt];
         BP27TopAffordanceControlsBridge *bridge = objc_getAssociatedObject(vc, kBP27BridgeKey);
         if (!bridge) {
             bridge = [BP27TopAffordanceControlsBridge new];
@@ -421,7 +448,8 @@ static void bp27_sync_traffic_lights(UIViewController *vc) {
         dt.numberOfTapsRequired = 2;
         dt.cancelsTouchesInView = NO;
         dt.delaysTouchesBegan = NO;
-        [vc.view addGestureRecognizer:dt];
+        dt.delegate = bridge;
+        [host addGestureRecognizer:dt];
         objc_setAssociatedObject(vc, kBP27DoubleTapKey, dt, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     }
     if (dt && dt.enabled != wantDoubleTap) {
