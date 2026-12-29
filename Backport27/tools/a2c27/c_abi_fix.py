@@ -158,6 +158,31 @@ EXACT_FN_RET = {
     "_arc4random": "x",
     "_kdebug_trace": "x",
     "_objc_opt_self": "x",
+    # ext4 verified AAPCS64 return kinds
+    "_BSDispatchQueueCreateSerial": "x",
+    "_BSRectByLinearlyInterpolatingRects": "rect",
+    "_CGAffineTransformInvert": "sret48",
+    "_SBSConvertPointFromDisplayToNeighboringDisplay": "point",
+    "_SBSConvertRectFromDisplayToNeighboringDisplay": "rect",
+    "_SBStringFromTransitionPhase": "x",
+    "__SBShelfExpansionIndexFromAnimatableIdentifier": "x",
+    "_pow": "d",
+    "_tanh": "d",
+    # ext5 verified AAPCS64 return kinds
+    "_BSRectWithSize": "rect",
+    "_CGAffineTransformScale": "sret48",
+    "_CGRectIsEmpty": "x",
+    "_SBHPinViewWithinView": "x",
+    "_SBLayoutRoleIdentifierForRole": "x",
+    "_SBTraitsArbiterOrientationActuationEnabledForRole": "x",
+    "_SBTransformFromOrientationToOrientation": "sret48",
+    "_SBWTErrorCreate": "x",
+    "_UIRectCenteredIntegralRectScale": "rect",
+    "_XBInterfaceOrientationMaskForInterfaceOrientation": "x",
+    "_XBOppositeInterfaceOrientation": "x",
+    "__SBApplicationClassicModeIsClassic": "x",
+    "__SBStatusBarStyleFromLegacyStyle": "x",
+    "__WallpaperStyleForBackgroundStyle": "x",
 }
 
 
