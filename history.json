@@ -686,6 +686,15 @@
   "subject": "Backport27 Phase 3: SystemUIWindowingKit ObjC port (decoded 27.3.1 springs/glyphs/hover) + 6-hook SBTopAffordanceViewController",
   "version": "0.1.0+30.37ff28d"
  },
+ "com.infernowolf19.backport27:0.1.0+31.fc0e648": {
+  "date": "2026-12-29T01:08:13Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+31.fc0e648_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 31,
+  "sha": "fc0e64805e6deefe1385b086e050ac7ec1e739f5",
+  "subject": "Backport27 Phase 4: full 21-class SBMenuBar* subsystem + safe center strip + UIMainMenuSystem entry (retires live_overlay)",
+  "version": "0.1.0+31.fc0e648"
+ },
  "com.infernowolf19.backport27:0.1.0+4.93b11c2": {
   "date": "2026-12-28T23:19:12Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+4.93b11c2_iphoneos-arm64.deb",
