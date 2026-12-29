@@ -659,15 +659,6 @@
   "subject": "Backport27 Phase 2: 24-class SBWindowing* tree + 17/17 + 8/8 block-complete AutoLayout lift (4985 insns, 0 raw ptrs)",
   "version": "0.1.0+29.89bc943"
  },
- "com.infernowolf19.backport27:0.1.0+3.500ac47": {
-  "date": "2026-12-28T23:14:21Z",
-  "file": "debs/com.infernowolf19.backport27_0.1.0+3.500ac47_iphoneos-arm64.deb",
-  "package": "com.infernowolf19.backport27",
-  "run": 3,
-  "sha": "500ac4773be91f124fc475a22847b3c2af3b5501",
-  "subject": "Backport27BBD: use object_getIvar/object_setIvar in hook_updateClone for ARC",
-  "version": "0.1.0+3.500ac47"
- },
  "com.infernowolf19.backport27:0.1.0+30.37ff28d": {
   "date": "2026-12-29T01:04:03Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+30.37ff28d_iphoneos-arm64.deb",
@@ -991,6 +982,15 @@
   "sha": "357878554d6abaa738156c5391f2fc6ea6949885",
   "subject": "Backport27: fix 69 unregistered LIFT27_CSTR-as-SEL CALLSUPER/arg crashes + install live 16.0 compat shims (supportsMultiwindow, scrollAttr.frame, backlightController, initWithDebugName:)",
   "version": "0.1.0+63.3578785"
+ },
+ "com.infernowolf19.backport27:0.1.0+64.3afd98b": {
+  "date": "2026-12-29T12:50:47Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+64.3afd98b_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 64,
+  "sha": "3afd98b706cd587981d3815568b4d78d65119a65",
+  "subject": "Fix 16.0 SBSwitcherModifierEvent -type dispatch crash and add 5 16.0 lift compat shims",
+  "version": "0.1.0+64.3afd98b"
  },
  "com.infernowolf19.backport27:0.1.0+7.6b883d4": {
   "date": "2026-12-28T23:28:22Z",
