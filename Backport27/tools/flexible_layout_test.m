@@ -29,8 +29,23 @@ int main(void) {
                                                            itemsNeedingSizeSnapping:nil];
         CHECK(r1.isStripVisible);
         CHECK(r1.isDockVisible);
-        CHECK(r1.stageArea.origin.x > cfg.stripWidth);
-        CHECK(CGRectGetMaxY(r1.stageArea) < bounds.size.height - cfg.dockHeightWithPadding + 0.1);
+        CHECK(NEAR(r1.stageArea.origin.x, cfg.stripWidth, 0.001));
+        CHECK(NEAR(r1.stageArea.origin.y, cfg.statusBarHeight, 0.001));
+        CHECK(NEAR(r1.stageArea.size.width, bounds.size.width - cfg.stripWidth, 0.001));
+        CHECK(NEAR(r1.stageArea.size.height, bounds.size.height - cfg.statusBarHeight - cfg.dockHeightWithPadding, 0.001));
+
+        // box.origin.y < statusBarHeight * 0.5 -> top collapses to 0.0 (27.3.1 0x22a677f68)
+        CGRect topBox = CGRectMake(120, 10, 480, 520);
+        CGRect topStage = [ctl stageAreaForBoundingBox:topBox configuration:cfg effectiveStripWidth:cfg.stripWidth slideOverItem:nil];
+        CHECK(NEAR(topStage.origin.y, 0.0, 0.001));
+        CHECK(NEAR(topStage.size.height, bounds.size.height - cfg.dockHeightWithPadding, 0.001));
+
+        // prefersStripHidden (preferStripVisible == NO) keeps full width even when strip fits
+        BP27WindowingConfig *noStrip = [cfg copy];
+        noStrip.preferStripVisible = NO;
+        CGRect nsStage = [ctl stageAreaForBoundingBox:CGRectMake(120, 40, 480, 520) configuration:noStrip effectiveStripWidth:noStrip.stripWidth slideOverItem:nil];
+        CHECK(NEAR(nsStage.origin.x, 0.0, 0.001));
+        CHECK(NEAR(nsStage.size.width, bounds.size.width, 0.001));
 
         printf("2. full-screen window hides strip & dock and owns all 4 corners\n");
         BP27AutoLayoutItem *fs = [[BP27AutoLayoutItem alloc] initWithIdentifier:@"app.fs" size:bounds.size position:CGPointMake(bounds.size.width/2, bounds.size.height/2)];

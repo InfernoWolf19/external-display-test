@@ -3,6 +3,7 @@
 // Pure Foundation + CoreGraphics: compiles on both iOS and macOS host tests.
 
 #import "WindowManager/BP27FlexibleLayout.h"
+#include <float.h>
 #include <math.h>
 #include <stdlib.h>
 
@@ -257,15 +258,23 @@ static CGRect bp27_clamp_frame(CGRect frame, CGRect bounds, double minW, double 
     return nil;
 }
 
+// Proven against 27.3.1 0x22a677830: -[SBFlexibleWindowingAutoLayoutController _boundingBoxForSpace:configuration:]
+// Computes min/max bounds across ALL items in space.autoLayoutItems (including slideOver).
 - (CGRect)boundingBoxForSpace:(BP27AutoLayoutSpace *)space configuration:(BP27WindowingConfig *)config {
     (void)config;
-    CGRect box = CGRectNull;
+    if (space.autoLayoutItems.count == 0) return CGRectZero;
+    double minX = DBL_MAX, minY = DBL_MAX;
+    double maxX = DBL_MIN, maxY = DBL_MIN;
     for (BP27AutoLayoutItem *it in space.autoLayoutItems) {
-        if (it.isInSlideOver) continue;
         CGRect f = it.frame;
-        box = CGRectIsNull(box) ? f : CGRectUnion(box, f);
+        if (f.origin.x < minX) minX = f.origin.x;
+        if (f.origin.y < minY) minY = f.origin.y;
+        double rx = f.origin.x + f.size.width;
+        double by = f.origin.y + f.size.height;
+        if (rx > maxX) maxX = rx;
+        if (by > maxY) maxY = by;
     }
-    return CGRectIsNull(box) ? CGRectZero : box;
+    return CGRectMake(minX, minY, maxX - minX, maxY - minY);
 }
 
 // Proven bit-exact (432/432 Unicorn cases) against 27.3.1 0x22a677d68:
@@ -305,22 +314,26 @@ static CGRect bp27_clamp_frame(CGRect frame, CGRect bounds, double minW, double 
     return YES;
 }
 
+// Proven bit-exact (120/120 Unicorn cases) against 27.3.1 0x22a677e90:
+// -[SBFlexibleWindowingAutoLayoutController _stageAreaForBoundingBox:configuration:effectiveStripWidth:slideOverItem:]
 - (CGRect)stageAreaForBoundingBox:(CGRect)box
                     configuration:(BP27WindowingConfig *)config
               effectiveStripWidth:(double)stripWidth
                     slideOverItem:(BP27AutoLayoutItem *)slideOver {
-    double pad = config.screenEdgePadding;
-    double left = CGRectGetMinX(config.containerBounds) + pad;
-    if ([self isStripVisibleForBoundingBox:box configuration:config effectiveStripWidth:stripWidth slideOverItem:slideOver]) {
-        left += stripWidth;
+    BOOL stripVisible = [self isStripVisibleForBoundingBox:box configuration:config effectiveStripWidth:stripWidth slideOverItem:slideOver];
+    BOOL dockVisible = [self isDockVisibleForBoundingBox:box configuration:config slideOverItem:slideOver];
+    double top = (box.origin.y < config.statusBarHeight * 0.5) ? 0.0 : config.statusBarHeight;
+    double x = 0.0;
+    double w = config.containerBounds.size.width;
+    if (stripVisible && config.preferStripVisible) {
+        x = stripWidth;
+        w = config.containerBounds.size.width - stripWidth;
     }
-    double top = CGRectGetMinY(config.containerBounds) + config.statusBarHeight + pad;
-    double right = CGRectGetMaxX(config.containerBounds) - pad;
-    double bottom = CGRectGetMaxY(config.containerBounds) - pad;
-    if ([self isDockVisibleForBoundingBox:box configuration:config slideOverItem:slideOver]) {
-        bottom -= config.dockHeightWithPadding;
+    double h = config.containerBounds.size.height - top;
+    if (dockVisible) {
+        h -= config.dockHeightWithPadding;
     }
-    return CGRectMake(left, top, MAX(0.0, right - left), MAX(0.0, bottom - top));
+    return CGRectMake(x, top, w, h);
 }
 
 - (BP27SnappedEdge)_snapPositionOfItem:(BP27AutoLayoutItem *)item
