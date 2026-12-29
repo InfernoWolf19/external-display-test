@@ -41,16 +41,7 @@ static CFStringRef const kKeyStageHideStrips = CFSTR("BP27StageManagerHideStrips
 static CFStringRef const kKeyStageHideDock = CFSTR("BP27StageManagerHideDock");
 static CFStringRef const kKeyPrevNonStage = CFSTR("BP27PreviousNonStageWindowingMode");
 
-static NSString *const kKeyHideStripsExt = @"SBChamoisHideStripsExternal";
-static NSString *const kKeyHideDockExt = @"SBChamoisHideDockExternal";
-static NSString *const kKeyHideStripsBuiltIn = @"SBChamoisHideStrips";
-static NSString *const kKeyHideDockBuiltIn = @"SBChamoisHideDock";
 static NSString *const kKeyDoubleTapZoom = @"SBFlexibleWindowingDoubleTapTopOfWindowToZoomEnabled";
-static NSString *const kKeyRestoreWindows = @"SBFlexibleWindowingManualStageCreationShouldRestorePreviousOpenWindows";
-static NSString *const kKeyAutoStageExternal = @"SBFlexibleWindowingAutomaticStageCreationEnabledExternal";
-static NSString *const kKeySyncMirroring = @"SBShouldToggleExternalDisplayMirroringWhenWindowManagementStyleUpdates";
-static NSString *const kKeyCornerSwipes = @"SBFlexibleWindowingCornerSwipeGestureEnabled";
-static NSString *const kKeyMultiFingerGestures = @"SBFlexibleWindowingFourFiveFingerGesturesEnabled";
 
 typedef NS_ENUM(NSInteger, BP27WindowingMode) {
     BP27WindowingModeOff = 0,
@@ -70,6 +61,7 @@ static IMP gOrigHeightForRow;
 static IMP gOrigCEState;
 static IMP gOrigPrefsListSpecs;
 static IMP gOrigSetPrefVal;
+static IMP gOrigHSPadSpecs;
 static BOOL gHookedPrefsRoot;
 
 static bool bp27s_flag_off(const char *name, uint64_t *next, bool *last) {
@@ -518,7 +510,53 @@ static void bp27s_setContinuousExposeEnabled(id self, SEL _cmd, id value, id spe
     }
 }
 
+static id bp27s_custom_switch_specifier(NSString *title, NSString *specId, SEL setter, SEL getter, id target) {
+    Class PSSpec = NSClassFromString(@"PSSpecifier");
+    if (!PSSpec) return nil;
+    id spec = ((id (*)(id, SEL, id, id, SEL, SEL, Class, NSInteger, Class, BOOL))objc_msgSend)(
+        PSSpec,
+        @selector(preferenceSpecifierNamed:target:set:get:detail:cell:edit:),
+        title, target, setter, getter, Nil, 6, Nil, NO);
+    if (spec) {
+        ((void (*)(id, SEL, id, id))objc_msgSend)(spec, @selector(setProperty:forKey:), specId, @"id");
+    }
+    return spec;
+}
+
+// Inverted-polarity fix: UI toggle is "Show Recent Apps" / "Show Dock" (ON = visible, OFF = hidden).
+static id bp27s_getShowRecentApps(id self, SEL _cmd, id specifier) {
+    (void)self; (void)_cmd; (void)specifier;
+    return @(!bp27s_pref_bool(kKeyHideStrips, NO));
+}
+static void bp27s_setShowRecentApps(id self, SEL _cmd, id value, id specifier) {
+    (void)_cmd; (void)specifier;
+    BOOL hide = ![value boolValue];
+    bp27s_set_pref_bool(kKeyStageHideStrips, hide);
+    bp27s_set_pref_bool(kKeyHideStrips, hide);
+    notify_post(kModeChangedDarwin);
+    if ([self respondsToSelector:@selector(reloadSpecifiers)]) {
+        ((void (*)(id, SEL))objc_msgSend)(self, @selector(reloadSpecifiers));
+    }
+}
+static id bp27s_getShowDock(id self, SEL _cmd, id specifier) {
+    (void)self; (void)_cmd; (void)specifier;
+    return @(!bp27s_pref_bool(kKeyHideDock, NO));
+}
+static void bp27s_setShowDock(id self, SEL _cmd, id value, id specifier) {
+    (void)_cmd; (void)specifier;
+    BOOL hide = ![value boolValue];
+    bp27s_set_pref_bool(kKeyStageHideDock, hide);
+    bp27s_set_pref_bool(kKeyHideDock, hide);
+    notify_post(kModeChangedDarwin);
+    if ([self respondsToSelector:@selector(reloadSpecifiers)]) {
+        ((void (*)(id, SEL))objc_msgSend)(self, @selector(reloadSpecifiers));
+    }
+}
+
 static id bp27s_specifiers(id self, SEL _cmd) {
+    if ([self isKindOfClass:[UIViewController class]]) {
+        ((UIViewController *)self).title = @"Multitasking & Gestures";
+    }
     id origSpecs = ((id (*)(id, SEL))gOrigSpecifiers)(self, _cmd);
     if (!bp27s_on("native_settings") || ![origSpecs isKindOfClass:[NSArray class]]) {
         return origSpecs;
@@ -534,7 +572,7 @@ static id bp27s_specifiers(id self, SEL _cmd) {
     id modeGroup = bp27s_group_specifier(
         @"Multitasking",
         @"BP27_VISUAL_GROUP",
-        @"Choose how apps open and resize on iPad. Windowed Apps uses full-screen free-form overlapping windows with traffic-light controls and no forced strip. Stage Manager adds the Recent Apps strip.");
+        @"Full Screen Apps shows one app at a time. Windowed Apps enables overlapping windows with traffic-light controls. Stage Manager adds the Recent Apps strip.");
     id picker = bp27s_picker_specifier(self);
     if (modeGroup && picker) {
         [combined addObject:modeGroup];
@@ -542,7 +580,8 @@ static id bp27s_specifiers(id self, SEL _cmd) {
     }
 
     // Keep Apple's stock Stage Manager layout preview cell (Recent Apps / Dock) ONLY when in Stage Manager mode.
-    BOOL inStageManager = (bp27s_current_mode() == BP27WindowingModeStageManager);
+    BP27WindowingMode mode = bp27s_current_mode();
+    BOOL inStageManager = (mode == BP27WindowingModeStageManager);
     for (id spec in arr) {
         NSString *sid = bp27s_spec_id(spec);
         if ([sid isEqualToString:@"CONTINUOUS-EXPOSE-ENABLED-ON-IPAD"] || [sid isEqualToString:@"CONTINUOUS-EXPOSE-"]) {
@@ -554,23 +593,23 @@ static id bp27s_specifiers(id self, SEL _cmd) {
         [combined addObject:spec];
     }
 
+    // Only expose switches that are genuinely wired to live SpringBoard hooks (zero dead toggles).
     id optGroup = bp27s_group_specifier(
-        @"Multitasking & Gestures (iPadOS 27.3.1)",
+        @"Options",
         @"BP27_OPT_GROUP",
-        @"Stored under exact iPadOS 27.3.1 defaults keys in com.apple.springboard and applied live without respring.");
+        @"Every toggle here drives a live SpringBoard hook immediately. Additional 27.3.1 toggles will appear as their live hooks are lifted.");
     if (optGroup) {
-        NSArray *opts = @[
-            bp27s_switch_specifier(@"Recent Apps (Built-In)", kKeyHideStripsBuiltIn, NO, self),
-            bp27s_switch_specifier(@"Dock (Built-In)", kKeyHideDockBuiltIn, NO, self),
-            bp27s_switch_specifier(@"Double-Tap Window Top to Zoom", kKeyDoubleTapZoom, NO, self),
-            bp27s_switch_specifier(@"Restore Previous Windows", kKeyRestoreWindows, YES, self),
-            bp27s_switch_specifier(@"Corner Swipe Gestures", kKeyCornerSwipes, YES, self),
-            bp27s_switch_specifier(@"Four & Five-Finger Gestures", kKeyMultiFingerGestures, YES, self),
-            bp27s_switch_specifier(@"Auto-Create Stage on External Display", kKeyAutoStageExternal, NO, self),
-            bp27s_switch_specifier(@"Sync Mirroring on Mode Change", kKeySyncMirroring, YES, self),
-            bp27s_switch_specifier(@"Hide Recent Apps (External)", kKeyHideStripsExt, NO, self),
-            bp27s_switch_specifier(@"Hide Dock (External)", kKeyHideDockExt, NO, self),
-        ];
+        NSMutableArray *opts = [NSMutableArray array];
+        if (inStageManager) {
+            id showStrip = bp27s_custom_switch_specifier(@"Show Recent Apps", @"BP27_OPT_SHOW_STRIP", @selector(bp27s_setShowRecentApps:specifier:), @selector(bp27s_getShowRecentApps:), self);
+            id showDock = bp27s_custom_switch_specifier(@"Show Dock", @"BP27_OPT_SHOW_DOCK", @selector(bp27s_setShowDock:specifier:), @selector(bp27s_getShowDock:), self);
+            if (showStrip) [opts addObject:showStrip];
+            if (showDock) [opts addObject:showDock];
+        }
+        if (mode != BP27WindowingModeOff) {
+            id dt = bp27s_switch_specifier(@"Double-Tap Window Top to Zoom", kKeyDoubleTapZoom, NO, self);
+            if (dt) [opts addObject:dt];
+        }
         if (opts.count > 0) {
             [combined addObject:optGroup];
             [combined addObjectsFromArray:opts];
@@ -581,6 +620,27 @@ static id bp27s_specifiers(id self, SEL _cmd) {
     if (!iv) iv = class_getInstanceVariable(class_getSuperclass([self class]), "_specifiers");
     if (iv) object_setIvar(self, iv, combined);
     return combined;
+}
+
+static id bp27s_hsPadSpecifiers(id self, SEL _cmd) {
+    id orig = ((id (*)(id, SEL))gOrigHSPadSpecs)(self, _cmd);
+    if (!bp27s_on("native_settings") || ![orig isKindOfClass:[NSArray class]]) return orig;
+    NSMutableArray *filtered = [NSMutableArray array];
+    for (id spec in (NSArray *)orig) {
+        NSString *sid = bp27s_spec_id(spec);
+        if ([sid isEqualToString:@"MULTITASKING"] || [sid isEqualToString:@"CONTINUOUS_EXPOSE"]) {
+            continue;
+        }
+        NSString *name = [spec respondsToSelector:@selector(name)] ? ((id (*)(id, SEL))objc_msgSend)(spec, @selector(name)) : nil;
+        if ([name isKindOfClass:[NSString class]] && [name isEqualToString:@"Stage Manager"]) {
+            continue;
+        }
+        [filtered addObject:spec];
+    }
+    Ivar iv = class_getInstanceVariable([self class], "_specifiers");
+    if (!iv) iv = class_getInstanceVariable(class_getSuperclass([self class]), "_specifiers");
+    if (iv) object_setIvar(self, iv, filtered);
+    return filtered;
 }
 
 static UITableViewCell *bp27s_cellForRow(id self, SEL _cmd, UITableView *tv, NSIndexPath *indexPath) {
@@ -674,11 +734,11 @@ static id bp27s_prefsListSpecifiers(id self, SEL _cmd) {
     Class PSSpec = NSClassFromString(@"PSSpecifier");
     if (!dbsCtrl || !PSSpec) return orig;
 
-    // PSLinkCell = 2: standalone top-level Multitasking & Gestures pane matching iPadOS 27.3.1.
+    // PSLinkCell = 2: standalone top-level Multitasking & Gestures pane (no subtitle so sidebar never truncates).
     id row = ((id (*)(id, SEL, id, id, SEL, SEL, Class, NSInteger, Class, BOOL))objc_msgSend)(
         PSSpec,
         @selector(preferenceSpecifierNamed:target:set:get:detail:cell:edit:),
-        @"Multitasking & Gestures", self, NULL, @selector(bp27s_topLevelSubtitle:), dbsCtrl, 2, Nil, NO);
+        @"Multitasking & Gestures", self, NULL, NULL, dbsCtrl, 2, Nil, NO);
     if (!row) return orig;
     ((void (*)(id, SEL, id, id))objc_msgSend)(row, @selector(setProperty:forKey:), @"BP27_MULTITASKING_TOP_LEVEL", @"id");
     UIImage *icon = bp27s_multitasking_icon();
@@ -702,23 +762,12 @@ static id bp27s_prefsListSpecifiers(id self, SEL _cmd) {
     return mut;
 }
 
-static id bp27s_topLevelSubtitle(id self, SEL _cmd, id specifier) {
-    (void)self; (void)_cmd; (void)specifier;
-    switch (bp27s_current_mode()) {
-        case BP27WindowingModeStageManager: return @"Stage Manager";
-        case BP27WindowingModeWindowed:     return @"Windowed Apps";
-        case BP27WindowingModeOff:
-        default:                            return @"Full Screen Apps";
-    }
-}
-
 static void bp27s_install_if_ready(void) {
     @synchronized ([NSObject class]) {
         if (!gHookedPrefsRoot) {
             Class prefsRoot = objc_getClass("PSUIPrefsListController");
             if (prefsRoot) {
                 gHookedPrefsRoot = YES;
-                class_addMethod(prefsRoot, @selector(bp27s_topLevelSubtitle:), (IMP)bp27s_topLevelSubtitle, "@@:@");
                 bp27s_replace(prefsRoot, @selector(specifiers), (IMP)bp27s_prefsListSpecifiers, "@@:", &gOrigPrefsListSpecs);
                 os_log(gLog, "Backport27Settings: added top-level Multitasking & Gestures pane");
             }
@@ -729,6 +778,11 @@ static void bp27s_install_if_ready(void) {
         gHookedDBS = YES;
         gPickerCellClass = [BP27MultitaskingCardPickerCell class];
         (void)gPickerCellClass;
+
+        class_addMethod(dbsCtrl, @selector(bp27s_getShowRecentApps:), (IMP)bp27s_getShowRecentApps, "@@:@");
+        class_addMethod(dbsCtrl, @selector(bp27s_setShowRecentApps:specifier:), (IMP)bp27s_setShowRecentApps, "v@:@@");
+        class_addMethod(dbsCtrl, @selector(bp27s_getShowDock:), (IMP)bp27s_getShowDock, "@@:@");
+        class_addMethod(dbsCtrl, @selector(bp27s_setShowDock:specifier:), (IMP)bp27s_setShowDock, "v@:@@");
 
         bp27s_replace(dbsCtrl, @selector(setContinuousExposeEnabled:specifier:),
                       (IMP)bp27s_setContinuousExposeEnabled, "v@:@@", &gOrigSetCEEnabled);
@@ -742,11 +796,17 @@ static void bp27s_install_if_ready(void) {
                       (IMP)bp27s_heightForRow, "d@:@@", &gOrigHeightForRow);
 
         Class hsPadCtrl = objc_getClass("DBSHomeScreenPadListController");
-        if (hsPadCtrl && class_getInstanceMethod(hsPadCtrl, @selector(continuousExposeState:))) {
-            bp27s_replace(hsPadCtrl, @selector(continuousExposeState:),
-                          (IMP)bp27s_continuousExposeState, "@@:@", &gOrigCEState);
+        if (hsPadCtrl) {
+            if (class_getInstanceMethod(hsPadCtrl, @selector(continuousExposeState:))) {
+                bp27s_replace(hsPadCtrl, @selector(continuousExposeState:),
+                              (IMP)bp27s_continuousExposeState, "@@:@", &gOrigCEState);
+            }
+            if (class_getInstanceMethod(hsPadCtrl, @selector(specifiers))) {
+                bp27s_replace(hsPadCtrl, @selector(specifiers),
+                              (IMP)bp27s_hsPadSpecifiers, "@@:", &gOrigHSPadSpecs);
+            }
         }
-        os_log(gLog, "Backport27Settings: installed animated 3-card Multitasking picker + 10 27.3.1 toggles");
+        os_log(gLog, "Backport27Settings: installed Milestone A clean Multitasking & Gestures pane (zero dead toggles, fixed polarity)");
     }
 }
 

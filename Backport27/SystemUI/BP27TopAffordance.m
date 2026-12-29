@@ -1,19 +1,10 @@
 // BP27TopAffordance.m - LIVE hooks on 16.0's real SBTopAffordanceViewController.
-// In iPadOS 27.3.1, Apple removed SBTopAffordanceDotsView and unified SBTopAffordanceViewController
-// with SWKWindowControlsViewController (SystemUIWindowingKit).
-//
-// Live behavior (kill switch: Backport27.off.top_affordance):
-//   1. Mounts real traffic-light window controls (Close / Minimize / Full Screen / Tile / Move to Display)
-//      in the window's top-leading corner (trailing in RTL) on vc.view.superview
-//      (SBMedusaDecoratedDeviceApplicationSceneViewController's view), NOT offset right of the centered
-//      three-dots pill.
-//   2. Hides ALL stock 16.0 pill chrome (_dotsView, _pillContentsView, _pillBackgroundContainerView,
-//      _pillBackgroundView, _captureOnlyPillBackgroundView, _pillShadowView) whenever traffic lights
-//      are active, and restores them cleanly when disabled.
-//   3. Tracks ALL 16.0 hide/presence/dismiss paths (setHidden:, setHidden:forReason:animated:,
-//      affordancePresenceController:didChangeToPresence:, dismissAnimated:, viewDidDisappear:,
-//      viewDidLayoutSubviews) and resets interaction state + hides synchronously BEFORE firing
-//      _closeAction so zero blur capsule can ever linger across app close/reopen.
+// Milestone A fixes verified directly against device screenshots & Backport27.log:
+//   1. Mounts traffic lights BELOW the status bar safe area (never overlapping clock/date).
+//   2. Suppresses re-attachment for 0.85 s after Close / dismissAnimated: so viewDidLayoutSubviews
+//      cannot re-show a blurred capsule during close/reopen transitions.
+//   3. Eliminates 120 Hz layout thrashing (caches stock-pill hidden state, placement, and style).
+//   4. Hides all 6 stock 16.0 pill chrome views when traffic lights are active; restores when off.
 //
 // Zero hardcoded addresses. Zero dealloc/.cxx_destruct hooks.
 
@@ -23,18 +14,24 @@
 #import <UIKit/UIKit.h>
 #import <objc/message.h>
 #import <objc/runtime.h>
+#include <math.h>
 #include <notify.h>
 #include <unistd.h>
 
 extern BP27WindowingMode BP27_CurrentLiveMode(void);
 
-static const void *kBP27ControlsVCKey = &kBP27ControlsVCKey;
-static const void *kBP27ControlsWrapperKey = &kBP27ControlsWrapperKey;
+static const void *kBP27ControlsVCKey         = &kBP27ControlsVCKey;
+static const void *kBP27ControlsWrapperKey    = &kBP27ControlsWrapperKey;
 static const void *kBP27WrapperConstraintsKey = &kBP27WrapperConstraintsKey;
-static const void *kBP27WrapperHostKey = &kBP27WrapperHostKey;
-static const void *kBP27LastMenuArgsKey = &kBP27LastMenuArgsKey;
-static const void *kBP27BridgeKey = &kBP27BridgeKey;
-static const void *kBP27DoubleTapKey = &kBP27DoubleTapKey;
+static const void *kBP27WrapperTopConstraint  = &kBP27WrapperTopConstraint;
+static const void *kBP27WrapperHostKey        = &kBP27WrapperHostKey;
+static const void *kBP27LastMenuArgsKey       = &kBP27LastMenuArgsKey;
+static const void *kBP27BridgeKey             = &kBP27BridgeKey;
+static const void *kBP27DoubleTapKey          = &kBP27DoubleTapKey;
+static const void *kBP27ClosingUntilKey       = &kBP27ClosingUntilKey;
+static const void *kBP27StockHiddenStateKey   = &kBP27StockHiddenStateKey;
+static const void *kBP27LastPlacementKey      = &kBP27LastPlacementKey;
+static const void *kBP27LastStyleKey          = &kBP27LastStyleKey;
 
 static NSHashTable<UIViewController *> *gLiveAffordances;
 static IMP gOrigViewDidLoad;
@@ -57,8 +54,20 @@ static BOOL bp27_should_show_traffic_lights(void) {
     return (mode == BP27WindowingModeStageManager) && (access(p, F_OK) == 0);
 }
 
+static BOOL bp27_is_closing_suppressed(UIViewController *vc) {
+    NSNumber *until = objc_getAssociatedObject(vc, kBP27ClosingUntilKey);
+    return until && CFAbsoluteTimeGetCurrent() < until.doubleValue;
+}
+
+static void bp27_mark_closing(UIViewController *vc, double seconds) {
+    objc_setAssociatedObject(vc, kBP27ClosingUntilKey,
+                             @(CFAbsoluteTimeGetCurrent() + seconds),
+                             OBJC_ASSOCIATION_COPY_NONATOMIC);
+}
+
 static BOOL bp27_is_affordance_hidden(UIViewController *vc) {
     if (!vc || !vc.isViewLoaded) return YES;
+    if (bp27_is_closing_suppressed(vc)) return YES;
     if (!vc.view.superview || !vc.view.window) return YES;
     if (vc.view.hidden || vc.view.alpha <= 0.01) return YES;
     if ([vc respondsToSelector:@selector(isHidden)]) {
@@ -68,6 +77,10 @@ static BOOL bp27_is_affordance_hidden(UIViewController *vc) {
 }
 
 static void bp27_set_stock_pill_hidden(UIViewController *vc, BOOL hide) {
+    NSNumber *prev = objc_getAssociatedObject(vc, kBP27StockHiddenStateKey);
+    if (prev && prev.boolValue == hide) return;
+    objc_setAssociatedObject(vc, kBP27StockHiddenStateKey, @(hide), OBJC_ASSOCIATION_COPY_NONATOMIC);
+
     static const char *const kPillIvars[] = {
         "_dotsView",
         "_pillContentsView",
@@ -100,6 +113,7 @@ static void bp27_hide_and_reset_wrapper(UIViewController *vc, BOOL detach) {
             NSArray<NSLayoutConstraint *> *old = objc_getAssociatedObject(vc, kBP27WrapperConstraintsKey);
             if (old) [NSLayoutConstraint deactivateConstraints:old];
             objc_setAssociatedObject(vc, kBP27WrapperConstraintsKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+            objc_setAssociatedObject(vc, kBP27WrapperTopConstraint, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
             objc_setAssociatedObject(vc, kBP27WrapperHostKey, nil, OBJC_ASSOCIATION_ASSIGN);
             [wrapper removeFromSuperview];
         }
@@ -124,8 +138,8 @@ static void bp27_fire_ui_action(UIViewController *vc, const char *ivarName) {
     (void)controller;
     UIViewController *vc = self.affordanceVC;
     if (!vc) return;
-    // Hide & tear down blur synchronously BEFORE firing _closeAction so iOS 16.0
-    // CoreAnimation cannot snapshot a lingering CABackdropLayer during close/reopen.
+    // Block viewDidLayoutSubviews from re-attaching the blur capsule mid-close animation.
+    bp27_mark_closing(vc, 0.85);
     bp27_hide_and_reset_wrapper(vc, YES);
     bp27_fire_ui_action(vc, "_closeAction");
 }
@@ -133,6 +147,7 @@ static void bp27_fire_ui_action(UIViewController *vc, const char *ivarName) {
     (void)controller;
     UIViewController *vc = self.affordanceVC;
     if (!vc) return;
+    bp27_mark_closing(vc, 0.5);
     bp27_hide_and_reset_wrapper(vc, NO);
     bp27_fire_ui_action(vc, "_removeFromSetAction");
 }
@@ -160,10 +175,27 @@ static void bp27_fire_ui_action(UIViewController *vc, const char *ivarName) {
 }
 @end
 
+// Always clear the status bar clock (top ~24-28pt) when the window sits at the top edge of the screen.
+static CGFloat bp27_safe_top_offset(UIView *host) {
+    UIWindow *win = host.window;
+    if (!win) return 28.0;
+    CGRect inWin = [host convertRect:host.bounds toView:win];
+    CGFloat safeTop = MAX(host.safeAreaInsets.top, win.safeAreaInsets.top);
+    if (safeTop < 24.0) safeTop = 26.0;
+    if (inWin.origin.y < safeTop) {
+        return (safeTop - inWin.origin.y) + 4.0;
+    }
+    return 8.0;
+}
+
 static void bp27_attach_wrapper_to_host(UIViewController *vc, BP27WindowControlsWrapperView *wrapper, UIView *host) {
+    CGFloat wantTop = bp27_safe_top_offset(host);
     UIView *curHost = objc_getAssociatedObject(vc, kBP27WrapperHostKey);
     if (curHost == host && wrapper.superview == host) {
-        [host bringSubviewToFront:wrapper];
+        NSLayoutConstraint *topC = objc_getAssociatedObject(vc, kBP27WrapperTopConstraint);
+        if (topC && fabs(topC.constant - wantTop) > 0.5) {
+            topC.constant = wantTop;
+        }
         return;
     }
     NSArray<NSLayoutConstraint *> *old = objc_getAssociatedObject(vc, kBP27WrapperConstraintsKey);
@@ -178,16 +210,16 @@ static void bp27_attach_wrapper_to_host(UIViewController *vc, BP27WindowControls
     NSLayoutConstraint *hPin = rtl
         ? [wrapper.trailingAnchor constraintEqualToAnchor:host.trailingAnchor constant:-14.0]
         : [wrapper.leadingAnchor constraintEqualToAnchor:host.leadingAnchor constant:14.0];
-    // Anchor vertically in the top chrome band of the app window (never offscreen, never shifted center).
-    NSLayoutConstraint *vPin = [wrapper.topAnchor constraintEqualToAnchor:host.topAnchor constant:8.0];
+    NSLayoutConstraint *vPin = [wrapper.topAnchor constraintEqualToAnchor:host.topAnchor constant:wantTop];
     NSArray<NSLayoutConstraint *> *constraints = @[
         hPin,
         vPin,
         [wrapper.widthAnchor constraintEqualToConstant:96.0],
-        [wrapper.heightAnchor constraintEqualToConstant:32.0],
+        [wrapper.heightAnchor constraintEqualToConstant:30.0],
     ];
     [NSLayoutConstraint activateConstraints:constraints];
     objc_setAssociatedObject(vc, kBP27WrapperConstraintsKey, constraints, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    objc_setAssociatedObject(vc, kBP27WrapperTopConstraint, vPin, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     objc_setAssociatedObject(vc, kBP27WrapperHostKey, host, OBJC_ASSOCIATION_ASSIGN);
 }
 
@@ -202,6 +234,12 @@ static void bp27_sync_traffic_lights(UIViewController *vc) {
         return;
     }
 
+    if (bp27_is_closing_suppressed(vc)) {
+        bp27_hide_and_reset_wrapper(vc, YES);
+        bp27_set_stock_pill_hidden(vc, YES);
+        return;
+    }
+
     UIView *host = vc.view.superview;
     if (!host || !vc.view.window) {
         bp27_hide_and_reset_wrapper(vc, YES);
@@ -213,14 +251,16 @@ static void bp27_sync_traffic_lights(UIViewController *vc) {
         bridge.affordanceVC = vc;
         BP27WindowControlsViewController *controls = [[BP27WindowControlsViewController alloc] initWithElements:BP27WindowControlElementAll];
         controls.delegate = bridge;
-        controls.placement = ([UIApplication sharedApplication].userInterfaceLayoutDirection == UIUserInterfaceLayoutDirectionRightToLeft)
+        BP27WindowControlPlacement placement = ([UIApplication sharedApplication].userInterfaceLayoutDirection == UIUserInterfaceLayoutDirectionRightToLeft)
             ? BP27WindowControlPlacementTrailing
             : BP27WindowControlPlacementLeading;
+        controls.placement = placement;
         controls.supportsMoveToDisplay = (BP27_GetObjIvar(vc, "_moveToDisplayAction") != nil);
         wrapper = [[BP27WindowControlsWrapperView alloc] initWithWindowControlsView:controls.view];
         objc_setAssociatedObject(vc, kBP27BridgeKey, bridge, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
         objc_setAssociatedObject(vc, kBP27ControlsVCKey, controls, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
         objc_setAssociatedObject(vc, kBP27ControlsWrapperKey, wrapper, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+        objc_setAssociatedObject(vc, kBP27LastPlacementKey, @(placement), OBJC_ASSOCIATION_COPY_NONATOMIC);
     }
 
     bp27_attach_wrapper_to_host(vc, wrapper, host);
@@ -229,18 +269,31 @@ static void bp27_sync_traffic_lights(UIViewController *vc) {
     BOOL hidden = bp27_is_affordance_hidden(vc);
     if (hidden) {
         bp27_hide_and_reset_wrapper(vc, NO);
-    } else {
+    } else if (wrapper.hidden || wrapper.alpha < 0.99) {
         wrapper.hidden = NO;
         wrapper.alpha = 1.0;
     }
 
     BP27WindowControlsViewController *controls = objc_getAssociatedObject(vc, kBP27ControlsVCKey);
     if (controls) {
-        controls.placement = ([UIApplication sharedApplication].userInterfaceLayoutDirection == UIUserInterfaceLayoutDirectionRightToLeft)
+        BP27WindowControlPlacement placement = ([UIApplication sharedApplication].userInterfaceLayoutDirection == UIUserInterfaceLayoutDirectionRightToLeft)
             ? BP27WindowControlPlacementTrailing
             : BP27WindowControlPlacementLeading;
-        controls.supportsMoveToDisplay = (BP27_GetObjIvar(vc, "_moveToDisplayAction") != nil);
-        [controls updateAdaptiveStyle:vc.overrideUserInterfaceStyle adaptive:YES];
+        NSNumber *lastP = objc_getAssociatedObject(vc, kBP27LastPlacementKey);
+        if (!lastP || lastP.unsignedIntegerValue != placement) {
+            objc_setAssociatedObject(vc, kBP27LastPlacementKey, @(placement), OBJC_ASSOCIATION_COPY_NONATOMIC);
+            controls.placement = placement;
+        }
+        BOOL supportsMove = (BP27_GetObjIvar(vc, "_moveToDisplayAction") != nil);
+        if (controls.supportsMoveToDisplay != supportsMove) {
+            controls.supportsMoveToDisplay = supportsMove;
+        }
+        UIUserInterfaceStyle style = vc.overrideUserInterfaceStyle;
+        NSNumber *lastS = objc_getAssociatedObject(vc, kBP27LastStyleKey);
+        if (!lastS || lastS.integerValue != style) {
+            objc_setAssociatedObject(vc, kBP27LastStyleKey, @(style), OBJC_ASSOCIATION_COPY_NONATOMIC);
+            [controls updateAdaptiveStyle:style adaptive:YES];
+        }
     }
 
     // Wire real 27.3.1 SBFlexibleWindowingDoubleTapTopOfWindowToZoomEnabled setting live.
@@ -263,7 +316,7 @@ static void bp27_sync_traffic_lights(UIViewController *vc) {
         [vc.view addGestureRecognizer:dt];
         objc_setAssociatedObject(vc, kBP27DoubleTapKey, dt, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     }
-    if (dt) {
+    if (dt && dt.enabled != wantDoubleTap) {
         dt.enabled = wantDoubleTap;
     }
 }
@@ -280,10 +333,12 @@ static void bp27_ta_viewDidLayoutSubviews(UIViewController *self, SEL _cmd) {
         ((void (*)(id, SEL))gOrigViewDidLayout)(self, _cmd);
     }
     if (!BP27_SwitchEnabled("top_affordance")) return;
+    if (bp27_is_closing_suppressed(self)) return;
     bp27_sync_traffic_lights(self);
 }
 
 static void bp27_ta_viewDidDisappear(UIViewController *self, SEL _cmd, BOOL animated) {
+    bp27_mark_closing(self, 0.3);
     bp27_hide_and_reset_wrapper(self, YES);
     if (gOrigViewDidDisappear) {
         ((void (*)(id, SEL, BOOL))gOrigViewDidDisappear)(self, _cmd, animated);
@@ -293,8 +348,6 @@ static void bp27_ta_viewDidDisappear(UIViewController *self, SEL _cmd, BOOL anim
 static void bp27_ta_updateContextMenu(UIViewController *self, SEL _cmd,
                                       long long role, long long spaceCfg,
                                       long long floatingCfg, long long orientation, BOOL isZoomed) {
-    // Fix 16.0 bug where Zoom/Unzoom title lags one menu open behind:
-    // set _maximizationAction title BEFORE stock builds the UIMenu (matching 16.2/27.3.1 order).
     NSString *wantTitle = isZoomed ? @"Unzoom" : @"Zoom";
     if (BP27_SwitchEnabled("top_affordance")) {
         UIAction *maxAction = BP27_GetObjIvar(self, "_maximizationAction");
@@ -328,7 +381,7 @@ static void bp27_ta_setHidden(UIViewController *self, SEL _cmd, BOOL hidden) {
     ((void (*)(id, SEL, BOOL))gOrigSetHidden)(self, _cmd, hidden);
     if (hidden) {
         bp27_hide_and_reset_wrapper(self, NO);
-    } else {
+    } else if (!bp27_is_closing_suppressed(self)) {
         bp27_sync_traffic_lights(self);
     }
 }
@@ -347,7 +400,7 @@ static void bp27_ta_setHiddenForReason(UIViewController *self, SEL _cmd, BOOL hi
 static void bp27_ta_didChangeToPresence(UIViewController *self, SEL _cmd, id controller, long long presence) {
     ((void (*)(id, SEL, id, long long))gOrigDidChangePresence)(self, _cmd, controller, presence);
     if (!BP27_SwitchEnabled("top_affordance")) return;
-    if (presence != 0 || !bp27_should_show_traffic_lights()) {
+    if (presence != 0 || !bp27_should_show_traffic_lights() || bp27_is_closing_suppressed(self)) {
         bp27_hide_and_reset_wrapper(self, NO);
     } else {
         bp27_sync_traffic_lights(self);
@@ -361,7 +414,11 @@ static void bp27_ta_setOverrideStyle(UIViewController *self, SEL _cmd, long long
     ((void (*)(id, SEL, long long))gOrigSetOverrideStyle)(self, _cmd, style);
     BP27WindowControlsViewController *controls = objc_getAssociatedObject(self, kBP27ControlsVCKey);
     if (controls) {
-        [controls updateAdaptiveStyle:(UIUserInterfaceStyle)style adaptive:YES];
+        NSNumber *lastS = objc_getAssociatedObject(self, kBP27LastStyleKey);
+        if (!lastS || lastS.integerValue != style) {
+            objc_setAssociatedObject(self, kBP27LastStyleKey, @(style), OBJC_ASSOCIATION_COPY_NONATOMIC);
+            [controls updateAdaptiveStyle:(UIUserInterfaceStyle)style adaptive:YES];
+        }
     }
 }
 
@@ -374,7 +431,8 @@ static void bp27_ta_setHighlighted(UIViewController *self, SEL _cmd, BOOL highli
 }
 
 static void bp27_ta_dismissAnimated(UIViewController *self, SEL _cmd, BOOL animated) {
-    bp27_hide_and_reset_wrapper(self, NO);
+    bp27_mark_closing(self, 0.5);
+    bp27_hide_and_reset_wrapper(self, YES);
     ((void (*)(id, SEL, BOOL))gOrigDismissAnimated)(self, _cmd, animated);
 }
 
@@ -384,6 +442,8 @@ static void bp27_refresh_all_affordances(void) {
     NSArray<UIViewController *> *snapshot = gLiveAffordances.allObjects;
     for (UIViewController *vc in snapshot) {
         if (!vc) continue;
+        objc_setAssociatedObject(vc, kBP27ClosingUntilKey, nil, OBJC_ASSOCIATION_COPY_NONATOMIC);
+        objc_setAssociatedObject(vc, kBP27StockHiddenStateKey, nil, OBJC_ASSOCIATION_COPY_NONATOMIC);
         NSArray *args = objc_getAssociatedObject(vc, kBP27LastMenuArgsKey);
         if (args.count == 5 && [vc respondsToSelector:updateSel]) {
             ((void (*)(id, SEL, long long, long long, long long, long long, BOOL))objc_msgSend)(
@@ -459,5 +519,5 @@ void BP27_RegisterTopAffordanceSlice(void) {
         bp27_refresh_all_affordances();
     });
 
-    BP27_Log("topaff", @"registered live SBTopAffordanceViewController slice (10 hooks + top-leading corner mount + blur cleanup)");
+    BP27_Log("topaff", @"registered live SBTopAffordanceViewController slice (10 hooks + safe-area top + close blur suppression + style caching)");
 }

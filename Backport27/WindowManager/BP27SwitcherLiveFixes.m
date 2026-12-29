@@ -25,6 +25,7 @@
 #import <objc/message.h>
 #import <objc/runtime.h>
 #include <notify.h>
+#include <unistd.h>
 
 extern BP27FlexibleWindowingAutoLayoutController *BP27_SharedLayoutController(void);
 extern BP27WindowingSwitcherPersonality *BP27_SharedPersonality(void);
@@ -67,15 +68,23 @@ BP27WindowingMode BP27_CurrentLiveMode(void) {
 }
 
 static BOOL bp27_shouldPreferStripHidden(id self, SEL _cmd, id windowScene, long long orientation) {
-    if (BP27_SwitchEnabled("window_manager") && BP27_CurrentLiveMode() == BP27WindowingModeWindowed) {
-        return YES;
+    if (BP27_SwitchEnabled("window_manager")) {
+        BP27WindowingMode mode = BP27_CurrentLiveMode();
+        if (mode == BP27WindowingModeWindowed) return YES;
+        if (mode == BP27WindowingModeStageManager) {
+            return CFPreferencesGetAppBooleanValue(CFSTR("SBChamoisHideStrips"), CFSTR("com.apple.springboard"), NULL);
+        }
     }
     return ((BOOL (*)(id, SEL, id, long long))gOrigPreferStripHidden)(self, _cmd, windowScene, orientation);
 }
 
 static BOOL bp27_shouldPreferDockHidden(id self, SEL _cmd, id windowScene) {
-    if (BP27_SwitchEnabled("window_manager") && BP27_CurrentLiveMode() == BP27WindowingModeWindowed) {
-        return YES;
+    if (BP27_SwitchEnabled("window_manager")) {
+        BP27WindowingMode mode = BP27_CurrentLiveMode();
+        if (mode == BP27WindowingModeWindowed) return YES;
+        if (mode == BP27WindowingModeStageManager) {
+            return CFPreferencesGetAppBooleanValue(CFSTR("SBChamoisHideDock"), CFSTR("com.apple.springboard"), NULL);
+        }
     }
     return ((BOOL (*)(id, SEL, id))gOrigPreferDockHidden)(self, _cmd, windowScene);
 }
@@ -97,11 +106,13 @@ static BOOL bp27_rejectDropsWhenFull(id self, SEL _cmd) {
     return ((BOOL (*)(id, SEL))gOrigRejectDrops)(self, _cmd);
 }
 
-// Verified against 16.0 dsc160 _SBLayoutRoleMaskAppLayout (0x1c63e7f5c = 0x3f6 -> roles 1,2,4,5,6,7,8,9):
-// 7 non-center stage roles (1,2,5,6,7,8,9) are natively valid in 16.0, whereas 27.3.1 removed the 4-app cap.
+// Default 4 in Milestone A so stock 16.0 modifiers don't thrash/lag; opt-in 7 via Backport27.enable.seven_windows
+// until Milestone B/C replaces the layout/modifier pipeline with lifted 27.3.1 code.
 static unsigned long long bp27_maxAppsOnStage(id self, SEL _cmd) {
     if (BP27_SwitchEnabled("window_manager") && BP27_CurrentLiveMode() == BP27WindowingModeWindowed) {
-        return 7ULL;
+        char p[1024];
+        snprintf(p, sizeof(p), "%s/Backport27.enable.seven_windows", BP27_TmpDir());
+        if (access(p, F_OK) == 0) return 7ULL;
     }
     return ((unsigned long long (*)(id, SEL))gOrigMaxAppsOnStage)(self, _cmd);
 }
@@ -115,9 +126,14 @@ static double bp27_pinResizeMargin(id self, SEL _cmd) {
 }
 
 static double bp27_stripHideThreshold(id self, SEL _cmd, unsigned long long count, CGRect bounds, id attrs) {
-    if (BP27_SwitchEnabled("window_manager") && BP27_SwitchEnabled("lift_windowing") &&
-        BP27_CurrentLiveMode() == BP27WindowingModeWindowed) {
-        return 0.0; // Never pop strip automatically in Windowed Apps
+    if (BP27_SwitchEnabled("window_manager")) {
+        BP27WindowingMode mode = BP27_CurrentLiveMode();
+        if (mode == BP27WindowingModeWindowed) return 0.0; // Never pop strip in Windowed Apps
+        if (mode == BP27WindowingModeStageManager &&
+            !CFPreferencesGetAppBooleanValue(CFSTR("SBChamoisHideStrips"), CFSTR("com.apple.springboard"), NULL)) {
+            // Keep Stage Manager Recent Apps strip visible even on 11" portrait (834pt) when user has Show Recent Apps ON.
+            return 0.0;
+        }
     }
     return ((double (*)(id, SEL, unsigned long long, CGRect, id))gOrigStripHideThreshold)(self, _cmd, count, bounds, attrs);
 }
@@ -128,13 +144,14 @@ static id bp27_layoutAttrsForContainerBounds(id self, SEL _cmd,
                                             double statusBarHeight, BOOL requiresFullScreen,
                                             BOOL prefersStripHidden, BOOL prefersDockHidden,
                                             BOOL isEmbeddedDisplay) {
-    if (BP27_SwitchEnabled("window_manager") && BP27_CurrentLiveMode() == BP27WindowingModeWindowed) {
-        prefersStripHidden = YES;
-        prefersDockHidden = YES;
-        if (BP27_SwitchEnabled("lift_windowing") && !CGRectIsEmpty(bounds)) {
-            BP27WindowingSwitcherPersonality *p = BP27_SharedPersonality();
-            p.bounds = bounds;
-            if (p.windowingConfiguration) p.windowingConfiguration.containerBounds = bounds;
+    if (BP27_SwitchEnabled("window_manager")) {
+        BP27WindowingMode mode = BP27_CurrentLiveMode();
+        if (mode == BP27WindowingModeWindowed) {
+            prefersStripHidden = YES;
+            prefersDockHidden = YES;
+        } else if (mode == BP27WindowingModeStageManager) {
+            prefersStripHidden = CFPreferencesGetAppBooleanValue(CFSTR("SBChamoisHideStrips"), CFSTR("com.apple.springboard"), NULL);
+            prefersDockHidden = CFPreferencesGetAppBooleanValue(CFSTR("SBChamoisHideDock"), CFSTR("com.apple.springboard"), NULL);
         }
     }
     return ((id (*)(id, SEL, CGRect, CGRect, long long, double, double, BOOL, BOOL, BOOL, BOOL))gOrigLayoutAttrs)(
@@ -142,47 +159,48 @@ static id bp27_layoutAttrsForContainerBounds(id self, SEL _cmd,
         statusBarHeight, requiresFullScreen, prefersStripHidden, prefersDockHidden, isEmbeddedDisplay);
 }
 
-// LIVE bridge: feeds 16.0's real SBChamoisOverlappingController through our Unicorn-proven 27.3.1
-// BP27FlexibleWindowingAutoLayoutController _stageAreaForBoundingBox: calculation in Windowed Apps mode.
+// Cached stage-area bridge: avoids allocating BP27WindowingConfig + calling lifted 16 KB stack code
+// 120x/sec during scroll/drag when geometry has not changed (fixes Windowed Apps switcher lag).
 static id bp27_modelForPreferredModel(id self, SEL _cmd, id preferredModel, CGRect initialStageFrame,
                                       id layoutAttributes, id draggingItem, id modelBeforeDragging) {
     if (BP27_SwitchEnabled("window_manager") && BP27_CurrentLiveMode() == BP27WindowingModeWindowed && preferredModel) {
+        static CGRect sLastContainer;
+        static CGRect sLastInitial;
+        static CGRect sLastComputed;
         SEL boundsSel = @selector(containerBounds);
         if ([preferredModel respondsToSelector:boundsSel]) {
             CGRect container = ((CGRect (*)(id, SEL))objc_msgSend)(preferredModel, boundsSel);
             if (!CGRectIsEmpty(container)) {
-                BP27WindowingConfig *cfg = [BP27WindowingConfig defaultConfigForContainerBounds:container screenScale:2.0];
-                cfg.statusBarHeight = initialStageFrame.origin.y > 0.0 ? MIN(initialStageFrame.origin.y, 32.0) : 24.0;
-                cfg.dockHeightWithPadding = 0.0;
-                cfg.preferStripVisible = NO;
-                cfg.preferDockVisible = NO;
-                BP27FlexibleWindowingAutoLayoutController *ctl = BP27_SharedLayoutController();
-                CGRect computed = CGRectZero;
-                if (gAutoLayoutLiftReady && BP27_SwitchEnabled("lift_autolayout")) {
-                    BP27LiftRect lr = bp27_al_stageAreaForBoundingBox(
-                        (uint64_t)(uintptr_t)ctl,
-                        0ULL,
-                        (uint64_t)(uintptr_t)cfg,
-                        0,
-                        initialStageFrame.origin.x, initialStageFrame.origin.y,
-                        initialStageFrame.size.width, initialStageFrame.size.height,
-                        0.0);
-                    computed = CGRectMake(lr.x, lr.y, lr.w, lr.h);
+                if (CGRectEqualToRect(container, sLastContainer) && CGRectEqualToRect(initialStageFrame, sLastInitial) && !CGRectIsEmpty(sLastComputed)) {
+                    initialStageFrame = sLastComputed;
                 } else {
-                    computed = [ctl stageAreaForBoundingBox:initialStageFrame
-                                              configuration:cfg
-                                        effectiveStripWidth:0.0
-                                              slideOverItem:nil];
-                }
-                if (!CGRectIsEmpty(computed)) {
-                    if (!CGRectEqualToRect(initialStageFrame, computed)) {
-                        BP27_DebugLog("livewm", @"Windowed stage updated (%.0f,%.0f %.0fx%.0f) -> (%.0f,%.0f %.0fx%.0f)",
-                                      initialStageFrame.origin.x, initialStageFrame.origin.y,
-                                      initialStageFrame.size.width, initialStageFrame.size.height,
-                                      computed.origin.x, computed.origin.y,
-                                      computed.size.width, computed.size.height);
+                    BP27WindowingConfig *cfg = [BP27WindowingConfig defaultConfigForContainerBounds:container screenScale:2.0];
+                    cfg.statusBarHeight = initialStageFrame.origin.y > 0.0 ? MIN(initialStageFrame.origin.y, 32.0) : 24.0;
+                    cfg.dockHeightWithPadding = 0.0;
+                    cfg.preferStripVisible = NO;
+                    cfg.preferDockVisible = NO;
+                    BP27FlexibleWindowingAutoLayoutController *ctl = BP27_SharedLayoutController();
+                    CGRect computed = CGRectZero;
+                    if (gAutoLayoutLiftReady && BP27_SwitchEnabled("lift_autolayout")) {
+                        BP27LiftRect lr = bp27_al_stageAreaForBoundingBox(
+                            (uint64_t)(uintptr_t)ctl,
+                            0ULL,
+                            (uint64_t)(uintptr_t)cfg,
+                            0,
+                            initialStageFrame.origin.x, initialStageFrame.origin.y,
+                            initialStageFrame.size.width, initialStageFrame.size.height,
+                            0.0);
+                        computed = CGRectMake(lr.x, lr.y, lr.w, lr.h);
+                    } else {
+                        computed = [ctl stageAreaForBoundingBox:initialStageFrame
+                                                  configuration:cfg
+                                            effectiveStripWidth:0.0
+                                                  slideOverItem:nil];
                     }
-                    initialStageFrame = computed;
+                    sLastContainer = container;
+                    sLastInitial = initialStageFrame;
+                    sLastComputed = CGRectIsEmpty(computed) ? initialStageFrame : computed;
+                    initialStageFrame = sLastComputed;
                 }
             }
         }

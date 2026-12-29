@@ -200,6 +200,8 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
 @property (nonatomic, strong) UIContextMenuInteraction *menuInteraction;
 @property (nonatomic, strong, nullable) UIHoverGestureRecognizer *hoverGR;
 @property (nonatomic) BOOL presentingMenu;
+@property (nonatomic) BOOL hasAppliedStyle;
+@property (nonatomic) BOOL lastDarkStyle;
 @end
 
 @implementation BP27WindowControlsView
@@ -381,12 +383,17 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
     if (_adaptiveStyle == UIUserInterfaceStyleUnspecified) {
         dark = (self.traitCollection.userInterfaceStyle == UIUserInterfaceStyleDark);
     }
+    // Avoid rebuilding CABackdropLayer on every layoutSubviews (fixes 120 Hz switcher/drag lag & blur artifacts).
+    if (_hasAppliedStyle && _lastDarkStyle == dark) return;
+    _hasAppliedStyle = YES;
+    _lastDarkStyle = dark;
     _containerView.effect = [UIBlurEffect effectWithStyle:dark ? UIBlurEffectStyleSystemThinMaterialDark : UIBlurEffectStyleSystemThinMaterialLight];
     _containerView.layer.borderColor = [[UIColor whiteColor] colorWithAlphaComponent:dark ? 0.18 : 0.35].CGColor;
 }
 
 - (void)updateAdaptiveStyle:(UIUserInterfaceStyle)style adaptive:(BOOL)adaptive {
     (void)adaptive;
+    if (_hasAppliedStyle && _adaptiveStyle == style) return;
     _adaptiveStyle = style;
     [self _applyAdaptiveColors];
 }

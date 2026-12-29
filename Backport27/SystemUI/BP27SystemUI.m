@@ -25,7 +25,12 @@ static NSString *const kBP27MedusaEnabledKey = @"SBMedusaMultitaskingEnabled";
 static IMP gOrigSetChamoisEnabled;
 static IMP gOrigCCSetContinuousExposeEnabled;
 static IMP gOrigCCIsEverEnabled;
+static IMP gOrigCCIsEnabled;
+static IMP gOrigCCHideStrip;
+static IMP gOrigCCHideDock;
+static IMP gOrigCCVCViewDidLoad;
 static IMP gOrigCCAllowPresentation;
+static NSHashTable *gLiveCCViewControllers;
 static BOOL gCCHooked;
 
 static void bp27_hook_setChamoisEnabled(id self, SEL _cmd, BOOL enabled) {
@@ -45,6 +50,45 @@ static BOOL bp27_cc_isEverEnabled(id self, SEL _cmd) {
         return ((BOOL (*)(id, SEL))gOrigCCIsEverEnabled)(self, _cmd);
     }
     return NO;
+}
+
+// Verified in ce_module_objc.txt:154 — CC tile highlight reads isContinuousExposeEnabled directly.
+// Stage Manager tile MUST be OFF in Full Screen Apps (0) AND Windowed Apps (1), ON only in Stage Manager (2).
+static BOOL bp27_cc_isEnabled(id self, SEL _cmd) {
+    if (BP27_SwitchEnabled("smtoggle")) {
+        return BP27_CurrentLiveMode() == BP27WindowingModeStageManager;
+    }
+    return gOrigCCIsEnabled ? ((BOOL (*)(id, SEL))gOrigCCIsEnabled)(self, _cmd) : NO;
+}
+
+static BOOL bp27_cc_hideStrip(id self, SEL _cmd) {
+    if (BP27_SwitchEnabled("smtoggle")) {
+        return CFPreferencesGetAppBooleanValue(CFSTR("BP27StageManagerHideStrips"), CFSTR("com.apple.springboard"), NULL);
+    }
+    return gOrigCCHideStrip ? ((BOOL (*)(id, SEL))gOrigCCHideStrip)(self, _cmd) : NO;
+}
+
+static BOOL bp27_cc_hideDock(id self, SEL _cmd) {
+    if (BP27_SwitchEnabled("smtoggle")) {
+        return CFPreferencesGetAppBooleanValue(CFSTR("BP27StageManagerHideDock"), CFSTR("com.apple.springboard"), NULL);
+    }
+    return gOrigCCHideDock ? ((BOOL (*)(id, SEL))gOrigCCHideDock)(self, _cmd) : NO;
+}
+
+static void bp27_cc_vcViewDidLoad(id self, SEL _cmd) {
+    if (gOrigCCVCViewDidLoad) ((void (*)(id, SEL))gOrigCCVCViewDidLoad)(self, _cmd);
+    if (!gLiveCCViewControllers) gLiveCCViewControllers = [NSHashTable weakObjectsHashTable];
+    [gLiveCCViewControllers addObject:self];
+}
+
+static void bp27_refresh_all_cc_modules(void) {
+    if (!gLiveCCViewControllers) return;
+    SEL refreshSel = NSSelectorFromString(@"_refreshState");
+    for (id vc in gLiveCCViewControllers.allObjects) {
+        if (vc && [vc respondsToSelector:refreshSel]) {
+            ((void (*)(id, SEL))objc_msgSend)(vc, refreshSel);
+        }
+    }
 }
 
 // Routes CC toggle through BP27WindowingModeCoordinator + BP27WindowingMode so turning Stage Manager ON
@@ -118,7 +162,23 @@ static void bp27_install_cc_hooks_if_ready(void) {
         if (class_getInstanceMethod(ccCtrl, everSel)) {
             BP27_ReplaceMethod(ccCtrl, everSel, (IMP)bp27_cc_isEverEnabled, "B@:", &gOrigCCIsEverEnabled);
         }
-        BP27_Log("sysui", @"hooked ContinuousExposeModule (CC Stage Manager education gate bypassed)");
+        SEL isEnSel = NSSelectorFromString(@"isContinuousExposeEnabled");
+        if (class_getInstanceMethod(ccCtrl, isEnSel)) {
+            BP27_ReplaceMethod(ccCtrl, isEnSel, (IMP)bp27_cc_isEnabled, "B@:", &gOrigCCIsEnabled);
+        }
+        SEL hsSel = NSSelectorFromString(@"hideStrip");
+        if (class_getInstanceMethod(ccCtrl, hsSel)) {
+            BP27_ReplaceMethod(ccCtrl, hsSel, (IMP)bp27_cc_hideStrip, "B@:", &gOrigCCHideStrip);
+        }
+        SEL hdSel = NSSelectorFromString(@"hideDock");
+        if (class_getInstanceMethod(ccCtrl, hdSel)) {
+            BP27_ReplaceMethod(ccCtrl, hdSel, (IMP)bp27_cc_hideDock, "B@:", &gOrigCCHideDock);
+        }
+        Class ccVC = objc_getClass("SBContinuousExposeModuleViewController");
+        if (ccVC && class_getInstanceMethod(ccVC, @selector(viewDidLoad))) {
+            BP27_ReplaceMethod(ccVC, @selector(viewDidLoad), (IMP)bp27_cc_vcViewDidLoad, "v@:", &gOrigCCVCViewDidLoad);
+        }
+        BP27_Log("sysui", @"hooked ContinuousExposeModule (CC Stage Manager education bypass + accurate enabled/strip/dock state)");
     }
 }
 
@@ -184,10 +244,11 @@ void BP27_RegisterSystemUISlice(void) {
         exit(0);
     });
 
-    // Log native Settings windowing-mode changes for diagnostics.
+    // Log native Settings windowing-mode changes and refresh live Control Center tiles.
     int modeTok = 0;
     notify_register_dispatch("com.infernowolf19.backport27.windowing_mode_changed", &modeTok, dispatch_get_main_queue(), ^(int token) {
         (void)token;
+        bp27_refresh_all_cc_modules();
         BOOL chamois = CFPreferencesGetAppBooleanValue((__bridge CFStringRef)kBP27ChamoisEnabledKey, CFSTR("com.apple.springboard"), NULL);
         BOOL medusa = CFPreferencesGetAppBooleanValue((__bridge CFStringRef)kBP27MedusaEnabledKey, CFSTR("com.apple.springboard"), NULL);
         BP27_Log("sysui", @"native Settings updated windowing mode: medusa=%d chamois=%d", medusa ? 1 : 0, chamois ? 1 : 0);
