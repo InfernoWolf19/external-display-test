@@ -108,6 +108,35 @@ int main(void) {
         CHECK([rt itemWithIdentifier:@"app.tiny"].size.width >= cfg.minimumWindowWidth);
         CHECK([rt itemWithIdentifier:@"app.tiny"].size.height >= cfg.minimumWindowHeight);
 
+        printf("7. exact union occupied area + multi-window full occlusion + Slide-Over rule (27.3.1 CGRegion parity)\n");
+        // Two identical overlapping windows must occupy EXACTLY 1 window's area (never double-counted).
+        BP27AutoLayoutItem *ov1 = [[BP27AutoLayoutItem alloc] initWithIdentifier:@"ov1" size:CGSizeMake(500, 400) position:CGPointMake(500, 400)];
+        BP27AutoLayoutItem *ov2 = [[BP27AutoLayoutItem alloc] initWithIdentifier:@"ov2" size:CGSizeMake(500, 400) position:CGPointMake(500, 400)];
+        BP27AutoLayoutSpace *rov = [ctl spaceByPerformingFlexibleAutoLayoutWithSpace:[[BP27AutoLayoutSpace alloc] initWithItems:@[ov1, ov2]]
+                                                                       configuration:cfg options:0 itemsNeedingPositionSnapping:nil itemsNeedingSizeSnapping:nil];
+        double expectedAreaPct = (500.0 * 400.0) / (bounds.size.width * bounds.size.height);
+        CHECK(NEAR(rov.occupiedAreaPercentage, expectedAreaPct, 0.0005));
+
+        // Two front windows side-by-side together cover rear window (neither covers it alone).
+        BP27AutoLayoutItem *covL = [[BP27AutoLayoutItem alloc] initWithIdentifier:@"covL" size:CGSizeMake(320, 400) position:CGPointMake(460, 400)];
+        BP27AutoLayoutItem *covR = [[BP27AutoLayoutItem alloc] initWithIdentifier:@"covR" size:CGSizeMake(320, 400) position:CGPointMake(740, 400)];
+        BP27AutoLayoutItem *rear = [[BP27AutoLayoutItem alloc] initWithIdentifier:@"rear" size:CGSizeMake(520, 320) position:CGPointMake(600, 400)];
+        BP27AutoLayoutSpace *rcov = [ctl spaceByPerformingFlexibleAutoLayoutWithSpace:[[BP27AutoLayoutSpace alloc] initWithItems:@[covL, covR, rear]]
+                                                                        configuration:cfg options:0 itemsNeedingPositionSnapping:nil itemsNeedingSizeSnapping:nil];
+        CHECK([rcov itemWithIdentifier:@"rear"].isFullyOccluded);
+        CHECK([rcov itemWithIdentifier:@"rear"].isOverlapped);
+        CHECK([rcov itemWithIdentifier:@"rear"].sceneRelevancyHint == 2);
+
+        // Slide-Over in front of a non-Slide-Over window sets sceneRelevancyHint=1 without overlapped=YES (27.3.1 0x22a676e90).
+        BP27AutoLayoutItem *soItem = [[BP27AutoLayoutItem alloc] initWithIdentifier:@"so" size:CGSizeMake(320, 600) position:CGPointMake(900, 400)];
+        soItem.inSlideOver = YES;
+        BP27AutoLayoutItem *bg = [[BP27AutoLayoutItem alloc] initWithIdentifier:@"bg" size:CGSizeMake(600, 500) position:CGPointMake(650, 400)];
+        BP27AutoLayoutSpace *rso = [ctl spaceByPerformingFlexibleAutoLayoutWithSpace:[[BP27AutoLayoutSpace alloc] initWithItems:@[soItem, bg]]
+                                                                       configuration:cfg options:0 itemsNeedingPositionSnapping:nil itemsNeedingSizeSnapping:nil];
+        CHECK([rso itemWithIdentifier:@"bg"].sceneRelevancyHint == 1);
+        CHECK(![rso itemWithIdentifier:@"bg"].isOverlapped);
+        CHECK(![rso itemWithIdentifier:@"bg"].isFullyOccluded);
+
         printf(gFails ? "FAILED: %d check(s)\n" : "all flexible layout checks passed\n", gFails);
         return gFails ? 1 : 0;
     }

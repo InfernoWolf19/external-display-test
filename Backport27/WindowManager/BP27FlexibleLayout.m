@@ -19,6 +19,134 @@ static inline BOOL bp27_close(double a, double b, double tol) {
     return fabs(a - b) <= tol;
 }
 
+static int bp27_cmp_double(const void *a, const void *b) {
+    double da = *(const double *)a, db = *(const double *)b;
+    return (da > db) - (da < db);
+}
+
+typedef struct { double y0, y1; } BP27Interval;
+
+static int bp27_cmp_interval(const void *a, const void *b) {
+    const BP27Interval *ia = (const BP27Interval *)a;
+    const BP27Interval *ib = (const BP27Interval *)b;
+    if (ia->y0 != ib->y0) return (ia->y0 > ib->y0) - (ia->y0 < ib->y0);
+    return (ia->y1 > ib->y1) - (ia->y1 < ib->y1);
+}
+
+static inline BOOL bp27_rect_nonempty(CGRect r) {
+    return !CGRectIsNull(r) && !CGRectIsEmpty(r) && r.size.width > 0.0 && r.size.height > 0.0;
+}
+
+// Exact 2D rectangle-union area using x-slab decomposition (no double counting, pure C/CoreGraphics).
+static double bp27_rects_union_area(const CGRect *rects, NSUInteger count) {
+    if (count == 0) return 0.0;
+    double *xs = malloc(sizeof(double) * count * 2);
+    BP27Interval *ys = malloc(sizeof(BP27Interval) * count);
+    if (!xs || !ys) { free(xs); free(ys); return 0.0; }
+
+    NSUInteger xn = 0;
+    for (NSUInteger i = 0; i < count; i++) {
+        if (!bp27_rect_nonempty(rects[i])) continue;
+        xs[xn++] = rects[i].origin.x;
+        xs[xn++] = rects[i].origin.x + rects[i].size.width;
+    }
+    if (xn < 2) { free(xs); free(ys); return 0.0; }
+    qsort(xs, xn, sizeof(double), bp27_cmp_double);
+
+    double total = 0.0;
+    for (NSUInteger i = 0; i + 1 < xn; i++) {
+        double x0 = xs[i], x1 = xs[i + 1];
+        if (x1 - x0 <= 1e-12) continue;
+        NSUInteger yn = 0;
+        for (NSUInteger j = 0; j < count; j++) {
+            if (!bp27_rect_nonempty(rects[j])) continue;
+            if (rects[j].origin.x <= x0 + 1e-12 && (rects[j].origin.x + rects[j].size.width) >= x1 - 1e-12) {
+                ys[yn].y0 = rects[j].origin.y;
+                ys[yn].y1 = rects[j].origin.y + rects[j].size.height;
+                yn++;
+            }
+        }
+        if (yn == 0) continue;
+        qsort(ys, yn, sizeof(BP27Interval), bp27_cmp_interval);
+        double cur0 = ys[0].y0, cur1 = ys[0].y1, coveredY = 0.0;
+        for (NSUInteger k = 1; k < yn; k++) {
+            if (ys[k].y0 <= cur1) {
+                if (ys[k].y1 > cur1) cur1 = ys[k].y1;
+            } else {
+                coveredY += cur1 - cur0;
+                cur0 = ys[k].y0;
+                cur1 = ys[k].y1;
+            }
+        }
+        coveredY += cur1 - cur0;
+        total += (x1 - x0) * coveredY;
+    }
+    free(xs);
+    free(ys);
+    return total;
+}
+
+static BOOL bp27_rects_intersect_rect(const CGRect *rects, NSUInteger count, CGRect target) {
+    if (!bp27_rect_nonempty(target)) return NO;
+    for (NSUInteger i = 0; i < count; i++) {
+        if (!bp27_rect_nonempty(rects[i])) continue;
+        if (CGRectIntersectsRect(rects[i], target)) return YES;
+    }
+    return NO;
+}
+
+// Exact slab-by-slab coverage check: YES iff target is completely covered by union(rects[0..count-1]).
+static BOOL bp27_rects_cover_rect(const CGRect *rects, NSUInteger count, CGRect target) {
+    if (!bp27_rect_nonempty(target)) return YES;
+    if (count == 0) return NO;
+    double tx0 = target.origin.x, tx1 = tx0 + target.size.width;
+    double ty0 = target.origin.y, ty1 = ty0 + target.size.height;
+    double *xs = malloc(sizeof(double) * (count * 2 + 2));
+    BP27Interval *ys = malloc(sizeof(BP27Interval) * count);
+    if (!xs || !ys) { free(xs); free(ys); return NO; }
+
+    NSUInteger xn = 0;
+    xs[xn++] = tx0;
+    xs[xn++] = tx1;
+    for (NSUInteger i = 0; i < count; i++) {
+        if (!bp27_rect_nonempty(rects[i])) continue;
+        double rx0 = rects[i].origin.x, rx1 = rx0 + rects[i].size.width;
+        if (rx0 > tx0 && rx0 < tx1) xs[xn++] = rx0;
+        if (rx1 > tx0 && rx1 < tx1) xs[xn++] = rx1;
+    }
+    qsort(xs, xn, sizeof(double), bp27_cmp_double);
+
+    BOOL covered = YES;
+    for (NSUInteger i = 0; i + 1 < xn && covered; i++) {
+        double x0 = xs[i], x1 = xs[i + 1];
+        if (x1 - x0 <= 1e-12) continue;
+        NSUInteger yn = 0;
+        for (NSUInteger j = 0; j < count; j++) {
+            if (!bp27_rect_nonempty(rects[j])) continue;
+            if (rects[j].origin.x <= x0 + 1e-12 && (rects[j].origin.x + rects[j].size.width) >= x1 - 1e-12) {
+                double y0 = MAX(ty0, rects[j].origin.y);
+                double y1 = MIN(ty1, rects[j].origin.y + rects[j].size.height);
+                if (y1 > y0 + 1e-12) {
+                    ys[yn].y0 = y0;
+                    ys[yn].y1 = y1;
+                    yn++;
+                }
+            }
+        }
+        if (yn == 0) { covered = NO; break; }
+        qsort(ys, yn, sizeof(BP27Interval), bp27_cmp_interval);
+        double cur = ty0;
+        for (NSUInteger k = 0; k < yn; k++) {
+            if (ys[k].y0 > cur + 1e-9) { covered = NO; break; }
+            if (ys[k].y1 > cur) cur = ys[k].y1;
+        }
+        if (cur < ty1 - 1e-9) covered = NO;
+    }
+    free(xs);
+    free(ys);
+    return covered;
+}
+
 static CGRect bp27_clamp_frame(CGRect frame, CGRect bounds, double minW, double minH, double margin) {
     double maxW = MAX(minW, bounds.size.width);
     double maxH = MAX(minH, bounds.size.height);
@@ -395,44 +523,83 @@ static CGRect bp27_clamp_frame(CGRect frame, CGRect bounds, double minW, double 
     return mask;
 }
 
+// Matches 27.3.1 0x22a676d24: -[SBFlexibleWindowingAutoLayoutController _updateOcclusionStatusForItemsInSpace:containerBounds:]
+// Uses exact multi-rect union coverage (so 2+ front windows together can fully occlude a rear window)
+// and tracks Slide-Over separately from non-Slide-Over overlap state (matching 0x22a676e90..0x22a676ebc).
 - (void)_updateOcclusionForSpace:(BP27AutoLayoutSpace *)space {
     NSArray<BP27AutoLayoutItem *> *items = space.autoLayoutItems;
-    // Array order matches front-to-back z-order (index 0 = topmost, matching 27.3.1).
-    for (NSUInteger i = 0; i < items.count; i++) {
+    NSUInteger n = items.count;
+    if (n == 0) return;
+
+    CGRect bounds = space.configuration ? space.configuration.containerBounds : CGRectNull;
+    CGRect *allFront = malloc(sizeof(CGRect) * n);
+    CGRect *nonSOFront = malloc(sizeof(CGRect) * n);
+    if (!allFront || !nonSOFront) { free(allFront); free(nonSOFront); return; }
+    NSUInteger allCount = 0, nonSOCount = 0;
+
+    for (NSUInteger i = 0; i < n; i++) {
         BP27AutoLayoutItem *it = items[i];
         CGRect f = it.frame;
-        BOOL overlapped = NO;
-        BOOL fullyOccluded = NO;
-        for (NSUInteger j = 0; j < i; j++) {
-            CGRect front = items[j].frame;
-            if (CGRectIntersectsRect(f, front)) {
-                overlapped = YES;
-                if (CGRectContainsRect(front, f)) {
-                    fullyOccluded = YES;
-                    break;
+        if (allCount == 0) {
+            it.overlapped = NO;
+            it.fullyOccluded = NO;
+            it.sceneRelevancyHint = 0;
+        } else {
+            BOOL fullOcc = bp27_rects_cover_rect(allFront, allCount, f);
+            if (!fullOcc && bp27_rect_nonempty(bounds)) {
+                CGRect clipped = CGRectIntersection(f, bounds);
+                if (bp27_rect_nonempty(clipped) && bp27_rects_cover_rect(allFront, allCount, clipped)) {
+                    fullOcc = YES;
+                }
+            }
+            if (fullOcc) {
+                it.fullyOccluded = YES;
+                it.overlapped = YES;
+                it.sceneRelevancyHint = 2;
+            } else {
+                it.fullyOccluded = NO;
+                it.overlapped = NO;
+                it.sceneRelevancyHint = 0;
+            }
+            if (bp27_rects_intersect_rect(allFront, allCount, f)) {
+                if (it.sceneRelevancyHint != 2) {
+                    it.sceneRelevancyHint = 1;
+                }
+                if (!it.isInSlideOver && nonSOCount > 0 && bp27_rects_intersect_rect(nonSOFront, nonSOCount, f)) {
+                    it.overlapped = YES;
                 }
             }
         }
-        it.overlapped = overlapped;
-        it.fullyOccluded = fullyOccluded;
+        allFront[allCount++] = f;
+        if (!it.isInSlideOver) {
+            nonSOFront[nonSOCount++] = f;
+        }
     }
+    free(allFront);
+    free(nonSOFront);
 }
 
+// Matches 27.3.1 0x22a676fb8: -[SBFlexibleWindowingAutoLayoutController _updateOccupiedAreaForSpace:configuration:]
+// Uses exact clipped union area so overlapping windows are never double-counted.
 - (void)_updateOccupiedAreaForSpace:(BP27AutoLayoutSpace *)space configuration:(BP27WindowingConfig *)config {
     double stageTotal = config.containerBounds.size.width * config.containerBounds.size.height;
-    if (stageTotal <= 0.0) {
+    if (stageTotal <= 0.0 || space.autoLayoutItems.count == 0) {
         space.occupiedAreaPercentage = 0.0;
         return;
     }
-    // Simple exact-sum clamped to [0, 1] (matches occupied-area bound used for chrome auto-hide).
-    double sum = 0.0;
+    NSUInteger n = space.autoLayoutItems.count;
+    CGRect *clipped = malloc(sizeof(CGRect) * n);
+    if (!clipped) { space.occupiedAreaPercentage = 0.0; return; }
+    NSUInteger cn = 0;
     for (BP27AutoLayoutItem *it in space.autoLayoutItems) {
         CGRect vis = CGRectIntersection(it.frame, config.containerBounds);
-        if (!CGRectIsNull(vis)) {
-            sum += vis.size.width * vis.size.height;
+        if (bp27_rect_nonempty(vis)) {
+            clipped[cn++] = vis;
         }
     }
-    space.occupiedAreaPercentage = MIN(1.0, sum / stageTotal);
+    double unionArea = bp27_rects_union_area(clipped, cn);
+    free(clipped);
+    space.occupiedAreaPercentage = MIN(1.0, unionArea / stageTotal);
 }
 
 - (void)_updateOwnedRectCornersForSpace:(BP27AutoLayoutSpace *)space configuration:(BP27WindowingConfig *)config {
