@@ -479,15 +479,6 @@
   "subject": "DELTA-SWEEP Pass 9: the 2239 SpringBoard methods that exist only in 16.2 (1577 relevant): verdicts PORTED / NEEDED / CHAIN / UNREACHED / NOCALLER with the caller scan",
   "version": "0.7.9+415.85c4342"
  },
- "com.infernowolf19.backport27:0.1.0+10.22f4ac9": {
-  "date": "2026-12-28T23:37:23Z",
-  "file": "debs/com.infernowolf19.backport27_0.1.0+10.22f4ac9_iphoneos-arm64.deb",
-  "package": "com.infernowolf19.backport27",
-  "run": 10,
-  "sha": "22f4ac9ccd19fab8da177ad1d484d7c3bcc5e0bb",
-  "subject": "Backport27: use class method +[SBSceneManagerCoordinator mainDisplaySceneManager]",
-  "version": "0.1.0+10.22f4ac9"
- },
  "com.infernowolf19.backport27:0.1.0+11.ee05267": {
   "date": "2026-12-28T23:47:18Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+11.ee05267_iphoneos-arm64.deb",
@@ -1018,5 +1009,14 @@
   "sha": "d6c9e5ff5277901c20d41ac845814545bcb2c774",
   "subject": "Backport27: live-verified Stage Manager strip, Windowed Apps, 3-dot pill, close unblur crash fix & daemon logs",
   "version": "0.1.0+70.d6c9e5f"
+ },
+ "com.infernowolf19.backport27:0.1.0+71.f8a2348": {
+  "date": "2026-12-29T18:51:11Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+71.f8a2348_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 71,
+  "sha": "f8a23482c22feb586996cb034e6687409ce43983",
+  "subject": "Fix switcher dismiss animations, pill expand/menu, tiling pin, and 16.0 guards",
+  "version": "0.1.0+71.f8a2348"
  }
 }
