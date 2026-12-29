@@ -479,15 +479,6 @@
   "subject": "DELTA-SWEEP Pass 9: the 2239 SpringBoard methods that exist only in 16.2 (1577 relevant): verdicts PORTED / NEEDED / CHAIN / UNREACHED / NOCALLER with the caller scan",
   "version": "0.7.9+415.85c4342"
  },
- "com.infernowolf19.backport27:0.1.0+14.7f963b0": {
-  "date": "2026-12-29T00:06:29Z",
-  "file": "debs/com.infernowolf19.backport27_0.1.0+14.7f963b0_iphoneos-arm64.deb",
-  "package": "com.infernowolf19.backport27",
-  "run": 14,
-  "sha": "7f963b028985dc5822033eb24f1a865975ad8b8a",
-  "subject": "Backport27: port CC/Settings EverEnabled bypass + native 27.3.1 multitasking Settings UI",
-  "version": "0.1.0+14.7f963b0"
- },
  "com.infernowolf19.backport27:0.1.0+15.1857794": {
   "date": "2026-12-29T00:09:54Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+15.1857794_iphoneos-arm64.deb",
@@ -1018,5 +1009,14 @@
   "sha": "eb9e691a0c41785761cdb4df5492bcdda54d576b",
   "subject": "Mount full-screen traffic lights inline in status bar, shift _UIStatusBar leading region, add 27.3.1 status-bar double-tap zoom, fix menu preview clip & flexible grid half/third sizes",
   "version": "0.1.0+74.eb9e691"
+ },
+ "com.infernowolf19.backport27:0.1.0+75.6c06a98": {
+  "date": "2026-12-29T21:13:32Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+75.6c06a98_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 75,
+  "sha": "6c06a987da0e336c50292295869776e9bd164574",
+  "subject": "Anchor Move & Resize menu to full window so short windows do not clip menu rows",
+  "version": "0.1.0+75.6c06a98"
  }
 }
