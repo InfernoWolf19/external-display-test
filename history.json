@@ -767,6 +767,15 @@
   "subject": "Backport27: Slice 2 Display & Keyboard Focus pipeline (provider, controller, focus recovery)",
   "version": "0.1.0+4.93b11c2"
  },
+ "com.infernowolf19.backport27:0.1.0+40.6e17e86": {
+  "date": "2026-12-29T03:19:59Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+40.6e17e86_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 40,
+  "sha": "6e17e86aa107218cff655c3264f43fff320dcfce",
+  "subject": "Backport27 Wave 1: add batch_lift27 driver, lift SBWindowingStrip/FormatAdapter, upgrade live AutoLayout delta logs",
+  "version": "0.1.0+40.6e17e86"
+ },
  "com.infernowolf19.backport27:0.1.0+5.ba9f4be": {
   "date": "2026-12-28T23:21:49Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+5.ba9f4be_iphoneos-arm64.deb",
