@@ -578,6 +578,15 @@
   "subject": "Backport27: add verified 27.3.1 snap-padding, corner radius, and pair-resize defaults",
   "version": "0.1.0+19.6b8ffc9"
  },
+ "com.infernowolf19.backport27:0.1.0+20.ba68bb2": {
+  "date": "2026-12-29T00:20:52Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+20.ba68bb2_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 20,
+  "sha": "ba68bb247b7d7a4d37f85b69c461fc74f965d830",
+  "subject": "Backport27: parity matrix, canonical mode coordinator, live TopAffordance sync, and Settings strip/dock toggles",
+  "version": "0.1.0+20.ba68bb2"
+ },
  "com.infernowolf19.backport27:0.1.0+3.500ac47": {
   "date": "2026-12-28T23:14:21Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+3.500ac47_iphoneos-arm64.deb",
