@@ -794,6 +794,15 @@
   "subject": "Backport27 Wave 3: lift 85 27.3.1 Strip/Expose methods (1394 insns, 87/87 Unicorn, 16 live hooks)",
   "version": "0.1.0+42.93a8829"
  },
+ "com.infernowolf19.backport27:0.1.0+43.fb88534": {
+  "date": "2026-12-29T03:48:58Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+43.fb88534_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 43,
+  "sha": "fb8853452e8dba441c425d2d1c0e30e4e72a204a",
+  "subject": "Backport27 Wave 4 + a2c27 fix: preserve x19-x28 adrp, fold methname/const, lift 168 SBFluidSwitcher methods (127 live hooks)",
+  "version": "0.1.0+43.fb88534"
+ },
  "com.infernowolf19.backport27:0.1.0+5.ba9f4be": {
   "date": "2026-12-28T23:21:49Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+5.ba9f4be_iphoneos-arm64.deb",
