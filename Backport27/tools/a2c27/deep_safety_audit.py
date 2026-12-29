@@ -459,6 +459,17 @@ def main():
                 if hit:
                     issues.append(f"{name}:{fn}: raw ivar offset {hit[:90]}")
 
+    # Active Makefile .gen.c check: forbid BP27BlockDesc / _NSConcreteStackBlock without copy/dispose helpers
+    # outside verified synchronous non-escaping blocks (BP27AutoLayoutLift.gen.c).
+    mk = (ROOT / "Makefile").read_text()
+    active_gens = set(re.findall(r"WindowManager/Lifted/([\w.]+\.gen\.c)", mk))
+    for gname in sorted(active_gens):
+        if gname == "BP27AutoLayoutLift.gen.c":
+            continue
+        gsrc = (ROOT / "WindowManager" / "Lifted" / gname).read_text()
+        if ("BP27BlockDesc" in gsrc or "_NSConcreteStackBlock" in gsrc) and "copy_helper" not in gsrc:
+            issues.append(f"ACTIVE STACK-BLOCK UAF RISK: {gname} has BP27BlockDesc/_NSConcreteStackBlock without copy_helper/dispose_helper")
+
     # Duplicate hooks across all .m files
     seen = {}
     for mf in sorted(list((ROOT / "WindowManager").glob("BP27*.m")) + [ROOT / "SystemUI" / "BP27TopAffordance.m"]):

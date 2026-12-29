@@ -128,8 +128,8 @@ Class delta: `16.0` has `7` classes (`SBTopAffordanceDotView`, `SBTopAffordanceD
 
 ## 9. Option A Core Stability Architecture (Current Active Build)
 To eliminate blanket non-core hook blast radius, `NaN` geometry propagation (`CALayerInvalidGeometry`), and `CALLMSG`/`CALLSUPER` ABI mismatches on live `16.0` SpringBoard:
-- **Active compiled lifted waves (11 `.gen.c` files)**: `BP27AutoLayoutLift`, `BP27Wave1Lift`, `BP27SwitcherContainerLift`, `BP27MilestoneCLift`, `BP27Wave2Lift` (`80` live hooks), `BP27Wave3Lift` (`16`), `BP27Wave4Lift` (`95`), `BP27Wave5Lift` (`9`), `BP27Wave8Lift` (`44`), `BP27FullLift` (`302`), `BP27BlockLift` (`17`) — **563 live wave hooks** + `BP27AutoLayoutLift` (`17`m) + `BP27Wave1Lift` (`6`m) + `BP27SwitcherContainerLift` (`5`m) + `BP27MilestoneC`.
-- **Unwired blanket waves**: `BP27Wave7`, `BP27BigHooks`, and `BP27Ext..Ext23` unwired from `Backport27/Makefile` and `Backport27/WindowManager/BP27WindowManagerSlice.m`.
+- **Active compiled lifted waves (10 `.gen.c` files)**: `BP27AutoLayoutLift`, `BP27Wave1Lift`, `BP27SwitcherContainerLift`, `BP27MilestoneCLift`, `BP27Wave2Lift` (`80` live hooks), `BP27Wave3Lift` (`16`), `BP27Wave4Lift` (`95`), `BP27Wave5Lift` (`9`), `BP27Wave8Lift` (`44`), `BP27FullLift` (`302`) — **546 live wave hooks** + `BP27AutoLayoutLift` (`17`m) + `BP27Wave1Lift` (`6`m) + `BP27SwitcherContainerLift` (`5`m) + `BP27MilestoneC`.
+- **Unwired blanket / UAF-prone waves**: `BP27BlockLift` (escaping stack blocks without `copy_helper`/`dispose_helper`), `BP27Wave7`, `BP27BigHooks`, and `BP27Ext..Ext23` unwired from `Backport27/Makefile` and `Backport27/WindowManager/BP27WindowManagerSlice.m`.
 - **Runtime & ABI hardening**:
   - `105` `isfinite()` NaN/Inf guards with `BP27_Anomaly` + `gOrig` fallback across all `double`/`CGPoint`/`CGSize`/`CGRect`/`UIEdgeInsets` hooks.
   - Per-wave granular kill switches (`lift_wave2`, `lift_wave3`, `lift_wave4`, `lift_wave5`, `lift_wave8`, `lift_full`, `lift_blocks`) alongside `window_manager` and `lift_switcher`.
