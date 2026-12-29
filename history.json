@@ -587,6 +587,15 @@
   "subject": "Backport27: parity matrix, canonical mode coordinator, live TopAffordance sync, and Settings strip/dock toggles",
   "version": "0.1.0+20.ba68bb2"
  },
+ "com.infernowolf19.backport27:0.1.0+21.8b06a0f": {
+  "date": "2026-12-29T00:22:18Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+21.8b06a0f_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 21,
+  "sha": "8b06a0f745e2c35ed055f65a1a03b4cb42f1a31b",
+  "subject": "Backport27: exact 27.3.1 compacted frames (0.6 pull + scale rounding), dock drop margin, and updated parity matrix",
+  "version": "0.1.0+21.8b06a0f"
+ },
  "com.infernowolf19.backport27:0.1.0+3.500ac47": {
   "date": "2026-12-28T23:14:21Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+3.500ac47_iphoneos-arm64.deb",
