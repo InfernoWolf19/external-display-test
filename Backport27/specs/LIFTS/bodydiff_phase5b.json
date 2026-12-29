@@ -1,0 +1,1512 @@
+[
+  {
+    "class": "SBFluidSwitcherGestureManager",
+    "present_160": true,
+    "present_2731": true,
+    "count_160": 244,
+    "count_2731": 314,
+    "same_sig": [
+      "-.cxx_destruct",
+      "-_configureTransitionRequest:forGestureBegin:",
+      "-_currentFloatingAppLayout",
+      "-_currentLayoutState",
+      "-_currentUnlockedEnvironmentMode",
+      "-_deviceApplicationSceneEntityForFloatingApplicationGrabberTongue",
+      "-_edgeLocationIsOutsideFloatingApplicationGrabberFreeRegion:",
+      "-_firstFloatingAppLayout",
+      "-_floatingApplicationBounds",
+      "-_fluidSwitcherGestureTransactionClassForGestureType:",
+      "-_gestureTypeForGestureRecognizer:",
+      "-_grabberTongueForGestureRecognizer:",
+      "-_handleClickAndDragHomeGesture:",
+      "-_handleDeckSwitcherPanGesture:",
+      "-_handleFluidGesture:",
+      "-_handleHoverGesture:",
+      "-_handleScrunchGesture:",
+      "-_handleSwitcherGestureBegan:",
+      "-_handleSwitcherPanGestureBegan:",
+      "-_handleSwitcherPanGestureChanged:",
+      "-_handleSwitcherPanGestureEnded:",
+      "-_handleTapToBringItemContainerForward:",
+      "-_handleWindowDragGestureRecognizer:",
+      "-_hideGrabberAnimated:",
+      "-_indirectPresentFloatingAppGestureRecognizerForEdge:",
+      "-_isBannerOccludingRegionAtReferencePoint:",
+      "-_isTransactionRunningForGestureRecognizer:",
+      "-_setUpGestureRecognizers",
+      "-_shouldAllowDeckBottomEdgeGestureToRecognizeFromEdges:",
+      "-_shouldBeginBottomEdgePanGesture:",
+      "-_shouldBeginClickAndDragHomeGesture:",
+      "-_shouldBeginDeckInSwitcherPanGesture:",
+      "-_shouldBeginFloatingApplicationMoveGesture:",
+      "-_shouldBeginFloatingApplicationPresentGesture:",
+      "-_shouldBeginFluidScrunchGesture:",
+      "-_shouldBeginHoverGesture:",
+      "-_shouldBeginIndirectHomePanGesture:",
+      "-_shouldBeginLiveWindowResizeGesture:",
+      "-_shouldBeginSplitViewApplicationUnpinGesture:",
+      "-_shouldBeginTapToBringItemContainerForwardGesture:",
+      "-_shouldClickAndDragHomeGesture:receiveTouch:",
+      "-_shouldDeckInSwitcherPanGesture:receiveTouch:",
+      "-_shouldLiveResizeGesture:receiveTouch:",
+      "-_shouldLiveResizeItemContainerGestureWithPointer:receiveTouch:",
+      "-_shouldSceneResizeGesture:receiveTouch:",
+      "-_shouldSplitViewApplicationUnpinGesture:receiveTouch:",
+      "-_shouldSuppressEdgeProtect",
+      "-_shouldSuppressEdgeProtectToAllowSwipesImmediatelyAfterTransition",
+      "-_shouldTapToBringItemContainerForward:receiveTouch:",
+      "-_startFluidSwitcherTransactionForGestureRecognizer:",
+      "-_updateExclusionTrapezoidDebugView",
+      "-_updateHomeGrabberViewsWithAnimationMode:",
+      "-_updateSwitcherBottomEdgeGesturePresence",
+      "-_updateZStackParticipantWithReason:",
+      "-activeGestureTransaction",
+      "-additionalEdgeSpacingForHomeGrabberView:",
+      "-appSwitcherDefaults",
+      "-appSwitcherSettings",
+      "-clickAndDragHomeGestureRecognizer",
+      "-currentHomeGrabberViews",
+      "-customGestureRecognizerForGrabberTongue:",
+      "-dealloc",
+      "-deckGrabberTongue",
+      "-deckInSwitcherPanGestureRecognizer",
+      "-delayedHomeGrabberUpdateTimer",
+      "-delegate",
+      "-description",
+      "-descriptionBuilderWithMultilinePrefix:",
+      "-descriptionWithMultilinePrefix:",
+      "-displayItemLayoutAttributesCalculator",
+      "-dragAndDropManager:didBeginDraggingWindowWithSceneIdentifier:",
+      "-dragAndDropManager:didBeginGesture:",
+      "-dragAndDropManager:didEndGesture:",
+      "-dragAndDropManager:didPlatterizeWindowDragWithSceneIdentifier:",
+      "-dragAndDropManager:didUpdateGesture:",
+      "-dragAndDropManager:displayItemForDraggingWindowWithGestureRecognizer:",
+      "-dragAndDropManager:sourceViewProviderForDraggingWindowWithGestureRecognizer:",
+      "-dragAndDropManager:willEndDraggingWindowWithSceneIdentifier:",
+      "-dragAndDropWorkspaceTransaction",
+      "-edgeProtectFeedbackGenerator",
+      "-exclusionTrapezoidDebugView",
+      "-failMultitaskingGesturesForReason:",
+      "-fluidDragAndDropManager",
+      "-fluidScrunchGestureRecognizer",
+      "-fluidSwitcherGestureTransaction:didBeginGesture:",
+      "-fluidSwitcherGestureTransaction:didEndGesture:",
+      "-fluidSwitcherGestureTransaction:didUpdateGesture:",
+      "-gestureRecognizer:shouldBeRequiredToFailByGestureRecognizer:",
+      "-gestureRecognizer:shouldReceiveTouch:",
+      "-gestureRecognizer:shouldRecognizeSimultaneouslyWithGestureRecognizer:",
+      "-gestureRecognizer:shouldRequireFailureOfGestureRecognizer:",
+      "-gestureRecognizerShouldBegin:",
+      "-grabberTongue:shouldAllowSecondSwipeWithEdgeLocation:",
+      "-grabberTongue:shouldDismissTongueOnSecondSwipeWithEdgeLocation:",
+      "-grabberTongue:shouldReceiveTouch:",
+      "-grabberTongue:shouldShowTongueOnFirstSwipeWithEdgeLocation:",
+      "-grabberTongueBeganPulling:withDistance:andVelocity:andGesture:",
+      "-grabberTongueCanceledPulling:withDistance:andVelocity:andGesture:",
+      "-grabberTongueDidPresentInteractively:withDistance:andVelocity:",
+      "-grabberTongueEndedPulling:withDistance:andVelocity:andGesture:",
+      "-grabberTongueOrPullEnabled:forGestureRecognizer:",
+      "-grabberTongueUpdatedPulling:withDistance:andVelocity:andGesture:",
+      "-grabberTongueWillDismiss:",
+      "-grabberTongueWillPresent:",
+      "-grabberTongueWillPresentInteractively:withDistance:andVelocity:",
+      "-homeGestureBottomEdgeRecognizer",
+      "-homeGestureSettings",
+      "-homeGrabberSettings",
+      "-homeGrabberViewDidReceiveClick:",
+      "-hoverGestureRecognizer",
+      "-indirectBottomEdgePanGestureRecognizer",
+      "-indirectDismissFloatingApplicationGestureRecognizer",
+      "-indirectPanGestureRecognizerForGrabberTongue:",
+      "-indirectPanSystemGestureTypeForGrabberTongue:",
+      "-interactivelyPresentingTongue",
+      "-invalidate",
+      "-isDragAndDropTransactionRunning",
+      "-layoutStateTransitionCoordinator",
+      "-layoutStateTransitionCoordinator:transitionDidBeginWithTransitionContext:",
+      "-layoutStateTransitionCoordinator:transitionDidEndWithTransitionContext:",
+      "-leftEdgeFloatingAppGrabberTongue",
+      "-liveWindowResizeGestureRecognizer",
+      "-playedEdgeProtectHaptic",
+      "-relinquishHiddenAssertionForHomeGrabber:",
+      "-rightEdgeFloatingAppGrabberTongue",
+      "-sceneResizePanGestureRecognizer",
+      "-setActiveGestureTransaction:",
+      "-setAppSwitcherDefaults:",
+      "-setAppSwitcherSettings:",
+      "-setClickAndDragHomeGestureRecognizer:",
+      "-setCurrentHomeGrabberViews:",
+      "-setDeckGrabberTongue:",
+      "-setDeckInSwitcherPanGestureRecognizer:",
+      "-setDelayedHomeGrabberUpdateTimer:",
+      "-setDisplayItemLayoutAttributesCalculator:",
+      "-setEdgeProtectFeedbackGenerator:",
+      "-setExclusionTrapezoidDebugView:",
+      "-setFluidDragAndDropManager:",
+      "-setFluidScrunchGestureRecognizer:",
+      "-setHomeGestureSettings:",
+      "-setHomeGrabberSettings:",
+      "-setHoverGestureRecognizer:",
+      "-setIndirectBottomEdgePanGestureRecognizer:",
+      "-setIndirectDismissFloatingApplicationGestureRecognizer:",
+      "-setInteractivelyPresentingTongue:",
+      "-setLayoutStateTransitionCoordinator:",
+      "-setLeftEdgeFloatingAppGrabberTongue:",
+      "-setLiveWindowResizeGestureRecognizer:",
+      "-setPlayedEdgeProtectHaptic:",
+      "-setRightEdgeFloatingAppGrabberTongue:",
+      "-setSceneResizePanGestureRecognizer:",
+      "-setShouldRubberbandGrabberViewForReduceMotion:",
+      "-setSuppressionAssertions:",
+      "-setSwitcherContentController:",
+      "-setTapToBringItemContainerForwardGestureRecognizer:",
+      "-setUnpinSplitViewApplicationGestureRecognizer:",
+      "-setUsesHomeAffordanceRulesForGrabberTongue:",
+      "-setZStackParticipant:",
+      "-setZStackSystemAperturePolicyAssistant:",
+      "-shouldAllowAutoHideForHomeGrabberView:",
+      "-shouldAllowThinStyleForHomeGrabberView:",
+      "-shouldRubberbandGrabberViewForReduceMotion",
+      "-shouldSuppressTongueViewForGrabberTongue:",
+      "-succinctDescription",
+      "-succinctDescriptionBuilder",
+      "-suppressionAssertions",
+      "-switcherContentController",
+      "-switcherController",
+      "-takeHiddenAssertionForHomeGrabber:",
+      "-tapToBringItemContainerForwardGestureRecognizer",
+      "-unpinSplitViewApplicationGestureRecognizer",
+      "-usesHomeAffordanceRulesForGrabberTongue",
+      "-viewForSystemGestureRecognizer:",
+      "-zStackParticipant",
+      "-zStackParticipant:updatePreferences:",
+      "-zStackParticipantDidChange:",
+      "-zStackSystemAperturePolicyAssistant"
+    ],
+    "sig_changed": [],
+    "only_2731": [
+      {
+        "sel": "-_activationPolicyForParticipantsBelowWithHomeScreenVisible:appSwitcherVisible:applicationVisible:visibleElementCount:inTransition:",
+        "sig": "- (long long)_activationPolicyForParticipantsBelowWithHomeScreenVisible:(_Bool)visible appSwitcherVisible:(_Bool)visible applicationVisible:(_Bool)visible visibleElementCount:(unsigned long long)count inTransition:(_Bool)transition",
+        "va": null
+      },
+      {
+        "sel": "-_allowsBottomEdgeGestureWhileHomeScreenRootFolderPageControlIsScrubbing",
+        "sig": "- (_Bool)_allowsBottomEdgeGestureWhileHomeScreenRootFolderPageControlIsScrubbing",
+        "va": null
+      },
+      {
+        "sel": "-_appLayoutForHomeGrabberView:",
+        "sig": "- (id)_appLayoutForHomeGrabberView:(id)view",
+        "va": null
+      },
+      {
+        "sel": "-_areContinuousExposeStripsAvailableWithReason:",
+        "sig": "- (_Bool)_areContinuousExposeStripsAvailableWithReason:(out id *)reason",
+        "va": null
+      },
+      {
+        "sel": "-_areContinuousExposeStripsOccludedOrHiddenWithOutReason:",
+        "sig": "- (_Bool)_areContinuousExposeStripsOccludedOrHiddenWithOutReason:(out id *)reason",
+        "va": null
+      },
+      {
+        "sel": "-_clearAudioCategoryZStackPolicyAssistant",
+        "sig": "- (void)_clearAudioCategoryZStackPolicyAssistant",
+        "va": null
+      },
+      {
+        "sel": "-_clearPhysicalButtonZStackPolicyAssistant",
+        "sig": "- (void)_clearPhysicalButtonZStackPolicyAssistant",
+        "va": null
+      },
+      {
+        "sel": "-_clearSystemApertureZStackPolicyAssistantSuppression",
+        "sig": "- (void)_clearSystemApertureZStackPolicyAssistantSuppression",
+        "va": null
+      },
+      {
+        "sel": "-_continuousExposeStripEdge",
+        "sig": "- (unsigned long long)_continuousExposeStripEdge",
+        "va": null
+      },
+      {
+        "sel": "-_currentFlexibleWindowingAutoLayoutSpace",
+        "sig": "- (id)_currentFlexibleWindowingAutoLayoutSpace",
+        "va": null
+      },
+      {
+        "sel": "-_currentSlideOverConfiguration",
+        "sig": "- (struct SBDisplayItemSlideOverConfiguration { long long x0; double x1; struct CGSize { double x0; double x1; } x2; _Bool x3; _Bool x4; _Bool x5; })_currentSlideOverConfiguration",
+        "va": null
+      },
+      {
+        "sel": "-_edgeSwipeHitTestRectForItemContainer:forPointerTouch:",
+        "sig": "- (struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; })_edgeSwipeHitTestRectForItemContainer:(id)container forPointerTouch:(_Bool)touch",
+        "va": null
+      },
+      {
+        "sel": "-_gestureRecognizerFailed:",
+        "sig": "- (void)_gestureRecognizerFailed:(id)failed",
+        "va": null
+      },
+      {
+        "sel": "-_handleClickDownToBringItemContainerForward:",
+        "sig": "- (void)_handleClickDownToBringItemContainerForward:(id)forward",
+        "va": null
+      },
+      {
+        "sel": "-_handleContinuousExposeStripRevealGesture:",
+        "sig": "- (void)_handleContinuousExposeStripRevealGesture:(id)gesture",
+        "va": null
+      },
+      {
+        "sel": "-_handleSplitOrPairConfigurationTouchDownToShiftKeyboardFocus:",
+        "sig": "- (void)_handleSplitOrPairConfigurationTouchDownToShiftKeyboardFocus:(id)focus",
+        "va": null
+      },
+      {
+        "sel": "-_handleTapSplitViewHandle:",
+        "sig": "- (void)_handleTapSplitViewHandle:(id)handle",
+        "va": null
+      },
+      {
+        "sel": "-_hitTestStageItemContainerForUnpinGestureWithTouch:atGestureLocation:",
+        "sig": "- (id)_hitTestStageItemContainerForUnpinGestureWithTouch:(id)touch atGestureLocation:(struct CGPoint { double x0; double x1; })location",
+        "va": null
+      },
+      {
+        "sel": "-_innerLeftEdgeDragHitTestRectForItemContainer:forPointerTouch:",
+        "sig": "- (struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; })_innerLeftEdgeDragHitTestRectForItemContainer:(id)container forPointerTouch:(_Bool)touch",
+        "va": null
+      },
+      {
+        "sel": "-_innerRightEdgeDragHitTestRectForItemContainer:forPointerTouch:",
+        "sig": "- (struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; })_innerRightEdgeDragHitTestRectForItemContainer:(id)container forPointerTouch:(_Bool)touch",
+        "va": null
+      },
+      {
+        "sel": "-_isHomeAffordanceDoubleTapGestureEnabled",
+        "sig": "- (_Bool)_isHomeAffordanceDoubleTapGestureEnabled",
+        "va": null
+      },
+      {
+        "sel": "-_isHomeAffordanceHitTestRectForAppLayoutRelevant:",
+        "sig": "- (_Bool)_isHomeAffordanceHitTestRectForAppLayoutRelevant:(id)relevant",
+        "va": null
+      },
+      {
+        "sel": "-_isHomeAffordanceSingleTapGatingEnabled",
+        "sig": "- (_Bool)_isHomeAffordanceSingleTapGatingEnabled",
+        "va": null
+      },
+      {
+        "sel": "-_isHomeScreenRootFolderPageControlScrubbing",
+        "sig": "- (_Bool)_isHomeScreenRootFolderPageControlScrubbing",
+        "va": null
+      },
+      {
+        "sel": "-_isLiveResizeGestureWithinPreferredLiveResizeRegion",
+        "sig": "- (_Bool)_isLiveResizeGestureWithinPreferredLiveResizeRegion",
+        "va": null
+      },
+      {
+        "sel": "-_isLiveResizeGestureWithinTopEdgeResizeRegionForTouch",
+        "sig": "- (_Bool)_isLiveResizeGestureWithinTopEdgeResizeRegionForTouch",
+        "va": null
+      },
+      {
+        "sel": "-_isPointWithinAssistantIslandStageContent:",
+        "sig": "- (_Bool)_isPointWithinAssistantIslandStageContent:(struct CGPoint { double x0; double x1; })content",
+        "va": null
+      },
+      {
+        "sel": "-_isTouchLocationInSplitViewGutter:",
+        "sig": "- (_Bool)_isTouchLocationInSplitViewGutter:(struct CGPoint { double x0; double x1; })gutter",
+        "va": null
+      },
+      {
+        "sel": "-_isTouchLocationInWindowControlsFrame:",
+        "sig": "- (_Bool)_isTouchLocationInWindowControlsFrame:(struct CGPoint { double x0; double x1; })frame",
+        "va": null
+      },
+      {
+        "sel": "-_isUnpinGestureAllowedToMoveWindowsAtLocationInReferenceCoordinateSpace:withinUnstashLocationOnHomeScreen:",
+        "sig": "- (_Bool)_isUnpinGestureAllowedToMoveWindowsAtLocationInReferenceCoordinateSpace:(struct CGPoint { double x0; double x1; })space withinUnstashLocationOnHomeScreen:(_Bool)screen",
+        "va": null
+      },
+      {
+        "sel": "-_itemHasKeyboardFocus:",
+        "sig": "- (_Bool)_itemHasKeyboardFocus:(id)focus",
+        "va": null
+      },
+      {
+        "sel": "-_paddedHitTestRectForItemContainer:forPointerTouch:",
+        "sig": "- (struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; })_paddedHitTestRectForItemContainer:(id)container forPointerTouch:(_Bool)touch",
+        "va": null
+      },
+      {
+        "sel": "-_scenesForAppLayout:",
+        "sig": "- (id)_scenesForAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-_scenesForHomeGrabberView:",
+        "sig": "- (id)_scenesForHomeGrabberView:(id)view",
+        "va": null
+      },
+      {
+        "sel": "-_setUpButterflyGestureRecognizers",
+        "sig": "- (void)_setUpButterflyGestureRecognizers",
+        "va": null
+      },
+      {
+        "sel": "-_setUpChamoisGestureRecognizers",
+        "sig": "- (void)_setUpChamoisGestureRecognizers",
+        "va": null
+      },
+      {
+        "sel": "-_setUpFloatingApplicationGestureRecognizers",
+        "sig": "- (void)_setUpFloatingApplicationGestureRecognizers",
+        "va": null
+      },
+      {
+        "sel": "-_setUpScrunchGestureRecognizerIfNeeded",
+        "sig": "- (void)_setUpScrunchGestureRecognizerIfNeeded",
+        "va": null
+      },
+      {
+        "sel": "-_setUpWindowMoveClientGateGestureRecognizerIfNeeded",
+        "sig": "- (void)_setUpWindowMoveClientGateGestureRecognizerIfNeeded",
+        "va": null
+      },
+      {
+        "sel": "-_shouldAllowFloatingApplicationGesture:failureReason:",
+        "sig": "- (_Bool)_shouldAllowFloatingApplicationGesture:(id)gesture failureReason:(id *)reason",
+        "va": null
+      },
+      {
+        "sel": "-_shouldBeginBringItemContainerForwardGesture:type:",
+        "sig": "- (_Bool)_shouldBeginBringItemContainerForwardGesture:(id)gesture type:(unsigned long long)type",
+        "va": null
+      },
+      {
+        "sel": "-_shouldBeginClickDownToBringItemContainerForwardGesture:",
+        "sig": "- (_Bool)_shouldBeginClickDownToBringItemContainerForwardGesture:(id)gesture",
+        "va": null
+      },
+      {
+        "sel": "-_shouldBeginContinuousExposeStripOverflowGesture:",
+        "sig": "- (_Bool)_shouldBeginContinuousExposeStripOverflowGesture:(id)gesture",
+        "va": null
+      },
+      {
+        "sel": "-_shouldBeginContinuousExposeStripOverflowPanGesture:",
+        "sig": "- (_Bool)_shouldBeginContinuousExposeStripOverflowPanGesture:(id)gesture",
+        "va": null
+      },
+      {
+        "sel": "-_shouldBeginContinuousExposeStripRevealGesture:",
+        "sig": "- (_Bool)_shouldBeginContinuousExposeStripRevealGesture:(id)gesture",
+        "va": null
+      },
+      {
+        "sel": "-_shouldBeginSplitOrPairConfigurationTouchDownToShiftKeyboardFocusGesture:",
+        "sig": "- (_Bool)_shouldBeginSplitOrPairConfigurationTouchDownToShiftKeyboardFocusGesture:(id)gesture",
+        "va": null
+      },
+      {
+        "sel": "-_shouldBringItemContainerForwardGesture:receiveTouch:",
+        "sig": "- (_Bool)_shouldBringItemContainerForwardGesture:(id)gesture receiveTouch:(id)touch",
+        "va": null
+      },
+      {
+        "sel": "-_shouldClickDownToBringItemContainerForward:receiveTouch:",
+        "sig": "- (_Bool)_shouldClickDownToBringItemContainerForward:(id)forward receiveTouch:(id)touch",
+        "va": null
+      },
+      {
+        "sel": "-_shouldContinuousExposeStripOverflowPanGesture:receiveTouch:",
+        "sig": "- (_Bool)_shouldContinuousExposeStripOverflowPanGesture:(id)gesture receiveTouch:(id)touch",
+        "va": null
+      },
+      {
+        "sel": "-_shouldLiveResizeItemContainerGestureWithTouch:receiveTouch:allowedCorners:requiresVisibleCorner:allowedEdges:",
+        "sig": "- (_Bool)_shouldLiveResizeItemContainerGestureWithTouch:(id)touch receiveTouch:(id)touch allowedCorners:(unsigned long long)corners requiresVisibleCorner:(_Bool)corner allowedEdges:(unsigned long long)edges",
+        "va": null
+      },
+      {
+        "sel": "-_shouldProtectEdgeLocation:edge:",
+        "sig": "- (_Bool)_shouldProtectEdgeLocation:(double)location edge:(unsigned long long)edge",
+        "va": null
+      },
+      {
+        "sel": "-_shouldSplitOrPairConfigurationTouchDownToShiftKeyboardFocusGesture:receiveTouch:",
+        "sig": "- (_Bool)_shouldSplitOrPairConfigurationTouchDownToShiftKeyboardFocusGesture:(id)gesture receiveTouch:(id)touch",
+        "va": null
+      },
+      {
+        "sel": "-_shouldTapSplitViewHandleGesture:receiveTouch:",
+        "sig": "- (_Bool)_shouldTapSplitViewHandleGesture:(id)gesture receiveTouch:(id)touch",
+        "va": null
+      },
+      {
+        "sel": "-_shouldUserClickInAppInteractionGesture:receiveTouch:",
+        "sig": "- (_Bool)_shouldUserClickInAppInteractionGesture:(id)gesture receiveTouch:(id)touch",
+        "va": null
+      },
+      {
+        "sel": "-_slideOverDisplayItem",
+        "sig": "- (id)_slideOverDisplayItem",
+        "va": null
+      },
+      {
+        "sel": "-_slideOverLeafAppLayout",
+        "sig": "- (id)_slideOverLeafAppLayout",
+        "va": null
+      },
+      {
+        "sel": "-_tearDownButterflyGestureRecognizers",
+        "sig": "- (void)_tearDownButterflyGestureRecognizers",
+        "va": null
+      },
+      {
+        "sel": "-_tearDownChamoisGestureRecognizers",
+        "sig": "- (void)_tearDownChamoisGestureRecognizers",
+        "va": null
+      },
+      {
+        "sel": "-_tearDownFloatingApplicationGestureRecognizers",
+        "sig": "- (void)_tearDownFloatingApplicationGestureRecognizers",
+        "va": null
+      },
+      {
+        "sel": "-_tearDownWindowMoveClientGateGestureRecognizerIfNotNeeded",
+        "sig": "- (void)_tearDownWindowMoveClientGateGestureRecognizerIfNotNeeded",
+        "va": null
+      },
+      {
+        "sel": "-_touchIsWithinUnstashRegionOnHomeScreen:",
+        "sig": "- (_Bool)_touchIsWithinUnstashRegionOnHomeScreen:(id)screen",
+        "va": null
+      },
+      {
+        "sel": "-_touchLocationIsWithinSlideOverTongue:",
+        "sig": "- (_Bool)_touchLocationIsWithinSlideOverTongue:(double)tongue",
+        "va": null
+      },
+      {
+        "sel": "-_touchLocationIsWithinUnstashRegion:",
+        "sig": "- (_Bool)_touchLocationIsWithinUnstashRegion:(struct CGPoint { double x0; double x1; })region",
+        "va": null
+      },
+      {
+        "sel": "-_updateButterflyGestureRecognizerPresenceForWindowManagementContext:",
+        "sig": "- (void)_updateButterflyGestureRecognizerPresenceForWindowManagementContext:(id)context",
+        "va": null
+      },
+      {
+        "sel": "-_updateChamoisGestureRecognizerPresenceForWindowManagementContext:",
+        "sig": "- (void)_updateChamoisGestureRecognizerPresenceForWindowManagementContext:(id)context",
+        "va": null
+      },
+      {
+        "sel": "-_updateCurrentHomeGrabberViews",
+        "sig": "- (void)_updateCurrentHomeGrabberViews",
+        "va": null
+      },
+      {
+        "sel": "-_updateDeckSwitcherInSwitcherGesturePresence",
+        "sig": "- (void)_updateDeckSwitcherInSwitcherGesturePresence",
+        "va": null
+      },
+      {
+        "sel": "-_updateExclusionTrapezoidDebugKeyboardNotificationObservers",
+        "sig": "- (void)_updateExclusionTrapezoidDebugKeyboardNotificationObservers",
+        "va": null
+      },
+      {
+        "sel": "-_updateFloatingApplicationGestureRecognizerPresenceForWindowManagementContext:",
+        "sig": "- (void)_updateFloatingApplicationGestureRecognizerPresenceForWindowManagementContext:(id)context",
+        "va": null
+      },
+      {
+        "sel": "-_updateFluidDragAndDropManagerPresenceForWindowManagementContext:",
+        "sig": "- (void)_updateFluidDragAndDropManagerPresenceForWindowManagementContext:(id)context",
+        "va": null
+      },
+      {
+        "sel": "-_updateGestureDefaults",
+        "sig": "- (void)_updateGestureDefaults",
+        "va": null
+      },
+      {
+        "sel": "-_updateHomeAffordanceHitTestRects",
+        "sig": "- (void)_updateHomeAffordanceHitTestRects",
+        "va": null
+      },
+      {
+        "sel": "-_updateHomeAffordanceInteraction",
+        "sig": "- (void)_updateHomeAffordanceInteraction",
+        "va": null
+      },
+      {
+        "sel": "-_updateIndirectBottomEdgePanGesturePresence",
+        "sig": "- (void)_updateIndirectBottomEdgePanGesturePresence",
+        "va": null
+      },
+      {
+        "sel": "-_updateZStackPolicyAssistantsWithLayoutState:",
+        "sig": "- (void)_updateZStackPolicyAssistantsWithLayoutState:(id)state",
+        "va": null
+      },
+      {
+        "sel": "-_wantsWindowMoveClientGateRelationshipGestureRecognizer",
+        "sig": "- (_Bool)_wantsWindowMoveClientGateRelationshipGestureRecognizer",
+        "va": null
+      },
+      {
+        "sel": "-acquireSystemApertureSuppressionAssertionForBundleIdentifier:sceneIdentifier:",
+        "sig": "- (id)acquireSystemApertureSuppressionAssertionForBundleIdentifier:(id)identifier sceneIdentifier:(id)identifier",
+        "va": null
+      },
+      {
+        "sel": "-applicationController",
+        "sig": "- (id)applicationController",
+        "va": null
+      },
+      {
+        "sel": "-bannerManager:willDismissPresentable:withTransitionCoordinator:userInfo:",
+        "sig": "- (void)bannerManager:(id)manager willDismissPresentable:(id)presentable withTransitionCoordinator:(id)coordinator userInfo:(id)info",
+        "va": null
+      },
+      {
+        "sel": "-bannerManager:willPresentPresentable:withTransitionCoordinator:userInfo:",
+        "sig": "- (void)bannerManager:(id)manager willPresentPresentable:(id)presentable withTransitionCoordinator:(id)coordinator userInfo:(id)info",
+        "va": null
+      },
+      {
+        "sel": "-clickDownToBringItemContainerForwardGestureRecognizer",
+        "sig": "- (id)clickDownToBringItemContainerForwardGestureRecognizer",
+        "va": null
+      },
+      {
+        "sel": "-contentViewController",
+        "sig": "- (id)contentViewController",
+        "va": null
+      },
+      {
+        "sel": "-continuousExposeStripRevealGrabberTongue",
+        "sig": "- (id)continuousExposeStripRevealGrabberTongue",
+        "va": null
+      },
+      {
+        "sel": "-dragContinuousExposeStripOverflowGestureRecognizer",
+        "sig": "- (id)dragContinuousExposeStripOverflowGestureRecognizer",
+        "va": null
+      },
+      {
+        "sel": "-dynamicHysteresisForHomeGesturePanGestureRecognizer:",
+        "sig": "- (double)dynamicHysteresisForHomeGesturePanGestureRecognizer:(id)recognizer",
+        "va": null
+      },
+      {
+        "sel": "-exclusionTrapezoidKeyboardDidHideObserver",
+        "sig": "- (id)exclusionTrapezoidKeyboardDidHideObserver",
+        "va": null
+      },
+      {
+        "sel": "-exclusionTrapezoidKeyboardWillShowObserver",
+        "sig": "- (id)exclusionTrapezoidKeyboardWillShowObserver",
+        "va": null
+      },
+      {
+        "sel": "-failHomeGestureForReason:",
+        "sig": "- (void)failHomeGestureForReason:(id)reason",
+        "va": null
+      },
+      {
+        "sel": "-gestureRecognizer:shouldReceiveEvent:",
+        "sig": "- (_Bool)gestureRecognizer:(id)recognizer shouldReceiveEvent:(id)event",
+        "va": null
+      },
+      {
+        "sel": "-handleTransitionRequestForGestureComplete:",
+        "sig": "- (void)handleTransitionRequestForGestureComplete:(id)complete",
+        "va": null
+      },
+      {
+        "sel": "-handleTransitionRequestForGestureUpdate:",
+        "sig": "- (void)handleTransitionRequestForGestureUpdate:(id)update",
+        "va": null
+      },
+      {
+        "sel": "-homeAffordanceFrameForHomeAffordanceInteraction:",
+        "sig": "- (struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; })homeAffordanceFrameForHomeAffordanceInteraction:(id)interaction",
+        "va": null
+      },
+      {
+        "sel": "-homeAffordanceInteraction",
+        "sig": "- (id)homeAffordanceInteraction",
+        "va": null
+      },
+      {
+        "sel": "-homeGrabberViewDidFailToRecognizeDoubleTap:",
+        "sig": "- (void)homeGrabberViewDidFailToRecognizeDoubleTap:(id)tap",
+        "va": null
+      },
+      {
+        "sel": "-homeGrabberViewDidRecognizeDoubleTap:",
+        "sig": "- (void)homeGrabberViewDidRecognizeDoubleTap:(id)tap",
+        "va": null
+      },
+      {
+        "sel": "-indirectContinuousExposeStripOverflowGestureRecognizer",
+        "sig": "- (id)indirectContinuousExposeStripOverflowGestureRecognizer",
+        "va": null
+      },
+      {
+        "sel": "-indirectPanGestureSettings",
+        "sig": "- (id)indirectPanGestureSettings",
+        "va": null
+      },
+      {
+        "sel": "-initWithSwitcherController:delegate:applicationController:",
+        "sig": "- (id)initWithSwitcherController:(id)controller delegate:(id)delegate applicationController:(id)controller",
+        "va": null
+      },
+      {
+        "sel": "-isSwitcherForegroundActive",
+        "sig": "- (_Bool)isSwitcherForegroundActive",
+        "va": null
+      },
+      {
+        "sel": "-keyboardFocusController",
+        "sig": "- (id)keyboardFocusController",
+        "va": null
+      },
+      {
+        "sel": "-multitaskingGesturesRequireEducation",
+        "sig": "- (_Bool)multitaskingGesturesRequireEducation",
+        "va": null
+      },
+      {
+        "sel": "-multitaskingGesturesUserPreferenceIsOff",
+        "sig": "- (_Bool)multitaskingGesturesUserPreferenceIsOff",
+        "va": null
+      },
+      {
+        "sel": "-noteVisibleHomeAffordancesChanged",
+        "sig": "- (void)noteVisibleHomeAffordancesChanged",
+        "va": null
+      },
+      {
+        "sel": "-presentContinuousExposeStripRevealGrabberTongueImmediately",
+        "sig": "- (void)presentContinuousExposeStripRevealGrabberTongueImmediately",
+        "va": null
+      },
+      {
+        "sel": "-presentedSceneBackedBanners",
+        "sig": "- (id)presentedSceneBackedBanners",
+        "va": null
+      },
+      {
+        "sel": "-referenceScreenForHomeGrabberView:",
+        "sig": "- (id)referenceScreenForHomeGrabberView:(id)view",
+        "va": null
+      },
+      {
+        "sel": "-setApplicationController:",
+        "sig": "- (void)setApplicationController:(id)controller",
+        "va": null
+      },
+      {
+        "sel": "-setClickDownToBringItemContainerForwardGestureRecognizer:",
+        "sig": "- (void)setClickDownToBringItemContainerForwardGestureRecognizer:(id)recognizer",
+        "va": null
+      },
+      {
+        "sel": "-setContinuousExposeStripRevealGrabberTongue:",
+        "sig": "- (void)setContinuousExposeStripRevealGrabberTongue:(id)tongue",
+        "va": null
+      },
+      {
+        "sel": "-setDragContinuousExposeStripOverflowGestureRecognizer:",
+        "sig": "- (void)setDragContinuousExposeStripOverflowGestureRecognizer:(id)recognizer",
+        "va": null
+      },
+      {
+        "sel": "-setExclusionTrapezoidKeyboardDidHideObserver:",
+        "sig": "- (void)setExclusionTrapezoidKeyboardDidHideObserver:(id)observer",
+        "va": null
+      },
+      {
+        "sel": "-setExclusionTrapezoidKeyboardWillShowObserver:",
+        "sig": "- (void)setExclusionTrapezoidKeyboardWillShowObserver:(id)observer",
+        "va": null
+      },
+      {
+        "sel": "-setHomeAffordanceInteraction:",
+        "sig": "- (void)setHomeAffordanceInteraction:(id)interaction",
+        "va": null
+      },
+      {
+        "sel": "-setIndirectContinuousExposeStripOverflowGestureRecognizer:",
+        "sig": "- (void)setIndirectContinuousExposeStripOverflowGestureRecognizer:(id)recognizer",
+        "va": null
+      },
+      {
+        "sel": "-setIndirectPanGestureSettings:",
+        "sig": "- (void)setIndirectPanGestureSettings:(id)settings",
+        "va": null
+      },
+      {
+        "sel": "-setKeyboardFocusController:",
+        "sig": "- (void)setKeyboardFocusController:(id)controller",
+        "va": null
+      },
+      {
+        "sel": "-setMultitaskingGesturesRequireEducation:",
+        "sig": "- (void)setMultitaskingGesturesRequireEducation:(_Bool)education",
+        "va": null
+      },
+      {
+        "sel": "-setMultitaskingGesturesUserPreferenceIsOff:",
+        "sig": "- (void)setMultitaskingGesturesUserPreferenceIsOff:(_Bool)off",
+        "va": null
+      },
+      {
+        "sel": "-setPresentedSceneBackedBanners:",
+        "sig": "- (void)setPresentedSceneBackedBanners:(id)banners",
+        "va": null
+      },
+      {
+        "sel": "-setSplitOrPairConfigurationTouchDownToShiftKeyboardFocusGestureRecognizer:",
+        "sig": "- (void)setSplitOrPairConfigurationTouchDownToShiftKeyboardFocusGestureRecognizer:(id)recognizer",
+        "va": null
+      },
+      {
+        "sel": "-setTapSplitViewHandleGestureRecognizer:",
+        "sig": "- (void)setTapSplitViewHandleGestureRecognizer:(id)recognizer",
+        "va": null
+      },
+      {
+        "sel": "-setUserClickInAppInteractionGestureRecognizer:",
+        "sig": "- (void)setUserClickInAppInteractionGestureRecognizer:(id)recognizer",
+        "va": null
+      },
+      {
+        "sel": "-setWindowMoveClientGateRelationshipGestureRecognizer:",
+        "sig": "- (void)setWindowMoveClientGateRelationshipGestureRecognizer:(id)recognizer",
+        "va": null
+      },
+      {
+        "sel": "-setZStackAudioCategoryPolicyAssistant:",
+        "sig": "- (void)setZStackAudioCategoryPolicyAssistant:(id)assistant",
+        "va": null
+      },
+      {
+        "sel": "-setZStackPhysicalButtonPolicyAssistant:",
+        "sig": "- (void)setZStackPhysicalButtonPolicyAssistant:(id)assistant",
+        "va": null
+      },
+      {
+        "sel": "-settings:changedValueForKeyPath:",
+        "sig": "- (void)settings:(id)settings changedValueForKeyPath:(id)path",
+        "va": null
+      },
+      {
+        "sel": "-splitOrPairConfigurationTouchDownToShiftKeyboardFocusGestureRecognizer",
+        "sig": "- (id)splitOrPairConfigurationTouchDownToShiftKeyboardFocusGestureRecognizer",
+        "va": null
+      },
+      {
+        "sel": "-tapSplitViewHandleGestureRecognizer",
+        "sig": "- (id)tapSplitViewHandleGestureRecognizer",
+        "va": null
+      },
+      {
+        "sel": "-tickleContinuousExposeStripRevealGrabberTongueIfVisible",
+        "sig": "- (void)tickleContinuousExposeStripRevealGrabberTongueIfVisible",
+        "va": null
+      },
+      {
+        "sel": "-updateForWindowManagementContext:",
+        "sig": "- (void)updateForWindowManagementContext:(id)context",
+        "va": null
+      },
+      {
+        "sel": "-userClickInAppInteractionGestureRecognizer",
+        "sig": "- (id)userClickInAppInteractionGestureRecognizer",
+        "va": null
+      },
+      {
+        "sel": "-windowMoveClientGateGestureRecognizer",
+        "sig": "- (id)windowMoveClientGateGestureRecognizer",
+        "va": null
+      },
+      {
+        "sel": "-windowMoveClientGateRelationshipGestureRecognizer",
+        "sig": "- (id)windowMoveClientGateRelationshipGestureRecognizer",
+        "va": null
+      },
+      {
+        "sel": "-windowSceneForSystemApertureZStackPolicyAssistant:",
+        "sig": "- (id)windowSceneForSystemApertureZStackPolicyAssistant:(id)assistant",
+        "va": null
+      },
+      {
+        "sel": "-zStackAudioCategoryPolicyAssistant",
+        "sig": "- (id)zStackAudioCategoryPolicyAssistant",
+        "va": null
+      },
+      {
+        "sel": "-zStackParticipant:updateZOrderPreferences:",
+        "sig": "- (void)zStackParticipant:(id)participant updateZOrderPreferences:(id)preferences",
+        "va": null
+      },
+      {
+        "sel": "-zStackPhysicalButtonPolicyAssistant",
+        "sig": "- (id)zStackPhysicalButtonPolicyAssistant",
+        "va": null
+      }
+    ],
+    "only_160": [
+      {
+        "sel": "-_areContinuousExposeStripsHidden",
+        "sig": "- (_Bool)_areContinuousExposeStripsHidden",
+        "va": null
+      },
+      {
+        "sel": "-_areContinuousExposeStripsOccluded",
+        "sig": "- (_Bool)_areContinuousExposeStripsOccluded",
+        "va": null
+      },
+      {
+        "sel": "-_configureChamoisGestureRecognizersIfNeeded",
+        "sig": "- (void)_configureChamoisGestureRecognizersIfNeeded",
+        "va": null
+      },
+      {
+        "sel": "-_configureFloatingApplicationGestureRecognizers",
+        "sig": "- (void)_configureFloatingApplicationGestureRecognizers",
+        "va": null
+      },
+      {
+        "sel": "-_configureScrunchGesture",
+        "sig": "- (void)_configureScrunchGesture",
+        "va": null
+      },
+      {
+        "sel": "-_configureTapToBringItemContainerForwardGesture",
+        "sig": "- (void)_configureTapToBringItemContainerForwardGesture",
+        "va": null
+      },
+      {
+        "sel": "-_floatingConfigurationForActivatedEdge:",
+        "sig": "- (long long)_floatingConfigurationForActivatedEdge:(unsigned long long)edge",
+        "va": null
+      },
+      {
+        "sel": "-_handleDeckSwitcherForcePressGesture:",
+        "sig": "- (void)_handleDeckSwitcherForcePressGesture:(id)gesture",
+        "va": null
+      },
+      {
+        "sel": "-_handleFloatingAppPresentGesture:",
+        "sig": "- (void)_handleFloatingAppPresentGesture:(id)gesture",
+        "va": null
+      },
+      {
+        "sel": "-_hasActiveModalFloatingApplication",
+        "sig": "- (_Bool)_hasActiveModalFloatingApplication",
+        "va": null
+      },
+      {
+        "sel": "-_isEdgeLocationInHomeAffordanceRegion:",
+        "sig": "- (_Bool)_isEdgeLocationInHomeAffordanceRegion:(double)region",
+        "va": null
+      },
+      {
+        "sel": "-_shouldAllowFloatingApplicationGesture:gestureType:failureReason:",
+        "sig": "- (_Bool)_shouldAllowFloatingApplicationGesture:(id)gesture gestureType:(unsigned long long)type failureReason:(id *)reason",
+        "va": null
+      },
+      {
+        "sel": "-_shouldBeginDeckForcePressGesture:",
+        "sig": "- (_Bool)_shouldBeginDeckForcePressGesture:(id)gesture",
+        "va": null
+      },
+      {
+        "sel": "-_shouldBeginFloatingApplicationPinGesture:",
+        "sig": "- (_Bool)_shouldBeginFloatingApplicationPinGesture:(id)gesture",
+        "va": null
+      },
+      {
+        "sel": "-_shouldBeginFloatingApplicationSwipeUpGesture:",
+        "sig": "- (_Bool)_shouldBeginFloatingApplicationSwipeUpGesture:(id)gesture",
+        "va": null
+      },
+      {
+        "sel": "-_shouldBeginIndirectFloatingAppScrunchGesture:",
+        "sig": "- (_Bool)_shouldBeginIndirectFloatingAppScrunchGesture:(id)gesture",
+        "va": null
+      },
+      {
+        "sel": "-_shouldBeginReachabilityGesture:",
+        "sig": "- (_Bool)_shouldBeginReachabilityGesture:(id)gesture",
+        "va": null
+      },
+      {
+        "sel": "-_shouldBeginRevealContinuousExposeStripOverflowGesture:",
+        "sig": "- (_Bool)_shouldBeginRevealContinuousExposeStripOverflowGesture:(id)gesture",
+        "va": null
+      },
+      {
+        "sel": "-_shouldBeginRevealContinuousExposeStripOverflowPanGesture:",
+        "sig": "- (_Bool)_shouldBeginRevealContinuousExposeStripOverflowPanGesture:(id)gesture",
+        "va": null
+      },
+      {
+        "sel": "-_shouldBeginRevealContinuousExposeStripsIndirectGesture:",
+        "sig": "- (_Bool)_shouldBeginRevealContinuousExposeStripsIndirectGesture:(id)gesture",
+        "va": null
+      },
+      {
+        "sel": "-_shouldBeginRevealContinuousExposeStripsOrOverflowIndirectGesture:",
+        "sig": "- (_Bool)_shouldBeginRevealContinuousExposeStripsOrOverflowIndirectGesture:(id)gesture",
+        "va": null
+      },
+      {
+        "sel": "-_shouldFloatingApplicationMoveGesture:receiveTouch:",
+        "sig": "- (_Bool)_shouldFloatingApplicationMoveGesture:(id)gesture receiveTouch:(id)touch",
+        "va": null
+      },
+      {
+        "sel": "-_shouldFloatingApplicationPinGesture:receiveTouch:",
+        "sig": "- (_Bool)_shouldFloatingApplicationPinGesture:(id)gesture receiveTouch:(id)touch",
+        "va": null
+      },
+      {
+        "sel": "-_shouldFloatingApplicationSwipeUpGesture:receiveTouch:",
+        "sig": "- (_Bool)_shouldFloatingApplicationSwipeUpGesture:(id)gesture receiveTouch:(id)touch",
+        "va": null
+      },
+      {
+        "sel": "-_shouldIndirectFloatingAppScrunchGesture:receiveTouch:",
+        "sig": "- (_Bool)_shouldIndirectFloatingAppScrunchGesture:(id)gesture receiveTouch:(id)touch",
+        "va": null
+      },
+      {
+        "sel": "-_shouldLiveResizeItemContainerGestureWithTouch:receiveTouch:",
+        "sig": "- (_Bool)_shouldLiveResizeItemContainerGestureWithTouch:(id)touch receiveTouch:(id)touch",
+        "va": null
+      },
+      {
+        "sel": "-_shouldProtectEdgeLocation:",
+        "sig": "- (_Bool)_shouldProtectEdgeLocation:(double)location",
+        "va": null
+      },
+      {
+        "sel": "-_shouldReachabilityGesture:receiveTouch:",
+        "sig": "- (_Bool)_shouldReachabilityGesture:(id)gesture receiveTouch:(id)touch",
+        "va": null
+      },
+      {
+        "sel": "-_shouldRevealContinuousExposeStripOverflowPanGesture:receiveTouch:",
+        "sig": "- (_Bool)_shouldRevealContinuousExposeStripOverflowPanGesture:(id)gesture receiveTouch:(id)touch",
+        "va": null
+      },
+      {
+        "sel": "-_updateDeckSwitcherForcePressGesturePresence",
+        "sig": "- (void)_updateDeckSwitcherForcePressGesturePresence",
+        "va": null
+      },
+      {
+        "sel": "-_updateDeckSwitcherInSwitcherAndReachabilityGesturePresence",
+        "sig": "- (void)_updateDeckSwitcherInSwitcherAndReachabilityGesturePresence",
+        "va": null
+      },
+      {
+        "sel": "-_updateReachabilityGestureSettings",
+        "sig": "- (void)_updateReachabilityGestureSettings",
+        "va": null
+      },
+      {
+        "sel": "-_updateSystemApertureZStackPolicyAssistant",
+        "sig": "- (void)_updateSystemApertureZStackPolicyAssistant",
+        "va": null
+      },
+      {
+        "sel": "-_updateSystemApertureZStackPolicyAssistantWithLayoutState:",
+        "sig": "- (void)_updateSystemApertureZStackPolicyAssistantWithLayoutState:(id)state",
+        "va": null
+      },
+      {
+        "sel": "-acquireSystemApertureSuppressionAssertionForBundleIdentifier:sceneWithIdentifier:",
+        "sig": "- (id)acquireSystemApertureSuppressionAssertionForBundleIdentifier:(id)identifier sceneWithIdentifier:(id)identifier",
+        "va": null
+      },
+      {
+        "sel": "-activateReachabilityGestureRecognizer",
+        "sig": "- (id)activateReachabilityGestureRecognizer",
+        "va": null
+      },
+      {
+        "sel": "-completeGestureWithTransitionRequest:",
+        "sig": "- (void)completeGestureWithTransitionRequest:(id)request",
+        "va": null
+      },
+      {
+        "sel": "-configureIndirectBottomEdgePanGestureRecognizer",
+        "sig": "- (void)configureIndirectBottomEdgePanGestureRecognizer",
+        "va": null
+      },
+      {
+        "sel": "-deckSwitcherForcePressRecognizer",
+        "sig": "- (id)deckSwitcherForcePressRecognizer",
+        "va": null
+      },
+      {
+        "sel": "-dragRevealContinuousExposeStripOverflowGestureRecognizer",
+        "sig": "- (id)dragRevealContinuousExposeStripOverflowGestureRecognizer",
+        "va": null
+      },
+      {
+        "sel": "-grabberTongueTapped:",
+        "sig": "- (void)grabberTongueTapped:(id)tapped",
+        "va": null
+      },
+      {
+        "sel": "-indirectFloatingAppScrunchGestureRecognizer",
+        "sig": "- (id)indirectFloatingAppScrunchGestureRecognizer",
+        "va": null
+      },
+      {
+        "sel": "-indirectRevealContinuousExposeStripOverflowGestureRecognizer",
+        "sig": "- (id)indirectRevealContinuousExposeStripOverflowGestureRecognizer",
+        "va": null
+      },
+      {
+        "sel": "-indirectRevealContinuousExposeStripsGestureRecognizer",
+        "sig": "- (id)indirectRevealContinuousExposeStripsGestureRecognizer",
+        "va": null
+      },
+      {
+        "sel": "-initWithSwitcherController:delegate:",
+        "sig": "- (id)initWithSwitcherController:(id)controller delegate:(id)delegate",
+        "va": null
+      },
+      {
+        "sel": "-moveFloatingApplicationGestureRecognizer",
+        "sig": "- (id)moveFloatingApplicationGestureRecognizer",
+        "va": null
+      },
+      {
+        "sel": "-pinFloatingApplicationGestureRecognizer",
+        "sig": "- (id)pinFloatingApplicationGestureRecognizer",
+        "va": null
+      },
+      {
+        "sel": "-reachabilitySettings",
+        "sig": "- (id)reachabilitySettings",
+        "va": null
+      },
+      {
+        "sel": "-setActivateReachabilityGestureRecognizer:",
+        "sig": "- (void)setActivateReachabilityGestureRecognizer:(id)recognizer",
+        "va": null
+      },
+      {
+        "sel": "-setDeckSwitcherForcePressRecognizer:",
+        "sig": "- (void)setDeckSwitcherForcePressRecognizer:(id)recognizer",
+        "va": null
+      },
+      {
+        "sel": "-setDelegate:",
+        "sig": "- (void)setDelegate:(id)delegate",
+        "va": null
+      },
+      {
+        "sel": "-setDragRevealContinuousExposeStripOverflowGestureRecognizer:",
+        "sig": "- (void)setDragRevealContinuousExposeStripOverflowGestureRecognizer:(id)recognizer",
+        "va": null
+      },
+      {
+        "sel": "-setIndirectFloatingAppScrunchGestureRecognizer:",
+        "sig": "- (void)setIndirectFloatingAppScrunchGestureRecognizer:(id)recognizer",
+        "va": null
+      },
+      {
+        "sel": "-setIndirectRevealContinuousExposeStripOverflowGestureRecognizer:",
+        "sig": "- (void)setIndirectRevealContinuousExposeStripOverflowGestureRecognizer:(id)recognizer",
+        "va": null
+      },
+      {
+        "sel": "-setIndirectRevealContinuousExposeStripsGestureRecognizer:",
+        "sig": "- (void)setIndirectRevealContinuousExposeStripsGestureRecognizer:(id)recognizer",
+        "va": null
+      },
+      {
+        "sel": "-setMoveFloatingApplicationGestureRecognizer:",
+        "sig": "- (void)setMoveFloatingApplicationGestureRecognizer:(id)recognizer",
+        "va": null
+      },
+      {
+        "sel": "-setPinFloatingApplicationGestureRecognizer:",
+        "sig": "- (void)setPinFloatingApplicationGestureRecognizer:(id)recognizer",
+        "va": null
+      },
+      {
+        "sel": "-setReachabilitySettings:",
+        "sig": "- (void)setReachabilitySettings:(id)settings",
+        "va": null
+      },
+      {
+        "sel": "-setSwipeUpFloatingAppGestureRecognizer:",
+        "sig": "- (void)setSwipeUpFloatingAppGestureRecognizer:(id)recognizer",
+        "va": null
+      },
+      {
+        "sel": "-setSwitcherController:",
+        "sig": "- (void)setSwitcherController:(id)controller",
+        "va": null
+      },
+      {
+        "sel": "-settings:changedValueForKey:",
+        "sig": "- (void)settings:(id)settings changedValueForKey:(id)key",
+        "va": null
+      },
+      {
+        "sel": "-swipeUpFloatingAppGestureRecognizer",
+        "sig": "- (id)swipeUpFloatingAppGestureRecognizer",
+        "va": null
+      },
+      {
+        "sel": "-switcherOwnsHomeGesture",
+        "sig": "- (_Bool)switcherOwnsHomeGesture",
+        "va": null
+      },
+      {
+        "sel": "-systemApertureZStackPolicyAssistantDidChange:",
+        "sig": "- (void)systemApertureZStackPolicyAssistantDidChange:(id)change",
+        "va": null
+      },
+      {
+        "sel": "-transactionDidComplete:",
+        "sig": "- (void)transactionDidComplete:(id)complete",
+        "va": null
+      },
+      {
+        "sel": "-updateForChamoisWindowingUIEnabled:",
+        "sig": "- (void)updateForChamoisWindowingUIEnabled:(_Bool)uienabled",
+        "va": null
+      },
+      {
+        "sel": "-updateGestureWithTransitionRequest:",
+        "sig": "- (void)updateGestureWithTransitionRequest:(id)request",
+        "va": null
+      }
+    ]
+  },
+  {
+    "class": "SBFluidSwitcherGestureWorkspaceTransaction",
+    "present_160": true,
+    "present_2731": true,
+    "count_160": 77,
+    "count_2731": 97,
+    "same_sig": [
+      "-.cxx_destruct",
+      "-_acquireBackgroundingScenesDeactivationAssertionForTransitionRequest:",
+      "-_addChildWorkspaceTransaction:",
+      "-_addWaitForSceneLayoutTransitionTransaction:forLeafAnimationControllers:",
+      "-_begin",
+      "-_beginWithGesture:",
+      "-_canBeInterrupted",
+      "-_childTransactionDidComplete:",
+      "-_copiedTransitionRequestFromTransitionRequest:",
+      "-_createWorkspaceTransientOverlayForAppLayout:",
+      "-_currentGestureEventForGesture:",
+      "-_didComplete",
+      "-_didInterruptWithReason:",
+      "-_failRunningLayoutStateTransition",
+      "-_finishWithCompletionType:",
+      "-_finishWithGesture:",
+      "-_gestureType",
+      "-_runSceneLayoutTransactionForTransitionRequest:updateScenes:",
+      "-_sceneUpdateTransactionIsForLiveResize:",
+      "-_startSceneUpdateTransaction:forSceneIdentifier:",
+      "-_switcherGestureDidUpdate:",
+      "-_transitionRequestForApplicationTransitionContext:eventLabel:",
+      "-_updateDigitizerSurfaceDimensions",
+      "-_updatePPTsForAnimationEndedWithFinalLayoutState:",
+      "-_updatePPTsForGestureEnded",
+      "-_updatePPTsForGestureTransactionBegan",
+      "-_updateWithGesture:",
+      "-_willBeginWithGesture:",
+      "-_willInterruptWithReason:",
+      "-activateScenesTimer",
+      "-animationController",
+      "-applicationTransitionContext:frameForApplicationSceneEntity:",
+      "-autoPIPWorkspaceTransaction",
+      "-backgroundingScenesDeactivationAssertion",
+      "-canInterruptForTransitionRequest:",
+      "-createSceneEntityForHandle:",
+      "-dealloc",
+      "-delegate",
+      "-didEndAllAnimations",
+      "-finalRootTransaction",
+      "-gestureID",
+      "-hasCompletedAtLeastOneGesture",
+      "-isLiveResize",
+      "-layoutStateForApplicationTransitionContext:",
+      "-previousLayoutStateForApplicationTransitionContext:",
+      "-selectedAppLayout",
+      "-setActivateScenesTimer:",
+      "-setAnimationController:",
+      "-setAutoPIPWorkspaceTransaction:",
+      "-setBackgroundingScenesDeactivationAssertion:",
+      "-setDelegate:",
+      "-setFinalRootTransaction:",
+      "-setSelectedAppLayout:",
+      "-setShouldCancelGestureUponInterruption:",
+      "-setSwitcherTransitioningTransientOverlayViewController:",
+      "-setSwitcherViewController:",
+      "-shouldCancelGestureUponInterruption",
+      "-shouldSuppressMedusaKeyboardDuringGesture",
+      "-switcherTransitioningTransientOverlayViewController",
+      "-switcherViewController",
+      "-systemGestureStateChanged:",
+      "-transaction:didEndLayoutTransitionWithContinuation:",
+      "-transaction:performTransitionWithCompletion:",
+      "-transactionDidComplete:",
+      "-transactionWillBeginLayoutTransition:"
+    ],
+    "sig_changed": [],
+    "only_2731": [
+      {
+        "sel": "-_beginDeferringCompletionForReason:",
+        "sig": "- (void)_beginDeferringCompletionForReason:(id)reason",
+        "va": null
+      },
+      {
+        "sel": "-_endDeferringCompletionForReason:",
+        "sig": "- (void)_endDeferringCompletionForReason:(id)reason",
+        "va": null
+      },
+      {
+        "sel": "-_isDeferringCompletionForAnyReason",
+        "sig": "- (_Bool)_isDeferringCompletionForAnyReason",
+        "va": null
+      },
+      {
+        "sel": "-_isDeferringCompletionForReason:",
+        "sig": "- (_Bool)_isDeferringCompletionForReason:(id)reason",
+        "va": null
+      },
+      {
+        "sel": "-_safeAreasChangingFromSettings:toSettings:",
+        "sig": "- (_Bool)_safeAreasChangingFromSettings:(id)settings toSettings:(id)settings",
+        "va": null
+      },
+      {
+        "sel": "-_sceneHandleIsInLiveResize:",
+        "sig": "- (_Bool)_sceneHandleIsInLiveResize:(id)resize",
+        "va": null
+      },
+      {
+        "sel": "-_shouldComplete",
+        "sig": "- (_Bool)_shouldComplete",
+        "va": null
+      },
+      {
+        "sel": "-_shouldThrottleSceneUpdateTransactionsForSceneHandle:",
+        "sig": "- (_Bool)_shouldThrottleSceneUpdateTransactionsForSceneHandle:(id)handle",
+        "va": null
+      },
+      {
+        "sel": "-_switcherControllerForWorkspaceTransitionRequest:",
+        "sig": "- (id)_switcherControllerForWorkspaceTransitionRequest:(id)request",
+        "va": null
+      },
+      {
+        "sel": "-_updateHomeScreenIfNecessaryForWorkspaceTransitionRequest:switcherController:",
+        "sig": "- (void)_updateHomeScreenIfNecessaryForWorkspaceTransitionRequest:(id)request switcherController:(id)controller",
+        "va": null
+      },
+      {
+        "sel": "-_windowSceneForWorkspaceTransitionRequest:",
+        "sig": "- (id)_windowSceneForWorkspaceTransitionRequest:(id)request",
+        "va": null
+      },
+      {
+        "sel": "-_workspaceTransitionRequestForSwitcherTransitionRequest:fromGestureManager:withEventLabel:",
+        "sig": "- (id)_workspaceTransitionRequestForSwitcherTransitionRequest:(id)request fromGestureManager:(id)manager withEventLabel:(id)label",
+        "va": null
+      },
+      {
+        "sel": "-activeLayoutStatesBySwitcherController",
+        "sig": "- (id)activeLayoutStatesBySwitcherController",
+        "va": null
+      },
+      {
+        "sel": "-ancillaryLayoutTransactions",
+        "sig": "- (id)ancillaryLayoutTransactions",
+        "va": null
+      },
+      {
+        "sel": "-applicationController",
+        "sig": "- (id)applicationController",
+        "va": null
+      },
+      {
+        "sel": "-completionDeferralReasons",
+        "sig": "- (id)completionDeferralReasons",
+        "va": null
+      },
+      {
+        "sel": "-handleTransitionRequestForGestureComplete:fromGestureManager:",
+        "sig": "- (void)handleTransitionRequestForGestureComplete:(id)complete fromGestureManager:(id)manager",
+        "va": null
+      },
+      {
+        "sel": "-handleTransitionRequestForGestureUpdate:fromGestureManager:",
+        "sig": "- (void)handleTransitionRequestForGestureUpdate:(id)update fromGestureManager:(id)manager",
+        "va": null
+      },
+      {
+        "sel": "-initWithTransitionRequest:switcherController:delegate:applicationController:",
+        "sig": "- (id)initWithTransitionRequest:(id)request switcherController:(id)controller delegate:(id)delegate applicationController:(id)controller",
+        "va": null
+      },
+      {
+        "sel": "-interceptTransitionRequest:",
+        "sig": "- (void)interceptTransitionRequest:(id)request",
+        "va": null
+      },
+      {
+        "sel": "-layoutTransaction",
+        "sig": "- (id)layoutTransaction",
+        "va": null
+      },
+      {
+        "sel": "-layoutTransitionCompletions",
+        "sig": "- (id)layoutTransitionCompletions",
+        "va": null
+      },
+      {
+        "sel": "-originalLayoutStatesBySwitcherController",
+        "sig": "- (id)originalLayoutStatesBySwitcherController",
+        "va": null
+      },
+      {
+        "sel": "-setActiveLayoutStatesBySwitcherController:",
+        "sig": "- (void)setActiveLayoutStatesBySwitcherController:(id)controller",
+        "va": null
+      },
+      {
+        "sel": "-setAncillaryLayoutTransactions:",
+        "sig": "- (void)setAncillaryLayoutTransactions:(id)transactions",
+        "va": null
+      },
+      {
+        "sel": "-setApplicationController:",
+        "sig": "- (void)setApplicationController:(id)controller",
+        "va": null
+      },
+      {
+        "sel": "-setCompletionDeferralReasons:",
+        "sig": "- (void)setCompletionDeferralReasons:(id)reasons",
+        "va": null
+      },
+      {
+        "sel": "-setLayoutTransaction:",
+        "sig": "- (void)setLayoutTransaction:(id)transaction",
+        "va": null
+      },
+      {
+        "sel": "-setLayoutTransitionCompletions:",
+        "sig": "- (void)setLayoutTransitionCompletions:(id)completions",
+        "va": null
+      },
+      {
+        "sel": "-setOriginalLayoutStatesBySwitcherController:",
+        "sig": "- (void)setOriginalLayoutStatesBySwitcherController:(id)controller",
+        "va": null
+      },
+      {
+        "sel": "-switcherController",
+        "sig": "- (id)switcherController",
+        "va": null
+      },
+      {
+        "sel": "-transaction:shouldKeepSceneForeground:withReason:",
+        "sig": "- (_Bool)transaction:(id)transaction shouldKeepSceneForeground:(id)foreground withReason:(id *)reason",
+        "va": null
+      }
+    ],
+    "only_160": [
+      {
+        "sel": "-_transitionRequestForSwitcherTransitionRequest:eventLabel:",
+        "sig": "- (id)_transitionRequestForSwitcherTransitionRequest:(id)request eventLabel:(id)label",
+        "va": null
+      },
+      {
+        "sel": "-activeLayoutState",
+        "sig": "- (id)activeLayoutState",
+        "va": null
+      },
+      {
+        "sel": "-completeGestureWithTransitionRequest:",
+        "sig": "- (void)completeGestureWithTransitionRequest:(id)request",
+        "va": null
+      },
+      {
+        "sel": "-initWithTransitionRequest:fluidSwitcherViewController:delegate:",
+        "sig": "- (id)initWithTransitionRequest:(id)request fluidSwitcherViewController:(id)controller delegate:(id)delegate",
+        "va": null
+      },
+      {
+        "sel": "-layoutCompletion",
+        "sig": "- (id /* block */)layoutCompletion",
+        "va": null
+      },
+      {
+        "sel": "-originalLayoutState",
+        "sig": "- (id)originalLayoutState",
+        "va": null
+      },
+      {
+        "sel": "-sceneLayoutTransaction",
+        "sig": "- (id)sceneLayoutTransaction",
+        "va": null
+      },
+      {
+        "sel": "-setActiveLayoutState:",
+        "sig": "- (void)setActiveLayoutState:(id)state",
+        "va": null
+      },
+      {
+        "sel": "-setLayoutCompletion:",
+        "sig": "- (void)setLayoutCompletion:(id /* block */)completion",
+        "va": null
+      },
+      {
+        "sel": "-setOriginalLayoutState:",
+        "sig": "- (void)setOriginalLayoutState:(id)state",
+        "va": null
+      },
+      {
+        "sel": "-setSceneLayoutTransaction:",
+        "sig": "- (void)setSceneLayoutTransaction:(id)transaction",
+        "va": null
+      },
+      {
+        "sel": "-updateGestureWithTransitionRequest:",
+        "sig": "- (void)updateGestureWithTransitionRequest:(id)request",
+        "va": null
+      }
+    ]
+  }
+]

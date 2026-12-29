@@ -1,0 +1,3175 @@
+[
+  {
+    "class": "SBFluidSwitcherViewController",
+    "present_160": true,
+    "present_2731": true,
+    "count_160": 564,
+    "count_2731": 947,
+    "same_sig": [
+      "-.cxx_destruct",
+      "-SBC2GroupCompletionAnimationDidBegin:",
+      "-SBC2GroupCompletionAnimationDidComplete:finished:retargeted:",
+      "-_acquireKeyboardSuppressionAssertionForMode:",
+      "-_activeTransientOverlayPresentedAppLayout",
+      "-_addVisibleItemContainerForAppLayout:reusingItemContainerIfExists:",
+      "-_allowsTitleItemsForAppLayout:",
+      "-_animatablePropertyWithNotifications:progressEventType:",
+      "-_appLayoutForWorkspaceTransientOverlay:",
+      "-_appLayoutFromLayoutElement:",
+      "-_appLayoutRequiresLegacyRotationSupport:",
+      "-_appLayoutWantsToBeKeptInViewHierarchy:",
+      "-_applicationForDisplayItem:",
+      "-_applyRootContentViewBlurRadiusWithCompletion:",
+      "-_applyRootContentViewClippingWithCompletion:",
+      "-_applyStyleToLiveContentOverlay:forItemContainer:atIndex:",
+      "-_applyStyleToVisibleItemContainersWithCompletion:",
+      "-_applyTouchBehaviorToLiveContentOverlay:forAppLayout:",
+      "-_areContinuousExposeStripsUnoccluded",
+      "-_backgroundContrastDidChange:",
+      "-_bestSupportedHomeAffordanceOrientationForOrientation:inAppLayout:",
+      "-_blurItemContainer:blurParameters:withAnimationUpdateMode:",
+      "-_cancelInProcessAnimationsWithOptions:",
+      "-_centerWindowActivationAnimationContextForKey:",
+      "-_configureApplicationAndTransientOverlayDockBehaviorAssertionsForContext:",
+      "-_configureTransitionRequestForGestureBegin:",
+      "-_containerScrolledEnoughToClipSwitcherIconView:",
+      "-_controlsHomeScreenContents",
+      "-_createWorkspaceTransientOverlayForAppLayout:",
+      "-_delayForTransitionWithContext:animated:",
+      "-_dequeueOverlayAccessoryViewFromReusePool",
+      "-_dequeueUnderlayAccessoryViewFromReusePool",
+      "-_dispatchEventAndHandleAction:",
+      "-_enqueueOverlayAccessoryViewInReusePool:",
+      "-_enqueueUnderlayAccessoryViewInReusePool:",
+      "-_ensureSubviewOrdering",
+      "-_ensureSubviewOrderingInsideSpace:",
+      "-_firstZOrderedSubviewViewAtLocation:",
+      "-_floatingDockController",
+      "-_floatingDockIconLocationForTransitionSource:",
+      "-_frameForCenterItemInInterfaceOrientation:centerConfiguration:",
+      "-_frameForFloatingAppLayoutInInterfaceOrientation:floatingConfiguration:",
+      "-_frameForItemWithRole:inMainAppLayout:interfaceOrientation:",
+      "-_handleDismissTapGesture:",
+      "-_handleEventResponse:",
+      "-_handleKeyboardFrameWillChange:",
+      "-_handlePlusButtonTapped:",
+      "-_hitTestedToTopAffordance:window:forLeafAppLayout:",
+      "-_iconControllerDidReconfigureChildControllers:",
+      "-_iconControllerOverlayVisibilityDidChange:",
+      "-_iconForWorkspaceEntity:",
+      "-_iconLocationsForActivationSource:",
+      "-_iconViewForDisplayItem:isVisible:",
+      "-_isAppLayoutBlurred:",
+      "-_isLayoutStateSwitcher:allowTransitions:",
+      "-_isPerformingMatchMoveToIconView",
+      "-_itemContainerAtLocation:environment:",
+      "-_itemContainerForAppLayoutIfExists:",
+      "-_itemContainerNearestLocation:environment:prioritizeForegroundedItemContainers:",
+      "-_keyboardDidUIPosition:",
+      "-_keyboardFocusableLiveAppLayoutsMatchingFocusedApp:foundAtIndex:",
+      "-_keyboardWillHide:",
+      "-_keyboardWillShow:",
+      "-_layoutSlideoverTonguesWithCompletion:",
+      "-_layoutVisibleItemsWithCompletion:",
+      "-_layoutVisibleShelvesWithCompletion:",
+      "-_leafAppLayoutForItemContainerAtLocation:environment:",
+      "-_leafAppLayoutInLiveContentOverlaysWithLayoutRole:",
+      "-_leafAppLayoutsInAppLayout:intersectingHomeGrabber:",
+      "-_liveContentOverlayForHandlingHardwareButtonEvents",
+      "-_makeAppLayoutVisibleForTransitionWithContext:animated:completion:",
+      "-_noteItemContainerDidUpdateContentClippingWithMode:",
+      "-_performBlurItemContainerResponse:",
+      "-_performContentViewScaleAnimationForDosido",
+      "-_performEventResponse:",
+      "-_performFolderSnapshotRequestResponse:",
+      "-_performInvalidateItemContainerBackdropResponse:",
+      "-_performInvalidateSnapshotCacheResponse:",
+      "-_performModifierCompletionResponse:",
+      "-_performModifierDosidoScaleAnimationResponse:",
+      "-_performModifierEmitSBEventResponse:",
+      "-_performModifierEmitStudyLogResponse:",
+      "-_performModifierHapticResponse:",
+      "-_performModifierIconOverlayVisibilityUpdateResponse:",
+      "-_performModifierIconViewVisibilityUpdateResponse:",
+      "-_performModifierInjectVelocityResponse:",
+      "-_performModifierInvalidateAdjustedAppLayoutsResponse:",
+      "-_performModifierInvalidateReopenButtonTextResponse:",
+      "-_performModifierMatchMoveToIconViewResponse:",
+      "-_performModifierNotifyIconWillZoomDownResponse:",
+      "-_performModifierPerformTransitionResponse:",
+      "-_performModifierReachabilityResponse:",
+      "-_performModifierScrollToAppLayoutResponse:",
+      "-_performModifierTimerEventResponse:",
+      "-_performModifierUpdateLayoutResponse:",
+      "-_performNewWindowSwitcherResponse:",
+      "-_performRelinquishSystemApertureElementSuppressionResponse:",
+      "-_performRequestSystemApertureElementSuppressionResponse:",
+      "-_performSystemApertureBounceResponse:",
+      "-_performUpdateContinuousExposeStripsPresentationResponse:",
+      "-_performUpdateDragPlatterBlurResponse:",
+      "-_performWithFixedUpdateMode:usingBlock:",
+      "-_prepareForCrossfadeIfNeeded",
+      "-_rebuildCachedAdjustedAppLayouts",
+      "-_reduceMotionStatusDidChange:",
+      "-_removeCenterWindowAnimationContextWithKey:",
+      "-_removeVisibleItemContainerForAppLayout:",
+      "-_resetItemContainerShadowPathDisplayLink",
+      "-_rotateHomeAffordancesFromInterfaceOrientation:toInterfaceOrientation:",
+      "-_sbWindowScene",
+      "-_sceneDeactivationPredicateMatchingAppLayouts:",
+      "-_sceneUpdateDidChange:",
+      "-_scrollToAppLayout:animated:alignment:completion:",
+      "-_scrollView:adjustedOffsetForOffset:translation:startPoint:locationInView:horizontalVelocity:verticalVelocity:",
+      "-_setCenterWindowActivationContext:forKey:",
+      "-_setUpSearchPresenterObservation",
+      "-_setupContentAndTransientViews",
+      "-_setupLiveContentOverlayForAppLayout:itemContainer:overlay:",
+      "-_shadowPathDisplayLinkDidUpdate:",
+      "-_shouldInterruptPresentationAndDismiss",
+      "-_shouldItemContainersUseDarkLabels",
+      "-_spaceContainingAppLayout:",
+      "-_supportsKillingForAppLayout:",
+      "-_temporarilyHideMatchMovedZoomDownAnimationViewAnimated:",
+      "-_toggleFloatingAppVisibility",
+      "-_transitionEventForTransitionWithContext:identifier:phase:animated:",
+      "-_unadjustedAppLayouts",
+      "-_unadjustedLeafAppLayouts",
+      "-_unblurItemContainer:blurParameters:withAnimationUpdateMode:",
+      "-_updateAnimatableProperties",
+      "-_updateAppExposeAccessoryButtonsExtendedTouchRegions",
+      "-_updateAppStatusBarAndHomeGrabberVisibilityAnimated:",
+      "-_updateAsyncRenderingAndResizesHostedContext",
+      "-_updateAsynchronousSurfaceRetentionAssertion",
+      "-_updateBounceIcon",
+      "-_updateContentViewPassesTouchesThrough",
+      "-_updateContentViewSublayerTransform",
+      "-_updateContinuousExposeIdentifiersTransitioningFromAppLayout:toAppLayout:animated:",
+      "-_updateContinuousExposeStripsCaptureOnlyBackdropLayer",
+      "-_updateFloatingDockBehaviorAssertion",
+      "-_updateFloatingDockWindowLevelAssertion",
+      "-_updateForegroundAppLayoutsList",
+      "-_updateForegroundAppLayoutsWithNewLayoutState:",
+      "-_updateHiddenAppLayoutsInShelves",
+      "-_updateHomeScreenBackdropType",
+      "-_updateHomeScreenContentRequirement",
+      "-_updateHomeScreenPointerInteractions",
+      "-_updateKeyboardSuppressionAssertion",
+      "-_updateLayoutFromInterfaceOrientation:toInterfaceOrientation:",
+      "-_updateLayoutWithCompletion:",
+      "-_updateModifierTimelinePresence",
+      "-_updatePlusButtonPresence",
+      "-_updatePlusButtonStyleWithMode:completion:",
+      "-_updateReopenClosedWindowsButtonPresence",
+      "-_updateReopenClosedWindowsButtonText",
+      "-_updateReopenClosedWindowsButtonWithMode:completion:",
+      "-_updateResignActiveAssertions",
+      "-_updateScrollViewScrollEnabled",
+      "-_updateShadowPathDisplayLink",
+      "-_updateSlideOverTonguePresence",
+      "-_updateSnapshotCache",
+      "-_updateSnapshotCacheReloadingForActiveInterfaceOrientationChange",
+      "-_updateSoftwareKeyboardVisibleWithKeyboardShowing:",
+      "-_updateSpringBoardStatusBarVisibility",
+      "-_updateStatusBarAndHomeGrabberVisibilityForAppLayout:animated:",
+      "-_updateStyleWithCompletion:",
+      "-_updateSuppressingHomeAffordanceBounce",
+      "-_updateSwitcherBackdropType",
+      "-_updateSwitcherBackdropViewPresence",
+      "-_updateSwitcherDimmingViewPresence",
+      "-_updateSystemApertureShadowAssertion",
+      "-_updateTitleItemsLabelColor",
+      "-_updateVisibleAccessoryViews",
+      "-_updateVisibleAdjustedAppLayouts",
+      "-_updateVisibleHomeAffordanceViews",
+      "-_updateVisibleItems",
+      "-_updateVisibleItemsAccessoryViewsLayoutAndStyleWithCompletion:",
+      "-_updateVisibleOverlayAndUnderlayViews",
+      "-_updateVisibleShelves",
+      "-_updateWallpaperStyle",
+      "-_updateWantsEnhancedWindowingEnabledState",
+      "-_webClipIdentifierForAppClipBundleIdentifier:sceneIdentifier:",
+      "-_workspaceEntityForBundleIdentifier:inTransitionContext:",
+      "-acquiredViewController:forTransientOverlayAppLayout:",
+      "-activatingDisplayItemForAppLayout:",
+      "-activityModeForAppLayout:",
+      "-addLiveContentOverlay:forAppLayout:animated:",
+      "-adjustedAppLayoutForLeafAppLayout:",
+      "-animatableProperties",
+      "-animationControllerForTransitionRequest:",
+      "-animatorWasCanceled:",
+      "-anyHighlightedAppLayoutsForContinuousExposeIdentifier:",
+      "-appLayoutByBringingItemToFront:inAppLayout:",
+      "-appLayoutContainingAppLayout:",
+      "-appLayoutContainsAnUnoccludedMaximizedDisplayItem:",
+      "-appLayoutContainsOnlyResizableApps:",
+      "-appLayoutRequiresLegacyRotationSupport:",
+      "-appLayouts",
+      "-appLayoutsContainedWithinAppLayout:",
+      "-appLayoutsForContinuousExposeIdentifier:",
+      "-appLayoutsGenerationCount",
+      "-appLayoutsToEnsureExistForMainTransitionEvent:",
+      "-areLiveContentOverlayUpdatesSuspended",
+      "-associateCenterWindowInteractionIdentifier:withSceneIdentifier:",
+      "-beginHidingAppLayout:forReason:",
+      "-bestAppSuggestion",
+      "-bounceIconGenerationCount",
+      "-bounceIconView",
+      "-canInterruptActiveTransition",
+      "-canSelectContainer:numberOfTaps:",
+      "-centerWindowFrameInInterfaceOrientation:centerConfiguration:",
+      "-cleanUpAfterCompletingCenterWindowAnimationWithAction:",
+      "-clickReceivedForHomeGrabberView:",
+      "-completedTransitionFrameForAppLayout:",
+      "-container:didBecomeFocused:",
+      "-containerDidEndAnimatingHighlight:scale:",
+      "-containerDidEndSwipingToKill:",
+      "-containerViewBounds",
+      "-containerViewControllerForPageViewFromProvider:",
+      "-containerWillBeginAnimatingHighlight:scale:isTracking:",
+      "-containerWillBeginSwipingToKill:",
+      "-contentOrientation",
+      "-contentPageViewScaleForAppLayout:",
+      "-contentView",
+      "-cornerRadiiForLayoutRole:inAppLayout:",
+      "-cornerRadiusForAppLayout:",
+      "-currentScrollEvent",
+      "-currentStatusBarHeightOfContainer:",
+      "-currentVelocityValueForVisibleAppLayout:key:",
+      "-dataSource",
+      "-dealloc",
+      "-defaultFocusItem",
+      "-defaultTransitionAnimationSettings",
+      "-delegate",
+      "-description",
+      "-descriptionBuilderWithMultilinePrefix:",
+      "-descriptionWithMultilinePrefix:",
+      "-dismissSlideOverEdgeProtectTongueOnEdge:",
+      "-displayIdentityForSnapshotView:",
+      "-displayItemIsClassic:",
+      "-displayItemLayoutAttributesCalculator",
+      "-displayItemSupportsCenterRole:",
+      "-displayItemSupportsMedusa:",
+      "-displayItemSupportsMultipleWindowsIndicator:",
+      "-displayOrdinal",
+      "-displayScaleForContentOverlay",
+      "-entityRemovalSettings",
+      "-floatingApplicationFrameInInterfaceOrientation:floatingConfiguration:",
+      "-floatingDockHeight",
+      "-floatingDockViewTopMargin",
+      "-floatingDockWindowLevel",
+      "-focusedItemBackdropsBeingRemoved",
+      "-foregroundAppLayouts",
+      "-frameForPageViewOfContainer:fullyPresented:",
+      "-genericSwitcherAccessoryLayoutElement",
+      "-gestureHandlingModifier:averageVelocityOverDuration:",
+      "-gestureHandlingModifierRequestsUpdate:",
+      "-gestureRecognizer:shouldReceiveTouch:",
+      "-handleContinuousExposeHoverGesture:",
+      "-handleEventResponse:",
+      "-handleHeadsetButtonPress:",
+      "-handleHomeButtonDoublePress",
+      "-handleHomeButtonLongPress",
+      "-handleHomeButtonPress",
+      "-handleLockButtonPress",
+      "-handleReopenClosedWindowsButtonTapped:",
+      "-handleTapToBringItemContainerForward:",
+      "-handleVoiceCommandButtonPress",
+      "-handleVolumeDownButtonPress",
+      "-handleVolumeUpButtonPress",
+      "-hasHomeButton",
+      "-hiddenAppLayoutAssertionsForShelves",
+      "-hiddenIconViewContainers",
+      "-hiddenIconViews",
+      "-hiddenRecycledItemContainers",
+      "-hideSourceViewForAnimator:",
+      "-historianModifier:didRecordEntry:",
+      "-hitTestedToTopAffordance:window:ofItemContainer:",
+      "-homeAffordanceOrientationIfMismatchedFromCurrentLayoutState",
+      "-homeGestureSettings",
+      "-homeGrabberSettings",
+      "-homeGrabberViewForAppLayout:",
+      "-homeScreenHasModalLibraryOpenInForeground",
+      "-homeScreenHasOpenFolder",
+      "-homeScreenHasOpenFolderInLocation:",
+      "-homeScreenHasWidgetCenterOrLibraryOpen",
+      "-homeScreenIconCornerRadiusForAppLayout:",
+      "-homeScreenIconFrameForAppLayout:",
+      "-homeScreenIconLocationForAppLayout:",
+      "-homeScreenIconScaleForAppLayout:",
+      "-homeScreenInterfaceOrientation",
+      "-homeScreenWindowLevel",
+      "-iconForAppLayout:",
+      "-iconForDisplayItem:",
+      "-iconImageFrameForAppLayout:",
+      "-iconViewDidBecomeWindowless:",
+      "-iconViewForAppLayout:",
+      "-iconViewSizeDidChange:",
+      "-iconViewWasDiscarded:",
+      "-iconViewWasRecycled:",
+      "-inAppFloatingDockBehaviorAssertion",
+      "-init",
+      "-initWithCoder:",
+      "-initWithNibName:bundle:",
+      "-invalidate",
+      "-isAppLayoutMostRecentRepresentationOfDisplayItems:",
+      "-isAppLayoutVisibleInSwitcherBounds:",
+      "-isAsyncRenderingDisabled",
+      "-isDevicePad",
+      "-isDisplayEmbedded",
+      "-isFloatingDockFullyPresented",
+      "-isFloatingDockGesturePossible",
+      "-isFloatingDockSupported",
+      "-isInMedusaCapableSpace",
+      "-isJindoEnabled",
+      "-isLayoutRoleContentReady:inAppLayout:",
+      "-isRTLEnabled",
+      "-isReduceMotionEnabled",
+      "-isShowingModifierTimeline",
+      "-isShowingSpotlightOrTodayView",
+      "-isSoftwareKeyboardVisible",
+      "-isSplitViewSupported",
+      "-isStatusBarHiddenForAppLayout:",
+      "-isStudyLogEnabled",
+      "-isUserInteractionEnabled",
+      "-isWindowVisible",
+      "-itemContainerForAppLayoutOverlapsFloatingDock:",
+      "-itemContainerToResizeUsingPointer",
+      "-jetsamModeForAppLayout:",
+      "-keyboardFocusedAppLayout",
+      "-keyboardHeight",
+      "-killContainer:forReason:",
+      "-layoutContext",
+      "-layoutFrameForItemWithRole:inAppLayout:interfaceOrientation:forSnapshotView:",
+      "-layoutStateTransitionCoordinator:transitionDidBeginWithTransitionContext:",
+      "-layoutStateTransitionCoordinator:transitionDidEndWithTransitionContext:",
+      "-layoutStateTransitionCoordinator:transitionWillEndWithTransitionContext:",
+      "-leadingStatusBarStyleRequest",
+      "-leafAppLayoutForKeyboardFocusedScene",
+      "-liveContentOverlayDidUpdateHomeAffordanceEdgeProtectOrAutoHide:",
+      "-liveContentOverlayDidUpdateHomeAffordanceSupportedOrientations:",
+      "-liveContentOverlays",
+      "-liveOverlayForSceneHandle:",
+      "-liveOverlayForSceneIdentityToken:",
+      "-liveScenesIdentityTokens",
+      "-loadView",
+      "-medusaSettings",
+      "-minimumHomeScreenScale",
+      "-morphToPIPClippingCornerRadius",
+      "-morphToPIPClippingFrame",
+      "-morphToPIPSourceAlpha",
+      "-morphToPIPTargetCenter",
+      "-morphToPIPTargetScale",
+      "-moveExistingLiveContentOverlay:forAppLayout:toAppLayout:",
+      "-newAppLayoutsGenCount",
+      "-noteAppLayoutsDidChange",
+      "-noteKeyboardFocusDidChangeToSceneID:",
+      "-noteModelDidMutateForInsertionOfAppLayouts:atIndexes:willAnimate:",
+      "-numberOfHiddenAppLayoutsForBundleIdentifier:",
+      "-numberOfRowsInGridSwitcher",
+      "-numberOfVisibleAppLayoutsForBundleIdentifier:",
+      "-orientationForPageViewFromProvider:",
+      "-orientationForSnapshotOfAppLayout:inImageCache:",
+      "-overlayAccessoryView:didSelectHeaderForRole:",
+      "-overlayAccessoryView:didUpdateShowingIconOverlay:",
+      "-overlayAccessoryViewFrameForIconOverlayView:fullPresented:",
+      "-overlayAccessoryViewHomeScreenInterfaceOrientation:",
+      "-overlayAccessoryViewSwitcherInterfaceOrientation:",
+      "-parentViewControllerForContentOverlay",
+      "-performAnimatedInsertionOfAppLayouts:atIndexes:completion:",
+      "-performTransitionWithContext:animated:completion:",
+      "-pipViewMorphAnimator",
+      "-plusButton",
+      "-preferredFrameForLayoutRole:inAppLayout:bounds:interfaceOrientation:",
+      "-prefersDockHidden",
+      "-prefersStripHidden",
+      "-prepareAnimatedInsertionOfAppLayouts:atIndexes:",
+      "-prepareForIncomingCenterWindowAnimationWithAction:",
+      "-presentSlideOverEdgeProtectTongueOnEdge:",
+      "-presentationValueForAnimatableProperty:",
+      "-reduceMotionModifier",
+      "-relinquishTransientOverlayViewController:",
+      "-removeLayoutRole:inSpace:mutationBlock:reason:",
+      "-removeLiveContentOverlayForAppLayout:animated:",
+      "-reopenClosedWindowsButton",
+      "-respondToInAppStatusBarRequestedHiddenUpdateAnimated:",
+      "-scaleForAppLayout:",
+      "-scaledFrameForLayoutRole:inAppLayout:",
+      "-sceneLayoutTransitionWillStartWithTransitionContext:",
+      "-screenScale",
+      "-scrollView",
+      "-scrollViewContentOffset",
+      "-scrollViewDidEndDragging:willDecelerate:",
+      "-scrollViewDidEndScrolling:",
+      "-scrollViewDidScroll:withContext:",
+      "-scrollViewKillingProgressUpdated:translation:isDragging:decelerationTargetProgress:forContainer:",
+      "-scrollViewWillEndDragging:withVelocity:targetContentOffset:",
+      "-scrollableQueryModifier:contentOffsetVelocityConsideringNextContentOffset:",
+      "-scrollableQueryModifier:convertScrollViewPointToContainerViewCoordinateSpace:",
+      "-searchGesture:changedPercentComplete:",
+      "-searchGesture:startedShowing:",
+      "-searchPresenterWillPresentSearch:animated:",
+      "-separatorViewWidth",
+      "-setAnimatableProperties:",
+      "-setAsyncRenderingDisabled:",
+      "-setBestAppSuggestion:",
+      "-setBounceIconGenerationCount:",
+      "-setBounceIconView:",
+      "-setContentOrientation:",
+      "-setContentView:",
+      "-setCurrentScrollEvent:",
+      "-setDataSource:",
+      "-setDelegate:",
+      "-setFocusedItemBackdropsBeingRemoved:",
+      "-setHiddenAppLayoutAssertionsForShelves:",
+      "-setHiddenIconViewContainers:",
+      "-setHiddenIconViews:",
+      "-setHiddenRecycledItemContainers:",
+      "-setHomeGrabberSettings:",
+      "-setInAppFloatingDockBehaviorAssertion:",
+      "-setLayoutContext:",
+      "-setLiveContentOverlayUpdatesSuspended:",
+      "-setPipViewMorphAnimator:",
+      "-setPlusButton:",
+      "-setReduceMotionModifier:",
+      "-setReopenClosedWindowsButton:",
+      "-setScrollView:",
+      "-setShelfFocusedDisplayItems:",
+      "-setShowModifierTimeline:",
+      "-setSwitcherFloatingDockBehaviorAssertion:",
+      "-setSwitcherFloatingDockWindowLevelAssertion:",
+      "-setTransientOverlayFloatingDockBehaviorAssertion:",
+      "-setTransientOverlayFloatingDockWindowLevelAssertion:",
+      "-setVisibleShelves:",
+      "-setVisibleShelvesHostedInContentView:",
+      "-setWallpaperRequireAssertion:",
+      "-settings:changedValueForKey:",
+      "-settings:changedValueForKeyPath:",
+      "-shelfFocusedDisplayItems",
+      "-shelfItemCornerRadiusForAppLayout:inShelf:",
+      "-shelfItemFrameForAppLayout:inShelf:",
+      "-shelfItemScaleForAppLayout:inShelf:",
+      "-shouldAcceleratedHomeButtonPressBegin",
+      "-shouldAddAppLayoutToFront:forTransitionWithContext:transitionCompleted:",
+      "-shouldAnimateInsertionOfAppLayouts:atIndexes:",
+      "-shouldAutomaticallyForwardAppearanceMethods",
+      "-shouldMorphToPIPForTransitionContext:",
+      "-shouldRubberbandFullScreenHomeGrabberView",
+      "-sizeForAppLayout:fromProvider:",
+      "-slideOverTongueLayoutElement",
+      "-slideOverTongueViewTapped:",
+      "-snapshotCache",
+      "-snapshotScaleForSceneHandle:",
+      "-snapshotSizeForItemWithRole:inAppLayout:interfaceOrientation:inImageCache:",
+      "-snapshotView:shouldShowAppClipOverlayForLayout:",
+      "-statusBarHeight",
+      "-succinctDescription",
+      "-succinctDescriptionBuilder",
+      "-supportedSizingPoliciesForItem:inAppLayout:",
+      "-switcherBackdropLayoutElement",
+      "-switcherDimmingViewLayoutElement",
+      "-switcherFloatingDockBehaviorAssertion",
+      "-switcherFloatingDockWindowLevelAssertion",
+      "-switcherInterfaceOrientation",
+      "-switcherScrollView",
+      "-switcherSettings",
+      "-switcherShelfViewController:didFinishPresentation:",
+      "-switcherShelfViewController:hitTestedToTopAffordance:window:",
+      "-switcherShelfViewController:liveViewForAppLayout:",
+      "-switcherViewBounds",
+      "-switcherWindowLevel",
+      "-systemApertureDefaultFrame",
+      "-tapReceivedForGrabberTongueAtEdge:",
+      "-trailingStatusBarStyleRequest",
+      "-traitCollectionDidChange:",
+      "-transformForCardUnderSheetForBoundsSize:",
+      "-transientOverlayFloatingDockBehaviorAssertion",
+      "-transientOverlayFloatingDockWindowLevelAssertion",
+      "-underlayAccessoryView:didSelectHeaderForRole:",
+      "-userInterfaceStyle",
+      "-viewControllerForTransientOverlayAppLayout:fromProvider:",
+      "-viewDidLoad",
+      "-viewWillLayoutSubviews",
+      "-visibleItemContainers",
+      "-visibleShelves",
+      "-visibleShelvesHostedInContentView",
+      "-wallpaperRequireAssertion",
+      "-willBeginGestureWithType:identifier:"
+    ],
+    "sig_changed": [
+      {
+        "sel": "-homeScreenIconGridSizeClassForAppLayout:",
+        "r16": "unsigned long long",
+        "r27": "id"
+      }
+    ],
+    "only_2731": [
+      {
+        "sel": "+_largeGridSizeClassesForIconZoom",
+        "sig": "+ (id)_largeGridSizeClassesForIconZoom",
+        "va": null
+      },
+      {
+        "sel": "+_mediumGridSizeClassesForIconZoom",
+        "sig": "+ (id)_mediumGridSizeClassesForIconZoom",
+        "va": null
+      },
+      {
+        "sel": "-__updateImplicitpersonalityInvalidatables",
+        "sig": "- (void)__updateImplicitpersonalityInvalidatables",
+        "va": null
+      },
+      {
+        "sel": "-_acquireTransitionBeginResignActiveAssertionForAppLayouts:",
+        "sig": "- (void)_acquireTransitionBeginResignActiveAssertionForAppLayouts:(id)layouts",
+        "va": null
+      },
+      {
+        "sel": "-_adjustedGestureEventForGestureEvent:fromGestureManager:",
+        "sig": "- (id)_adjustedGestureEventForGestureEvent:(id)event fromGestureManager:(id)manager",
+        "va": null
+      },
+      {
+        "sel": "-_appLayoutsWithVisibleHomeAffordances",
+        "sig": "- (id)_appLayoutsWithVisibleHomeAffordances",
+        "va": null
+      },
+      {
+        "sel": "-_applyOcclusionStateToLiveContentOverlay:forLayoutRole:inAppLayout:isTransitioning:",
+        "sig": "- (void)_applyOcclusionStateToLiveContentOverlay:(id)overlay forLayoutRole:(long long)role inAppLayout:(id)layout isTransitioning:(_Bool)transitioning",
+        "va": null
+      },
+      {
+        "sel": "-_applyRootContentViewClippingAndBlurWithCompletion:",
+        "sig": "- (void)_applyRootContentViewClippingAndBlurWithCompletion:(id /* block */)completion",
+        "va": null
+      },
+      {
+        "sel": "-_applyScreenRegionToLiveContentOverlay:forAppLayout:",
+        "sig": "- (void)_applyScreenRegionToLiveContentOverlay:(id)overlay forAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-_applyStyleToAccessoriesForSpaceAppLayout:completion:",
+        "sig": "- (void)_applyStyleToAccessoriesForSpaceAppLayout:(id)layout completion:(id /* block */)completion",
+        "va": null
+      },
+      {
+        "sel": "-_applyStyleToAppLayout:roles:completion:",
+        "sig": "- (void)_applyStyleToAppLayout:(id)layout roles:(id)roles completion:(id /* block */)completion",
+        "va": null
+      },
+      {
+        "sel": "-_applyStyleToHiddenWindowsPill:completion:",
+        "sig": "- (void)_applyStyleToHiddenWindowsPill:(id)pill completion:(id /* block */)completion",
+        "va": null
+      },
+      {
+        "sel": "-_applyStyleToHiddenWindowsPillsWithCompletion:",
+        "sig": "- (void)_applyStyleToHiddenWindowsPillsWithCompletion:(id /* block */)completion",
+        "va": null
+      },
+      {
+        "sel": "-_applyStyleToRegionDividerWithCompletion:",
+        "sig": "- (void)_applyStyleToRegionDividerWithCompletion:(id /* block */)completion",
+        "va": null
+      },
+      {
+        "sel": "-_applyStyleToSpaceAppLayout:roles:completion:",
+        "sig": "- (void)_applyStyleToSpaceAppLayout:(id)layout roles:(id)roles completion:(id /* block */)completion",
+        "va": null
+      },
+      {
+        "sel": "-_applyStyleToStrongPairIndicatorForSpaceAppLayout:completion:",
+        "sig": "- (void)_applyStyleToStrongPairIndicatorForSpaceAppLayout:(id)layout completion:(id /* block */)completion",
+        "va": null
+      },
+      {
+        "sel": "-_applyStyleToStrongPairIndicatorsWithCompletion:",
+        "sig": "- (void)_applyStyleToStrongPairIndicatorsWithCompletion:(id /* block */)completion",
+        "va": null
+      },
+      {
+        "sel": "-_beginRequiringItemContainerShadowPathDisplayLinkForLeafAppLayout:killing:",
+        "sig": "- (void)_beginRequiringItemContainerShadowPathDisplayLinkForLeafAppLayout:(id)layout killing:(_Bool)killing",
+        "va": null
+      },
+      {
+        "sel": "-_blurItemContainerContent:blurParameters:withAnimationUpdateMode:",
+        "sig": "- (void)_blurItemContainerContent:(id)content blurParameters:(id)parameters withAnimationUpdateMode:(long long)mode",
+        "va": null
+      },
+      {
+        "sel": "-_boundingBoxForSpaceAppLayout:",
+        "sig": "- (struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; })_boundingBoxForSpaceAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-_cancelWindowMorphingAnimation",
+        "sig": "- (void)_cancelWindowMorphingAnimation",
+        "va": null
+      },
+      {
+        "sel": "-_centerStatusBarPartFrame",
+        "sig": "- (struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; })_centerStatusBarPartFrame",
+        "va": null
+      },
+      {
+        "sel": "-_continuousFoldAdjustedLayoutAttributesForLayoutAttributes:forDisplayItem:",
+        "sig": "- (id)_continuousFoldAdjustedLayoutAttributesForLayoutAttributes:(id)attributes forDisplayItem:(id)item",
+        "va": null
+      },
+      {
+        "sel": "-_convertWindowDragEvent:fromSwitcherContentViewController:",
+        "sig": "- (id)_convertWindowDragEvent:(id)event fromSwitcherContentViewController:(id)controller",
+        "va": null
+      },
+      {
+        "sel": "-_currentLayoutAttributesOrientationForSwitcherCorrespondingToDisplayOrdinal:",
+        "sig": "- (long long)_currentLayoutAttributesOrientationForSwitcherCorrespondingToDisplayOrdinal:(long long)ordinal",
+        "va": null
+      },
+      {
+        "sel": "-_demoLayoutAttributesForDisplayItem:inAppLayout:",
+        "sig": "- (id)_demoLayoutAttributesForDisplayItem:(id)item inAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-_didSelectHeaderForLayoutRole:inAppLayout:",
+        "sig": "- (void)_didSelectHeaderForLayoutRole:(long long)role inAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-_didUpdatePersonality",
+        "sig": "- (void)_didUpdatePersonality",
+        "va": null
+      },
+      {
+        "sel": "-_effectiveWallpaperController",
+        "sig": "- (id)_effectiveWallpaperController",
+        "va": null
+      },
+      {
+        "sel": "-_ensureForegroundScenesAreVisible",
+        "sig": "- (void)_ensureForegroundScenesAreVisible",
+        "va": null
+      },
+      {
+        "sel": "-_floatingDockIconViewForDisplayItem:isVisible:",
+        "sig": "- (id)_floatingDockIconViewForDisplayItem:(id)item isVisible:(_Bool *)visible",
+        "va": null
+      },
+      {
+        "sel": "-_folderExpansionOrContractionAnimationWillBegin:",
+        "sig": "- (void)_folderExpansionOrContractionAnimationWillBegin:(id)begin",
+        "va": null
+      },
+      {
+        "sel": "-_forLoggingOnly_enumerateQueryResponderChainStartingAtModifier:usingBlock:",
+        "sig": "- (void)_forLoggingOnly_enumerateQueryResponderChainStartingAtModifier:(id)modifier usingBlock:(id /* block */)block",
+        "va": null
+      },
+      {
+        "sel": "-_fullScreenKeyboardWindowDidShowNotification:",
+        "sig": "- (void)_fullScreenKeyboardWindowDidShowNotification:(id)notification",
+        "va": null
+      },
+      {
+        "sel": "-_fullScreenKeyboardWindowWillHideNotification:",
+        "sig": "- (void)_fullScreenKeyboardWindowWillHideNotification:(id)notification",
+        "va": null
+      },
+      {
+        "sel": "-_gestureManager",
+        "sig": "- (id)_gestureManager",
+        "va": null
+      },
+      {
+        "sel": "-_handleModifierResponse:fromEvent:log:",
+        "sig": "- (void)_handleModifierResponse:(id)response fromEvent:(id)event log:(_Bool)log",
+        "va": null
+      },
+      {
+        "sel": "-_hasActiveDragAndDropTransaction",
+        "sig": "- (_Bool)_hasActiveDragAndDropTransaction",
+        "va": null
+      },
+      {
+        "sel": "-_hitTestedToTransientUIAtLocation:window:",
+        "sig": "- (_Bool)_hitTestedToTransientUIAtLocation:(struct CGPoint { double x0; double x1; })location window:(id)window",
+        "va": null
+      },
+      {
+        "sel": "-_homeGrabberRotationViewForAppLayout:",
+        "sig": "- (id)_homeGrabberRotationViewForAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-_homeGrabberViewBehaviorForAppLayout:",
+        "sig": "- (long long)_homeGrabberViewBehaviorForAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-_homeGrabberViewHostingViewForAppLayout:",
+        "sig": "- (id)_homeGrabberViewHostingViewForAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-_homeScreenAppearanceController",
+        "sig": "- (id)_homeScreenAppearanceController",
+        "va": null
+      },
+      {
+        "sel": "-_iconImageFrameForIconView:clippingFrame:",
+        "sig": "- (struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; })_iconImageFrameForIconView:(id)view clippingFrame:(struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; } *)frame",
+        "va": null
+      },
+      {
+        "sel": "-_iconManager",
+        "sig": "- (id)_iconManager",
+        "va": null
+      },
+      {
+        "sel": "-_iconZoomContextProvider",
+        "sig": "- (id)_iconZoomContextProvider",
+        "va": null
+      },
+      {
+        "sel": "-_isFrameValid:",
+        "sig": "- (_Bool)_isFrameValid:(struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; })valid",
+        "va": null
+      },
+      {
+        "sel": "-_isPointValid:",
+        "sig": "- (_Bool)_isPointValid:(struct CGPoint { double x0; double x1; })valid",
+        "va": null
+      },
+      {
+        "sel": "-_isSwitcherForegroundActive",
+        "sig": "- (_Bool)_isSwitcherForegroundActive",
+        "va": null
+      },
+      {
+        "sel": "-_itemContainerAtLocation:ignoringDraggedItem:environment:",
+        "sig": "- (id)_itemContainerAtLocation:(struct CGPoint { double x0; double x1; })location ignoringDraggedItem:(id)item environment:(long long)environment",
+        "va": null
+      },
+      {
+        "sel": "-_itemContainerFooterStyleForAppLayout:",
+        "sig": "- (unsigned long long)_itemContainerFooterStyleForAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-_layoutAccessoriesForSpaceAppLayout:completion:",
+        "sig": "- (void)_layoutAccessoriesForSpaceAppLayout:(id)layout completion:(id /* block */)completion",
+        "va": null
+      },
+      {
+        "sel": "-_layoutAppLayout:roles:completion:",
+        "sig": "- (void)_layoutAppLayout:(id)layout roles:(id)roles completion:(id /* block */)completion",
+        "va": null
+      },
+      {
+        "sel": "-_layoutContinuousExposeStripTongueAnimated:completion:",
+        "sig": "- (void)_layoutContinuousExposeStripTongueAnimated:(_Bool)animated completion:(id /* block */)completion",
+        "va": null
+      },
+      {
+        "sel": "-_layoutHiddenWindowsPill:completion:",
+        "sig": "- (void)_layoutHiddenWindowsPill:(id)pill completion:(id /* block */)completion",
+        "va": null
+      },
+      {
+        "sel": "-_layoutHiddenWindowsPillBounceIcon:completion:",
+        "sig": "- (void)_layoutHiddenWindowsPillBounceIcon:(id)icon completion:(id /* block */)completion",
+        "va": null
+      },
+      {
+        "sel": "-_layoutHiddenWindowsPillsWithCompletion:",
+        "sig": "- (void)_layoutHiddenWindowsPillsWithCompletion:(id /* block */)completion",
+        "va": null
+      },
+      {
+        "sel": "-_layoutRegionDividerWithCompletion:",
+        "sig": "- (void)_layoutRegionDividerWithCompletion:(id /* block */)completion",
+        "va": null
+      },
+      {
+        "sel": "-_layoutSpaceAppLayout:roles:completion:",
+        "sig": "- (void)_layoutSpaceAppLayout:(id)layout roles:(id)roles completion:(id /* block */)completion",
+        "va": null
+      },
+      {
+        "sel": "-_layoutStrongPairIndicatorForSpaceAppLayout:completion:",
+        "sig": "- (void)_layoutStrongPairIndicatorForSpaceAppLayout:(id)layout completion:(id /* block */)completion",
+        "va": null
+      },
+      {
+        "sel": "-_layoutStrongPairIndicatorsWithCompletion:",
+        "sig": "- (void)_layoutStrongPairIndicatorsWithCompletion:(id /* block */)completion",
+        "va": null
+      },
+      {
+        "sel": "-_layoutSubviews_updateVisibleItemsAccessoryViewsLayoutAndStyleWithCompletion:",
+        "sig": "- (void)_layoutSubviews_updateVisibleItemsAccessoryViewsLayoutAndStyleWithCompletion:(id /* block */)completion",
+        "va": null
+      },
+      {
+        "sel": "-_layoutVisibleSpaceAccessoriesWithCompletion:",
+        "sig": "- (void)_layoutVisibleSpaceAccessoriesWithCompletion:(id /* block */)completion",
+        "va": null
+      },
+      {
+        "sel": "-_leadingStatusBarPartFrame",
+        "sig": "- (struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; })_leadingStatusBarPartFrame",
+        "va": null
+      },
+      {
+        "sel": "-_leadingStatusBarPartFrameIncludingCenterPartIfNecessary",
+        "sig": "- (struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; })_leadingStatusBarPartFrameIncludingCenterPartIfNecessary",
+        "va": null
+      },
+      {
+        "sel": "-_leafAppLayoutOwningStatusBarPart:",
+        "sig": "- (id)_leafAppLayoutOwningStatusBarPart:(unsigned long long)part",
+        "va": null
+      },
+      {
+        "sel": "-_modifierViolatingTest:forAnchorPointForIndex:",
+        "sig": "- (id)_modifierViolatingTest:(id /* block */)test forAnchorPointForIndex:(long long)index",
+        "va": null
+      },
+      {
+        "sel": "-_modifierViolatingTest:forFrameForIndex:",
+        "sig": "- (id)_modifierViolatingTest:(id /* block */)test forFrameForIndex:(long long)index",
+        "va": null
+      },
+      {
+        "sel": "-_modifierViolatingTest:forFrameForLayoutRole:inAppLayout:withBounds:",
+        "sig": "- (id)_modifierViolatingTest:(id /* block */)test forFrameForLayoutRole:(long long)role inAppLayout:(id)layout withBounds:(struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; })bounds",
+        "va": null
+      },
+      {
+        "sel": "-_modifierViolatingTest:forPerspectiveAngleForIndex:",
+        "sig": "- (id)_modifierViolatingTest:(id /* block */)test forPerspectiveAngleForIndex:(long long)index",
+        "va": null
+      },
+      {
+        "sel": "-_modifierViolatingTest:forPerspectiveAngleForLayoutRole:inAppLayout:withPerspectiveAngle:",
+        "sig": "- (id)_modifierViolatingTest:(id /* block */)test forPerspectiveAngleForLayoutRole:(long long)role inAppLayout:(id)layout withPerspectiveAngle:(struct CGPoint { double x0; double x1; })angle",
+        "va": null
+      },
+      {
+        "sel": "-_modifierViolatingValidFloatForScaleForIndex:",
+        "sig": "- (id)_modifierViolatingValidFloatForScaleForIndex:(long long)index",
+        "va": null
+      },
+      {
+        "sel": "-_modifierViolatingValidFloatForScaleForLayoutRole:inAppLayout:",
+        "sig": "- (id)_modifierViolatingValidFloatForScaleForLayoutRole:(long long)role inAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-_navigateFromFocusedAppWindowSceneToNextSceneFromStripInForwardDirection:withReachableAppLayouts:",
+        "sig": "- (void)_navigateFromFocusedAppWindowSceneToNextSceneFromStripInForwardDirection:(_Bool)direction withReachableAppLayouts:(id)layouts",
+        "va": null
+      },
+      {
+        "sel": "-_navigateFromFocusedAppWindowSceneToNextSceneInForwardDirection:matchFocusedApp:",
+        "sig": "- (void)_navigateFromFocusedAppWindowSceneToNextSceneInForwardDirection:(_Bool)direction matchFocusedApp:(_Bool)app",
+        "va": null
+      },
+      {
+        "sel": "-_orderedViewsForLayoutElement:excludeSwitcherHostedShelves:excludeOverlayAndUnderlayAccessoryViews:",
+        "sig": "- (id)_orderedViewsForLayoutElement:(id)element excludeSwitcherHostedShelves:(_Bool)shelves excludeOverlayAndUnderlayAccessoryViews:(_Bool)views",
+        "va": null
+      },
+      {
+        "sel": "-_performActionForPreludeAnimationTokenActionResponse:",
+        "sig": "- (void)_performActionForPreludeAnimationTokenActionResponse:(id)response",
+        "va": null
+      },
+      {
+        "sel": "-_performActivateHomeButtonResponse:",
+        "sig": "- (void)_performActivateHomeButtonResponse:(id)response",
+        "va": null
+      },
+      {
+        "sel": "-_performBeginInteractiveSceneViewDisplayModeTransitionResponse:",
+        "sig": "- (void)_performBeginInteractiveSceneViewDisplayModeTransitionResponse:(id)response",
+        "va": null
+      },
+      {
+        "sel": "-_performBlurItemContainerContentResponse:",
+        "sig": "- (void)_performBlurItemContainerContentResponse:(id)response",
+        "va": null
+      },
+      {
+        "sel": "-_performBlurthroughItemContainerResponse:",
+        "sig": "- (void)_performBlurthroughItemContainerResponse:(id)response",
+        "va": null
+      },
+      {
+        "sel": "-_performCancelSystemGesturesResponse:",
+        "sig": "- (void)_performCancelSystemGesturesResponse:(id)response",
+        "va": null
+      },
+      {
+        "sel": "-_performCancelWindowMorphingResponse:",
+        "sig": "- (void)_performCancelWindowMorphingResponse:(id)response",
+        "va": null
+      },
+      {
+        "sel": "-_performClearParentSceneBackreferenceResponse:",
+        "sig": "- (void)_performClearParentSceneBackreferenceResponse:(id)response",
+        "va": null
+      },
+      {
+        "sel": "-_performCrossfadeIfNeededWithDuration:completion:",
+        "sig": "- (void)_performCrossfadeIfNeededWithDuration:(double)duration completion:(id /* block */)completion",
+        "va": null
+      },
+      {
+        "sel": "-_performDeferredInitialization",
+        "sig": "- (void)_performDeferredInitialization",
+        "va": null
+      },
+      {
+        "sel": "-_performDestroyDisplayItemResponse:",
+        "sig": "- (void)_performDestroyDisplayItemResponse:(id)response",
+        "va": null
+      },
+      {
+        "sel": "-_performDismissMenuBarResponse:",
+        "sig": "- (void)_performDismissMenuBarResponse:(id)response",
+        "va": null
+      },
+      {
+        "sel": "-_performEndInteractiveSceneViewDisplayModeTransitionResponse:",
+        "sig": "- (void)_performEndInteractiveSceneViewDisplayModeTransitionResponse:(id)response",
+        "va": null
+      },
+      {
+        "sel": "-_performInvalidateContinuousExposeIdentifiersResponse:",
+        "sig": "- (void)_performInvalidateContinuousExposeIdentifiersResponse:(id)response",
+        "va": null
+      },
+      {
+        "sel": "-_performInvalidateRootContentViewClippingAndBlurResponse:",
+        "sig": "- (void)_performInvalidateRootContentViewClippingAndBlurResponse:(id)response",
+        "va": null
+      },
+      {
+        "sel": "-_performKeyboardShortcutAction:targetSceneIdentifier:",
+        "sig": "- (void)_performKeyboardShortcutAction:(long long)action targetSceneIdentifier:(id)identifier",
+        "va": null
+      },
+      {
+        "sel": "-_performModifierCrossfadeChangeResponse:",
+        "sig": "- (void)_performModifierCrossfadeChangeResponse:(id)response",
+        "va": null
+      },
+      {
+        "sel": "-_performModifierDismissSiriResponse:",
+        "sig": "- (void)_performModifierDismissSiriResponse:(id)response",
+        "va": null
+      },
+      {
+        "sel": "-_performModifierMatchMoveToDropletResponse:",
+        "sig": "- (void)_performModifierMatchMoveToDropletResponse:(id)response",
+        "va": null
+      },
+      {
+        "sel": "-_performModifierRequestAppInteractionEventResponse:",
+        "sig": "- (void)_performModifierRequestAppInteractionEventResponse:(id)response",
+        "va": null
+      },
+      {
+        "sel": "-_performPeekMenuBarResponse:",
+        "sig": "- (void)_performPeekMenuBarResponse:(id)response",
+        "va": null
+      },
+      {
+        "sel": "-_performPresentContinuousExposeStripEdgeProtectGrabberResponse:",
+        "sig": "- (void)_performPresentContinuousExposeStripEdgeProtectGrabberResponse:(id)response",
+        "va": null
+      },
+      {
+        "sel": "-_performRemoveFromDesktopEventResponse:",
+        "sig": "- (void)_performRemoveFromDesktopEventResponse:(id)response",
+        "va": null
+      },
+      {
+        "sel": "-_performRequestDismissalForHomeScreenBackgroundTapsResponse:",
+        "sig": "- (void)_performRequestDismissalForHomeScreenBackgroundTapsResponse:(id)response",
+        "va": null
+      },
+      {
+        "sel": "-_performRequestMoveDisplayItemFromDisplaySwitcherEventResponse:",
+        "sig": "- (void)_performRequestMoveDisplayItemFromDisplaySwitcherEventResponse:(id)response",
+        "va": null
+      },
+      {
+        "sel": "-_performRequestUpdateSceneViewDisplayModeResponse:",
+        "sig": "- (void)_performRequestUpdateSceneViewDisplayModeResponse:(id)response",
+        "va": null
+      },
+      {
+        "sel": "-_performRequestUpdateVisibleHomeScreenScreenRegion:",
+        "sig": "- (void)_performRequestUpdateVisibleHomeScreenScreenRegion:(id)region",
+        "va": null
+      },
+      {
+        "sel": "-_performSetInterfaceOrientationFromUserResizingResponse:",
+        "sig": "- (void)_performSetInterfaceOrientationFromUserResizingResponse:(id)response",
+        "va": null
+      },
+      {
+        "sel": "-_performShortcutAction:forDisplayItem:shortcutSource:",
+        "sig": "- (void)_performShortcutAction:(long long)action forDisplayItem:(id)item shortcutSource:(long long)source",
+        "va": null
+      },
+      {
+        "sel": "-_performSystemApertureStretchResponse:",
+        "sig": "- (void)_performSystemApertureStretchResponse:(id)response",
+        "va": null
+      },
+      {
+        "sel": "-_performToggleSlideOverForDisplayItemResponse:",
+        "sig": "- (void)_performToggleSlideOverForDisplayItemResponse:(id)response",
+        "va": null
+      },
+      {
+        "sel": "-_performUpdateInteractiveSceneViewDisplayModeTransitionProgressResponse:",
+        "sig": "- (void)_performUpdateInteractiveSceneViewDisplayModeTransitionProgressResponse:(id)response",
+        "va": null
+      },
+      {
+        "sel": "-_performUpdateMenuBarVisibilityResponse:",
+        "sig": "- (void)_performUpdateMenuBarVisibilityResponse:(id)response",
+        "va": null
+      },
+      {
+        "sel": "-_portraitOrientedButterflyCornerRadiiForScreenRegion:",
+        "sig": "- (struct UIRectCornerRadii { double x0; double x1; double x2; double x3; })_portraitOrientedButterflyCornerRadiiForScreenRegion:(long long)region",
+        "va": null
+      },
+      {
+        "sel": "-_preferredHingeEdgeForAppLayout:",
+        "sig": "- (unsigned long long)_preferredHingeEdgeForAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-_preferredHomeGrabberViewHostForLayoutElement:",
+        "sig": "- (id)_preferredHomeGrabberViewHostForLayoutElement:(id)element",
+        "va": null
+      },
+      {
+        "sel": "-_proposedAppLayoutForWindowDrag",
+        "sig": "- (id)_proposedAppLayoutForWindowDrag",
+        "va": null
+      },
+      {
+        "sel": "-_relinquishTransitionBeginResignActiveAssertion",
+        "sig": "- (void)_relinquishTransitionBeginResignActiveAssertion",
+        "va": null
+      },
+      {
+        "sel": "-_removeProlongedCursorGestureFloatingDockBehaviorAssertion",
+        "sig": "- (void)_removeProlongedCursorGestureFloatingDockBehaviorAssertion",
+        "va": null
+      },
+      {
+        "sel": "-_removeSearchPresenterObservation",
+        "sig": "- (void)_removeSearchPresenterObservation",
+        "va": null
+      },
+      {
+        "sel": "-_sceneRelevancyManager",
+        "sig": "- (id)_sceneRelevancyManager",
+        "va": null
+      },
+      {
+        "sel": "-_scrollViewShouldPanGestureTryToBegin:",
+        "sig": "- (_Bool)_scrollViewShouldPanGestureTryToBegin:(id)begin",
+        "va": null
+      },
+      {
+        "sel": "-_searchPresenter",
+        "sig": "- (id)_searchPresenter",
+        "va": null
+      },
+      {
+        "sel": "-_setupMorphAnimatorIfNeededForEntity:pipCoordinator:appLayout:appLayoutBoundingBox:uniqueID:direction:gestureInitiated:",
+        "sig": "- (void)_setupMorphAnimatorIfNeededForEntity:(id)entity pipCoordinator:(id)coordinator appLayout:(id)layout appLayoutBoundingBox:(struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; })box uniqueID:(id)id direction:(long long)direction gestureInitiated:(_Bool)initiated",
+        "va": null
+      },
+      {
+        "sel": "-_setupPIPMorphingIfNeededForTransitionContext:response:",
+        "sig": "- (void)_setupPIPMorphingIfNeededForTransitionContext:(id)context response:(id)response",
+        "va": null
+      },
+      {
+        "sel": "-_shouldLogSwitcherModifierEvent:",
+        "sig": "- (_Bool)_shouldLogSwitcherModifierEvent:(id)event",
+        "va": null
+      },
+      {
+        "sel": "-_spaceAppLayoutAssociatedWithAppLayout:",
+        "sig": "- (id)_spaceAppLayoutAssociatedWithAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-_spaceAppLayoutForItemContainerAtLocation:environment:",
+        "sig": "- (id)_spaceAppLayoutForItemContainerAtLocation:(struct CGPoint { double x0; double x1; })location environment:(long long)environment",
+        "va": null
+      },
+      {
+        "sel": "-_statusBarStyleAttributesForAppOwningStatusBarPart:",
+        "sig": "- (id)_statusBarStyleAttributesForAppOwningStatusBarPart:(unsigned long long)part",
+        "va": null
+      },
+      {
+        "sel": "-_stopRequiringItemContainerShadowPathDisplayLinkForLeafAppLayout:killing:",
+        "sig": "- (void)_stopRequiringItemContainerShadowPathDisplayLinkForLeafAppLayout:(id)layout killing:(_Bool)killing",
+        "va": null
+      },
+      {
+        "sel": "-_trailingStatusBarPartFrame",
+        "sig": "- (struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; })_trailingStatusBarPartFrame",
+        "va": null
+      },
+      {
+        "sel": "-_unblurItemContainerContent:blurParameters:withAnimationUpdateMode:",
+        "sig": "- (void)_unblurItemContainerContent:(id)content blurParameters:(id)parameters withAnimationUpdateMode:(long long)mode",
+        "va": null
+      },
+      {
+        "sel": "-_updateAccessoryTitlePresenceForSpaceAppLayout:",
+        "sig": "- (void)_updateAccessoryTitlePresenceForSpaceAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-_updateAllLiveContentOverlayScreenRegions",
+        "sig": "- (void)_updateAllLiveContentOverlayScreenRegions",
+        "va": null
+      },
+      {
+        "sel": "-_updateAppStatusBarPreferredAxis",
+        "sig": "- (void)_updateAppStatusBarPreferredAxis",
+        "va": null
+      },
+      {
+        "sel": "-_updateAutoHideForGrabberAffordancesInSpaceAppLayout:withResetDelay:unhideDelay:",
+        "sig": "- (void)_updateAutoHideForGrabberAffordancesInSpaceAppLayout:(id)layout withResetDelay:(double)delay unhideDelay:(double)delay",
+        "va": null
+      },
+      {
+        "sel": "-_updateAutoHideForItemContainer:appLayout:",
+        "sig": "- (void)_updateAutoHideForItemContainer:(id)container appLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-_updateBezelEffectsPortal",
+        "sig": "- (void)_updateBezelEffectsPortal",
+        "va": null
+      },
+      {
+        "sel": "-_updateChamoisDefaultsObserverIfNeeded",
+        "sig": "- (void)_updateChamoisDefaultsObserverIfNeeded",
+        "va": null
+      },
+      {
+        "sel": "-_updateContainerStatusBarVisibilityAndPreferredAxis",
+        "sig": "- (void)_updateContainerStatusBarVisibilityAndPreferredAxis",
+        "va": null
+      },
+      {
+        "sel": "-_updateContinuousExposeStripTonguePresence",
+        "sig": "- (void)_updateContinuousExposeStripTonguePresence",
+        "va": null
+      },
+      {
+        "sel": "-_updateCornerRadiiiAndMaximizedState",
+        "sig": "- (void)_updateCornerRadiiiAndMaximizedState",
+        "va": null
+      },
+      {
+        "sel": "-_updateDockPortal",
+        "sig": "- (void)_updateDockPortal",
+        "va": null
+      },
+      {
+        "sel": "-_updateEdgeProtectAndAutoHideForHomeAffordancesInSpaceAppLayout:withResetDelay:unhideDelay:",
+        "sig": "- (void)_updateEdgeProtectAndAutoHideForHomeAffordancesInSpaceAppLayout:(id)layout withResetDelay:(double)delay unhideDelay:(double)delay",
+        "va": null
+      },
+      {
+        "sel": "-_updateExclusiveKeyboardTouchRegionForKeyboardFrameNotification:",
+        "sig": "- (void)_updateExclusiveKeyboardTouchRegionForKeyboardFrameNotification:(id)notification",
+        "va": null
+      },
+      {
+        "sel": "-_updateHiddenWindowsPillsViews",
+        "sig": "- (void)_updateHiddenWindowsPillsViews",
+        "va": null
+      },
+      {
+        "sel": "-_updateHitTestBlockingView",
+        "sig": "- (void)_updateHitTestBlockingView",
+        "va": null
+      },
+      {
+        "sel": "-_updateHomeScreenAlphaWithMode:completion:",
+        "sig": "- (void)_updateHomeScreenAlphaWithMode:(long long)mode completion:(id /* block */)completion",
+        "va": null
+      },
+      {
+        "sel": "-_updateImplicitpersonalityInvalidatables",
+        "sig": "- (void)_updateImplicitpersonalityInvalidatables",
+        "va": null
+      },
+      {
+        "sel": "-_updateItemContainerBackdropPresenceForSpaceAppLayout:scale:rotation:cornerRadius:animationAttributes:completion:",
+        "sig": "- (void)_updateItemContainerBackdropPresenceForSpaceAppLayout:(id)layout scale:(double)scale rotation:(double)rotation cornerRadius:(double)radius animationAttributes:(id)attributes completion:(id /* block */)completion",
+        "va": null
+      },
+      {
+        "sel": "-_updateItemContainerTitlePresenceForLeafAppLayout:",
+        "sig": "- (void)_updateItemContainerTitlePresenceForLeafAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-_updateKeyboardAttentionAwarenessClient",
+        "sig": "- (void)_updateKeyboardAttentionAwarenessClient",
+        "va": null
+      },
+      {
+        "sel": "-_updateOverlaysTopAffordanceContextMenu",
+        "sig": "- (void)_updateOverlaysTopAffordanceContextMenu",
+        "va": null
+      },
+      {
+        "sel": "-_updatePersonalityDebugLabel",
+        "sig": "- (void)_updatePersonalityDebugLabel",
+        "va": null
+      },
+      {
+        "sel": "-_updatePersonalityDebugLabelPresence",
+        "sig": "- (void)_updatePersonalityDebugLabelPresence",
+        "va": null
+      },
+      {
+        "sel": "-_updateRegionDivider",
+        "sig": "- (void)_updateRegionDivider",
+        "va": null
+      },
+      {
+        "sel": "-_updateSceneRelevancyManagerForTouchedSceneHandle:",
+        "sig": "- (void)_updateSceneRelevancyManagerForTouchedSceneHandle:(id)handle",
+        "va": null
+      },
+      {
+        "sel": "-_updateScrollViewLayoutSizeAndSpacing",
+        "sig": "- (void)_updateScrollViewLayoutSizeAndSpacing",
+        "va": null
+      },
+      {
+        "sel": "-_updateShadowPathForSpaceAppLayout:",
+        "sig": "- (void)_updateShadowPathForSpaceAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-_updateTitleItemsUserInterfaceStyle",
+        "sig": "- (void)_updateTitleItemsUserInterfaceStyle",
+        "va": null
+      },
+      {
+        "sel": "-_updateTitlePresenceOnItemContainersForAdjustedAppLayout:",
+        "sig": "- (void)_updateTitlePresenceOnItemContainersForAdjustedAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-_updateVisibleDropZoneTargetViews",
+        "sig": "- (void)_updateVisibleDropZoneTargetViews",
+        "va": null
+      },
+      {
+        "sel": "-_updateVisibleOverlayAndUnderlayViewsForVisibleSpaceAppLayouts:",
+        "sig": "- (void)_updateVisibleOverlayAndUnderlayViewsForVisibleSpaceAppLayouts:(id)layouts",
+        "va": null
+      },
+      {
+        "sel": "-_updateVisibleSpaces",
+        "sig": "- (void)_updateVisibleSpaces",
+        "va": null
+      },
+      {
+        "sel": "-_updateVisibleSplitViewHandleDimmingViews",
+        "sig": "- (void)_updateVisibleSplitViewHandleDimmingViews",
+        "va": null
+      },
+      {
+        "sel": "-_updateVisibleSplitViewHandleNubViews",
+        "sig": "- (void)_updateVisibleSplitViewHandleNubViews",
+        "va": null
+      },
+      {
+        "sel": "-_updateVisibleStrongPairIndicators",
+        "sig": "- (void)_updateVisibleStrongPairIndicators",
+        "va": null
+      },
+      {
+        "sel": "-_visibleDisplayItemsForBundleIdentifier:",
+        "sig": "- (id)_visibleDisplayItemsForBundleIdentifier:(id)identifier",
+        "va": null
+      },
+      {
+        "sel": "-_visibleOverlayAccessoryViews",
+        "sig": "- (id)_visibleOverlayAccessoryViews",
+        "va": null
+      },
+      {
+        "sel": "-_visibleSpaceAppLayouts",
+        "sig": "- (id)_visibleSpaceAppLayouts",
+        "va": null
+      },
+      {
+        "sel": "-_visibleUnderlayAccessoryViews",
+        "sig": "- (id)_visibleUnderlayAccessoryViews",
+        "va": null
+      },
+      {
+        "sel": "-_windowManagementContext",
+        "sig": "- (id)_windowManagementContext",
+        "va": null
+      },
+      {
+        "sel": "-activeDisplayRegionContexts",
+        "sig": "- (id)activeDisplayRegionContexts",
+        "va": null
+      },
+      {
+        "sel": "-activities",
+        "sig": "- (id)activities",
+        "va": null
+      },
+      {
+        "sel": "-anyDisplayItemForAppLayoutOverlapsFloatingDock:",
+        "sig": "- (_Bool)anyDisplayItemForAppLayoutOverlapsFloatingDock:(id)dock",
+        "va": null
+      },
+      {
+        "sel": "-appLayout",
+        "sig": "- (id)appLayout",
+        "va": null
+      },
+      {
+        "sel": "-appLayoutAtLocation:withDraggedItem:environment:",
+        "sig": "- (id)appLayoutAtLocation:(struct CGPoint { double x0; double x1; })location withDraggedItem:(id)item environment:(long long)environment",
+        "va": null
+      },
+      {
+        "sel": "-appLayoutForHomeGrabberView:",
+        "sig": "- (id)appLayoutForHomeGrabberView:(id)view",
+        "va": null
+      },
+      {
+        "sel": "-appLayoutForLeafAppLayout:",
+        "sig": "- (id)appLayoutForLeafAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-appLayoutOnStage",
+        "sig": "- (id)appLayoutOnStage",
+        "va": null
+      },
+      {
+        "sel": "-appLayoutRequiresExactSize:inImageCache:",
+        "sig": "- (_Bool)appLayoutRequiresExactSize:(id)size inImageCache:(id)cache",
+        "va": null
+      },
+      {
+        "sel": "-appLayoutsForSwitcherShelfViewController:",
+        "sig": "- (id)appLayoutsForSwitcherShelfViewController:(id)controller",
+        "va": null
+      },
+      {
+        "sel": "-appLeadingStatusBarStyleAttributes",
+        "sig": "- (id)appLeadingStatusBarStyleAttributes",
+        "va": null
+      },
+      {
+        "sel": "-appTrailingStatusBarStyleAttributes",
+        "sig": "- (id)appTrailingStatusBarStyleAttributes",
+        "va": null
+      },
+      {
+        "sel": "-applicationController",
+        "sig": "- (id)applicationController",
+        "va": null
+      },
+      {
+        "sel": "-appsRegionModel",
+        "sig": "- (id)appsRegionModel",
+        "va": null
+      },
+      {
+        "sel": "-arcSwipeInitialAppLayout",
+        "sig": "- (id)arcSwipeInitialAppLayout",
+        "va": null
+      },
+      {
+        "sel": "-arcSwipeNextDisplayItem",
+        "sig": "- (id)arcSwipeNextDisplayItem",
+        "va": null
+      },
+      {
+        "sel": "-arcSwipePreviousDisplayItem",
+        "sig": "- (id)arcSwipePreviousDisplayItem",
+        "va": null
+      },
+      {
+        "sel": "-assistantDidAppear:",
+        "sig": "- (void)assistantDidAppear:(id)appear",
+        "va": null
+      },
+      {
+        "sel": "-assistantDidChangePresentation:",
+        "sig": "- (void)assistantDidChangePresentation:(id)presentation",
+        "va": null
+      },
+      {
+        "sel": "-assistantDidDisappear:",
+        "sig": "- (void)assistantDidDisappear:(id)disappear",
+        "va": null
+      },
+      {
+        "sel": "-assistantPresentationState",
+        "sig": "- (unsigned long long)assistantPresentationState",
+        "va": null
+      },
+      {
+        "sel": "-assistantWantsDeemphasizedBackdrop",
+        "sig": "- (_Bool)assistantWantsDeemphasizedBackdrop",
+        "va": null
+      },
+      {
+        "sel": "-assistantWillAppear:",
+        "sig": "- (void)assistantWillAppear:(id)appear",
+        "va": null
+      },
+      {
+        "sel": "-assistantWillDisappear:",
+        "sig": "- (void)assistantWillDisappear:(id)disappear",
+        "va": null
+      },
+      {
+        "sel": "-bestSupportedDefaultCornerRadiusForAppLayout:",
+        "sig": "- (double)bestSupportedDefaultCornerRadiusForAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-bestSupportedDefaultCornerRadiusForDisplayItem:",
+        "sig": "- (double)bestSupportedDefaultCornerRadiusForDisplayItem:(id)item",
+        "va": null
+      },
+      {
+        "sel": "-bezelEffectsLayoutElement",
+        "sig": "- (id)bezelEffectsLayoutElement",
+        "va": null
+      },
+      {
+        "sel": "-bounceIconViewsForHiddenWindowsPills",
+        "sig": "- (id)bounceIconViewsForHiddenWindowsPills",
+        "va": null
+      },
+      {
+        "sel": "-bounds",
+        "sig": "- (struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; })bounds",
+        "va": null
+      },
+      {
+        "sel": "-cachedVisibleOverlayAccessoryViews",
+        "sig": "- (id)cachedVisibleOverlayAccessoryViews",
+        "va": null
+      },
+      {
+        "sel": "-cachedVisibleUnderlayAccessoryViews",
+        "sig": "- (id)cachedVisibleUnderlayAccessoryViews",
+        "va": null
+      },
+      {
+        "sel": "-canPerformKeyboardShortcutAction:forBundleIdentifier:orSceneIdentifier:",
+        "sig": "- (_Bool)canPerformKeyboardShortcutAction:(long long)action forBundleIdentifier:(id)identifier orSceneIdentifier:(id)identifier",
+        "va": null
+      },
+      {
+        "sel": "-canPerformSwitcherShortcutAction:forSceneIdentifier:",
+        "sig": "- (_Bool)canPerformSwitcherShortcutAction:(long long)action forSceneIdentifier:(id)identifier",
+        "va": null
+      },
+      {
+        "sel": "-canShowMenuBar",
+        "sig": "- (_Bool)canShowMenuBar",
+        "va": null
+      },
+      {
+        "sel": "-canZoomDisplayItem:inAppLayout:",
+        "sig": "- (_Bool)canZoomDisplayItem:(id)item inAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-cleanUpAfterCoordinatedLayoutStateTransitionWithContext:",
+        "sig": "- (void)cleanUpAfterCoordinatedLayoutStateTransitionWithContext:(id)context",
+        "va": null
+      },
+      {
+        "sel": "-client:attentionLostTimeoutDidExpire:forConfigurationGeneration:withAssociatedObject:",
+        "sig": "- (void)client:(id)client attentionLostTimeoutDidExpire:(double)expire forConfigurationGeneration:(unsigned long long)generation withAssociatedObject:(id)object",
+        "va": null
+      },
+      {
+        "sel": "-clientDidResetForUserAttention:withEvent:",
+        "sig": "- (void)clientDidResetForUserAttention:(id)attention withEvent:(id)event",
+        "va": null
+      },
+      {
+        "sel": "-clientWithSceneIdentifier:suppressPreferredPointerLockStatusUpdated:",
+        "sig": "- (void)clientWithSceneIdentifier:(id)identifier suppressPreferredPointerLockStatusUpdated:(_Bool)updated",
+        "va": null
+      },
+      {
+        "sel": "-containerSelectionStateChanged:toState:hover:pencilHover:",
+        "sig": "- (void)containerSelectionStateChanged:(id)changed toState:(long long)state hover:(_Bool)hover pencilHover:(_Bool)hover",
+        "va": null
+      },
+      {
+        "sel": "-contentAspectRatio",
+        "sig": "- (double)contentAspectRatio",
+        "va": null
+      },
+      {
+        "sel": "-continuousExposeIdentifiersGenerationCount",
+        "sig": "- (unsigned long long)continuousExposeIdentifiersGenerationCount",
+        "va": null
+      },
+      {
+        "sel": "-continuousExposeIdentifiersInStrip",
+        "sig": "- (id)continuousExposeIdentifiersInStrip",
+        "va": null
+      },
+      {
+        "sel": "-continuousExposeIdentifiersInSwitcher",
+        "sig": "- (id)continuousExposeIdentifiersInSwitcher",
+        "va": null
+      },
+      {
+        "sel": "-continuousExposeStripProgress",
+        "sig": "- (double)continuousExposeStripProgress",
+        "va": null
+      },
+      {
+        "sel": "-continuousExposeStripTongueBackdropCaptureLayoutElement",
+        "sig": "- (id)continuousExposeStripTongueBackdropCaptureLayoutElement",
+        "va": null
+      },
+      {
+        "sel": "-continuousExposeStripTongueView:didFinishAnimatingToState:",
+        "sig": "- (void)continuousExposeStripTongueView:(id)view didFinishAnimatingToState:(unsigned long long)state",
+        "va": null
+      },
+      {
+        "sel": "-continuousExposeStripTongueViewTapped:",
+        "sig": "- (void)continuousExposeStripTongueViewTapped:(id)tapped",
+        "va": null
+      },
+      {
+        "sel": "-continuousFoldAppLayout",
+        "sig": "- (id)continuousFoldAppLayout",
+        "va": null
+      },
+      {
+        "sel": "-cornerRadiusForSlideOverTongueAppLayout",
+        "sig": "- (double)cornerRadiusForSlideOverTongueAppLayout",
+        "va": null
+      },
+      {
+        "sel": "-currentGenieFrameForVisibleAppLayout:",
+        "sig": "- (struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; })currentGenieFrameForVisibleAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-currentPresentationPositionForVisibleAppLayout:",
+        "sig": "- (id)currentPresentationPositionForVisibleAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-currentPresentationTransformForVisibleAppLayout:",
+        "sig": "- (id)currentPresentationTransformForVisibleAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-currentTargetVelocityValueForVisibleAppLayout:key:",
+        "sig": "- (id)currentTargetVelocityValueForVisibleAppLayout:(id)layout key:(id)key",
+        "va": null
+      },
+      {
+        "sel": "-deckRegionModel",
+        "sig": "- (id)deckRegionModel",
+        "va": null
+      },
+      {
+        "sel": "-defaultSizeOfHiddenWindowsPill:inPillMode:",
+        "sig": "- (struct CGSize { double x0; double x1; })defaultSizeOfHiddenWindowsPill:(id)pill inPillMode:(long long)mode",
+        "va": null
+      },
+      {
+        "sel": "-defaultWindowControlsLayoutForDisplayItem:frame:containerBounds:",
+        "sig": "- (struct SBWindowControlsLayout { long long x0; _Bool x1; struct CGPoint { double x0; double x1; } x2; })defaultWindowControlsLayoutForDisplayItem:(id)item frame:(struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; })frame containerBounds:(struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; })bounds",
+        "va": null
+      },
+      {
+        "sel": "-delegateForSnapshotPageViewFromProvider:",
+        "sig": "- (id)delegateForSnapshotPageViewFromProvider:(id)provider",
+        "va": null
+      },
+      {
+        "sel": "-desktopSpaceDisplayItems",
+        "sig": "- (id)desktopSpaceDisplayItems",
+        "va": null
+      },
+      {
+        "sel": "-deviceApplicationSceneHandleForDisplayItem:",
+        "sig": "- (id)deviceApplicationSceneHandleForDisplayItem:(id)item",
+        "va": null
+      },
+      {
+        "sel": "-didDismissAssistantIslandStageController:",
+        "sig": "- (void)didDismissAssistantIslandStageController:(id)controller",
+        "va": null
+      },
+      {
+        "sel": "-didPresentAssistantIslandStageController:",
+        "sig": "- (void)didPresentAssistantIslandStageController:(id)controller",
+        "va": null
+      },
+      {
+        "sel": "-didSelectContainer:modifierFlags:",
+        "sig": "- (void)didSelectContainer:(id)container modifierFlags:(long long)flags",
+        "va": null
+      },
+      {
+        "sel": "-dismissContinuousExposeStripEdgeProtectTongue",
+        "sig": "- (void)dismissContinuousExposeStripEdgeProtectTongue",
+        "va": null
+      },
+      {
+        "sel": "-displayConfiguration",
+        "sig": "- (id)displayConfiguration",
+        "va": null
+      },
+      {
+        "sel": "-displayConfigurationForImageCache:",
+        "sig": "- (id)displayConfigurationForImageCache:(id)cache",
+        "va": null
+      },
+      {
+        "sel": "-displayConfigurationsOfOtherDisplays",
+        "sig": "- (id)displayConfigurationsOfOtherDisplays",
+        "va": null
+      },
+      {
+        "sel": "-displayCornerRadii",
+        "sig": "- (struct UIRectCornerRadii { double x0; double x1; double x2; double x3; })displayCornerRadii",
+        "va": null
+      },
+      {
+        "sel": "-displayItemDisablesKillingInSwitcher:",
+        "sig": "- (_Bool)displayItemDisablesKillingInSwitcher:(id)switcher",
+        "va": null
+      },
+      {
+        "sel": "-displayItemInSlideOver",
+        "sig": "- (id)displayItemInSlideOver",
+        "va": null
+      },
+      {
+        "sel": "-displayItemIsAlwaysMaximized:",
+        "sig": "- (_Bool)displayItemIsAlwaysMaximized:(id)maximized",
+        "va": null
+      },
+      {
+        "sel": "-displayItemIsDiscreteResizable:",
+        "sig": "- (_Bool)displayItemIsDiscreteResizable:(id)resizable",
+        "va": null
+      },
+      {
+        "sel": "-displayItemPairedWithDisplayItem:",
+        "sig": "- (id)displayItemPairedWithDisplayItem:(id)item",
+        "va": null
+      },
+      {
+        "sel": "-displayItemPreferredStatusBarAxis:",
+        "sig": "- (long long)displayItemPreferredStatusBarAxis:(id)axis",
+        "va": null
+      },
+      {
+        "sel": "-displayItemPrefersStatusBarHidden:",
+        "sig": "- (_Bool)displayItemPrefersStatusBarHidden:(id)hidden",
+        "va": null
+      },
+      {
+        "sel": "-displayItemSceneSize:differsBetweenFullScreenAndHalfWithHingeEdge:",
+        "sig": "- (_Bool)displayItemSceneSize:(id)size differsBetweenFullScreenAndHalfWithHingeEdge:(unsigned long long)edge",
+        "va": null
+      },
+      {
+        "sel": "-displayItemShouldGetSolariumStyle:",
+        "sig": "- (_Bool)displayItemShouldGetSolariumStyle:(id)style",
+        "va": null
+      },
+      {
+        "sel": "-displayItemStronglyPairedWithDisplayItem:",
+        "sig": "- (id)displayItemStronglyPairedWithDisplayItem:(id)item",
+        "va": null
+      },
+      {
+        "sel": "-displayItemsToExcludeFromStrip",
+        "sig": "- (id)displayItemsToExcludeFromStrip",
+        "va": null
+      },
+      {
+        "sel": "-dockPortalViewLayoutElement",
+        "sig": "- (id)dockPortalViewLayoutElement",
+        "va": null
+      },
+      {
+        "sel": "-draggingAppLayoutsForWindowDrag",
+        "sig": "- (id)draggingAppLayoutsForWindowDrag",
+        "va": null
+      },
+      {
+        "sel": "-effectiveLeadingStatusBarPartFrame",
+        "sig": "- (struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; })effectiveLeadingStatusBarPartFrame",
+        "va": null
+      },
+      {
+        "sel": "-effectiveTrailingStatusBarPartFrame",
+        "sig": "- (struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; })effectiveTrailingStatusBarPartFrame",
+        "va": null
+      },
+      {
+        "sel": "-environmentMode",
+        "sig": "- (long long)environmentMode",
+        "va": null
+      },
+      {
+        "sel": "-eventSource:userTouchedApplication:pid:inContext:",
+        "sig": "- (void)eventSource:(id)source userTouchedApplication:(id)application pid:(int)pid inContext:(unsigned int)context",
+        "va": null
+      },
+      {
+        "sel": "-externalDropletZoomUpTokens",
+        "sig": "- (id)externalDropletZoomUpTokens",
+        "va": null
+      },
+      {
+        "sel": "-flexibleAutoLayoutSpaceForAppLayout:",
+        "sig": "- (id)flexibleAutoLayoutSpaceForAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-floatingDockIconFrameForAppLayout:",
+        "sig": "- (struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; })floatingDockIconFrameForAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-floatingDockIconImageFrameForAppLayout:",
+        "sig": "- (struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; })floatingDockIconImageFrameForAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-floatingDockIconScaleForAppLayout:",
+        "sig": "- (double)floatingDockIconScaleForAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-floatingDockIconViewForAppLayout:",
+        "sig": "- (id)floatingDockIconViewForAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-gestureHandlingModifierReleasePendingViews:",
+        "sig": "- (void)gestureHandlingModifierReleasePendingViews:(id)views",
+        "va": null
+      },
+      {
+        "sel": "-groupOpacityRequiredWhenRemovingItemContainerForLeafAppLayout:",
+        "sig": "- (_Bool)groupOpacityRequiredWhenRemovingItemContainerForLeafAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-groupsWindowsByApp",
+        "sig": "- (_Bool)groupsWindowsByApp",
+        "va": null
+      },
+      {
+        "sel": "-handleClickDownToBringItemContainerForward:",
+        "sig": "- (void)handleClickDownToBringItemContainerForward:(id)forward",
+        "va": null
+      },
+      {
+        "sel": "-handleContinuousFoldDidBegin",
+        "sig": "- (void)handleContinuousFoldDidBegin",
+        "va": null
+      },
+      {
+        "sel": "-handleContinuousFoldDidEnd",
+        "sig": "- (void)handleContinuousFoldDidEnd",
+        "va": null
+      },
+      {
+        "sel": "-handleContinuousFoldDidSwap",
+        "sig": "- (void)handleContinuousFoldDidSwap",
+        "va": null
+      },
+      {
+        "sel": "-handleContinuousFoldWillSwap",
+        "sig": "- (void)handleContinuousFoldWillSwap",
+        "va": null
+      },
+      {
+        "sel": "-handleFluidSwitcherGestureManager:didBeginGesture:",
+        "sig": "- (void)handleFluidSwitcherGestureManager:(id)manager didBeginGesture:(id)gesture",
+        "va": null
+      },
+      {
+        "sel": "-handleFluidSwitcherGestureManager:didEndGesture:",
+        "sig": "- (void)handleFluidSwitcherGestureManager:(id)manager didEndGesture:(id)gesture",
+        "va": null
+      },
+      {
+        "sel": "-handleFluidSwitcherGestureManager:didUpdateGesture:",
+        "sig": "- (void)handleFluidSwitcherGestureManager:(id)manager didUpdateGesture:(id)gesture",
+        "va": null
+      },
+      {
+        "sel": "-handleSplitOrPairConfigurationTouchDownToShiftKeyboardFocus:",
+        "sig": "- (void)handleSplitOrPairConfigurationTouchDownToShiftKeyboardFocus:(id)focus",
+        "va": null
+      },
+      {
+        "sel": "-handleTapOutsideContentToDismissCurrentMode",
+        "sig": "- (void)handleTapOutsideContentToDismissCurrentMode",
+        "va": null
+      },
+      {
+        "sel": "-handleTapSplitViewHandle",
+        "sig": "- (void)handleTapSplitViewHandle",
+        "va": null
+      },
+      {
+        "sel": "-handleUserClickInAppInteractionGesture:",
+        "sig": "- (void)handleUserClickInAppInteractionGesture:(id)gesture",
+        "va": null
+      },
+      {
+        "sel": "-hasMultipleDisplays",
+        "sig": "- (_Bool)hasMultipleDisplays",
+        "va": null
+      },
+      {
+        "sel": "-hiddenWindowsPillIconPortals",
+        "sig": "- (id)hiddenWindowsPillIconPortals",
+        "va": null
+      },
+      {
+        "sel": "-hiddenWindowsPillView:wasSwipedUpWithTranslation:velocity:",
+        "sig": "- (void)hiddenWindowsPillView:(id)view wasSwipedUpWithTranslation:(struct CGPoint { double x0; double x1; })translation velocity:(struct CGPoint { double x0; double x1; })velocity",
+        "va": null
+      },
+      {
+        "sel": "-hiddenWindowsPillViewWasTapped:",
+        "sig": "- (void)hiddenWindowsPillViewWasTapped:(id)tapped",
+        "va": null
+      },
+      {
+        "sel": "-hiddenWindowsPills",
+        "sig": "- (id)hiddenWindowsPills",
+        "va": null
+      },
+      {
+        "sel": "-historianModifier:shouldRecordEvent:",
+        "sig": "- (_Bool)historianModifier:(id)modifier shouldRecordEvent:(id)event",
+        "va": null
+      },
+      {
+        "sel": "-hitTestedToAssistantIsland:window:",
+        "sig": "- (_Bool)hitTestedToAssistantIsland:(struct CGPoint { double x0; double x1; })island window:(id)window",
+        "va": null
+      },
+      {
+        "sel": "-hitTestedToFloatingElement:window:ofItemContainer:",
+        "sig": "- (_Bool)hitTestedToFloatingElement:(struct CGPoint { double x0; double x1; })element window:(id)window ofItemContainer:(id)container",
+        "va": null
+      },
+      {
+        "sel": "-hitTestedToHomeAffordance:window:ofItemContainer:",
+        "sig": "- (_Bool)hitTestedToHomeAffordance:(struct CGPoint { double x0; double x1; })affordance window:(id)window ofItemContainer:(id)container",
+        "va": null
+      },
+      {
+        "sel": "-hitTestedToSlideOverTongue:window:",
+        "sig": "- (_Bool)hitTestedToSlideOverTongue:(struct CGPoint { double x0; double x1; })tongue window:(id)window",
+        "va": null
+      },
+      {
+        "sel": "-hitTestedToSplitViewHandle:window:",
+        "sig": "- (_Bool)hitTestedToSplitViewHandle:(struct CGPoint { double x0; double x1; })handle window:(id)window",
+        "va": null
+      },
+      {
+        "sel": "-homeScreenGlassHighlightForAppLayout:",
+        "sig": "- (struct SBSwitcherGenieGlassHighlight { unsigned long long x0; struct SBSwitcherGenieGlassHighlightDirection { double x0; double x1; double x2; } x1; double x2; })homeScreenGlassHighlightForAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-homeScreenIconBadgeOffsetForAppLayout:",
+        "sig": "- (struct CGPoint { double x0; double x1; })homeScreenIconBadgeOffsetForAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-homeScreenIconBadgeSizeForAppLayout:",
+        "sig": "- (struct CGSize { double x0; double x1; })homeScreenIconBadgeSizeForAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-homeScreenIconClippingFrameForAppLayout:",
+        "sig": "- (struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; })homeScreenIconClippingFrameForAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-homeScreenIsOnFirstPage",
+        "sig": "- (_Bool)homeScreenIsOnFirstPage",
+        "va": null
+      },
+      {
+        "sel": "-iconClippingFrameForAppLayout:",
+        "sig": "- (struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; })iconClippingFrameForAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-iconCornerRadiusForAppLayout:",
+        "sig": "- (double)iconCornerRadiusForAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-iconFrameForAppLayout:",
+        "sig": "- (struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; })iconFrameForAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-iconGridSizeClassForAppLayout:",
+        "sig": "- (id)iconGridSizeClassForAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-iconImageClippingFrameForAppLayout:",
+        "sig": "- (struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; })iconImageClippingFrameForAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-iconLocationForAppLayout:",
+        "sig": "- (id)iconLocationForAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-iconScaleForAppLayout:",
+        "sig": "- (double)iconScaleForAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-iconZoomingViewContainerForIconZoomingView:",
+        "sig": "- (id)iconZoomingViewContainerForIconZoomingView:(id)view",
+        "va": null
+      },
+      {
+        "sel": "-iconZoomingViewForAppLayout:",
+        "sig": "- (id)iconZoomingViewForAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-initWithPersonality:liveContentOverlayCoordinator:dataSource:delegate:applicationController:pictureInPictureCoordinator:debugName:",
+        "sig": "- (id)initWithPersonality:(id)personality liveContentOverlayCoordinator:(id)coordinator dataSource:(id)source delegate:(id)delegate applicationController:(id)controller pictureInPictureCoordinator:(id)coordinator debugName:(id)name",
+        "va": null
+      },
+      {
+        "sel": "-isAppLayoutButterflyStrongPair:",
+        "sig": "- (_Bool)isAppLayoutButterflyStrongPair:(id)pair",
+        "va": null
+      },
+      {
+        "sel": "-isAppLayoutPIPEligible:",
+        "sig": "- (_Bool)isAppLayoutPIPEligible:(id)pipeligible",
+        "va": null
+      },
+      {
+        "sel": "-isDisplayingClonedContentForContinuousFold",
+        "sig": "- (_Bool)isDisplayingClonedContentForContinuousFold",
+        "va": null
+      },
+      {
+        "sel": "-isEdgeLocationInHomeAffordanceRegion:",
+        "sig": "- (_Bool)isEdgeLocationInHomeAffordanceRegion:(double)region",
+        "va": null
+      },
+      {
+        "sel": "-isEdgeProtectEnabledAtEdgeLocation:onScreenEdge:",
+        "sig": "- (_Bool)isEdgeProtectEnabledAtEdgeLocation:(double)location onScreenEdge:(unsigned long long)edge",
+        "va": null
+      },
+      {
+        "sel": "-isEphemeralSwitcher",
+        "sig": "- (_Bool)isEphemeralSwitcher",
+        "va": null
+      },
+      {
+        "sel": "-isFullScreenKeyboardVisible",
+        "sig": "- (_Bool)isFullScreenKeyboardVisible",
+        "va": null
+      },
+      {
+        "sel": "-isHiddenWindowsPillSupported",
+        "sig": "- (_Bool)isHiddenWindowsPillSupported",
+        "va": null
+      },
+      {
+        "sel": "-isHintingResizeGrabberForDisplayItem:corner:inAppLayout:",
+        "sig": "- (_Bool)isHintingResizeGrabberForDisplayItem:(id)item corner:(unsigned long long)corner inAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-isIconForIconZoomingView:displayedInLocations:",
+        "sig": "- (_Bool)isIconForIconZoomingView:(id)view displayedInLocations:(id)locations",
+        "va": null
+      },
+      {
+        "sel": "-isLocationInSafeArea:",
+        "sig": "- (_Bool)isLocationInSafeArea:(struct CGPoint { double x0; double x1; })area",
+        "va": null
+      },
+      {
+        "sel": "-isMedusaCapable",
+        "sig": "- (_Bool)isMedusaCapable",
+        "va": null
+      },
+      {
+        "sel": "-isShieldingApplicationWithBundleIdentifier:",
+        "sig": "- (_Bool)isShieldingApplicationWithBundleIdentifier:(id)identifier",
+        "va": null
+      },
+      {
+        "sel": "-isStatusBarPartPreferredHiddenByApp:",
+        "sig": "- (_Bool)isStatusBarPartPreferredHiddenByApp:(unsigned long long)app",
+        "va": null
+      },
+      {
+        "sel": "-isStatusBarStyleControlledBySystem",
+        "sig": "- (_Bool)isStatusBarStyleControlledBySystem",
+        "va": null
+      },
+      {
+        "sel": "-isStripEnabled",
+        "sig": "- (_Bool)isStripEnabled",
+        "va": null
+      },
+      {
+        "sel": "-isSystemApertureTransitionTargetForSceneIdentifier:bundleIdentifier:isPortrait:isInSplit:",
+        "sig": "- (_Bool)isSystemApertureTransitionTargetForSceneIdentifier:(id)identifier bundleIdentifier:(id)identifier isPortrait:(_Bool)portrait isInSplit:(_Bool)split",
+        "va": null
+      },
+      {
+        "sel": "-isSystemAssistantExperienceEnabled",
+        "sig": "- (_Bool)isSystemAssistantExperienceEnabled",
+        "va": null
+      },
+      {
+        "sel": "-isSystemAssistantExperiencePersistentSiriEnabled",
+        "sig": "- (_Bool)isSystemAssistantExperiencePersistentSiriEnabled",
+        "va": null
+      },
+      {
+        "sel": "-isTransitioningToEnvironmentWithoutStatusBar",
+        "sig": "- (_Bool)isTransitioningToEnvironmentWithoutStatusBar",
+        "va": null
+      },
+      {
+        "sel": "-itemContainer:didSelectTitleForRole:",
+        "sig": "- (void)itemContainer:(id)container didSelectTitleForRole:(long long)role",
+        "va": null
+      },
+      {
+        "sel": "-itemContainerDidUpdateWantsOverlayPortal:",
+        "sig": "- (void)itemContainerDidUpdateWantsOverlayPortal:(id)portal",
+        "va": null
+      },
+      {
+        "sel": "-lastInteractedItemsInAppLayout:",
+        "sig": "- (id)lastInteractedItemsInAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-lastTouchTypeForPresentingStrip",
+        "sig": "- (long long)lastTouchTypeForPresentingStrip",
+        "va": null
+      },
+      {
+        "sel": "-lastTransientCanvasFrame",
+        "sig": "- (struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; })lastTransientCanvasFrame",
+        "va": null
+      },
+      {
+        "sel": "-layoutAttributesForDisplayItem:",
+        "sig": "- (id)layoutAttributesForDisplayItem:(id)item",
+        "va": null
+      },
+      {
+        "sel": "-layoutAttributesForDisplayItem:displayOrdinal:",
+        "sig": "- (id)layoutAttributesForDisplayItem:(id)item displayOrdinal:(long long)ordinal",
+        "va": null
+      },
+      {
+        "sel": "-layoutAttributesMapForAppLayout:",
+        "sig": "- (id)layoutAttributesMapForAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-layoutAttributesProviderForSnapshotView:",
+        "sig": "- (id)layoutAttributesProviderForSnapshotView:(id)view",
+        "va": null
+      },
+      {
+        "sel": "-layoutRestrictionInfoForItem:",
+        "sig": "- (id)layoutRestrictionInfoForItem:(id)item",
+        "va": null
+      },
+      {
+        "sel": "-leadingAccessoryViewForHiddenWindowsPillView:",
+        "sig": "- (id)leadingAccessoryViewForHiddenWindowsPillView:(id)view",
+        "va": null
+      },
+      {
+        "sel": "-leafAppLayoutForLastTouchedAppScene",
+        "sig": "- (id)leafAppLayoutForLastTouchedAppScene",
+        "va": null
+      },
+      {
+        "sel": "-leftStatusBarPartIntersectionRegion",
+        "sig": "- (struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; })leftStatusBarPartIntersectionRegion",
+        "va": null
+      },
+      {
+        "sel": "-liveContentOverlay:didChangePreferredStatusBarAxis:withAnimationParameters:",
+        "sig": "- (void)liveContentOverlay:(id)overlay didChangePreferredStatusBarAxis:(long long)axis withAnimationParameters:(id)parameters",
+        "va": null
+      },
+      {
+        "sel": "-liveContentOverlay:didUpdateStatusBarHiddenSceneSettings:withAnimation:",
+        "sig": "- (void)liveContentOverlay:(id)overlay didUpdateStatusBarHiddenSceneSettings:(_Bool)settings withAnimation:(long long)animation",
+        "va": null
+      },
+      {
+        "sel": "-liveContentOverlayForAppLayout:",
+        "sig": "- (id)liveContentOverlayForAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-liveOverlayForSceneIdentifier:",
+        "sig": "- (id)liveOverlayForSceneIdentifier:(id)identifier",
+        "va": null
+      },
+      {
+        "sel": "-matchingIconZoomingViewForIconZoomingView:",
+        "sig": "- (id)matchingIconZoomingViewForIconZoomingView:(id)view",
+        "va": null
+      },
+      {
+        "sel": "-maxSizeForDisplayItem:inContainerBounds:layoutGrid:layoutRestrictionInfo:contentOrientation:screenScale:windowingConfiguration:",
+        "sig": "- (struct CGSize { double x0; double x1; })maxSizeForDisplayItem:(id)item inContainerBounds:(struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; })bounds layoutGrid:(id)grid layoutRestrictionInfo:(id)info contentOrientation:(long long)orientation screenScale:(double)scale windowingConfiguration:(id)configuration",
+        "va": null
+      },
+      {
+        "sel": "-maximizedCenteredAndUnoccludedDisplayItemsInAppLayout:ignoreOcclusion:ignoreCentering:",
+        "sig": "- (id)maximizedCenteredAndUnoccludedDisplayItemsInAppLayout:(id)layout ignoreOcclusion:(_Bool)occlusion ignoreCentering:(_Bool)centering",
+        "va": null
+      },
+      {
+        "sel": "-maximumNumberOfScenesOnStage",
+        "sig": "- (unsigned long long)maximumNumberOfScenesOnStage",
+        "va": null
+      },
+      {
+        "sel": "-maximumNumberOfVisibleScenesOnStage",
+        "sig": "- (unsigned long long)maximumNumberOfVisibleScenesOnStage",
+        "va": null
+      },
+      {
+        "sel": "-minSizeForDisplayItem:inContainerBounds:layoutGrid:layoutRestrictionInfo:contentOrientation:screenScale:windowingConfiguration:",
+        "sig": "- (struct CGSize { double x0; double x1; })minSizeForDisplayItem:(id)item inContainerBounds:(struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; })bounds layoutGrid:(id)grid layoutRestrictionInfo:(id)info contentOrientation:(long long)orientation screenScale:(double)scale windowingConfiguration:(id)configuration",
+        "va": null
+      },
+      {
+        "sel": "-moveDisplayItemFromOtherDisplay:",
+        "sig": "- (void)moveDisplayItemFromOtherDisplay:(id)display",
+        "va": null
+      },
+      {
+        "sel": "-moveLiveOverlayContentViewControllerForSceneHandle:toViewController:",
+        "sig": "- (id)moveLiveOverlayContentViewControllerForSceneHandle:(id)handle toViewController:(id)controller",
+        "va": null
+      },
+      {
+        "sel": "-newContinuousExposeIdentifiersGenerationCount",
+        "sig": "- (unsigned long long)newContinuousExposeIdentifiersGenerationCount",
+        "va": null
+      },
+      {
+        "sel": "-newDisplayLinkWithTarget:selector:",
+        "sig": "- (id)newDisplayLinkWithTarget:(id)target selector:(SEL)selector",
+        "va": null
+      },
+      {
+        "sel": "-newFloatAnimatableProperty",
+        "sig": "- (id)newFloatAnimatableProperty",
+        "va": null
+      },
+      {
+        "sel": "-nextDisplayItemInteractionTimeForSwitcherShelfViewController:",
+        "sig": "- (long long)nextDisplayItemInteractionTimeForSwitcherShelfViewController:(id)controller",
+        "va": null
+      },
+      {
+        "sel": "-noteCoordinatedSwitcherControllersDidChange",
+        "sig": "- (void)noteCoordinatedSwitcherControllersDidChange",
+        "va": null
+      },
+      {
+        "sel": "-noteDidEdgeProtectResizeGrabberForDisplayItem:inCorner:",
+        "sig": "- (void)noteDidEdgeProtectResizeGrabberForDisplayItem:(id)item inCorner:(unsigned long long)corner",
+        "va": null
+      },
+      {
+        "sel": "-noteIconZoomingViewWillZoomDown:",
+        "sig": "- (void)noteIconZoomingViewWillZoomDown:(id)down",
+        "va": null
+      },
+      {
+        "sel": "-noteModelWillMutateForInsertionOfAppLayouts:atIndexes:",
+        "sig": "- (void)noteModelWillMutateForInsertionOfAppLayouts:(id)layouts atIndexes:(id)indexes",
+        "va": null
+      },
+      {
+        "sel": "-noteWindowManagementContextDidChange",
+        "sig": "- (void)noteWindowManagementContextDidChange",
+        "va": null
+      },
+      {
+        "sel": "-numberOfOccludedOrOffStageDisplayItemsForBundleIdentifier:",
+        "sig": "- (long long)numberOfOccludedOrOffStageDisplayItemsForBundleIdentifier:(id)identifier",
+        "va": null
+      },
+      {
+        "sel": "-numberOfVisibleDisplayItemsForBundleIdentifier:",
+        "sig": "- (long long)numberOfVisibleDisplayItemsForBundleIdentifier:(id)identifier",
+        "va": null
+      },
+      {
+        "sel": "-overlayAccessoryViewAdditionalGenieContentViews:",
+        "sig": "- (id)overlayAccessoryViewAdditionalGenieContentViews:(id)views",
+        "va": null
+      },
+      {
+        "sel": "-peekingAppLayout",
+        "sig": "- (id)peekingAppLayout",
+        "va": null
+      },
+      {
+        "sel": "-performKeyboardShortcutAction:withSceneIdentifier:",
+        "sig": "- (void)performKeyboardShortcutAction:(long long)action withSceneIdentifier:(id)identifier",
+        "va": null
+      },
+      {
+        "sel": "-performSwitcherShortcutAction:forSceneIdentifier:",
+        "sig": "- (void)performSwitcherShortcutAction:(long long)action forSceneIdentifier:(id)identifier",
+        "va": null
+      },
+      {
+        "sel": "-performTopAffordanceAction:forDisplayItem:",
+        "sig": "- (void)performTopAffordanceAction:(long long)action forDisplayItem:(id)item",
+        "va": null
+      },
+      {
+        "sel": "-personality",
+        "sig": "- (id)personality",
+        "va": null
+      },
+      {
+        "sel": "-personalityDebugLabel",
+        "sig": "- (id)personalityDebugLabel",
+        "va": null
+      },
+      {
+        "sel": "-pointerBeganResizingItemContainer:",
+        "sig": "- (void)pointerBeganResizingItemContainer:(id)container",
+        "va": null
+      },
+      {
+        "sel": "-pointerDidMoveToFromWindowScene:toWindowScene:",
+        "sig": "- (void)pointerDidMoveToFromWindowScene:(id)scene toWindowScene:(id)scene",
+        "va": null
+      },
+      {
+        "sel": "-pointerEndedResizingItemContainer:",
+        "sig": "- (void)pointerEndedResizingItemContainer:(id)container",
+        "va": null
+      },
+      {
+        "sel": "-preferredFocusEnvironments",
+        "sig": "- (id)preferredFocusEnvironments",
+        "va": null
+      },
+      {
+        "sel": "-preferredHingeEdgeForSceneIdentifier:",
+        "sig": "- (unsigned long long)preferredHingeEdgeForSceneIdentifier:(id)identifier",
+        "va": null
+      },
+      {
+        "sel": "-preferredSceneSizeThatFits:displayItem:",
+        "sig": "- (struct CGSize { double x0; double x1; })preferredSceneSizeThatFits:(struct CGSize { double x0; double x1; })fits displayItem:(id)item",
+        "va": null
+      },
+      {
+        "sel": "-prefersStripHiddenAndDisabled",
+        "sig": "- (_Bool)prefersStripHiddenAndDisabled",
+        "va": null
+      },
+      {
+        "sel": "-prepareContentForMoveToWindowScene:",
+        "sig": "- (id)prepareContentForMoveToWindowScene:(id)scene",
+        "va": null
+      },
+      {
+        "sel": "-prepareForCoordinatedLayoutStateTransitionWithContext:",
+        "sig": "- (void)prepareForCoordinatedLayoutStateTransitionWithContext:(id)context",
+        "va": null
+      },
+      {
+        "sel": "-presentContinuousExposeStripEdgeProtectTongue",
+        "sig": "- (void)presentContinuousExposeStripEdgeProtectTongue",
+        "va": null
+      },
+      {
+        "sel": "-prioritizesSortOrderForAppLayout:",
+        "sig": "- (_Bool)prioritizesSortOrderForAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-proposedAppLayoutsForWindowDrag",
+        "sig": "- (id)proposedAppLayoutsForWindowDrag",
+        "va": null
+      },
+      {
+        "sel": "-recentAppLayouts",
+        "sig": "- (id)recentAppLayouts",
+        "va": null
+      },
+      {
+        "sel": "-regionDividerLayoutElement",
+        "sig": "- (id)regionDividerLayoutElement",
+        "va": null
+      },
+      {
+        "sel": "-requireStripContentsInViewHierarchy",
+        "sig": "- (_Bool)requireStripContentsInViewHierarchy",
+        "va": null
+      },
+      {
+        "sel": "-reservedStripForItemWithRole:inAppLayout:interfaceOrientation:contentOrientation:",
+        "sig": "- (struct { unsigned long long x0; double x1; unsigned long long x2; })reservedStripForItemWithRole:(long long)role inAppLayout:(id)layout interfaceOrientation:(long long)orientation contentOrientation:(long long)orientation",
+        "va": null
+      },
+      {
+        "sel": "-restoreLiveOverlayContentViewControllerToSwitcherForSceneHandle:",
+        "sig": "- (void)restoreLiveOverlayContentViewControllerToSwitcherForSceneHandle:(id)handle",
+        "va": null
+      },
+      {
+        "sel": "-rightStatusBarPartIntersectionRegion",
+        "sig": "- (struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; })rightStatusBarPartIntersectionRegion",
+        "va": null
+      },
+      {
+        "sel": "-scaleForDownscaledSnapshotsForLayoutRole:inAppLayout:inImageCache:",
+        "sig": "- (double)scaleForDownscaledSnapshotsForLayoutRole:(long long)role inAppLayout:(id)layout inImageCache:(id)cache",
+        "va": null
+      },
+      {
+        "sel": "-sceneHandleDisablesKillingInSwitcher:",
+        "sig": "- (_Bool)sceneHandleDisablesKillingInSwitcher:(id)switcher",
+        "va": null
+      },
+      {
+        "sel": "-sceneIdentityProviderForImageCache:",
+        "sig": "- (id)sceneIdentityProviderForImageCache:(id)cache",
+        "va": null
+      },
+      {
+        "sel": "-sceneIdentityProviderForSnapshotView:",
+        "sig": "- (id)sceneIdentityProviderForSnapshotView:(id)view",
+        "va": null
+      },
+      {
+        "sel": "-screenMaximumFramesPerSecond",
+        "sig": "- (long long)screenMaximumFramesPerSecond",
+        "va": null
+      },
+      {
+        "sel": "-screenRegionForRegionWithIdentifier:interfaceOrientation:",
+        "sig": "- (long long)screenRegionForRegionWithIdentifier:(id)identifier interfaceOrientation:(long long)orientation",
+        "va": null
+      },
+      {
+        "sel": "-setBounceIconViewsForHiddenWindowsPills:",
+        "sig": "- (void)setBounceIconViewsForHiddenWindowsPills:(id)pills",
+        "va": null
+      },
+      {
+        "sel": "-setCachedVisibleOverlayAccessoryViews:",
+        "sig": "- (void)setCachedVisibleOverlayAccessoryViews:(id)views",
+        "va": null
+      },
+      {
+        "sel": "-setCachedVisibleUnderlayAccessoryViews:",
+        "sig": "- (void)setCachedVisibleUnderlayAccessoryViews:(id)views",
+        "va": null
+      },
+      {
+        "sel": "-setExternalDropletZoomUpTokens:",
+        "sig": "- (void)setExternalDropletZoomUpTokens:(id)tokens",
+        "va": null
+      },
+      {
+        "sel": "-setHiddenWindowsPillIconPortals:",
+        "sig": "- (void)setHiddenWindowsPillIconPortals:(id)portals",
+        "va": null
+      },
+      {
+        "sel": "-setHiddenWindowsPills:",
+        "sig": "- (void)setHiddenWindowsPills:(id)pills",
+        "va": null
+      },
+      {
+        "sel": "-setPersonality:",
+        "sig": "- (void)setPersonality:(id)personality",
+        "va": null
+      },
+      {
+        "sel": "-setPersonalityDebugLabel:",
+        "sig": "- (void)setPersonalityDebugLabel:(id)label",
+        "va": null
+      },
+      {
+        "sel": "-setTemporaryMatchMoveClippingView:",
+        "sig": "- (void)setTemporaryMatchMoveClippingView:(id)view",
+        "va": null
+      },
+      {
+        "sel": "-setTemporaryMatchMoveContainerView:",
+        "sig": "- (void)setTemporaryMatchMoveContainerView:(id)view",
+        "va": null
+      },
+      {
+        "sel": "-setVisibleDropZoneTargetViews:",
+        "sig": "- (void)setVisibleDropZoneTargetViews:(id)views",
+        "va": null
+      },
+      {
+        "sel": "-setVisibleSpaceAppLayoutBackdropViews:",
+        "sig": "- (void)setVisibleSpaceAppLayoutBackdropViews:(id)views",
+        "va": null
+      },
+      {
+        "sel": "-setVisibleSplitViewHandleDimmingViewsWaitingForFadeIn:",
+        "sig": "- (void)setVisibleSplitViewHandleDimmingViewsWaitingForFadeIn:(id)in",
+        "va": null
+      },
+      {
+        "sel": "-setVisibleSplitViewHandleNubViewsWaitingForFadeIn:",
+        "sig": "- (void)setVisibleSplitViewHandleNubViewsWaitingForFadeIn:(id)in",
+        "va": null
+      },
+      {
+        "sel": "-setVisibleStrongPairIndicatorViews:",
+        "sig": "- (void)setVisibleStrongPairIndicatorViews:(id)views",
+        "va": null
+      },
+      {
+        "sel": "-shouldDismissAssistantForGestureTranslation:velocity:",
+        "sig": "- (_Bool)shouldDismissAssistantForGestureTranslation:(struct CGPoint { double x0; double x1; })translation velocity:(struct CGPoint { double x0; double x1; })velocity",
+        "va": null
+      },
+      {
+        "sel": "-shouldMatchMoveIconZoomingView:",
+        "sig": "- (_Bool)shouldMatchMoveIconZoomingView:(id)view",
+        "va": null
+      },
+      {
+        "sel": "-siriSettings",
+        "sig": "- (id)siriSettings",
+        "va": null
+      },
+      {
+        "sel": "-sizeOfDisplayItem:inDisplayWithOrdinal:",
+        "sig": "- (struct CGSize { double x0; double x1; })sizeOfDisplayItem:(id)item inDisplayWithOrdinal:(long long)ordinal",
+        "va": null
+      },
+      {
+        "sel": "-sizeOfHiddenWindowsPill:inPillMode:",
+        "sig": "- (struct CGSize { double x0; double x1; })sizeOfHiddenWindowsPill:(id)pill inPillMode:(long long)mode",
+        "va": null
+      },
+      {
+        "sel": "-snapshotView:snapshotUpdateAnimationDurationForLayoutRole:inAppLayout:",
+        "sig": "- (double)snapshotView:(id)view snapshotUpdateAnimationDurationForLayoutRole:(long long)role inAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-sourceLeafAppLayoutForCenterItem:",
+        "sig": "- (id)sourceLeafAppLayoutForCenterItem:(id)item",
+        "va": null
+      },
+      {
+        "sel": "-spacesAfterAppsRegion",
+        "sig": "- (id)spacesAfterAppsRegion",
+        "va": null
+      },
+      {
+        "sel": "-spacesBeforeAppsRegion",
+        "sig": "- (id)spacesBeforeAppsRegion",
+        "va": null
+      },
+      {
+        "sel": "-startTrackingHiddenIconZoomViewIfNeeded:",
+        "sig": "- (void)startTrackingHiddenIconZoomViewIfNeeded:(id)needed",
+        "va": null
+      },
+      {
+        "sel": "-stopTrackingHiddenIconZoomViewIfNeeded:",
+        "sig": "- (void)stopTrackingHiddenIconZoomViewIfNeeded:(id)needed",
+        "va": null
+      },
+      {
+        "sel": "-strip",
+        "sig": "- (id)strip",
+        "va": null
+      },
+      {
+        "sel": "-styleForHiddenWindowsPillView:",
+        "sig": "- (unsigned long long)styleForHiddenWindowsPillView:(id)view",
+        "va": null
+      },
+      {
+        "sel": "-supportedContentInterfaceOrientationsForItem:",
+        "sig": "- (unsigned long long)supportedContentInterfaceOrientationsForItem:(id)item",
+        "va": null
+      },
+      {
+        "sel": "-supportedReachabilityAxis",
+        "sig": "- (unsigned long long)supportedReachabilityAxis",
+        "va": null
+      },
+      {
+        "sel": "-supportedSplitOrientations",
+        "sig": "- (unsigned long long)supportedSplitOrientations",
+        "va": null
+      },
+      {
+        "sel": "-supportsSpotlightReturnToHome",
+        "sig": "- (_Bool)supportsSpotlightReturnToHome",
+        "va": null
+      },
+      {
+        "sel": "-switcherShelfViewController:frameForCenterItemWithConfiguration:interfaceOrientation:",
+        "sig": "- (struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; })switcherShelfViewController:(id)controller frameForCenterItemWithConfiguration:(long long)configuration interfaceOrientation:(long long)orientation",
+        "va": null
+      },
+      {
+        "sel": "-switcherShelfViewController:frameForFloatingAppLayoutInInterfaceOrientation:floatingConfiguration:",
+        "sig": "- (struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; })switcherShelfViewController:(id)controller frameForFloatingAppLayoutInInterfaceOrientation:(long long)orientation floatingConfiguration:(long long)configuration",
+        "va": null
+      },
+      {
+        "sel": "-switcherShelfViewController:frameForItemWithRole:inMainAppLayout:interfaceOrientation:",
+        "sig": "- (struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; })switcherShelfViewController:(id)controller frameForItemWithRole:(long long)role inMainAppLayout:(id)layout interfaceOrientation:(long long)orientation",
+        "va": null
+      },
+      {
+        "sel": "-switcherShelfViewController:transitionEventForContext:identifier:phase:animated:",
+        "sig": "- (id)switcherShelfViewController:(id)controller transitionEventForContext:(id)context identifier:(id)identifier phase:(unsigned long long)phase animated:(_Bool)animated",
+        "va": null
+      },
+      {
+        "sel": "-systemApertureCurrentElementFrame",
+        "sig": "- (struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; })systemApertureCurrentElementFrame",
+        "va": null
+      },
+      {
+        "sel": "-systemApertureSensorVariant",
+        "sig": "- (unsigned long long)systemApertureSensorVariant",
+        "va": null
+      },
+      {
+        "sel": "-temporarilyHideMatchMovedZoomDownAnimationViewForIconView:",
+        "sig": "- (void)temporarilyHideMatchMovedZoomDownAnimationViewForIconView:(id)view",
+        "va": null
+      },
+      {
+        "sel": "-temporaryMatchMoveClippingView",
+        "sig": "- (id)temporaryMatchMoveClippingView",
+        "va": null
+      },
+      {
+        "sel": "-temporaryMatchMoveContainerView",
+        "sig": "- (id)temporaryMatchMoveContainerView",
+        "va": null
+      },
+      {
+        "sel": "-toggleFullScreenDisplayItem:",
+        "sig": "- (void)toggleFullScreenDisplayItem:(id)item",
+        "va": null
+      },
+      {
+        "sel": "-transientUI:wasIndirectPannedToDismissFromGestureRecognizer:",
+        "sig": "- (void)transientUI:(id)ui wasIndirectPannedToDismissFromGestureRecognizer:(id)recognizer",
+        "va": null
+      },
+      {
+        "sel": "-transientUIHandledTouch:withSystemGestureRecognizer:",
+        "sig": "- (_Bool)transientUIHandledTouch:(id)touch withSystemGestureRecognizer:(id)recognizer",
+        "va": null
+      },
+      {
+        "sel": "-updateAppNameVisibilityInStatusBarOwningLeadingPartWithBlock:",
+        "sig": "- (void)updateAppNameVisibilityInStatusBarOwningLeadingPartWithBlock:(id /* block */)block",
+        "va": null
+      },
+      {
+        "sel": "-updateContinuousFoldResizeMorphCoordinator:",
+        "sig": "- (void)updateContinuousFoldResizeMorphCoordinator:(id)coordinator",
+        "va": null
+      },
+      {
+        "sel": "-updateLayoutAttributes:ofDisplayItem:",
+        "sig": "- (void)updateLayoutAttributes:(id)attributes ofDisplayItem:(id)item",
+        "va": null
+      },
+      {
+        "sel": "-updateLayoutAttributes:ofDisplayItem:displayOrdinal:",
+        "sig": "- (void)updateLayoutAttributes:(id)attributes ofDisplayItem:(id)item displayOrdinal:(long long)ordinal",
+        "va": null
+      },
+      {
+        "sel": "-updateLayoutAttributesMap:forDisplayOrdinal:",
+        "sig": "- (void)updateLayoutAttributesMap:(id)map forDisplayOrdinal:(long long)ordinal",
+        "va": null
+      },
+      {
+        "sel": "-updateWindowControlsPosition",
+        "sig": "- (void)updateWindowControlsPosition",
+        "va": null
+      },
+      {
+        "sel": "-usesAppSpaces",
+        "sig": "- (_Bool)usesAppSpaces",
+        "va": null
+      },
+      {
+        "sel": "-viewDidDisappear:",
+        "sig": "- (void)viewDidDisappear:(_Bool)disappear",
+        "va": null
+      },
+      {
+        "sel": "-viewDidLayoutSubviews",
+        "sig": "- (void)viewDidLayoutSubviews",
+        "va": null
+      },
+      {
+        "sel": "-visibleDropZoneTargetViews",
+        "sig": "- (id)visibleDropZoneTargetViews",
+        "va": null
+      },
+      {
+        "sel": "-visibleSpaceAppLayoutBackdropViews",
+        "sig": "- (id)visibleSpaceAppLayoutBackdropViews",
+        "va": null
+      },
+      {
+        "sel": "-visibleSplitViewHandleDimmingViews",
+        "sig": "- (id)visibleSplitViewHandleDimmingViews",
+        "va": null
+      },
+      {
+        "sel": "-visibleSplitViewHandleDimmingViewsWaitingForFadeIn",
+        "sig": "- (id)visibleSplitViewHandleDimmingViewsWaitingForFadeIn",
+        "va": null
+      },
+      {
+        "sel": "-visibleSplitViewHandleNubViews",
+        "sig": "- (id)visibleSplitViewHandleNubViews",
+        "va": null
+      },
+      {
+        "sel": "-visibleSplitViewHandleNubViewsWaitingForFadeIn",
+        "sig": "- (id)visibleSplitViewHandleNubViewsWaitingForFadeIn",
+        "va": null
+      },
+      {
+        "sel": "-visibleStrongPairIndicatorViews",
+        "sig": "- (id)visibleStrongPairIndicatorViews",
+        "va": null
+      },
+      {
+        "sel": "-wantsUserClickInAppInteractionEvent",
+        "sig": "- (_Bool)wantsUserClickInAppInteractionEvent",
+        "va": null
+      },
+      {
+        "sel": "-windowControlsLayoutForLiveContentOverlay:",
+        "sig": "- (struct SBWindowControlsLayout { long long x0; _Bool x1; struct CGPoint { double x0; double x1; } x2; })windowControlsLayoutForLiveContentOverlay:(id)overlay",
+        "va": null
+      },
+      {
+        "sel": "-windowLevelForModifierTimelineController:",
+        "sig": "- (double)windowLevelForModifierTimelineController:(id)controller",
+        "va": null
+      },
+      {
+        "sel": "-windowManagementContext",
+        "sig": "- (id)windowManagementContext",
+        "va": null
+      },
+      {
+        "sel": "-windowSceneForLiveContentOverlay:",
+        "sig": "- (id)windowSceneForLiveContentOverlay:(id)overlay",
+        "va": null
+      },
+      {
+        "sel": "-windowSceneForModifierTimelineController:",
+        "sig": "- (id)windowSceneForModifierTimelineController:(id)controller",
+        "va": null
+      },
+      {
+        "sel": "-windowSceneForSwitcherShelfViewController:",
+        "sig": "- (id)windowSceneForSwitcherShelfViewController:(id)controller",
+        "va": null
+      },
+      {
+        "sel": "-windowingConfiguration",
+        "sig": "- (id)windowingConfiguration",
+        "va": null
+      },
+      {
+        "sel": "-windowingConfigurationForInterfaceOrientation:",
+        "sig": "- (id)windowingConfigurationForInterfaceOrientation:(long long)orientation",
+        "va": null
+      },
+      {
+        "sel": "-zOrderedItemsInAppLayout:",
+        "sig": "- (id)zOrderedItemsInAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-zStackActivationStateUpdated",
+        "sig": "- (void)zStackActivationStateUpdated",
+        "va": null
+      }
+    ],
+    "only_160": [
+      {
+        "sel": "-_actuateEmptyAppSwitcherHaptic",
+        "sig": "- (void)_actuateEmptyAppSwitcherHaptic",
+        "va": null
+      },
+      {
+        "sel": "-_adjustedAppLayoutForItemContainerAtLocation:environment:",
+        "sig": "- (id)_adjustedAppLayoutForItemContainerAtLocation:(struct CGPoint { double x0; double x1; })location environment:(long long)environment",
+        "va": null
+      },
+      {
+        "sel": "-_applyStyleToAppLayout:roleMask:completion:",
+        "sig": "- (void)_applyStyleToAppLayout:(id)layout roleMask:(unsigned long long)mask completion:(id /* block */)completion",
+        "va": null
+      },
+      {
+        "sel": "-_beginRequiringItemContainerShadowPathDisplayLinkForReason:",
+        "sig": "- (void)_beginRequiringItemContainerShadowPathDisplayLinkForReason:(id)reason",
+        "va": null
+      },
+      {
+        "sel": "-_coolDownEmptyAppSwitcherHaptic",
+        "sig": "- (void)_coolDownEmptyAppSwitcherHaptic",
+        "va": null
+      },
+      {
+        "sel": "-_folderExpansionAnimationWillBegin:",
+        "sig": "- (void)_folderExpansionAnimationWillBegin:(id)begin",
+        "va": null
+      },
+      {
+        "sel": "-_iconImageFrameForIconView:",
+        "sig": "- (struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; })_iconImageFrameForIconView:(id)view",
+        "va": null
+      },
+      {
+        "sel": "-_itemContainerFooterStyle",
+        "sig": "- (unsigned long long)_itemContainerFooterStyle",
+        "va": null
+      },
+      {
+        "sel": "-_layoutAppLayout:roleMask:completion:",
+        "sig": "- (void)_layoutAppLayout:(id)layout roleMask:(unsigned long long)mask completion:(id /* block */)completion",
+        "va": null
+      },
+      {
+        "sel": "-_moveKeyboardFocusToSceneForDisplayItem:requestModifyingBlock:",
+        "sig": "- (void)_moveKeyboardFocusToSceneForDisplayItem:(id)item requestModifyingBlock:(id /* block */)block",
+        "va": null
+      },
+      {
+        "sel": "-_navigateFromFocusedAppWindowSceneToNextScene:matchFocusedApp:",
+        "sig": "- (void)_navigateFromFocusedAppWindowSceneToNextScene:(_Bool)scene matchFocusedApp:(_Bool)app",
+        "va": null
+      },
+      {
+        "sel": "-_noteSwitcherDropAnimationCompletedWithContext:",
+        "sig": "- (void)_noteSwitcherDropAnimationCompletedWithContext:(id)context",
+        "va": null
+      },
+      {
+        "sel": "-_orderedViewsForLayoutElement:excludeSwitcherHostedShelves:",
+        "sig": "- (id)_orderedViewsForLayoutElement:(id)element excludeSwitcherHostedShelves:(_Bool)shelves",
+        "va": null
+      },
+      {
+        "sel": "-_performCrossfadeIfNeededWithCompletion:",
+        "sig": "- (void)_performCrossfadeIfNeededWithCompletion:(id /* block */)completion",
+        "va": null
+      },
+      {
+        "sel": "-_performSwitcherDropWithContext:mutationBlock:",
+        "sig": "- (void)_performSwitcherDropWithContext:(id)context mutationBlock:(id /* block */)block",
+        "va": null
+      },
+      {
+        "sel": "-_setupMorphAnimatorIfNeededForEntity:pipCoordinator:appLayout:uniqueID:direction:gestureInitiated:",
+        "sig": "- (void)_setupMorphAnimatorIfNeededForEntity:(id)entity pipCoordinator:(id)coordinator appLayout:(id)layout uniqueID:(id)id direction:(long long)direction gestureInitiated:(_Bool)initiated",
+        "va": null
+      },
+      {
+        "sel": "-_setupMorphToPIPIfNeededForTransitionContext:",
+        "sig": "- (void)_setupMorphToPIPIfNeededForTransitionContext:(id)context",
+        "va": null
+      },
+      {
+        "sel": "-_spacesWithVisibleHomeAffordances",
+        "sig": "- (id)_spacesWithVisibleHomeAffordances",
+        "va": null
+      },
+      {
+        "sel": "-_stopRequiringItemContainerShadowPathDisplayLinkForReason:",
+        "sig": "- (void)_stopRequiringItemContainerShadowPathDisplayLinkForReason:(id)reason",
+        "va": null
+      },
+      {
+        "sel": "-_switcherDropRegionContextForDraggingLayoutRole:inAppLayout:atLocation:",
+        "sig": "- (id)_switcherDropRegionContextForDraggingLayoutRole:(long long)role inAppLayout:(id)layout atLocation:(struct CGPoint { double x0; double x1; })location",
+        "va": null
+      },
+      {
+        "sel": "-_updateAutoHideForGrabberAffordancesInAppLayout:withResetDelay:unhideDelay:",
+        "sig": "- (void)_updateAutoHideForGrabberAffordancesInAppLayout:(id)layout withResetDelay:(double)delay unhideDelay:(double)delay",
+        "va": null
+      },
+      {
+        "sel": "-_updateEdgeProtectAndAutoHideForHomeAffordancesInAppLayout:withResetDelay:unhideDelay:",
+        "sig": "- (void)_updateEdgeProtectAndAutoHideForHomeAffordancesInAppLayout:(id)layout withResetDelay:(double)delay unhideDelay:(double)delay",
+        "va": null
+      },
+      {
+        "sel": "-_updateItemContainerBackdropPresenceForIndex:scale:rotation:cornerRadius:animationAttributes:completion:",
+        "sig": "- (void)_updateItemContainerBackdropPresenceForIndex:(unsigned long long)index scale:(double)scale rotation:(double)rotation cornerRadius:(double)radius animationAttributes:(id)attributes completion:(id /* block */)completion",
+        "va": null
+      },
+      {
+        "sel": "-_updateModifierStackDebugLabel",
+        "sig": "- (void)_updateModifierStackDebugLabel",
+        "va": null
+      },
+      {
+        "sel": "-_updateModifierStackDebugLabelPresence",
+        "sig": "- (void)_updateModifierStackDebugLabelPresence",
+        "va": null
+      },
+      {
+        "sel": "-_updateScrollViewSizeAndSpacing",
+        "sig": "- (void)_updateScrollViewSizeAndSpacing",
+        "va": null
+      },
+      {
+        "sel": "-_updateShadowPathForIndex:",
+        "sig": "- (void)_updateShadowPathForIndex:(unsigned long long)index",
+        "va": null
+      },
+      {
+        "sel": "-_updateTitlePresenceForAdjustedAppLayout:",
+        "sig": "- (void)_updateTitlePresenceForAdjustedAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-_warmupEmptyAppSwitcherHaptic",
+        "sig": "- (void)_warmupEmptyAppSwitcherHaptic",
+        "va": null
+      },
+      {
+        "sel": "-canPerformKeyboardShortcutAction:forBundleIdentifier:",
+        "sig": "- (_Bool)canPerformKeyboardShortcutAction:(long long)action forBundleIdentifier:(id)identifier",
+        "va": null
+      },
+      {
+        "sel": "-chamoisLayoutAttributes",
+        "sig": "- (id)chamoisLayoutAttributes",
+        "va": null
+      },
+      {
+        "sel": "-containerSelectionStateChanged:toState:hover:",
+        "sig": "- (void)containerSelectionStateChanged:(id)changed toState:(long long)state hover:(_Bool)hover",
+        "va": null
+      },
+      {
+        "sel": "-containerViewBoundsForHomeGrabberView:",
+        "sig": "- (struct CGRect { struct CGPoint { double x0; double x1; } x0; struct CGSize { double x0; double x1; } x1; })containerViewBoundsForHomeGrabberView:(id)view",
+        "va": null
+      },
+      {
+        "sel": "-continuousExposeAppStripUnoccludedProgress",
+        "sig": "- (double)continuousExposeAppStripUnoccludedProgress",
+        "va": null
+      },
+      {
+        "sel": "-continuousExposeIdentifiers",
+        "sig": "- (id)continuousExposeIdentifiers",
+        "va": null
+      },
+      {
+        "sel": "-delegateForForSnapshotPageViewFromProvider:",
+        "sig": "- (id)delegateForForSnapshotPageViewFromProvider:(id)provider",
+        "va": null
+      },
+      {
+        "sel": "-didSelectContainer:",
+        "sig": "- (void)didSelectContainer:(id)container",
+        "va": null
+      },
+      {
+        "sel": "-displayCornerRadius",
+        "sig": "- (double)displayCornerRadius",
+        "va": null
+      },
+      {
+        "sel": "-displayIdentityForImageCache:",
+        "sig": "- (id)displayIdentityForImageCache:(id)cache",
+        "va": null
+      },
+      {
+        "sel": "-floatingDockPresentedHeight",
+        "sig": "- (double)floatingDockPresentedHeight",
+        "va": null
+      },
+      {
+        "sel": "-handleGestureDidBegin:",
+        "sig": "- (void)handleGestureDidBegin:(id)begin",
+        "va": null
+      },
+      {
+        "sel": "-handleGestureDidEnd:",
+        "sig": "- (void)handleGestureDidEnd:(id)end",
+        "va": null
+      },
+      {
+        "sel": "-handleGestureDidUpdate:",
+        "sig": "- (void)handleGestureDidUpdate:(id)update",
+        "va": null
+      },
+      {
+        "sel": "-inAppOverFolderFloatingDockBehaviorAssertion",
+        "sig": "- (id)inAppOverFolderFloatingDockBehaviorAssertion",
+        "va": null
+      },
+      {
+        "sel": "-initWithSwitcherController:rootModifier:liveContentOverlayCoordinator:delegate:dataSource:debugName:",
+        "sig": "- (id)initWithSwitcherController:(id)controller rootModifier:(id)modifier liveContentOverlayCoordinator:(id)coordinator delegate:(id)delegate dataSource:(id)source debugName:(id)name",
+        "va": null
+      },
+      {
+        "sel": "-isChamoisWindowingUIEnabled",
+        "sig": "- (_Bool)isChamoisWindowingUIEnabled",
+        "va": null
+      },
+      {
+        "sel": "-isEdgeProtectedForHomeGestureAtEdgeLocation:",
+        "sig": "- (_Bool)isEdgeProtectedForHomeGestureAtEdgeLocation:(double)location",
+        "va": null
+      },
+      {
+        "sel": "-isHomeScreenSidebarVisible",
+        "sig": "- (_Bool)isHomeScreenSidebarVisible",
+        "va": null
+      },
+      {
+        "sel": "-isMedusaEnabled",
+        "sig": "- (_Bool)isMedusaEnabled",
+        "va": null
+      },
+      {
+        "sel": "-isSystemApertureTransitionTargetForSceneIdentifier:bundleIdentifier:isPortrait:",
+        "sig": "- (_Bool)isSystemApertureTransitionTargetForSceneIdentifier:(id)identifier bundleIdentifier:(id)identifier isPortrait:(_Bool)portrait",
+        "va": null
+      },
+      {
+        "sel": "-modifierStackDebugLabel",
+        "sig": "- (id)modifierStackDebugLabel",
+        "va": null
+      },
+      {
+        "sel": "-numberOfVisibleCards",
+        "sig": "- (long long)numberOfVisibleCards",
+        "va": null
+      },
+      {
+        "sel": "-numberOfVisibleContinuousExposeIdentifiersWhileInApp",
+        "sig": "- (unsigned long long)numberOfVisibleContinuousExposeIdentifiersWhileInApp",
+        "va": null
+      },
+      {
+        "sel": "-performKeyboardShortcutAction:",
+        "sig": "- (void)performKeyboardShortcutAction:(long long)action",
+        "va": null
+      },
+      {
+        "sel": "-pointerIsResizingItemContainer:",
+        "sig": "- (void)pointerIsResizingItemContainer:(id)container",
+        "va": null
+      },
+      {
+        "sel": "-rootModifier",
+        "sig": "- (id)rootModifier",
+        "va": null
+      },
+      {
+        "sel": "-scaleForDownscaledSnapshotsOfAppLayout:inImageCache:",
+        "sig": "- (double)scaleForDownscaledSnapshotsOfAppLayout:(id)layout inImageCache:(id)cache",
+        "va": null
+      },
+      {
+        "sel": "-sceneHandleProviderForImageCache:",
+        "sig": "- (id)sceneHandleProviderForImageCache:(id)cache",
+        "va": null
+      },
+      {
+        "sel": "-sceneHandleProviderForSnapshotView:",
+        "sig": "- (id)sceneHandleProviderForSnapshotView:(id)view",
+        "va": null
+      },
+      {
+        "sel": "-setInAppOverFolderFloatingDockBehaviorAssertion:",
+        "sig": "- (void)setInAppOverFolderFloatingDockBehaviorAssertion:(id)assertion",
+        "va": null
+      },
+      {
+        "sel": "-setModifierStackDebugLabel:",
+        "sig": "- (void)setModifierStackDebugLabel:(id)label",
+        "va": null
+      },
+      {
+        "sel": "-setRootModifier:",
+        "sig": "- (void)setRootModifier:(id)modifier",
+        "va": null
+      },
+      {
+        "sel": "-setVisibleItemContainerBackdropViews:",
+        "sig": "- (void)setVisibleItemContainerBackdropViews:(id)views",
+        "va": null
+      },
+      {
+        "sel": "-setVisibleItemContainers:",
+        "sig": "- (void)setVisibleItemContainers:(id)containers",
+        "va": null
+      },
+      {
+        "sel": "-setVisibleOverlayAccessoryViews:",
+        "sig": "- (void)setVisibleOverlayAccessoryViews:(id)views",
+        "va": null
+      },
+      {
+        "sel": "-setVisibleUnderlayAccessoryViews:",
+        "sig": "- (void)setVisibleUnderlayAccessoryViews:(id)views",
+        "va": null
+      },
+      {
+        "sel": "-shelfPresentedHeight",
+        "sig": "- (double)shelfPresentedHeight",
+        "va": null
+      },
+      {
+        "sel": "-snapshotView:isInsetForHomeAffordanceForAppLayout:",
+        "sig": "- (_Bool)snapshotView:(id)view isInsetForHomeAffordanceForAppLayout:(id)layout",
+        "va": null
+      },
+      {
+        "sel": "-splitViewInnerCornerRadius",
+        "sig": "- (double)splitViewInnerCornerRadius",
+        "va": null
+      },
+      {
+        "sel": "-switcherController",
+        "sig": "- (id)switcherController",
+        "va": null
+      },
+      {
+        "sel": "-switcherWindow",
+        "sig": "- (id)switcherWindow",
+        "va": null
+      },
+      {
+        "sel": "-underlayAccessoryViewShouldBeginPointerInteraction:",
+        "sig": "- (_Bool)underlayAccessoryViewShouldBeginPointerInteraction:(id)interaction",
+        "va": null
+      },
+      {
+        "sel": "-visibleItemContainerBackdropViews",
+        "sig": "- (id)visibleItemContainerBackdropViews",
+        "va": null
+      },
+      {
+        "sel": "-visibleOverlayAccessoryViews",
+        "sig": "- (id)visibleOverlayAccessoryViews",
+        "va": null
+      },
+      {
+        "sel": "-visibleUnderlayAccessoryViews",
+        "sig": "- (id)visibleUnderlayAccessoryViews",
+        "va": null
+      }
+    ]
+  }
+]

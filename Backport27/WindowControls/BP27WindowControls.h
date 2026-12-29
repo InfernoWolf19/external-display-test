@@ -58,6 +58,7 @@ typedef NS_ENUM(NSUInteger, BP27WindowControlPlacement) {
 - (void)unfocus;
 - (BOOL)isPresentingMenu;
 - (void)dismissMenuIfPresented;
+- (void)resetInteractionState;
 - (void)setHighlightedIfNeeded:(BOOL)needed animated:(BOOL)animated;
 - (void)updateAdaptiveStyle:(UIUserInterfaceStyle)style adaptive:(BOOL)adaptive;
 - (void)transitionMenuBarControlsToPresented:(BOOL)presented animated:(BOOL)animated completion:(nullable void (^)(void))completion;

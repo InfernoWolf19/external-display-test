@@ -26,7 +26,10 @@ extern void BP27_LiftRegisterClassAlias(NSString *name27, Class targetCls) __att
     if (_windowControlsView) {
         CGSize s = [_windowControlsView sizeThatFits:self.bounds.size];
         if (s.width <= 0.0 || s.height <= 0.0) s = CGSizeMake(72.0, 28.0);
-        _windowControlsView.frame = CGRectMake(6.0, (self.bounds.size.height - s.height) * 0.5, s.width, s.height);
+        BOOL trailing = ([_windowControlsView respondsToSelector:@selector(placement)] &&
+                         [(BP27WindowControlsView *)_windowControlsView placement] == 1);
+        CGFloat x = trailing ? MAX(0.0, self.bounds.size.width - s.width - 6.0) : 6.0;
+        _windowControlsView.frame = CGRectMake(x, (self.bounds.size.height - s.height) * 0.5, s.width, s.height);
     }
 }
 
@@ -122,6 +125,10 @@ extern void BP27_LiftRegisterClassAlias(NSString *name27, Class targetCls) __att
 
 - (void)dismissMenuIfPresented {
     [_windowControlsView dismissMenuIfPresented];
+}
+
+- (void)resetInteractionState {
+    [_windowControlsView resetInteractionState];
 }
 
 - (void)setHighlightedIfNeeded:(BOOL)needed animated:(BOOL)animated {

@@ -1,0 +1,33 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/infernowolf19/Downloads/stage-manager/external-display-test/Backport27/.theos/obj/debug/arm64/Backport27UIK.dylib'
+relocations:
+  - { offset: 0x1E, size: 0x8, addend: 0x0, symName: _bp27uik_init, symObjAddr: 0x0, symBinAddr: 0x4000, symSize: 0x358 }
+  - { offset: 0x39, size: 0x8, addend: 0x0, symName: _bp27uik_init, symObjAddr: 0x0, symBinAddr: 0x4000, symSize: 0x358 }
+  - { offset: 0xF8, size: 0x8, addend: 0x0, symName: _gUIKLog, symObjAddr: 0x6550, symBinAddr: 0x10030, symSize: 0x0 }
+  - { offset: 0x147, size: 0x8, addend: 0x0, symName: _gOrigUseVisualModeWindowed, symObjAddr: 0x6558, symBinAddr: 0x10038, symSize: 0x0 }
+  - { offset: 0x16D, size: 0x8, addend: 0x0, symName: _gOrigWindowingKBAllowed, symObjAddr: 0x6560, symBinAddr: 0x10040, symSize: 0x0 }
+  - { offset: 0x3E5, size: 0x8, addend: 0x0, symName: _bp27uik_is_target_build, symObjAddr: 0x358, symBinAddr: 0x4358, symSize: 0xD0 }
+  - { offset: 0x41B, size: 0x8, addend: 0x0, symName: _bp27uik_disabled, symObjAddr: 0x428, symBinAddr: 0x4428, symSize: 0x11C }
+  - { offset: 0x451, size: 0x8, addend: 0x0, symName: _bp27uik_replace_instance, symObjAddr: 0x544, symBinAddr: 0x4544, symSize: 0xE4 }
+  - { offset: 0x4BF, size: 0x8, addend: 0x0, symName: _bp27uik_use_visual_mode_windowed, symObjAddr: 0x628, symBinAddr: 0x4628, symSize: 0xDC }
+  - { offset: 0x4F5, size: 0x8, addend: 0x0, symName: _bp27uik_replace_class, symObjAddr: 0x704, symBinAddr: 0x4704, symSize: 0xFC }
+  - { offset: 0x571, size: 0x8, addend: 0x0, symName: _bp27uik_windowing_swkb_allowed, symObjAddr: 0x800, symBinAddr: 0x4800, symSize: 0xB4 }
+  - { offset: 0x5A7, size: 0x8, addend: 0x0, symName: _bp27uik_add_if_missing, symObjAddr: 0x8B4, symBinAddr: 0x48B4, symSize: 0x98 }
+  - { offset: 0x611, size: 0x8, addend: 0x0, symName: _bp27uik_swkb_allowed_external, symObjAddr: 0x94C, symBinAddr: 0x494C, symSize: 0x68 }
+  - { offset: 0x647, size: 0x8, addend: 0x0, symName: _bp27uik_hwkb_attached, symObjAddr: 0x9B4, symBinAddr: 0x49B4, symSize: 0x64 }
+  - { offset: 0x67D, size: 0x8, addend: 0x0, symName: _bp27uik_focus_on_external, symObjAddr: 0xA18, symBinAddr: 0x4A18, symSize: 0x68 }
+  - { offset: 0x6B3, size: 0x8, addend: 0x0, symName: _bp27uik_register_windowing_behaviors, symObjAddr: 0xA80, symBinAddr: 0x4A80, symSize: 0x174 }
+  - { offset: 0x6D7, size: 0x8, addend: 0x0, symName: _bp27uik_register_main_menu_ipc, symObjAddr: 0xBF4, symBinAddr: 0x4BF4, symSize: 0x16C }
+  - { offset: 0x75D, size: 0x8, addend: 0x0, symName: ___os_log_helper_16_2_2_8_34_4_0, symObjAddr: 0xD60, symBinAddr: 0x4D60, symSize: 0x54 }
+  - { offset: 0x795, size: 0x8, addend: 0x0, symName: _bp27uik_exists, symObjAddr: 0xDB4, symBinAddr: 0x4DB4, symSize: 0x54 }
+  - { offset: 0x7CB, size: 0x8, addend: 0x0, symName: _bp27uik_delegate_on_external_screen, symObjAddr: 0xE08, symBinAddr: 0x4E08, symSize: 0x244 }
+  - { offset: 0x839, size: 0x8, addend: 0x0, symName: _bp27uik_is_hardware_keyboard_attached, symObjAddr: 0x104C, symBinAddr: 0x504C, symSize: 0xB0 }
+  - { offset: 0x86F, size: 0x8, addend: 0x0, symName: _bp27uik_wb_isClosable, symObjAddr: 0x10FC, symBinAddr: 0x50FC, symSize: 0x70 }
+  - { offset: 0x8A5, size: 0x8, addend: 0x0, symName: _bp27uik_wb_setClosable, symObjAddr: 0x116C, symBinAddr: 0x516C, symSize: 0x78 }
+  - { offset: 0x8E5, size: 0x8, addend: 0x0, symName: _bp27uik_wb_isMiniaturizable, symObjAddr: 0x11E4, symBinAddr: 0x51E4, symSize: 0x70 }
+  - { offset: 0x91B, size: 0x8, addend: 0x0, symName: _bp27uik_wb_setMiniaturizable, symObjAddr: 0x1254, symBinAddr: 0x5254, symSize: 0x78 }
+  - { offset: 0x95B, size: 0x8, addend: 0x0, symName: _bp27uik_wb_get_bool, symObjAddr: 0x12CC, symBinAddr: 0x52CC, symSize: 0xC0 }
+  - { offset: 0x99F, size: 0x8, addend: 0x0, symName: _bp27uik_wb_set_bool, symObjAddr: 0x138C, symBinAddr: 0x538C, symSize: 0xB0 }
+  - { offset: 0x9ED, size: 0x8, addend: 0x0, symName: ___bp27uik_register_main_menu_ipc_block_invoke, symObjAddr: 0x143C, symBinAddr: 0x543C, symSize: 0x108 }
+...

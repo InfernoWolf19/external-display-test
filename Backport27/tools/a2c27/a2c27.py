@@ -652,8 +652,8 @@ def emit_func(ver: str, start: int, end: int, cname: str, sig: list, ret_kind: s
         if m in ("ldr", "ldur", "ldar", "ldarb", "ldrb", "ldrh", "ldrsb", "ldrsh", "ldrsw"):
             rd = ins.reg_name(ops[0].reg)
             mem = ops[1]
-            # Symbolic fold for adrp+ldr (const double, CFString ptr, CLS, SEL, IVOFF, GSYM, stack guard)
-            if m == "ldr" and mem.type == A.ARM64_OP_MEM and mem.mem.index == 0 and ins.reg_name(mem.mem.base) in adrp_base:
+            # Symbolic fold for adrp+ldr/ldrsw (const double, CFString ptr, CLS, SEL, IVOFF, GSYM, stack guard)
+            if m in ("ldr", "ldrsw") and mem.type == A.ARM64_OP_MEM and mem.mem.index == 0 and ins.reg_name(mem.mem.base) in adrp_base:
                 addr = adrp_base[ins.reg_name(mem.mem.base)] + mem.mem.disp
                 sym, sec = a2s_info(ver, addr)
                 vi = vreg_idx(rd)

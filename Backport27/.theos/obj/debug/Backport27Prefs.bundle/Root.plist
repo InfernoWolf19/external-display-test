@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>title</key>
+	<string>Backport27</string>
+	<key>items</key>
+	<array>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Master</string>
+			<key>footerText</key>
+			<string>iPadOS 27.3.1 (24C101) backport for iPadOS 16.0 (20A8372). Daemon changes (pointeruid, backboardd, mediaserverd) require a Userspace Reboot.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>key</key>
+			<string>master</string>
+			<key>label</key>
+			<string>Enable Backport27</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Stage Manager &amp; Native Settings</string>
+			<key>footerText</key>
+			<string>Native multitasking controls live in Settings &gt; Home Screen &amp; Dock &gt; Multitasking and Control Center.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>key</key>
+			<string>smtoggle</string>
+			<key>label</key>
+			<string>Skip Stage Manager Education</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>key</key>
+			<string>native_settings</string>
+			<key>label</key>
+			<string>27.3.1 Native Multitasking Settings</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Windowing &amp; Controls</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>key</key>
+			<string>switcher_animations</string>
+			<key>label</key>
+			<string>27.3.1 Switcher Animations</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>key</key>
+			<string>top_affordance</string>
+			<key>label</key>
+			<string>Top-Affordance Mode Sync</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>key</key>
+			<string>window_manager</string>
+			<key>label</key>
+			<string>Flexible Windowing Engine</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>key</key>
+			<string>window_controls</string>
+			<key>label</key>
+			<string>Traffic-Light Window Controls</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>key</key>
+			<string>menu_bar</string>
+			<key>label</key>
+			<string>Top-Edge Menu Bar</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Extended Display &amp; Daemons</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>key</key>
+			<string>display_provider</string>
+			<key>label</key>
+			<string>Extended Display Provider</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>key</key>
+			<string>display_focus</string>
+			<key>label</key>
+			<string>Keyboard Focus Recovery</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>key</key>
+			<string>ptr</string>
+			<key>label</key>
+			<string>Pointer Daemon (pointeruid)</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>key</key>
+			<string>audio</string>
+			<key>label</key>
+			<string>Audio Routing (mediaserverd)</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>key</key>
+			<string>bbd</string>
+			<key>label</key>
+			<string>Backboardd (Clone + Pointer Exit)</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>key</key>
+			<string>uik</string>
+			<key>label</key>
+			<string>UIKit App Client</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>key</key>
+			<string>av</string>
+			<key>label</key>
+			<string>AVKit Second-Screen Guard</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Diagnostics &amp; Actions</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<false/>
+			<key>key</key>
+			<string>debug</string>
+			<key>label</key>
+			<string>Verbose Debug Logging</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>action</key>
+			<string>viewLogTapped</string>
+			<key>label</key>
+			<string>View Backport27.log</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>action</key>
+			<string>respringTapped</string>
+			<key>label</key>
+			<string>Respring SpringBoard</string>
+		</dict>
+	</array>
+</dict>
+</plist>

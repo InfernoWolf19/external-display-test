@@ -1,0 +1,17 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/infernowolf19/Downloads/stage-manager/external-display-test/Backport27/.theos/obj/debug/arm64/Backport27Prefs.bundle/Backport27Prefs'
+relocations:
+  - { offset: 0x1E, size: 0x8, addend: 0x0, symName: '-[Backport27PrefsRootListController specifiers]', symObjAddr: 0x0, symBinAddr: 0x4000, symSize: 0x1B8 }
+  - { offset: 0x16E2, size: 0x8, addend: 0x0, symName: '-[Backport27PrefsRootListController specifiers]', symObjAddr: 0x0, symBinAddr: 0x4000, symSize: 0x1B8 }
+  - { offset: 0x1750, size: 0x8, addend: 0x0, symName: '-[Backport27PrefsRootListController readPreferenceValue:]', symObjAddr: 0x1B8, symBinAddr: 0x41B8, symSize: 0x1F8 }
+  - { offset: 0x17B0, size: 0x8, addend: 0x0, symName: _bp27prefs_switch_path, symObjAddr: 0x3B0, symBinAddr: 0x43B0, symSize: 0xF4 }
+  - { offset: 0x17D8, size: 0x8, addend: 0x0, symName: _bp27prefs_file_exists, symObjAddr: 0x4A4, symBinAddr: 0x44A4, symSize: 0x74 }
+  - { offset: 0x180E, size: 0x8, addend: 0x0, symName: '-[Backport27PrefsRootListController setPreferenceValue:specifier:]', symObjAddr: 0x518, symBinAddr: 0x4518, symSize: 0x1B8 }
+  - { offset: 0x1886, size: 0x8, addend: 0x0, symName: _bp27prefs_set_file, symObjAddr: 0x6D0, symBinAddr: 0x46D0, symSize: 0xC8 }
+  - { offset: 0x18E2, size: 0x8, addend: 0x0, symName: '-[Backport27PrefsRootListController respringTapped]', symObjAddr: 0x798, symBinAddr: 0x4798, symSize: 0x2C }
+  - { offset: 0x1914, size: 0x8, addend: 0x0, symName: '-[Backport27PrefsRootListController viewLogTapped]', symObjAddr: 0x7C4, symBinAddr: 0x47C4, symSize: 0x29C }
+  - { offset: 0x1962, size: 0x8, addend: 0x0, symName: '___50-[Backport27PrefsRootListController viewLogTapped]_block_invoke', symObjAddr: 0xA60, symBinAddr: 0x4A60, symSize: 0x90 }
+  - { offset: 0x19A9, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s, symObjAddr: 0xAF0, symBinAddr: 0x4AF0, symSize: 0x38 }
+  - { offset: 0x19CD, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s, symObjAddr: 0xB28, symBinAddr: 0x4B28, symSize: 0x2C }
+...

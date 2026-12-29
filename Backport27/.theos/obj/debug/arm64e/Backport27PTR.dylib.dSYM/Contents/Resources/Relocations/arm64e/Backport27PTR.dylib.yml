@@ -1,0 +1,29 @@
+---
+triple:          'arm64e-apple-darwin'
+binary-path:     '/Users/infernowolf19/Downloads/stage-manager/external-display-test/Backport27/.theos/obj/debug/arm64e/Backport27PTR.dylib'
+relocations:
+  - { offset: 0x1E, size: 0x8, addend: 0x0, symName: _bp27ptr_init, symObjAddr: 0x0, symBinAddr: 0x4000, symSize: 0x510 }
+  - { offset: 0x39, size: 0x8, addend: 0x0, symName: _bp27ptr_init, symObjAddr: 0x0, symBinAddr: 0x4000, symSize: 0x510 }
+  - { offset: 0x269, size: 0x8, addend: 0x0, symName: _gPTRLog, symObjAddr: 0x8508, symBinAddr: 0x10060, symSize: 0x0 }
+  - { offset: 0x2B8, size: 0x8, addend: 0x0, symName: _gOrigSetSystemRenderingVC, symObjAddr: 0x8510, symBinAddr: 0x10068, symSize: 0x0 }
+  - { offset: 0x2DE, size: 0x8, addend: 0x0, symName: _gOrigDisplayAttached, symObjAddr: 0x8520, symBinAddr: 0x10078, symSize: 0x0 }
+  - { offset: 0x2F3, size: 0x8, addend: 0x0, symName: _gOrigCreatePortal, symObjAddr: 0x8518, symBinAddr: 0x10070, symSize: 0x0 }
+  - { offset: 0x308, size: 0x8, addend: 0x0, symName: _gOrigMovePointerToDisplay, symObjAddr: 0x8528, symBinAddr: 0x10080, symSize: 0x0 }
+  - { offset: 0x311, size: 0x8, addend: 0x0, symName: _bp27ptr_ctx_setSystemRenderingVC, symObjAddr: 0x944, symBinAddr: 0x4944, symSize: 0x23C }
+  - { offset: 0x3DB, size: 0x8, addend: 0x0, symName: _gSuppressSystemPortalDepth, symObjAddr: 0x1C38, symBinAddr: 0x10040, symSize: 0x0 }
+  - { offset: 0x3EC, size: 0x8, addend: 0x0, symName: _bp27ptr_displayAttached, symObjAddr: 0xC6C, symBinAddr: 0x4C6C, symSize: 0x21C }
+  - { offset: 0x4A9, size: 0x8, addend: 0x0, symName: _bp27ptr_clear_stale_hover_regions, symObjAddr: 0x117C, symBinAddr: 0x517C, symSize: 0x518 }
+  - { offset: 0xAF0, size: 0x8, addend: 0x0, symName: _bp27ptr_is_target_build, symObjAddr: 0x510, symBinAddr: 0x4510, symSize: 0xD4 }
+  - { offset: 0xB26, size: 0x8, addend: 0x0, symName: ___os_log_helper_16_0_0, symObjAddr: 0x5E4, symBinAddr: 0x45E4, symSize: 0x1C }
+  - { offset: 0xB46, size: 0x8, addend: 0x0, symName: _bp27ptr_switch_enabled, symObjAddr: 0x600, symBinAddr: 0x4600, symSize: 0x128 }
+  - { offset: 0xB7C, size: 0x8, addend: 0x0, symName: _bp27ptr_replace_class, symObjAddr: 0x728, symBinAddr: 0x4728, symSize: 0xC0 }
+  - { offset: 0xBDC, size: 0x8, addend: 0x0, symName: _bp27ptr_shape_layerClass, symObjAddr: 0x7E8, symBinAddr: 0x47E8, symSize: 0x88 }
+  - { offset: 0xC12, size: 0x8, addend: 0x0, symName: _bp27ptr_replace_instance, symObjAddr: 0x870, symBinAddr: 0x4870, symSize: 0xD4 }
+  - { offset: 0xC8E, size: 0x8, addend: 0x0, symName: _bp27ptr_createPortalSourceCollection, symObjAddr: 0xB80, symBinAddr: 0x4B80, symSize: 0xEC }
+  - { offset: 0xCD2, size: 0x8, addend: 0x0, symName: _bp27ptr_movePointerToDisplay, symObjAddr: 0xE88, symBinAddr: 0x4E88, symSize: 0xEC }
+  - { offset: 0xD20, size: 0x8, addend: 0x0, symName: ___os_log_helper_16_0_1_4_0, symObjAddr: 0xF74, symBinAddr: 0x4F74, symSize: 0x38 }
+  - { offset: 0xD4C, size: 0x8, addend: 0x0, symName: _bp27ptr_exists, symObjAddr: 0xFAC, symBinAddr: 0x4FAC, symSize: 0x58 }
+  - { offset: 0xD82, size: 0x8, addend: 0x0, symName: _bp27ptr_get_ivar_obj, symObjAddr: 0x1004, symBinAddr: 0x5004, symSize: 0x138 }
+  - { offset: 0xDC6, size: 0x8, addend: 0x0, symName: ___os_log_helper_16_2_1_8_66, symObjAddr: 0x113C, symBinAddr: 0x513C, symSize: 0x40 }
+  - { offset: 0xDF2, size: 0x8, addend: 0x0, symName: ___os_log_helper_16_0_1_8_0, symObjAddr: 0x1694, symBinAddr: 0x5694, symSize: 0x38 }
+...

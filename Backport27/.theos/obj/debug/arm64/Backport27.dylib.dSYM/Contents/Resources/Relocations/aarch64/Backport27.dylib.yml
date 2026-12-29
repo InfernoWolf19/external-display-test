@@ -1,0 +1,28 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/infernowolf19/Downloads/stage-manager/external-display-test/Backport27/.theos/obj/debug/arm64/Backport27.dylib'
+relocations:
+  - { offset: 0x1E, size: 0x8, addend: 0x0, symName: _bpg_ctor, symObjAddr: 0x0, symBinAddr: 0x4000, symSize: 0x154 }
+  - { offset: 0x39, size: 0x8, addend: 0x0, symName: _bpg_ctor, symObjAddr: 0x0, symBinAddr: 0x4000, symSize: 0x154 }
+  - { offset: 0x5A, size: 0x8, addend: 0x0, symName: _bpg_ctor.kRoots, symObjAddr: 0x12F0, symBinAddr: 0x80C0, symSize: 0x0 }
+  - { offset: 0x100, size: 0x8, addend: 0x0, symName: _gLog, symObjAddr: 0x3E5E, symBinAddr: 0xCED8, symSize: 0x0 }
+  - { offset: 0x122, size: 0x8, addend: 0x0, symName: _gCore, symObjAddr: 0x40DE, symBinAddr: 0xD158, symSize: 0x0 }
+  - { offset: 0x137, size: 0x8, addend: 0x0, symName: _gOffAll, symObjAddr: 0x2F86, symBinAddr: 0xC000, symSize: 0x0 }
+  - { offset: 0x14C, size: 0x8, addend: 0x0, symName: _gMarker, symObjAddr: 0x3206, symBinAddr: 0xC280, symSize: 0x0 }
+  - { offset: 0x161, size: 0x8, addend: 0x0, symName: _gDebug, symObjAddr: 0x3486, symBinAddr: 0xC500, symSize: 0x0 }
+  - { offset: 0x176, size: 0x8, addend: 0x0, symName: _gNoGuard, symObjAddr: 0x3706, symBinAddr: 0xC780, symSize: 0x0 }
+  - { offset: 0x18B, size: 0x8, addend: 0x0, symName: _gTripped, symObjAddr: 0x3986, symBinAddr: 0xCA00, symSize: 0x0 }
+  - { offset: 0x1A0, size: 0x8, addend: 0x0, symName: _gTmp, symObjAddr: 0x3C06, symBinAddr: 0xCC80, symSize: 0x0 }
+  - { offset: 0x1DE, size: 0x8, addend: 0x0, symName: _bpg_launch, symObjAddr: 0x154, symBinAddr: 0x4154, symSize: 0x3F0 }
+  - { offset: 0x29B, size: 0x8, addend: 0x0, symName: _bpg_set_paths, symObjAddr: 0x544, symBinAddr: 0x4544, symSize: 0x188 }
+  - { offset: 0x2BF, size: 0x8, addend: 0x0, symName: _bpg_exists, symObjAddr: 0x6CC, symBinAddr: 0x46CC, symSize: 0x58 }
+  - { offset: 0x2F5, size: 0x8, addend: 0x0, symName: _bpg_log, symObjAddr: 0x724, symBinAddr: 0x4724, symSize: 0x1D8 }
+  - { offset: 0x38D, size: 0x8, addend: 0x0, symName: _bpg_load_core, symObjAddr: 0x8FC, symBinAddr: 0x48FC, symSize: 0x114 }
+  - { offset: 0x3CD, size: 0x8, addend: 0x0, symName: _bpg_read_marker, symObjAddr: 0xA10, symBinAddr: 0x4A10, symSize: 0xF8 }
+  - { offset: 0x437, size: 0x8, addend: 0x0, symName: _bpg_stamp, symObjAddr: 0xB08, symBinAddr: 0x4B08, symSize: 0xD4 }
+  - { offset: 0x485, size: 0x8, addend: 0x0, symName: _bpg_create_marker, symObjAddr: 0xBDC, symBinAddr: 0x4BDC, symSize: 0x108 }
+  - { offset: 0x4C9, size: 0x8, addend: 0x0, symName: _bpg_arm_clear, symObjAddr: 0xCE4, symBinAddr: 0x4CE4, symSize: 0x28 }
+  - { offset: 0x4DE, size: 0x8, addend: 0x0, symName: _bpg_armed_cb, symObjAddr: 0xD0C, symBinAddr: 0x4D0C, symSize: 0x48 }
+  - { offset: 0x502, size: 0x8, addend: 0x0, symName: _bpg_clear_cb, symObjAddr: 0xD54, symBinAddr: 0x4D54, symSize: 0x20 }
+  - { offset: 0x526, size: 0x8, addend: 0x0, symName: _bpg_clear_marker, symObjAddr: 0xD74, symBinAddr: 0x4D74, symSize: 0xB0 }
+...

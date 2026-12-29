@@ -239,7 +239,9 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
         _closeControl.tapHandler = ^(BP27WindowControlView *c) {
             (void)c;
             __strong typeof(weakSelf) s = weakSelf;
-            if (s && [s.delegate respondsToSelector:@selector(windowControlsViewDidTapClose:)]) {
+            if (!s) return;
+            [s resetInteractionState];
+            if ([s.delegate respondsToSelector:@selector(windowControlsViewDidTapClose:)]) {
                 [s.delegate windowControlsViewDidTapClose:s];
             }
         };
@@ -321,7 +323,8 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
 - (void)layoutSubviews {
     [super layoutSubviews];
     CGSize sz = [self sizeThatFits:self.bounds.size];
-    _containerView.frame = CGRectMake(0, (self.bounds.size.height - sz.height) * 0.5, sz.width, sz.height);
+    CGFloat x = (_placement == 1) ? MAX(0.0, self.bounds.size.width - sz.width) : 0.0;
+    _containerView.frame = CGRectMake(x, (self.bounds.size.height - sz.height) * 0.5, sz.width, sz.height);
     _containerView.layer.cornerRadius = sz.height * 0.5;
 }
 
@@ -397,6 +400,31 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
     if (_presentingMenu) {
         [_menuInteraction dismissMenu];
     }
+}
+
+- (void)resetInteractionState {
+    if (_presentingMenu) {
+        [_menuInteraction dismissMenu];
+        _presentingMenu = NO;
+    }
+    _interactionState = BP27WindowControlsInteractionStateCollapsed;
+    _highlightedState = NO;
+    _closeControl.hoverActive = NO;
+    _closeControl.pressActive = NO;
+    _closeControl.interactionState = BP27WindowControlsInteractionStateCollapsed;
+    _minimizeControl.hoverActive = NO;
+    _minimizeControl.pressActive = NO;
+    _minimizeControl.interactionState = BP27WindowControlsInteractionStateCollapsed;
+    _zoomControl.hoverActive = NO;
+    _zoomControl.pressActive = NO;
+    _zoomControl.interactionState = BP27WindowControlsInteractionStateCollapsed;
+    [_containerView.layer removeAllAnimations];
+    _containerView.transform = CGAffineTransformIdentity;
+    _stackView.spacing = 6.0;
+    [_closeControl updateGlyphVisibilityAnimated:NO];
+    [_minimizeControl updateGlyphVisibilityAnimated:NO];
+    [_zoomControl updateGlyphVisibilityAnimated:NO];
+    [self setNeedsLayout];
 }
 
 - (void)_handleHover:(UIHoverGestureRecognizer *)gr API_AVAILABLE(ios(13.4)) {

@@ -83,6 +83,7 @@ typedef NS_OPTIONS(NSUInteger, BP27WCElements) {
 - (void)setHighlightedIfNeeded:(BOOL)highlighted animated:(BOOL)animated;
 - (void)updateAdaptiveStyle:(UIUserInterfaceStyle)style adaptive:(BOOL)adaptive;
 - (void)dismissMenuIfPresented;
+- (void)resetInteractionState;
 @end
 
 @interface BP27WindowControlsContextMenuAccessoryView : UIView

@@ -40,7 +40,7 @@ Class delta: `16.0` has `7` classes (`SBTopAffordanceDotView`, `SBTopAffordanceD
 | Item | 16.0 | 27.3.1 | Status |
 |---|---|---|---|
 | `_setTopAffordanceTransitionDefaultValues` springs | `0x1c5f104c8` | `0x22a44dac8` | `VERIFIED` (13/13 keys identical — 0 diffs) |
-| `SBTopAffordanceViewController` logic / hit-testing / presence / actions | 16.0 dots menu (`hitTestExtend = 20pt` identical) | `SWKWindowControls` + `SBTopAffordanceControlling` | `VERIFIED` / `NEEDS DEVICE TEST` (`BP27TopAffordance.m` 6 live hooks + `BP27WindowControlsView.{h,m}` exact `27.3.1` springs `0.72/0.30`, `0.86/0.15`, `bounceScale=0.96`; see `specs/LIFTS/PHASE3-TOP-AFFORDANCE.md`) |
+| `SBTopAffordanceViewController` logic / hit-testing / presence / actions | 16.0 dots menu (`hitTestExtend = 20pt` identical) | `SWKWindowControls` + `SBTopAffordanceControlling` | `VERIFIED` / `NEEDS DEVICE TEST` (`BP27TopAffordance.m` 10 live hooks: top-leading `superview` corner mount, hides all 6 stock pill views, hooks `setHidden:forReason:animated:` / `didChangeToPresence:` / `viewDidDisappear:` / pre-close blur teardown; see `specs/LIFTS/PHASE5-SWITCHER.md`) |
 | Traffic-light `SBWindowControlsWrapperView` + `SBMenuBarManager` | Absent | 21 `SBMenuBar*` + `SystemUIWindowingKit` | `VERIFIED` / `NEEDS DEVICE TEST` (Phase 3 `BP27WindowControlsView` + Phase 4 **all 21 `SBMenuBar*` classes** wired live via `BP27LiveWiring.m` center strip; old `live_overlay` retired; `UIMainMenuSystem` entry registered in `BP27UIK`; full cross-process `UIMenuBuilder` IPC still partial — see `specs/LIFTS/PHASE4-MENUBAR.md`) |
 
 ## 5. `SBFluidSwitcher*` Transitions, Gestures & Item Container (`33` shared classes, `+6 / -2`)
@@ -49,10 +49,11 @@ Class delta: `16.0` has `7` classes (`SBTopAffordanceDotView`, `SBTopAffordanceD
 | `SBFluidSwitcherAnimationSettings _setHomeGestureAnimationDefaultValues` | 8 springs w/ `retargetImpulse = 0.016–0.02`, mismatched top/bottom rows | 8 unified curves, `retargetImpulse = 0.0` | `VERIFIED` / `NEEDS DEVICE TEST` (`BP27SwitcherAnimations.m`) |
 | `SBFluidSwitcherAnimationSettings setDefaultValues` (`homeScreenOpacitySettings`) | `0.601 / 0.444` | `1.0 / 0.230` | `VERIFIED` / `NEEDS DEVICE TEST` (`BP27SwitcherAnimations.m`) |
 | `_setEntityPresentationDefaultValues` & `_setKeyboardShortcutDefaultValues` | `0x1c5f10634`, `0x1c5f10674` | `0x22a44dc34`, `0x22a44dc74` | `VERIFIED` (0 diffs) |
-| `SBFluidSwitcherItemContainer` (`183` vs `240` methods) | Uses `isOccludedInCenterStage`, `supportsSwitcherDragAndDrop` | Adds `isOccludedInContinuousExposeStage`, `titleAndIconOpacity`, `pointerInteractionHitTestPadding`, `splitterWidth`, `slideOverMargin`, `blurthroughView` | `IN PROGRESS` (diffing & porting high-impact built-in-screen fixes) |
-| `SBFluidSwitcherGestureManager` (`244` vs `314` methods) | 16.0 trapezoid exclusion + floating gesture gates | Constant/percentage distance trapezoids + unified windowing gestures | `IN PROGRESS` |
-| `SBFluidSwitcherViewController` (`+458 / -75`) | Stock 16.0 | 27.3.1 | `MISSING` (needs incremental `lifter27` lifting) |
-| `SBFluidSwitcherGestureWorkspaceTransaction` (`+32 / -12`) | Stock 16.0 | 27.3.1 | `MISSING` |
+| `SBFluidSwitcherItemContainer` (`183` vs `240` methods) | Uses `isOccludedInCenterStage`, `supportsSwitcherDragAndDrop` | Adds `isOccludedInContinuousExposeStage`, `titleAndIconOpacity`, `pointerInteractionHitTestPadding`, `splitterWidth`, `slideOverMargin`, `blurthroughView` | `VERIFIED` / `NEEDS DEVICE TEST` (`BP27SwitcherPhase5.m` + `BP27SwitcherContainerLift.gen.c` 5/5 lifted, symbolic `IVOFF`, HeaderView/FooterView/ContentView hooks, shadow & corner-radius sync; see `specs/LIFTS/PHASE5-SWITCHER.md`) |
+| `SBFluidSwitcherGestureManager` (`244` vs `314` methods) | 16.0 trapezoid exclusion + floating gesture gates | Constant/percentage distance trapezoids + unified windowing gestures | `PARTIAL` (floating Slide Over swipe-up/pin exclusion live in `BP27SwitcherPhase5.m`; full trapezoid lift open) |
+| `SBFluidSwitcherViewController` (`+458 / -75`) | Stock 16.0 | 27.3.1 | `PARTIAL` (`bodydiff_phase5d.{json,md}` triaged; live overlay auto-hide fix active; full lift open) |
+| `SBFluidSwitcherGestureWorkspaceTransaction` (`+32 / -12`) | Stock 16.0 | 27.3.1 | `PARTIAL` (`_begin/end/isDeferringCompletionForReason:` + cleanup hooks live in `BP27SwitcherPhase5.m`) |
+| `SBAppSwitcherSettings` / `SBMedusaSettings` / `SBFluidSwitcherAnimationSettings` | Stock 16.0 defaults | 27.3.1 `setDefaultValues` | `VERIFIED` / `NEEDS DEVICE TEST` (exact constants decoded from `0x22ab47f9c`, `0x22aa15d20`, `0x22a44bfd4` applied live in `BP27SwitcherPhase5.m`) |
 
 ## 6. `SBFlexibleWindowing*` & `SBWindowing*` (`0` in 16.0 vs `24` in 27.3.1)
 | Item | Verification | Status |
