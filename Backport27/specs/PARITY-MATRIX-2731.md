@@ -85,8 +85,18 @@ Class delta: `16.0` has `7` classes (`SBTopAffordanceDotView`, `SBTopAffordanceD
 | `BP27AV.m` (`AVKit`) + `BP27UIK.m` (`UIKitCore`) | `PARTIAL` / `NEEDS DEVICE TEST` (`UIMainMenuSystem` entry registered; full cross-process XPC & live-resize diff actions open) |
 | `Backport162` `16.0` bug audit (`Phase 7`) | `VERIFIED` (`specs/LIFTS/PHASE7-160-BUG-AUDIT.md`; `g1d_snapguard`, `g1d_emptydismiss`, `g2c_autohide`, `g2f_closepivot` ported; `G1D_RemovalOwner` & `g2c_scenemgr` open pending ext display) |
 | `Guard/BPGuard.c` (boot guard) | `VERIFIED` (9/9 host tests) |
-| `BP27AutoLayoutLift.gen.c` (17/17 methods + 8/8 blocks) | `976/976` Unicorn bit-exact (`isDockVisible`, `isStripVisible`, `stageAreaForBoundingBox`, `effectiveStageArea`) + `6/6` smoke + `0` `blraa` PAC errors (`proof_autolayout_all17.py`) | `LIFTED / DEVICE-UNVERIFIED` (Wave 0 fixed `blraa` PAC traps; Wave 1 replaces remaining fallback math) |
-| `SBFlexibleWindowingWindowDragSwitcherModifier` (59m) + `ItemResize` (37m) + `HomeGesture` (113m) + `ArcSwipe` (30m) | Not yet lifted | `OPEN (Wave 2)` |
-| `SBStrip*` (4 cls/51m) + `SBContinuousExpose*` (26 cls/517m) + `SBAppExpose*` (7 cls/119m) | Not yet lifted | `OPEN (Wave 3)` |
-| `SBFluidSwitcher*` core (Container/GestureManager/Tx/VC/Controller) | 5 tiny container methods + interim hooks | `OPEN (Wave 4)` |
-| `SBTopAffordanceViewController` (50m) + `SystemUIWindowingKit` + `SBMenuBar*` (21 cls/468m) | Interim hooks/UI only | `PARTIAL (Wave 5)` |
+## 8. Waves 0–8 Strict `27.3.1` Lift Run Summary (Measured, `verify_errs=0` Across All 10 `.gen.c` Files)
+| Wave | Scope | Lifted Methods (insns) | Pure-Leaf / Proof Unicorn | Live `16.0` Hooks | Honestly Open / Blocked |
+|---|---|---:|---:|---:|---|
+| Wave 0 | `a2c27` (`blraa`/`blrab` PAC fix, `x19-x28` `adrp`, `methname`/`const` folding, `super2`, `sret`, `jt`, `verify_lifted_c`) + `BP27AutoLayoutLift` | 17m + 8 blk (4,985) | **976/976** + 6/6 smoke | Live via `BP27LiveAutoLayout.m` | Device verification pending |
+| Wave 1 | `SBWindowingStrip` / `FormatAdapter` + exact `27.3.1` `WindowingSettings` defaults | 6 (53) | **10/10** | Preflighted in `Slice 4` | 8 skipped (cold `dispatch_once` / `NSZone` / `27.3.1`-only `SBDisplayItemLayoutAttributes`) |
+| Wave 2 | `HomeGesture`, `HomeGestureRoot`, `FullScreenToHomeIconZoom`, `FullScreenAppLayout`, `WindowDrag`, `ItemResize`, `ArcSwipe`, `Root`, `Default`, `SplitResize` | 166 (3,211) | **108/108** | **91** (`BP27Wave2.m`) | Larger (`>80` insn) methods & `27.3.1`-only classes/ivars open |
+| Wave 3 | `ContinuousExpose*`, `StripLayout/Model`, `Expose`, `HomePeek`, `AppExpose` | 84 (1,359) | **87/87** | **16** (`BP27Wave3.m`) | Larger (`>80` insn) methods & `27.3.1`-only Strip/Expose classes open |
+| Wave 4 | `SBFluidSwitcherItemContainer`/`Header`/`Footer`, `GestureManager`, `GestureWorkspaceTx`, `ViewController`, `SBSwitcherController`, `SnapshotImageCache` | 168 (3,620) | **15/15** | **127** (`BP27Wave4.m`) | 21 raw-ivar methods safely excluded; remaining `>60`-insn methods in `VC`/`GestureManager`/`Controller` open |
+| Wave 5 | `SBTopAffordanceViewController`, `SBWindowControlsWrapperView`, `SBMenuBar*` + `BP27WindowControlsView` / 21-class `BP27MenuBar` | 45 (975) | **6/6** | **9** (`BP27Wave5.m`) + 10 (`BP27TopAffordance.m`) | Full `SBMenuBarManager` (172m) & Swift `SWK` reimplementation deltas |
+| Wave 6 | `BP27Settings.m`, `BP27SystemUI.m`, `BP27WindowingModeCoordinator.m` | — | 5/5 host tests | 100% live (zero dead toggles) | Gesture/Restore-Windows/Ext-Display toggles kept hidden until live hooks ship |
+| Wave 7 | `SBExtendedDisplayController`, `SBExternalDisplayService`, `SBKeyboardFocus*`, `BBD`/`PTR`/`AUD` | 14 (162) | **3/3** | 0 (`1` raw-ivar skipped) + existing `Display`/`BBD`/`PTR`/`AUD` | **Blocked:** missing `16.0` daemon binaries (`backboardd`, `pointeruid`, `mediaserverd`, `audiomxd`, `SpringBoard`) & external display hardware |
+| Wave 8 | `SBPIPController`, `SBPIPContainerViewController`, `SBTransientOverlay*`, `SBRemoteTransientOverlayHostVC` + `BP27UIK`/`BP27AV` | 70 (920) | **15/15** | **51** (`BP27Wave8.m`) | Remaining `>60`-insn methods + full `UIMainMenuSystem` XPC bridge |
+| Earlier | `BP27SwitcherContainerLift.gen.c` (5m/57i) + `BP27MilestoneCLift.gen.c` (4m/22i) | 9 (79) | Verified | **4** (`BP27MilestoneC.m`) + Phase 5 | — |
+
+**Grand total in final `.deb`:** **579 lifted `27.3.1` methods/blocks (15,364 ARM64e insns, `0` `UNLIFTED`, `0` raw `27.3.1` pointers, `0` unfolded `adrp+add`/`adrp+mem`, `0` `blraa` PAC traps, `0` `super dealloc`), 1,220/1,220 Unicorn bit-exact cases + 6/6 smoke, 298+ safe live SpringBoard hooks (`BP27Wave2..8.m` + `BP27MilestoneC.m` + `BP27LiveAutoLayout.m` + `BP27TopAffordance.m`).**

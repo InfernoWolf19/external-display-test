@@ -72,6 +72,7 @@ def main():
         f"extern const char *{args.preflight}(void);",
         "",
         f"static BOOL g{args.tag}Ready;",
+        f"static BOOL bp27_{args.tag}_active(void) __attribute__((unused));",
         f"static BOOL bp27_{args.tag}_active(void) {{",
         f'    return g{args.tag}Ready && BP27_SwitchEnabled("window_manager") && BP27_SwitchEnabled("{args.switch}") && BP27_CurrentLiveMode() != BP27WindowingModeOff;',
         "}",

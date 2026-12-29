@@ -13,6 +13,8 @@ extern void BP27_RegisterWave2(void);
 extern void BP27_RegisterWave3(void);
 extern void BP27_RegisterWave4(void);
 extern void BP27_RegisterWave5(void);
+extern void BP27_RegisterWave7(void);
+extern void BP27_RegisterWave8(void);
 extern const char *bp27_wave1_preflight_all(void);
 
 void BP27_RegisterWindowManagerSlice(void) {
@@ -29,6 +31,8 @@ void BP27_RegisterWindowManagerSlice(void) {
     BP27_RegisterWave3();
     BP27_RegisterWave4();
     BP27_RegisterWave5();
+    BP27_RegisterWave7();
+    BP27_RegisterWave8();
     if (BP27_SwitchEnabled("lift_windowing")) {
         const char *miss = bp27_wave1_preflight_all();
         if (!miss) {
@@ -37,5 +41,5 @@ void BP27_RegisterWindowManagerSlice(void) {
             BP27_Anomaly("w1", @"BP27Wave1Lift preflight missing: %s", miss);
         }
     }
-    BP27_Log("wm", @"Slice 4 live Windowed Apps + Stage Manager engine + lifted Waves 0-5 registered");
+    BP27_Log("wm", @"Slice 4 live Windowed Apps + Stage Manager engine + lifted Waves 0-8 registered");
 }

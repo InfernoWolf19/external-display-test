@@ -1,0 +1,156 @@
+[
+  {
+    "cls": "SBExtendedDisplayController",
+    "sel": "_shouldIgnoreEmbeddedBacklightChangingSource:",
+    "is_class": false,
+    "cname": "bp27_wave7_SBExtendedDisplayController__shouldIgnoreEmbeddedBacklightChangingSource",
+    "sig": "x,x,x",
+    "ret": "x",
+    "va": "0x22a4fc2b4",
+    "insns": 7,
+    "exists_160": false
+  },
+  {
+    "cls": "SBExtendedDisplayController",
+    "sel": "backlightCoordinator:didUpdateAggregateBacklightState:fromSource:",
+    "is_class": false,
+    "cname": "bp27_wave7_SBExtendedDisplayController_backlightCoordinator_didUpdateAggregateBacklightState_fromSource",
+    "sig": "x,x,x,x,x",
+    "ret": "v",
+    "va": "0x22a4fbfec",
+    "insns": 1,
+    "exists_160": false
+  },
+  {
+    "cls": "SBExtendedDisplayController",
+    "sel": "setWindowScene:",
+    "is_class": false,
+    "cname": "bp27_wave7_SBExtendedDisplayController_setWindowScene",
+    "sig": "x,x,x",
+    "ret": "v",
+    "va": "0x22a4fcfe8",
+    "insns": 3,
+    "exists_160": false
+  },
+  {
+    "cls": "SBExtendedDisplayController",
+    "sel": "windowScene",
+    "is_class": false,
+    "cname": "bp27_wave7_SBExtendedDisplayController_windowScene",
+    "sig": "x,x",
+    "ret": "x",
+    "va": "0x22a4fcfbc",
+    "insns": 11,
+    "exists_160": false
+  },
+  {
+    "cls": "SBExternalDisplayService",
+    "sel": "removeObserver:",
+    "is_class": false,
+    "cname": "bp27_wave7_SBExternalDisplayService_removeObserver",
+    "sig": "x,x,x",
+    "ret": "v",
+    "va": "0x22aa5eaec",
+    "insns": 22,
+    "exists_160": true
+  },
+  {
+    "cls": "SBExternalDisplayService",
+    "sel": "_notifyOfPropertyChangesForDisplayConfiguration:requestingClient:",
+    "is_class": false,
+    "cname": "bp27_wave7_SBExternalDisplayService__notifyOfPropertyChangesForDisplayConfiguration_requestingClient",
+    "sig": "x,x,x,x",
+    "ret": "v",
+    "va": "0x22aa60374",
+    "insns": 35,
+    "exists_160": false
+  },
+  {
+    "cls": "SBExternalDisplayService",
+    "sel": "activate",
+    "is_class": false,
+    "cname": "bp27_wave7_SBExternalDisplayService_activate",
+    "sig": "x,x",
+    "ret": "v",
+    "va": "0x22aa5ea08",
+    "insns": 2,
+    "exists_160": false
+  },
+  {
+    "cls": "SBExternalDisplayService",
+    "sel": "didUpdateParticipant:",
+    "is_class": false,
+    "cname": "bp27_wave7_SBExternalDisplayService_didUpdateParticipant",
+    "sig": "x,x,x",
+    "ret": "v",
+    "va": "0x22aa5ed0c",
+    "insns": 1,
+    "exists_160": false
+  },
+  {
+    "cls": "SBKeyboardFocusCoordinator",
+    "sel": "_deferringGraph_applyPendingActiveWindowSceneChange",
+    "is_class": false,
+    "cname": "bp27_wave7_SBKeyboardFocusCoordinator__deferringGraph_applyPendingActiveWindowSceneChange",
+    "sig": "x,x",
+    "ret": "v",
+    "va": "0x22adba4e4",
+    "insns": 2,
+    "exists_160": false
+  },
+  {
+    "cls": "SBKeyboardFocusCoordinator",
+    "sel": "_deferringGraph_focusTargetToRequestForActiveWindowScene:reason:",
+    "is_class": false,
+    "cname": "bp27_wave7_SBKeyboardFocusCoordinator__deferringGraph_focusTargetToRequestForActiveWindowScene_reason",
+    "sig": "x,x,x,x",
+    "ret": "x",
+    "va": "0x22adb97e0",
+    "insns": 2,
+    "exists_160": false
+  },
+  {
+    "cls": "SBKeyboardFocusCoordinator",
+    "sel": "_isFocusRequestReasonBlocked:",
+    "is_class": false,
+    "cname": "bp27_wave7_SBKeyboardFocusCoordinator__isFocusRequestReasonBlocked",
+    "sig": "x,x,x",
+    "ret": "x",
+    "va": "0x22adb5520",
+    "insns": 22,
+    "exists_160": false
+  },
+  {
+    "cls": "SBKeyboardFocusCoordinator",
+    "sel": "_pendingActiveWindowScene",
+    "is_class": false,
+    "cname": "bp27_wave7_SBKeyboardFocusCoordinator__pendingActiveWindowScene",
+    "sig": "x,x",
+    "ret": "x",
+    "va": "0x22adba544",
+    "insns": 11,
+    "exists_160": false
+  },
+  {
+    "cls": "SBKeyboardFocusCoordinator",
+    "sel": "_sbWindowSceneHostingFBSSceneIdentityTokenString:",
+    "is_class": false,
+    "cname": "bp27_wave7_SBKeyboardFocusCoordinator__sbWindowSceneHostingFBSSceneIdentityTokenString",
+    "sig": "x,x,x",
+    "ret": "x",
+    "va": "0x22a37a90c",
+    "insns": 17,
+    "exists_160": false
+  },
+  {
+    "cls": "SBKeyboardFocusCoordinator",
+    "sel": "_setNeedsArbitrationForReason:",
+    "is_class": false,
+    "cname": "bp27_wave7_SBKeyboardFocusCoordinator__setNeedsArbitrationForReason",
+    "sig": "x,x,x",
+    "ret": "v",
+    "va": "0x22adb7e8c",
+    "insns": 26,
+    "exists_160": false
+  }
+]
