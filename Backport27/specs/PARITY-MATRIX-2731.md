@@ -36,12 +36,12 @@ Status legend:
 | Classic Split View / Slide Over mutual exclusion | Implicit inside 16.0 Chamois | Explicit mode transition rules | `VERIFIED` / `NEEDS DEVICE TEST` |
 
 ## 4. Three-Dot Menu / Window Controls (`SBTopAffordance*` & `SystemUIWindowingKit`)
-Class delta: `16.0` has `7` classes (`SBTopAffordanceDotView`, `SBTopAffordanceDotsView`, `SBTopAffordanceMenuInteractionMetric`, `SBTopAffordanceViewController`, `_SBTopAffordanceView`, ...); `27.3.1` **removed** the 3-dot views and unified `SBTopAffordanceViewController` with **`SWKWindowControlsViewControllerDelegate` (`SystemUIWindowingKit`)** + **23 new `SBMenuBar*` classes**.
+Class delta: `16.0` has `7` classes (`SBTopAffordanceDotView`, `SBTopAffordanceDotsView`, `SBTopAffordanceMenuInteractionMetric`, `SBTopAffordanceViewController`, `_SBTopAffordanceView`, ...); `27.3.1` **removed** the 3-dot views and unified `SBTopAffordanceViewController` with **`SWKWindowControlsViewControllerDelegate` (`SystemUIWindowingKit`)** + **21 new `SBMenuBar*` classes**.
 | Item | 16.0 | 27.3.1 | Status |
 |---|---|---|---|
 | `_setTopAffordanceTransitionDefaultValues` springs | `0x1c5f104c8` | `0x22a44dac8` | `VERIFIED` (13/13 keys identical — 0 diffs) |
 | `SBTopAffordanceViewController` logic / hit-testing / presence / actions | 16.0 dots menu (`hitTestExtend = 20pt` identical) | `SWKWindowControls` + `SBTopAffordanceControlling` | `VERIFIED` / `NEEDS DEVICE TEST` (`BP27TopAffordance.m`: mode-refresh + opt-in real-action traffic lights) |
-| Traffic-light `SBWindowControlsWrapperView` + `SBMenuBarManager` | Absent | 23 `SBMenuBar*` + `SystemUIWindowingKit` | `PARTIAL` (standalone classes exist in `WindowControls/`, **disabled behind opt-in `live_overlay`** until wired into real `SBTopAffordanceViewController` / windowing lifecycle) |
+| Traffic-light `SBWindowControlsWrapperView` + `SBMenuBarManager` | Absent | 21 `SBMenuBar*` + `SystemUIWindowingKit` | `PARTIAL` (standalone classes exist in `WindowControls/`, **disabled behind opt-in `live_overlay`** until Phase 3/4 lifts wire them into live `SBTopAffordanceViewController` / `SBMenuBarManager`) |
 
 ## 5. `SBFluidSwitcher*` Transitions, Gestures & Item Container (`33` shared classes, `+6 / -2`)
 | Item | 16.0 | 27.3.1 | Status |
@@ -82,4 +82,4 @@ Class delta: `16.0` has `7` classes (`SBTopAffordanceDotView`, `SBTopAffordanceD
 | `BP27BBD.m` (`backboardd` clone mirroring + pointer exit, 7/7 sels verified) | `NEEDS DEVICE TEST` (external display needed) |
 | `BP27AV.m` (`AVKit`) + `BP27UIK.m` (`UIKitCore`) | `NEEDS DEVICE TEST` |
 | `Guard/BPGuard.c` (boot guard) | `VERIFIED` (9/9 host tests) |
-| `tools/a2c27/lifter27.py` (27.3.1 DSC C lifter) | `VERIFIED` (smoke-tested on `_stageAreaForBoundingBox:`) |
+| `tools/a2c27/` (`a2c27.py`, `emu_lib27.py`, `selmap27.py`, `ivarmap27.py`, `bodydiff27.py`, `lift{common,dev,test}27.h`) | `VERIFIED` (Phase 0: Slide v5 CFString/ARC fix, **0 unlifted**, **120/120 bit-exact** self-test vs Unicorn; see `specs/LIFTS/PHASE0-TOOLCHAIN.md`) |
