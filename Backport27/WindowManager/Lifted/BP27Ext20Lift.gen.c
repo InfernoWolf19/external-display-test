@@ -1061,7 +1061,7 @@ double bp27_ext20_SBCornerFingerPanGestureSettings_maximumActiveDistance(uint64_
     X[22] = (uint64_t)(0x0ULL);
     VR[8][0] = 0x0ULL; VR[8][1] = 0x0ULL;
 L_22a9160d0:
-    VR[0][0] = LD64((X[21] + X[22])); VR[0][1] = 0ULL;
+    VR[0][0] = LD64((X[21] + ((uint64_t)(X[22]) << 3))); VR[0][1] = 0ULL;
     VR[8][0] = DB((double)(FMAXNM_(FD(VR[8][0]), FD(VR[0][0])))); VR[8][1] = 0ULL;
     X[22] = (uint64_t)(X[22] + (1LL));
     X[0] = (uint64_t)(X[20]);
@@ -6801,7 +6801,7 @@ L_22a948210:
     RT_ENUMMUT((void *)(uintptr_t)X[0]);
 L_22a948228:
     X[8] = (uint64_t)(LD64((X[31] + (8LL))));
-    X[0] = (uint64_t)(LD64((X[8] + X[24])));
+    X[0] = (uint64_t)(LD64((X[8] + ((uint64_t)(X[24]) << 3))));
     X[1] = (uint64_t)SEL(LIFT27_SELS, 1); CALLMSG(x);
     X[24] = (uint64_t)(X[24] + (1LL));
     { uint64_t a_ = X[21], b_ = (1LL), r_ = a_ - b_; lift27_set_nzcv_sub64(a_, b_, r_, &N, &Z, &C, &V); X[21] = (uint64_t)(r_); }
@@ -7943,7 +7943,7 @@ L_22a685920:
     RT_ENUMMUT((void *)(uintptr_t)X[0]);
 L_22a685938:
     X[8] = (uint64_t)(LD64((X[31] + (8LL))));
-    X[22] = (uint64_t)(LD64((X[8] + X[25])));
+    X[22] = (uint64_t)(LD64((X[8] + ((uint64_t)(X[25]) << 3))));
     X[0] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 0));
     CALLFN(LIFT27_GSYM, 0, x);
     X[1] = (uint64_t)(X[0]);

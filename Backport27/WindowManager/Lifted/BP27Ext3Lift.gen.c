@@ -1091,7 +1091,7 @@ L_22a6c26f4:
     RT_ENUMMUT((void *)(uintptr_t)X[0]);
 L_22a6c270c:
     X[8] = (uint64_t)(LD64((X[31] + (8LL))));
-    X[0] = (uint64_t)(LD64((X[8] + X[24])));
+    X[0] = (uint64_t)(LD64((X[8] + ((uint64_t)(X[24]) << 3))));
     X[8] = (uint64_t)(X[0]);
     X[8] = (uint64_t)(X[8] + (16LL));
     X[9] = (uint64_t)(LD64(X[8]));
@@ -1883,7 +1883,7 @@ L_22a6c3b0c:
     RT_ENUMMUT((void *)(uintptr_t)X[0]);
 L_22a6c3b24:
     X[8] = (uint64_t)(LD64((X[31] + (8LL))));
-    X[3] = (uint64_t)(LD64((X[8] + X[25])));
+    X[3] = (uint64_t)(LD64((X[8] + ((uint64_t)(X[25]) << 3))));
     X[0] = (uint64_t)(X[20]);
     X[2] = (uint64_t)(X[19]);
     X[1] = (uint64_t)SEL(LIFT27_SELS, 1); CALLMSG(x);
@@ -2089,7 +2089,7 @@ L_22a6c3e20:
     RT_ENUMMUT((void *)(uintptr_t)X[0]);
 L_22a6c3e38:
     X[8] = (uint64_t)(LD64((X[31] + (8LL))));
-    X[3] = (uint64_t)(LD64((X[8] + X[24])));
+    X[3] = (uint64_t)(LD64((X[8] + ((uint64_t)(X[24]) << 3))));
     X[0] = (uint64_t)(X[20]);
     X[2] = (uint64_t)(X[19]);
     X[1] = (uint64_t)SEL(LIFT27_SELS, 1); CALLMSG(x);
@@ -6293,7 +6293,7 @@ L_22ab6f870:
     RT_ENUMMUT((void *)(uintptr_t)X[0]);
 L_22ab6f888:
     X[8] = (uint64_t)(LD64((X[31] + (8LL))));
-    X[22] = (uint64_t)(LD64((X[8] + X[26])));
+    X[22] = (uint64_t)(LD64((X[8] + ((uint64_t)(X[26]) << 3))));
     X[0] = (uint64_t)(X[19]);
     X[1] = (uint64_t)SEL(LIFT27_SELS, 1); CALLMSG(x);
     X[0] = (uint64_t)RT_CLAIM(((void *)X[0]));
@@ -8168,7 +8168,7 @@ L_22aad42d4:
     RT_ENUMMUT((void *)(uintptr_t)X[0]);
 L_22aad42ec:
     X[8] = (uint64_t)(LD64((X[31] + (8LL))));
-    X[3] = (uint64_t)(LD64((X[8] + X[24])));
+    X[3] = (uint64_t)(LD64((X[8] + ((uint64_t)(X[24]) << 3))));
     X[0] = (uint64_t)(X[20]);
     X[2] = (uint64_t)(X[19]);
     X[1] = (uint64_t)SEL(LIFT27_SELS, 1); CALLMSG(x);
@@ -17550,7 +17550,7 @@ L_22a2a2134:
     RT_ENUMMUT((void *)(uintptr_t)X[0]);
 L_22a2a214c:
     X[8] = (uint64_t)(LD64((X[31] + (8LL))));
-    X[23] = (uint64_t)(LD64((X[8] + X[26])));
+    X[23] = (uint64_t)(LD64((X[8] + ((uint64_t)(X[26]) << 3))));
     X[0] = (uint64_t)(X[23]);
     X[1] = (uint64_t)(X[22]);
     CALLFN(LIFT27_GSYM, 0, x);
@@ -22115,7 +22115,7 @@ L_22a5e2800:
     RT_ENUMMUT((void *)(uintptr_t)X[0]);
 L_22a5e2818:
     X[8] = (uint64_t)(LD64((X[31] + (8LL))));
-    X[21] = (uint64_t)(LD64((X[8] + X[25])));
+    X[21] = (uint64_t)(LD64((X[8] + ((uint64_t)(X[25]) << 3))));
     X[0] = (uint64_t)(X[21]);
     X[1] = (uint64_t)SEL(LIFT27_SELS, 2); CALLMSG(x);
     CALLFN(LIFT27_GSYM, 0, x);

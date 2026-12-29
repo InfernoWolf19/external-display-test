@@ -5627,7 +5627,7 @@ L_22a5ccc94:
     RT_ENUMMUT((void *)(uintptr_t)X[0]);
 L_22a5cccac:
     X[8] = (uint64_t)(LD64((X[31] + (8LL))));
-    X[21] = (uint64_t)(LD64((X[8] + X[23])));
+    X[21] = (uint64_t)(LD64((X[8] + ((uint64_t)(X[23]) << 3))));
     X[0] = (uint64_t)(X[21]);
     X[1] = (uint64_t)SEL(LIFT27_SELS, 1); CALLMSG(x);
     { uint64_t a_ = X[0], b_ = (1LL), r_ = a_ - b_; lift27_set_nzcv_sub64(a_, b_, r_, &N, &Z, &C, &V); }

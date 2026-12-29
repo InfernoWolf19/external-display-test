@@ -4810,7 +4810,7 @@ L_22ac10ce8:
     RT_ENUMMUT((void *)(uintptr_t)X[0]);
 L_22ac10d00:
     X[8] = (uint64_t)(LD64((X[31] + (8LL))));
-    X[22] = (uint64_t)(LD64((X[8] + X[24])));
+    X[22] = (uint64_t)(LD64((X[8] + ((uint64_t)(X[24]) << 3))));
     X[0] = (uint64_t)(X[19]);
     X[1] = (uint64_t)SEL(LIFT27_SELS, 4); CALLMSG(rect);
     X[0] = (uint64_t)(X[22]);

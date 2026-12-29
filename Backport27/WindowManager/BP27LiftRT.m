@@ -16,6 +16,7 @@
 #include <dlfcn.h>
 #include <math.h>
 #include <os/lock.h>
+#include <os/log.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -254,6 +255,14 @@ static void bp27_os_log_noop(void *dso, void *log, uint8_t type, const char *fmt
     (void)dso; (void)log; (void)type; (void)fmt; (void)buf; (void)size;
 }
 
+static os_log_t bp27_log_disabled(void) {
+    return OS_LOG_DISABLED;
+}
+
+static void bp27_log_coalesced_noop(void *a, void *b, void *c) {
+    (void)a; (void)b; (void)c;
+}
+
 // ------------------------------------------------------------------ CGRegion fallback (pure C/CF)
 
 @interface BP27LiftRegion : NSObject {
@@ -463,6 +472,8 @@ void *lift27_intercept(const char *bareName) {
         strcmp(bareName, "_os_log_fault_impl") == 0) {
         return (void *)bp27_os_log_noop;
     }
+    if (strcmp(bareName, "_SBIndirectGestureLog") == 0) return (void *)bp27_log_disabled;
+    if (strcmp(bareName, "_SBLogCoalescedTouchesForGestureAndView") == 0) return (void *)bp27_log_coalesced_noop;
     if (strcmp(bareName, "SBSafeAutoreleasedRegionFromCGRect") == 0) return (void *)bp27_SBSafeAutoreleasedRegionFromCGRect;
     if (strcmp(bareName, "CGRegionCreateWithRect") == 0) return (void *)bp27_CGRegionCreateWithRect;
     if (strcmp(bareName, "CGRegionIsEmpty") == 0) return (void *)bp27_CGRegionIsEmpty;

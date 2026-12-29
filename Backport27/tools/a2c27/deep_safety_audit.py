@@ -58,6 +58,7 @@ INTERCEPTED_GSYM = {
     "_UIRectInsetEdges",
     "__os_log_impl", "__os_log_debug_impl", "__os_log_error_impl", "__os_log_fault_impl",
     "_os_log_type_enabled",
+    "__SBIndirectGestureLog", "__SBLogCoalescedTouchesForGestureAndView",
 }
 
 SHIMMED_2731_SELS = {

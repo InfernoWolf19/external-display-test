@@ -179,6 +179,9 @@ def apply_shift(val: str, stype: int, amt: int, is32: bool) -> str:
 
 def apply_extend(val: str, ext: int, shift: int, is32: bool) -> str:
     if ext == A.ARM64_EXT_INVALID:
+        if shift:
+            e = f"((uint64_t)({val}) << {shift})"
+            return f"((uint32_t){e})" if is32 else e
         return val
     cast = {
         A.ARM64_EXT_UXTB: "(uint64_t)(uint8_t)",

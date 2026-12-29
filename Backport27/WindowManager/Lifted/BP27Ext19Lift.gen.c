@@ -3866,7 +3866,7 @@ L_22a509f90:
     RT_ENUMMUT((void *)(uintptr_t)X[0]);
 L_22a509fa8:
     X[8] = (uint64_t)(LD64((X[31] + (8LL))));
-    X[1] = (uint64_t)(LD64((X[8] + X[23])));
+    X[1] = (uint64_t)(LD64((X[8] + ((uint64_t)(X[23]) << 3))));
     X[0] = (uint64_t)(X[19]);
     X[2] = (uint64_t)(uint32_t)(0x1ULL);
     CALLFN(LIFT27_GSYM, 0, v);

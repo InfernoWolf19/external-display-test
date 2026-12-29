@@ -27,6 +27,7 @@ MISSING_160_GSYMS = {
     "_OUTLINED_FUNCTION_2",
     "_SBSwitcherShelfPresentationAttributesMake",
     "_NSRequestConcreteImplementation",
+    "__SBPIPContentViewPaddingWhileStashed",
 }
 
 FORCE_QUARANTINE = {

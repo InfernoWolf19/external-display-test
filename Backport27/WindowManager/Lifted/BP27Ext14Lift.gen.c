@@ -3842,7 +3842,7 @@ L_22a8f0de4:
     RT_ENUMMUT((void *)(uintptr_t)X[0]);
 L_22a8f0dfc:
     X[8] = (uint64_t)(LD64((X[31] + (24LL))));
-    X[23] = (uint64_t)(LD64((X[8] + X[27])));
+    X[23] = (uint64_t)(LD64((X[8] + ((uint64_t)(X[27]) << 3))));
     X[0] = (uint64_t)(X[20]);
     X[2] = (uint64_t)(X[23]);
     X[1] = (uint64_t)SEL(LIFT27_SELS, 4); CALLMSG(x);
@@ -4044,7 +4044,7 @@ L_22a8ef6f0:
     RT_ENUMMUT((void *)(uintptr_t)X[0]);
 L_22a8ef708:
     X[8] = (uint64_t)(LD64((X[31] + (8LL))));
-    X[23] = (uint64_t)(LD64((X[8] + X[28])));
+    X[23] = (uint64_t)(LD64((X[8] + ((uint64_t)(X[28]) << 3))));
     X[0] = (uint64_t)(X[19]);
     X[2] = (uint64_t)(X[23]);
     X[1] = (uint64_t)SEL(LIFT27_SELS, 5); CALLMSG(size);

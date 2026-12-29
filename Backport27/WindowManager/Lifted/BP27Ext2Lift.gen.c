@@ -11248,7 +11248,7 @@ double bp27_ext2_SBAppPlatterDragPreview__effectiveCornerRadius(uint64_t a0, uin
     X[9] = (uint64_t)(uint32_t)(0x3ULL);
     X[10] = (uint64_t)(X[31] + (8LL));
 L_22a852a4c:
-    VR[0][0] = LD64((X[10] + X[8])); VR[0][1] = 0ULL;
+    VR[0][0] = LD64((X[10] + ((uint64_t)(X[8]) << 3))); VR[0][1] = 0ULL;
     FCMP(FD(VR[8][0]), FD(VR[0][0]));
     VR[8][0] = (N) ? VR[0][0] : VR[8][0]; VR[8][1] = 0ULL;
     X[8] = (uint64_t)(X[8] + (1LL));
