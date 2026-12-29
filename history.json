@@ -785,6 +785,15 @@
   "subject": "Backport27 Wave 2: lift 171 27.3.1 modifier methods (3420 insns, 108/108 Unicorn, 94 live hooks)",
   "version": "0.1.0+41.f41a077"
  },
+ "com.infernowolf19.backport27:0.1.0+42.93a8829": {
+  "date": "2026-12-29T03:35:33Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+42.93a8829_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 42,
+  "sha": "93a8829e31a7cb88d1301ec804d5679c9ab3c51e",
+  "subject": "Backport27 Wave 3: lift 85 27.3.1 Strip/Expose methods (1394 insns, 87/87 Unicorn, 16 live hooks)",
+  "version": "0.1.0+42.93a8829"
+ },
  "com.infernowolf19.backport27:0.1.0+5.ba9f4be": {
   "date": "2026-12-28T23:21:49Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+5.ba9f4be_iphoneos-arm64.deb",
