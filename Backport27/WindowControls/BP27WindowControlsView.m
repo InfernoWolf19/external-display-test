@@ -7,6 +7,7 @@
 //   bounceScale           : 0.96
 
 #import "WindowControls/BP27WindowControlsView.h"
+#import <objc/message.h>
 
 @implementation BP27WindowControlsPrototypeSettings
 
@@ -192,7 +193,8 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
     [super layoutSubviews];
     _circleView.frame = self.bounds;
     _circleView.layer.cornerRadius = self.bounds.size.height * 0.5;
-    _glyphView.frame = CGRectInset(self.bounds, 2.0, 2.0);
+    CGFloat inset = (self.bounds.size.height >= 16.0) ? 4.0 : 2.0;
+    _glyphView.frame = CGRectInset(self.bounds, inset, inset);
 }
 
 - (void)setWindowFocused:(BOOL)focused {
@@ -241,6 +243,12 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
     } completion:nil];
 }
 
+- (BOOL)pointInside:(CGPoint)point withEvent:(UIEvent *)event {
+    CGFloat dx = (_interactionState >= BP27WindowControlsInteractionStateHover) ? -7.0 : -4.0;
+    CGFloat dy = (_interactionState >= BP27WindowControlsInteractionStateHover) ? -10.0 : -6.0;
+    return CGRectContainsPoint(CGRectInset(self.bounds, dx, dy), point);
+}
+
 - (void)_handleTap:(UITapGestureRecognizer *)gr {
     if (gr.state == UIGestureRecognizerStateEnded && _enabled && _tapHandler) {
         [self _cancelHoverTimeout];
@@ -280,6 +288,7 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
 // ------------------------------------------------------------------ BP27WindowControlsView
 
 @interface BP27WindowControlsView ()
+@property (nonatomic, strong) UIView *shadowView;
 @property (nonatomic, strong) UIVisualEffectView *containerView;
 @property (nonatomic, strong) UIStackView *stackView;
 @property (nonatomic, strong) BP27WindowControlView *closeControl;
@@ -295,6 +304,8 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
 @property (nonatomic) BOOL presentingMenu;
 @property (nonatomic) BOOL hasAppliedStyle;
 @property (nonatomic) BOOL lastDarkStyle;
+@property (nonatomic) NSUInteger collapseGeneration;
+@property (nonatomic) NSTimeInterval lastExpandTimestamp;
 @end
 
 @implementation BP27WindowControlsView
@@ -311,12 +322,23 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
         _distribution = BP27HorizontalDistributionEqualSpaceBetweenItemsOnly;
         _adaptiveStyle = UIUserInterfaceStyleUnspecified;
 
+        // Non-clipping backing shadow so the expanded frosted pill stands out cleanly on light apps.
+        _shadowView = [[UIView alloc] initWithFrame:self.bounds];
+        _shadowView.userInteractionEnabled = NO;
+        _shadowView.backgroundColor = [UIColor clearColor];
+        _shadowView.layer.shadowColor = [UIColor blackColor].CGColor;
+        _shadowView.layer.shadowOffset = CGSizeMake(0.0, 2.0);
+        _shadowView.layer.shadowRadius = 6.0;
+        _shadowView.layer.shadowOpacity = 0.14f;
+        _shadowView.layer.cornerRadius = kBP27WCHeightByState[1] * 0.5;
+        [self addSubview:_shadowView];
+
         // Clean 16.0 material backdrop (Liquid Glass / CoreMaterial3D intentionally skipped).
         _containerView = [[UIVisualEffectView alloc] initWithEffect:[UIBlurEffect effectWithStyle:UIBlurEffectStyleSystemThinMaterial]];
         _containerView.layer.cornerRadius = kBP27WCHeightByState[1] * 0.5;
         _containerView.layer.masksToBounds = YES;
         _containerView.layer.borderWidth = 0.5;
-        _containerView.layer.borderColor = [[UIColor whiteColor] colorWithAlphaComponent:0.28].CGColor;
+        _containerView.layer.borderColor = [[UIColor blackColor] colorWithAlphaComponent:0.14].CGColor;
         [self addSubview:_containerView];
 
         _stackView = [UIStackView new];
@@ -340,7 +362,7 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
         _closeControl.tapHandler = ^(BP27WindowControlView *c) {
             (void)c;
             __strong typeof(weakSelf) s = weakSelf;
-            if (!s) return;
+            if (!s || [s _expandIfCollapsed]) return;
             [s resetInteractionState];
             if ([s.delegate respondsToSelector:@selector(windowControlsViewDidTapClose:)]) {
                 [s.delegate windowControlsViewDidTapClose:s];
@@ -350,7 +372,9 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
         _minimizeControl.tapHandler = ^(BP27WindowControlView *c) {
             (void)c;
             __strong typeof(weakSelf) s = weakSelf;
-            if (s && [s.delegate respondsToSelector:@selector(windowControlsViewDidTapMinimize:)]) {
+            if (!s || [s _expandIfCollapsed]) return;
+            [s resetInteractionState];
+            if ([s.delegate respondsToSelector:@selector(windowControlsViewDidTapMinimize:)]) {
                 [s.delegate windowControlsViewDidTapMinimize:s];
             }
         };
@@ -358,13 +382,20 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
         _zoomControl.tapHandler = ^(BP27WindowControlView *c) {
             (void)c;
             __strong typeof(weakSelf) s = weakSelf;
-            if (s && [s.delegate respondsToSelector:@selector(windowControlsViewDidTapZoom:)]) {
+            if (!s || [s _expandIfCollapsed]) return;
+            [s resetInteractionState];
+            if ([s.delegate respondsToSelector:@selector(windowControlsViewDidTapZoom:)]) {
                 [s.delegate windowControlsViewDidTapZoom:s];
             }
         };
 
+        UITapGestureRecognizer *expandTap = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(_handleCapsuleTap:)];
+        expandTap.cancelsTouchesInView = NO;
+        expandTap.delegate = self;
+        [_containerView addGestureRecognizer:expandTap];
+
         _menuInteraction = [[UIContextMenuInteraction alloc] initWithDelegate:self];
-        [_zoomControl addInteraction:_menuInteraction];
+        [self addInteraction:_menuInteraction];
 
         if (@available(iOS 13.4, *)) {
             UIHoverGestureRecognizer *hover = [[UIHoverGestureRecognizer alloc] initWithTarget:self action:@selector(_handleHover:)];
@@ -452,11 +483,7 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
 // Exact 24C101 0x2bbdf8a58 menuAttachmentPointForConfiguration:.
 - (CGPoint)menuAttachmentPointForConfiguration:(UIContextMenuConfiguration *)configuration {
     (void)configuration;
-    if (_placement == 1) {
-        return CGPointMake(0.0, 24.0);
-    }
-    CGPoint tr = [self translationForInteractionState:_interactionState];
-    return CGPointMake(0.0, CGRectGetMaxY(self.bounds) - tr.y + kBP27WCHeightByState[3] + 8.0);
+    return CGPointMake(CGRectGetMidX(_containerView.frame), CGRectGetMaxY(_containerView.frame) + 6.0);
 }
 
 - (void)layoutSubviews {
@@ -465,13 +492,16 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
     CGFloat x = (_placement == 1) ? MAX(0.0, self.bounds.size.width - sz.width) : 0.0;
     // Top-anchor inside the 48pt wrapper so compact 22pt pills don't float +13pt too low
     // onto app toolbars (e.g. Safari's sidebar toggle button).
-    _containerView.frame = CGRectMake(x, 0.0, sz.width, sz.height);
+    CGRect capFrame = CGRectMake(x, 0.0, sz.width, sz.height);
+    _containerView.frame = capFrame;
     _containerView.layer.cornerRadius = sz.height * 0.5;
+    _shadowView.frame = capFrame;
+    _shadowView.layer.cornerRadius = sz.height * 0.5;
 }
 
 - (BOOL)pointInside:(CGPoint)point withEvent:(UIEvent *)event {
     CGPoint local = [self convertPoint:point toView:_containerView];
-    return [_containerView pointInside:local withEvent:event];
+    return CGRectContainsPoint(CGRectInset(_containerView.bounds, -6.0, -6.0), local);
 }
 
 // Exact 24C101 0x2bbdf7810 accessibilityPerformEscape.
@@ -503,17 +533,23 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
     double resp = useTapSpring ? st.tapMorphResponse : st.hoverMorphResponse;
     double damp = useTapSpring ? st.tapMorphDampingRatio : st.hoverMorphDampingRatio;
     void (^apply)(void) = ^{
+        CGSize sz = [self sizeThatFits:self.bounds.size];
+        CGFloat x = (self->_placement == 1) ? MAX(0.0, self.bounds.size.width - sz.width) : 0.0;
+        CGRect capFrame = CGRectMake(x, 0.0, sz.width, sz.height);
+        self->_containerView.frame = capFrame;
+        self->_containerView.layer.cornerRadius = sz.height * 0.5;
+        self->_shadowView.frame = capFrame;
+        self->_shadowView.layer.cornerRadius = sz.height * 0.5;
         self->_stackLeading.constant = padX;
         self->_stackTrailing.constant = -padX;
         self->_stackView.spacing = spacing;
         self->_containerView.transform = self->_highlightedState
             ? CGAffineTransformMakeScale(1.04, 1.04)
             : CGAffineTransformIdentity;
-        [self setNeedsLayout];
-        [self layoutIfNeeded];
         [self->_closeControl updateGlyphVisibilityAnimated:NO];
         [self->_minimizeControl updateGlyphVisibilityAnimated:NO];
         [self->_zoomControl updateGlyphVisibilityAnimated:NO];
+        [self layoutIfNeeded];
     };
     if (!animated) {
         apply();
@@ -521,7 +557,7 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
     }
     [UIView animateWithDuration:resp delay:0.0
          usingSpringWithDamping:damp initialSpringVelocity:0.0
-                        options:UIViewAnimationOptionBeginFromCurrentState | UIViewAnimationOptionAllowUserInteraction
+                        options:UIViewAnimationOptionBeginFromCurrentState | UIViewAnimationOptionAllowUserInteraction | UIViewAnimationOptionLayoutSubviews
                      animations:apply completion:nil];
 }
 
@@ -568,7 +604,10 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
     _hasAppliedStyle = YES;
     _lastDarkStyle = dark;
     _containerView.effect = [UIBlurEffect effectWithStyle:dark ? UIBlurEffectStyleSystemThinMaterialDark : UIBlurEffectStyleSystemThinMaterialLight];
-    _containerView.layer.borderColor = [[UIColor whiteColor] colorWithAlphaComponent:dark ? 0.18 : 0.35].CGColor;
+    _containerView.layer.borderColor = (dark
+        ? [[UIColor whiteColor] colorWithAlphaComponent:0.22]
+        : [[UIColor blackColor] colorWithAlphaComponent:0.14]).CGColor;
+    _shadowView.layer.shadowOpacity = dark ? 0.30f : 0.14f;
 }
 
 - (void)updateAdaptiveStyle:(UIUserInterfaceStyle)style adaptive:(BOOL)adaptive {
@@ -589,7 +628,62 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
     }
 }
 
+- (void)_cancelAutoCollapse {
+    _collapseGeneration++;
+}
+
+- (void)_scheduleAutoCollapse {
+    NSUInteger gen = ++_collapseGeneration;
+    __weak typeof(self) weakSelf = self;
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(3.5 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        __strong typeof(weakSelf) s = weakSelf;
+        if (!s || s.collapseGeneration != gen || s.isPresentingMenu) return;
+        if (s.interactionState > BP27WindowControlsInteractionStateCompact) {
+            [s setInteractionState:s.lastCollapsedInteractionState animated:YES];
+        }
+    });
+}
+
+- (BOOL)_expandIfCollapsed {
+    NSTimeInterval now = CACurrentMediaTime();
+    if (_interactionState <= BP27WindowControlsInteractionStateCompact) {
+        _lastExpandTimestamp = now;
+        [self setInteractionState:BP27WindowControlsInteractionStateActive animated:YES];
+        [self _scheduleAutoCollapse];
+        return YES;
+    }
+    if (now - _lastExpandTimestamp < 0.25) {
+        return YES;
+    }
+    [self _scheduleAutoCollapse];
+    return NO;
+}
+
+- (void)_handleCapsuleTap:(UITapGestureRecognizer *)gr {
+    if (gr.state != UIGestureRecognizerStateEnded) return;
+    if (_interactionState <= BP27WindowControlsInteractionStateCompact) {
+        [self _expandIfCollapsed];
+    } else if (!_presentingMenu && (CACurrentMediaTime() - _lastExpandTimestamp >= 0.25)) {
+        CGPoint p = [gr locationInView:_stackView];
+        BOOL hitDot = NO;
+        for (UIView *dot in _stackView.arrangedSubviews) {
+            if (CGRectContainsPoint(CGRectInset(dot.frame, -6.0, -8.0), p)) { hitDot = YES; break; }
+        }
+        if (!hitDot) {
+            [self _cancelAutoCollapse];
+            [self setInteractionState:_lastCollapsedInteractionState animated:YES];
+        }
+    }
+}
+
+- (BOOL)gestureRecognizer:(UIGestureRecognizer *)gestureRecognizer
+shouldRecognizeSimultaneouslyWithGestureRecognizer:(UIGestureRecognizer *)otherGestureRecognizer {
+    (void)gestureRecognizer;
+    return [otherGestureRecognizer.view isDescendantOfView:self];
+}
+
 - (void)resetInteractionState {
+    [self _cancelAutoCollapse];
     if (_presentingMenu) {
         [_menuInteraction dismissMenu];
         _presentingMenu = NO;
@@ -632,7 +726,15 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
 
 - (UIContextMenuConfiguration *)contextMenuInteraction:(UIContextMenuInteraction *)interaction
                         configurationForMenuAtLocation:(CGPoint)location {
-    (void)interaction; (void)location;
+    (void)interaction;
+    // In compact mode, long-pressing anywhere on the pill opens Move & Resize (+ Add Window).
+    // In expanded mode, restrict long-press menu to the green Zoom control.
+    if (_interactionState > BP27WindowControlsInteractionStateCompact) {
+        CGPoint inZoom = [self convertPoint:location toView:_zoomControl];
+        if (!CGRectContainsPoint(CGRectInset(_zoomControl.bounds, -10.0, -12.0), inZoom)) {
+            return nil;
+        }
+    }
     if (![_delegate respondsToSelector:@selector(contextMenuForWindowControlsView:)]) return nil;
     UIMenu *menu = [_delegate contextMenuForWindowControlsView:self];
     if (!menu) return nil;
@@ -644,6 +746,50 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
     }];
 }
 
+// Match stock 16.0 SBTopAffordanceDotsView (0x1c62f7b04) so the UIContextMenu presents
+// upright in SpringBoard's oriented container instead of sideways in the portrait window.
+- (id)_contextMenuInteraction:(UIContextMenuInteraction *)interaction
+styleForMenuWithConfiguration:(UIContextMenuConfiguration *)configuration {
+    SEL sel = NSSelectorFromString(@"_contextMenuInteraction:styleForMenuWithConfiguration:");
+    id style = nil;
+    if ([[UIControl class] instancesRespondToSelector:sel]) {
+        struct objc_super sup = { self, [UIControl class] };
+        style = ((id (*)(struct objc_super *, SEL, id, id))objc_msgSendSuper)(&sup, sel, interaction, configuration);
+    }
+    if (!style) {
+        Class stCls = objc_getClass("_UIContextMenuStyle");
+        if (stCls && [stCls respondsToSelector:@selector(defaultStyle)]) {
+            style = ((id (*)(id, SEL))objc_msgSend)(stCls, @selector(defaultStyle));
+        }
+    }
+    if (style) {
+        UIView *host = self.superview.superview ?: self.superview;
+        SEL setCont = NSSelectorFromString(@"setContainerView:");
+        SEL setEdge = NSSelectorFromString(@"setPreferredAttachmentEdge:");
+        SEL setStack = NSSelectorFromString(@"setPrefersStackedHierarchy:");
+        if (host && [style respondsToSelector:setCont]) {
+            ((void (*)(id, SEL, id))objc_msgSend)(style, setCont, host);
+        }
+        if ([style respondsToSelector:setEdge]) {
+            ((void (*)(id, SEL, unsigned long long))objc_msgSend)(style, setEdge, 4ULL);
+        }
+        if ([style respondsToSelector:setStack]) {
+            ((void (*)(id, SEL, BOOL))objc_msgSend)(style, setStack, YES);
+        }
+    }
+    return style;
+}
+
+- (UITargetedPreview *)contextMenuInteraction:(UIContextMenuInteraction *)interaction
+previewForHighlightingMenuWithConfiguration:(UIContextMenuConfiguration *)configuration {
+    (void)interaction; (void)configuration;
+    UIPreviewParameters *params = [UIPreviewParameters new];
+    params.backgroundColor = [UIColor clearColor];
+    params.visiblePath = [UIBezierPath bezierPathWithRoundedRect:_containerView.bounds
+                                                    cornerRadius:_containerView.layer.cornerRadius];
+    return [[UITargetedPreview alloc] initWithView:_containerView parameters:params];
+}
+
 - (void)contextMenuInteraction:(UIContextMenuInteraction *)interaction
  willDisplayMenuForConfiguration:(UIContextMenuConfiguration *)configuration
                         animator:(id<UIContextMenuInteractionAnimating>)animator {
@@ -651,6 +797,7 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
     _preContextMenuLaunchInteractionState = _interactionState;
     _hasPreContextMenuState = YES;
     _presentingMenu = YES;
+    [self _cancelAutoCollapse];
     [self setInteractionState:BP27WindowControlsInteractionStateActive animated:YES];
 }
 

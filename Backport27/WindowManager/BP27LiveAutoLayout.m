@@ -32,6 +32,50 @@ extern void       bp27_al_updateCompactedFrames(uint64_t a0, uint64_t a1, uint64
 
 static NSString *gLastSig;
 static BOOL gLastChanged;
+static NSString *gTiledBundleID;
+static NSInteger gTiledZone = -1;
+
+void BP27_SetTiledZoneForBundle(NSString *bundleID, NSInteger zone) {
+    if (!bundleID.length || zone <= 0) {
+        gTiledBundleID = nil;
+        gTiledZone = -1;
+    } else {
+        gTiledBundleID = [bundleID copy];
+        gTiledZone = zone;
+    }
+    gLastSig = nil; // Force next auto-layout pass to apply the new zone.
+}
+
+static BOOL bp27_apply_tiled_zone_center(BP27AutoLayoutItem *item, CGRect containerBounds,
+                                         double stripClear, double topClear, double botClear,
+                                         NSInteger zone) {
+    double availX = containerBounds.origin.x + stripClear;
+    double availY = containerBounds.origin.y + topClear;
+    double availW = MAX(100.0, containerBounds.size.width - stripClear - 12.0);
+    double availH = MAX(100.0, containerBounds.size.height - topClear - botClear);
+    double cx = item.position.x;
+    double cy = item.position.y;
+    double hw = item.size.width * 0.5;
+    double hh = item.size.height * 0.5;
+    switch (zone) {
+        case 2: /* LeftHalf */           cx = availX + hw; cy = availY + availH * 0.5; break;
+        case 3: /* RightHalf */          cx = availX + availW - hw; cy = availY + availH * 0.5; break;
+        case 4: /* TopHalf */            cx = availX + availW * 0.5; cy = availY + hh; break;
+        case 5: /* BottomHalf */         cx = availX + availW * 0.5; cy = availY + availH - hh; break;
+        case 6: /* LeftThird */          cx = availX + hw; cy = availY + availH * 0.5; break;
+        case 7: /* CenterThird */        cx = availX + availW * 0.5; cy = availY + availH * 0.5; break;
+        case 8: /* RightThird */         cx = availX + availW - hw; cy = availY + availH * 0.5; break;
+        case 9: /* TopLeftQuarter */     cx = availX + hw; cy = availY + hh; break;
+        case 10: /* TopRightQuarter */   cx = availX + availW - hw; cy = availY + hh; break;
+        case 11: /* BottomLeftQuarter */ cx = availX + hw; cy = availY + availH - hh; break;
+        case 12: /* BottomRightQuarter */cx = availX + availW - hw; cy = availY + availH - hh; break;
+        default: return NO;
+    }
+    cx = MIN(availX + availW - hw, MAX(availX + hw, cx));
+    cy = MIN(availY + availH - hh, MAX(availY + hh, cy));
+    item.position = CGPointMake(round(cx), round(cy));
+    return YES;
+}
 
 static NSString *bp27_item_key(id item, NSUInteger idx) {
     if ([item respondsToSelector:@selector(uniqueIdentifier)]) {
@@ -133,17 +177,36 @@ id BP27_ApplyLiveAutoLayoutToModel(id model, CGRect containerBounds, id dragging
     bp27_al_updateOwnedRectEdges(selfP, 0ULL, spaceP, cfgP);
     bp27_al_updateCompactedFrames(selfP, 0ULL, spaceP, cfgP);
 
-    // Keep a single non-maximized Stage Manager window clear of the left Recent Apps strip.
-    if (mode == BP27WindowingModeStageManager && !hideStrips && stripVis &&
-        !draggingItem && layoutItems.count == 1 && containerBounds.size.width > 900.0) {
+    // Keep a single non-maximized Stage Manager window clear of the left Recent Apps strip,
+    // or pin it directly into the user's explicitly selected Move & Resize tiling zone.
+    if (draggingItem) {
+        gTiledBundleID = nil;
+        gTiledZone = -1;
+    }
+    if (!draggingItem && layoutItems.count == 1 && containerBounds.size.width > 900.0) {
         BP27AutoLayoutItem *only = layoutItems[0];
-        double stripClear = MAX(cfg.stripWidth + 16.0, 120.0);
-        double maxRight = CGRectGetMaxX(containerBounds) - 12.0;
-        double left = only.position.x - only.size.width * 0.5;
-        if (left < stripClear && only.size.width <= (maxRight - stripClear)) {
-            double shift = stripClear - left;
-            only.position = CGPointMake(only.position.x + shift, only.position.y);
-            space.boundingBox = CGRectOffset(space.boundingBox, shift, 0.0);
+        BOOL pinned = NO;
+        if (gTiledBundleID.length && gTiledZone > 0 && [only.identifier containsString:gTiledBundleID]) {
+            double stripClear = (mode == BP27WindowingModeStageManager && !hideStrips && stripVis)
+                ? MAX(cfg.stripWidth + 16.0, 120.0) : 12.0;
+            double topClear = 24.0;
+            double botClear = (!hideDock && dockVis) ? 104.0 : 12.0;
+            pinned = bp27_apply_tiled_zone_center(only, containerBounds, stripClear, topClear, botClear, gTiledZone);
+            if (pinned) {
+                space.boundingBox = CGRectMake(only.position.x - only.size.width * 0.5,
+                                               only.position.y - only.size.height * 0.5,
+                                               only.size.width, only.size.height);
+            }
+        }
+        if (!pinned && mode == BP27WindowingModeStageManager && !hideStrips && stripVis) {
+            double stripClear = MAX(cfg.stripWidth + 16.0, 120.0);
+            double maxRight = CGRectGetMaxX(containerBounds) - 12.0;
+            double left = only.position.x - only.size.width * 0.5;
+            if (left < stripClear && only.size.width <= (maxRight - stripClear)) {
+                double shift = stripClear - left;
+                only.position = CGPointMake(only.position.x + shift, only.position.y);
+                space.boundingBox = CGRectOffset(space.boundingBox, shift, 0.0);
+            }
         }
     }
 

@@ -19,6 +19,7 @@
 #include <unistd.h>
 
 extern BP27WindowingMode BP27_CurrentLiveMode(void);
+extern void BP27_SetTiledZoneForBundle(NSString *bundleID, NSInteger zone);
 
 static const void *kBP27ControlsVCKey         = &kBP27ControlsVCKey;
 static const void *kBP27ControlsWrapperKey    = &kBP27ControlsWrapperKey;
@@ -130,9 +131,107 @@ static void bp27_fire_ui_action(UIViewController *vc, const char *ivarName) {
 @property (nonatomic, weak) UIViewController *affordanceVC;
 @end
 
+static BOOL bp27_zone_norm_rect(BP27TilingZone zone, CGSize *outSize, CGPoint *outCenter) {
+    double x = 0.0, y = 0.0, w = 1.0, h = 1.0;
+    switch (zone) {
+        case BP27TilingZoneLeftHalf:           x = 0.0;       y = 0.0; w = 0.5;        h = 1.0; break;
+        case BP27TilingZoneRightHalf:          x = 0.5;       y = 0.0; w = 0.5;        h = 1.0; break;
+        case BP27TilingZoneTopHalf:            x = 0.0;       y = 0.0; w = 1.0;        h = 0.5; break;
+        case BP27TilingZoneBottomHalf:         x = 0.0;       y = 0.5; w = 1.0;        h = 0.5; break;
+        case BP27TilingZoneLeftThird:          x = 0.0;       y = 0.0; w = 1.0 / 3.0;  h = 1.0; break;
+        case BP27TilingZoneCenterThird:        x = 1.0 / 3.0; y = 0.0; w = 1.0 / 3.0;  h = 1.0; break;
+        case BP27TilingZoneRightThird:         x = 2.0 / 3.0; y = 0.0; w = 1.0 / 3.0;  h = 1.0; break;
+        case BP27TilingZoneTopLeftQuarter:     x = 0.0;       y = 0.0; w = 0.5;        h = 0.5; break;
+        case BP27TilingZoneTopRightQuarter:    x = 0.5;       y = 0.0; w = 0.5;        h = 0.5; break;
+        case BP27TilingZoneBottomLeftQuarter:  x = 0.0;       y = 0.5; w = 0.5;        h = 0.5; break;
+        case BP27TilingZoneBottomRightQuarter: x = 0.5;       y = 0.5; w = 0.5;        h = 0.5; break;
+        default: return NO;
+    }
+    // Keep crisp inset margin below the status bar and off screen edges.
+    if (outSize) *outSize = CGSizeMake(w, h);
+    if (outCenter) *outCenter = CGPointMake(x + w * 0.5, y + h * 0.5);
+    return YES;
+}
+
+static BOOL bp27_tile_window_to_zone(UIViewController *vc, BP27TilingZone zone) {
+    if (!vc) return NO;
+    BP27WindowingMode mode = BP27_CurrentLiveMode();
+    if (zone == BP27TilingZoneFullScreen) {
+        BP27_SetTiledZoneForBundle(nil, -1);
+        if (mode != BP27WindowingModeOff && BP27_GetObjIvar(vc, "_maximizationAction")) {
+            bp27_fire_ui_action(vc, "_maximizationAction");
+        } else {
+            bp27_fire_ui_action(vc, "_fullScreenAction");
+        }
+        return YES;
+    }
+    CGSize normSize = CGSizeZero;
+    CGPoint normCenter = CGPointZero;
+    if (!bp27_zone_norm_rect(zone, &normSize, &normCenter)) {
+        BP27_SetTiledZoneForBundle(nil, -1);
+        bp27_fire_ui_action(vc, "_maximizationAction");
+        return YES;
+    }
+    id delegate = [vc respondsToSelector:@selector(delegate)] ? ((id (*)(id, SEL))objc_msgSend)(vc, @selector(delegate)) : nil;
+    SEL shSel = @selector(sceneHandle);
+    id handle = (delegate && [delegate respondsToSelector:shSel]) ? ((id (*)(id, SEL))objc_msgSend)(delegate, shSel) : nil;
+    if (handle && [handle respondsToSelector:@selector(application)]) {
+        id app = ((id (*)(id, SEL))objc_msgSend)(handle, @selector(application));
+        if (app && [app respondsToSelector:@selector(bundleIdentifier)]) {
+            NSString *bid = ((id (*)(id, SEL))objc_msgSend)(app, @selector(bundleIdentifier));
+            if ([bid isKindOfClass:[NSString class]]) {
+                BP27_SetTiledZoneForBundle(bid, (NSInteger)zone);
+            }
+        }
+    }
+    Class wsCls = objc_getClass("SBWorkspace");
+    Class entCls = objc_getClass("SBDeviceApplicationSceneEntity");
+    if (!handle || !wsCls || !entCls || ![wsCls respondsToSelector:@selector(mainWorkspace)]) {
+        if (zone == BP27TilingZoneLeftHalf) bp27_fire_ui_action(vc, "_leftSplitAction");
+        else if (zone == BP27TilingZoneRightHalf) bp27_fire_ui_action(vc, "_rightSplitAction");
+        else bp27_fire_ui_action(vc, "_maximizationAction");
+        return YES;
+    }
+    id ws = ((id (*)(id, SEL))objc_msgSend)(wsCls, @selector(mainWorkspace));
+    SEL initEnt = NSSelectorFromString(@"initWithApplicationSceneHandle:");
+    SEL reqSel = NSSelectorFromString(@"requestTransitionWithOptions:displayConfiguration:builder:validator:");
+    if (!ws || ![ws respondsToSelector:reqSel]) return NO;
+    id ent = [entCls alloc];
+    if (![ent respondsToSelector:initEnt]) return NO;
+    ent = ((id (*)(id, SEL, id))objc_msgSend)(ent, initEnt, handle);
+    if (!ent) return NO;
+    ((BOOL (*)(id, SEL, unsigned long long, id, id, id))objc_msgSend)(ws, reqSel, 0ULL, nil, ^(id req) {
+        SEL setSrc = @selector(setSource:);
+        if ([req respondsToSelector:setSrc]) ((void (*)(id, SEL, long long))objc_msgSend)(req, setSrc, 0x32LL);
+        SEL modApp = NSSelectorFromString(@"modifyApplicationContext:");
+        if ([req respondsToSelector:modApp]) {
+            ((void (*)(id, SEL, id))objc_msgSend)(req, modApp, ^(id ctx) {
+                SEL setFront = NSSelectorFromString(@"_setRequestedFrontmostEntity:");
+                SEL getAttr = NSSelectorFromString(@"requestedLayoutAttributesForEntity:");
+                SEL setAttr = NSSelectorFromString(@"setRequestedLayoutAttributes:forEntity:");
+                SEL modPol = NSSelectorFromString(@"attributesByModifyingSizingPolicy:");
+                SEL modSC = NSSelectorFromString(@"attributesByModifyingSize:center:");
+                SEL fence = NSSelectorFromString(@"setFencesAnimations:");
+                if ([ctx respondsToSelector:setFront]) ((void (*)(id, SEL, id))objc_msgSend)(ctx, setFront, ent);
+                id attrs = [ctx respondsToSelector:getAttr] ? ((id (*)(id, SEL, id))objc_msgSend)(ctx, getAttr, ent) : nil;
+                if (attrs && [attrs respondsToSelector:modPol] && [attrs respondsToSelector:modSC] && [ctx respondsToSelector:setAttr]) {
+                    attrs = ((id (*)(id, SEL, long long))objc_msgSend)(attrs, modPol, 0LL);
+                    attrs = ((id (*)(id, SEL, CGSize, CGPoint))objc_msgSend)(attrs, modSC, normSize, normCenter);
+                    ((void (*)(id, SEL, id, id))objc_msgSend)(ctx, setAttr, attrs, ent);
+                }
+                if ([ctx respondsToSelector:fence]) ((void (*)(id, SEL, BOOL))objc_msgSend)(ctx, fence, YES);
+            });
+        }
+    }, nil);
+    BP27_Log("topaff", @"tiled window to zone=%ld norm=(%.2f,%.2f center=%.2f,%.2f)",
+             (long)zone, normSize.width, normSize.height, normCenter.x, normCenter.y);
+    return YES;
+}
+
 @implementation BP27TopAffordanceControlsBridge
 - (void)windowControlsViewControllerDidTapClose:(BP27WindowControlsViewController *)controller {
     (void)controller;
+    BP27_SetTiledZoneForBundle(nil, -1);
     UIViewController *vc = self.affordanceVC;
     if (!vc) return;
     // Block viewDidLayoutSubviews from re-attaching the blur capsule mid-close animation.
@@ -142,11 +241,16 @@ static void bp27_fire_ui_action(UIViewController *vc, const char *ivarName) {
 }
 - (void)windowControlsViewControllerDidTapMinimize:(BP27WindowControlsViewController *)controller {
     (void)controller;
+    BP27_SetTiledZoneForBundle(nil, -1);
     UIViewController *vc = self.affordanceVC;
     if (!vc) return;
     bp27_mark_closing(vc, 0.5);
     bp27_hide_and_reset_wrapper(vc, NO);
     bp27_fire_ui_action(vc, "_removeFromSetAction");
+}
+- (void)windowControlsViewControllerDidTapAddWindow:(BP27WindowControlsViewController *)controller {
+    (void)controller;
+    if (self.affordanceVC) bp27_fire_ui_action(self.affordanceVC, "_addToSetAction");
 }
 - (void)windowControlsViewControllerDidTapMoveToDisplay:(BP27WindowControlsViewController *)controller {
     (void)controller;
@@ -161,14 +265,7 @@ static void bp27_fire_ui_action(UIViewController *vc, const char *ivarName) {
 }
 - (void)windowControlsViewController:(BP27WindowControlsViewController *)controller didSelectTilingZone:(BP27TilingZone)zone {
     (void)controller;
-    UIViewController *vc = self.affordanceVC;
-    if (!vc) return;
-    switch (zone) {
-        case BP27TilingZoneFullScreen: bp27_fire_ui_action(vc, "_fullScreenAction"); break;
-        case BP27TilingZoneLeftHalf:   bp27_fire_ui_action(vc, "_leftSplitAction"); break;
-        case BP27TilingZoneRightHalf:  bp27_fire_ui_action(vc, "_rightSplitAction"); break;
-        default:                       bp27_fire_ui_action(vc, "_maximizationAction"); break;
-    }
+    bp27_tile_window_to_zone(self.affordanceVC, zone);
 }
 @end
 
@@ -220,6 +317,15 @@ static void bp27_attach_wrapper_to_host(UIViewController *vc, BP27WindowControls
     objc_setAssociatedObject(vc, kBP27WrapperHostKey, host, OBJC_ASSOCIATION_ASSIGN);
 }
 
+static BOOL bp27_should_show_move_to_display(UIViewController *vc) {
+    if (!BP27_GetObjIvar(vc, "_moveToDisplayAction")) return NO;
+    SEL enSel = NSSelectorFromString(@"_shouldEnableMoveToDisplayMenu");
+    if ([vc respondsToSelector:enSel]) {
+        return ((BOOL (*)(id, SEL))objc_msgSend)(vc, enSel);
+    }
+    return [UIScreen screens].count > 1;
+}
+
 static void bp27_sync_traffic_lights(UIViewController *vc) {
     if (!vc.isViewLoaded) return;
     BOOL wantTrafficLights = bp27_should_show_traffic_lights();
@@ -252,7 +358,8 @@ static void bp27_sync_traffic_lights(UIViewController *vc) {
             ? BP27WindowControlPlacementTrailing
             : BP27WindowControlPlacementLeading;
         controls.placement = placement;
-        controls.supportsMoveToDisplay = (BP27_GetObjIvar(vc, "_moveToDisplayAction") != nil);
+        controls.supportsAddWindow = (BP27_GetObjIvar(vc, "_addToSetAction") != nil);
+        controls.supportsMoveToDisplay = bp27_should_show_move_to_display(vc);
         wrapper = [[BP27WindowControlsWrapperView alloc] initWithWindowControlsView:controls.view];
         objc_setAssociatedObject(vc, kBP27BridgeKey, bridge, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
         objc_setAssociatedObject(vc, kBP27ControlsVCKey, controls, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
@@ -281,7 +388,11 @@ static void bp27_sync_traffic_lights(UIViewController *vc) {
             objc_setAssociatedObject(vc, kBP27LastPlacementKey, @(placement), OBJC_ASSOCIATION_COPY_NONATOMIC);
             controls.placement = placement;
         }
-        BOOL supportsMove = (BP27_GetObjIvar(vc, "_moveToDisplayAction") != nil);
+        BOOL supportsAdd = (BP27_GetObjIvar(vc, "_addToSetAction") != nil);
+        if (controls.supportsAddWindow != supportsAdd) {
+            controls.supportsAddWindow = supportsAdd;
+        }
+        BOOL supportsMove = bp27_should_show_move_to_display(vc);
         if (controls.supportsMoveToDisplay != supportsMove) {
             controls.supportsMoveToDisplay = supportsMove;
         }
@@ -461,12 +572,7 @@ BOOL BP27_TopAffordanceApplyTilingZone(BP27TilingZone zone) {
     if (!BP27_SwitchEnabled("top_affordance") || !gLiveAffordances) return NO;
     for (UIViewController *vc in gLiveAffordances.allObjects) {
         if (!vc || bp27_is_affordance_hidden(vc)) continue;
-        switch (zone) {
-            case BP27TilingZoneFullScreen: bp27_fire_ui_action(vc, "_fullScreenAction"); return YES;
-            case BP27TilingZoneLeftHalf:   bp27_fire_ui_action(vc, "_leftSplitAction"); return YES;
-            case BP27TilingZoneRightHalf:  bp27_fire_ui_action(vc, "_rightSplitAction"); return YES;
-            default:                       bp27_fire_ui_action(vc, "_maximizationAction"); return YES;
-        }
+        return bp27_tile_window_to_zone(vc, zone);
     }
     return NO;
 }

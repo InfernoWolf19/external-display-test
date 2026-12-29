@@ -24,12 +24,9 @@ extern void BP27_LiftRegisterClassAlias(NSString *name27, Class targetCls) __att
 - (void)layoutSubviews {
     [super layoutSubviews];
     if (_windowControlsView) {
-        CGSize s = [_windowControlsView sizeThatFits:self.bounds.size];
-        if (s.width <= 0.0 || s.height <= 0.0) s = CGSizeMake(72.0, 28.0);
-        BOOL trailing = ([_windowControlsView respondsToSelector:@selector(placement)] &&
-                         [(BP27WindowControlsView *)_windowControlsView placement] == 1);
-        CGFloat x = trailing ? MAX(0.0, self.bounds.size.width - s.width - 6.0) : 6.0;
-        _windowControlsView.frame = CGRectMake(x, (self.bounds.size.height - s.height) * 0.5, s.width, s.height);
+        // Let BP27WindowControlsView own the full 124x48 wrapper bounds so tap-to-expand
+        // (41x22 -> 116x44) never clips outside its own frame or breaks hit-testing.
+        _windowControlsView.frame = self.bounds;
     }
 }
 
@@ -207,6 +204,20 @@ extern void BP27_LiftRegisterClassAlias(NSString *name27, Class targetCls) __att
     ]];
     UIAction *full = [self _tileAction:@"Enter Full Screen" symbol:@"arrow.up.left.and.arrow.down.right" zone:BP27TilingZoneFullScreen];
     NSMutableArray<UIMenuElement *> *items = [NSMutableArray arrayWithObjects:full, halves, thirds, quarters, nil];
+    if (_supportsAddWindow) {
+        __weak typeof(self) weakSelf = self;
+        UIAction *addWin = [UIAction actionWithTitle:@"Add Another Window"
+                                               image:[UIImage systemImageNamed:@"plus.rectangle.on.rectangle"]
+                                          identifier:nil
+                                             handler:^(__kindof UIAction *action) {
+            (void)action;
+            __strong typeof(weakSelf) s = weakSelf;
+            if (s && [s.delegate respondsToSelector:@selector(windowControlsViewControllerDidTapAddWindow:)]) {
+                [s.delegate windowControlsViewControllerDidTapAddWindow:s];
+            }
+        }];
+        [items addObject:[UIMenu menuWithTitle:@"" image:nil identifier:nil options:UIMenuOptionsDisplayInline children:@[addWin]]];
+    }
     if (_supportsMoveToDisplay) {
         __weak typeof(self) weakSelf = self;
         UIAction *move = [UIAction actionWithTitle:@"Move to Display"

@@ -22,6 +22,7 @@
 #import "WindowManager/BP27WindowingModeCoordinator.h"
 #import "WindowManager/BP27WindowingTree.h"
 #import <UIKit/UIKit.h>
+#import <QuartzCore/QuartzCore.h>
 #import <objc/message.h>
 #import <objc/runtime.h>
 #include <notify.h>
@@ -53,9 +54,25 @@ static IMP gOrigTransDidEnd;
 static IMP gOrigHandleTimer;
 static IMP gOrigIconZoomAnchor;
 static IMP gOrigWindowDeleteDidEnd;
+static Class gWindowDeleteSuperClass;
 static IMP gOrigContainerPrepareReuse;
 static IMP gOrigHomeGestureLayoutSettings;
 static IMP gOrigHomeToGridOpacity;
+static IMP gOrigCERootTransMod;
+static IMP gOrigCETapOutside;
+static Class gCETapOutsideSuper;
+static IMP gOrigSwModHandleEvent;
+static IMP gOrigRootUpdateFloor;
+static IMP gOrigSceneHandleDestroyed;
+static IMP gOrigContainerSetMaskView;
+static Class gContainerSuperClass;
+static IMP gOrigVCLayoutAppLayout;
+static IMP gOrigMedusaHandleAction;
+static IMP gOrigCtxSetReqAttrs;
+static const void *kBP27ZoomMaskActiveKey = &kBP27ZoomMaskActiveKey;
+static const void *kBP27ZoomMaskGenKey = &kBP27ZoomMaskGenKey;
+static __thread double tBP27ZoomSyncUntil;
+static __thread void *tBP27ZoomSyncSceneVC;
 static NSHashTable *gLiveEmptyTransitions;
 static id gLastEmptyDismissEvent;
 
@@ -429,8 +446,8 @@ static id bp27_windowDeleteTransitionDidEnd(id self, SEL _cmd) {
     id resp = nil;
     if (gOrigWindowDeleteDidEnd) {
         resp = ((id (*)(id, SEL))gOrigWindowDeleteDidEnd)(self, _cmd);
-    } else {
-        struct objc_super sup = { self, class_getSuperclass(object_getClass(self)) };
+    } else if (gWindowDeleteSuperClass) {
+        struct objc_super sup = { self, gWindowDeleteSuperClass };
         resp = ((id (*)(struct objc_super *, SEL))objc_msgSendSuper)(&sup, _cmd);
     }
     if (!BP27_SwitchEnabled("window_manager")) return resp;
@@ -534,6 +551,337 @@ static double bp27_homeToGridOpacity(id self, SEL _cmd, long long role, id appLa
         }
     }
     return ((double (*)(id, SEL, long long, id, NSUInteger))gOrigHomeToGridOpacity)(self, _cmd, role, appLayout, index);
+}
+
+// Fixes stock 16.0 lack of animation when dismissing App Switcher via empty-space tap or
+// empty-switcher dismiss (SBContinuousExposeRootSwitcherModifier returns nil for animated
+// non-gesture 2->1 and 1->2 transitions — 16.2+/27.3.1 fill with HomeToGrid / ToHome).
+static id bp27_ceRootTransitionModifier(id self, SEL _cmd, id event) {
+    id orig = gOrigCERootTransMod
+        ? ((id (*)(id, SEL, id))gOrigCERootTransMod)(self, _cmd, event)
+        : nil;
+    if (orig || !BP27_SwitchEnabled("window_manager") || !BP27_SwitchEnabled("switcher_animations") ||
+        !event || BP27_CurrentLiveMode() == BP27WindowingModeOff) {
+        return orig;
+    }
+    SEL hSel = @selector(isHandled);
+    SEL gSel = @selector(isGestureInitiated);
+    SEL aSel = @selector(isAnimated);
+    if (([event respondsToSelector:hSel] && ((BOOL (*)(id, SEL))objc_msgSend)(event, hSel)) ||
+        ([event respondsToSelector:gSel] && ((BOOL (*)(id, SEL))objc_msgSend)(event, gSel)) ||
+        ([event respondsToSelector:aSel] && !((BOOL (*)(id, SEL))objc_msgSend)(event, aSel))) {
+        return nil;
+    }
+    long long fromM = [event respondsToSelector:@selector(fromEnvironmentMode)]
+        ? ((long long (*)(id, SEL))objc_msgSend)(event, @selector(fromEnvironmentMode)) : 0;
+    long long toM = [event respondsToSelector:@selector(toEnvironmentMode)]
+        ? ((long long (*)(id, SEL))objc_msgSend)(event, @selector(toEnvironmentMode)) : 0;
+    if (!((fromM == 2 && toM == 1) || (fromM == 1 && toM == 2))) {
+        return nil;
+    }
+    id tid = [event respondsToSelector:@selector(transitionID)]
+        ? ((id (*)(id, SEL))objc_msgSend)(event, @selector(transitionID)) : nil;
+    SEL mmSel = NSSelectorFromString(@"multitaskingModifierForEvent:");
+    id mm = [self respondsToSelector:mmSel]
+        ? ((id (*)(id, SEL, id))objc_msgSend)(self, mmSel, event) : nil;
+    if (!mm) mm = BP27_GetObjIvar(self, "_multitaskingModifier");
+    id mmCopy = (mm && [mm respondsToSelector:@selector(copy)]) ? [mm copy] : mm;
+    Class h2gCls = objc_getClass("SBHomeToGridSwitcherModifier");
+    SEL initSel = NSSelectorFromString(@"initWithTransitionID:direction:multitaskingModifier:");
+    if (tid && mmCopy && h2gCls) {
+        id obj = [h2gCls alloc];
+        if ([obj respondsToSelector:initSel]) {
+            long long dir = (toM == 2) ? 1LL : 0LL;
+            id mod = ((id (*)(id, SEL, id, long long, id))objc_msgSend)(obj, initSel, tid, dir, mmCopy);
+            if (mod) {
+                BP27_DebugLog("livewm", @"filled nil CE root %lld->%lld transition with SBHomeToGridSwitcherModifier (dir=%lld)",
+                              fromM, toM, dir);
+                return mod;
+            }
+        }
+    }
+    return nil;
+}
+
+// Fixes stock 16.0 SBAppSwitcherContinuousExposeSwitcherModifier inheriting SBSwitcherModifier's
+// no-op handleTapOutsideToDismissEvent: (mirrors SBGridSwitcherModifier 0x1c640b358 so tapping
+// empty space triggers an animated 2->1 home screen transition instead of a hard cut).
+static id bp27_ceTapOutsideToDismiss(id self, SEL _cmd, id event) {
+    id resp = nil;
+    if (gOrigCETapOutside) {
+        resp = ((id (*)(id, SEL, id))gOrigCETapOutside)(self, _cmd, event);
+    } else if (gCETapOutsideSuper) {
+        struct objc_super sup = { self, gCETapOutsideSuper };
+        resp = ((id (*)(struct objc_super *, SEL, id))objc_msgSendSuper)(&sup, _cmd, event);
+    }
+    if (!BP27_SwitchEnabled("window_manager") || !BP27_SwitchEnabled("switcher_animations") ||
+        BP27_CurrentLiveMode() == BP27WindowingModeOff) {
+        return resp;
+    }
+    if (event && [event respondsToSelector:@selector(isHandled)] &&
+        ((BOOL (*)(id, SEL))objc_msgSend)(event, @selector(isHandled))) {
+        return resp;
+    }
+    Class reqCls = objc_getClass("SBSwitcherTransitionRequest");
+    Class prCls = objc_getClass("SBPerformTransitionSwitcherEventResponse");
+    Class chainCls = objc_getClass("SBSwitcherModifierEventResponse");
+    SEL reqSel = NSSelectorFromString(@"requestForActivatingHomeScreen");
+    SEL initSel = NSSelectorFromString(@"initWithTransitionRequest:gestureInitiated:");
+    SEL appSel = NSSelectorFromString(@"responseByAppendingResponse:toResponse:");
+    if (reqCls && prCls && chainCls && [reqCls respondsToSelector:reqSel] && [chainCls respondsToSelector:appSel]) {
+        id req = ((id (*)(id, SEL))objc_msgSend)(reqCls, reqSel);
+        id pr = [prCls alloc];
+        if (req && [pr respondsToSelector:initSel]) {
+            pr = ((id (*)(id, SEL, id, BOOL))objc_msgSend)(pr, initSel, req, NO);
+            if (pr) {
+                BP27_DebugLog("livewm", @"CE switcher tap-outside -> animated home dismiss");
+                return ((id (*)(id, SEL, id, id))objc_msgSend)(chainCls, appSel, pr, resp);
+            }
+        }
+    }
+    return resp;
+}
+
+// Fixes 16.0 over-release crash on event types > 35 (AUDIT-RETAIN-CRASH-0.7.3):
+// -[SBSwitcherModifier _handleEvent:] returns unretained self via objc_autoreleaseReturnValue
+// in its default branch (types > 35), causing SIGSEGV in objc_retain on a freed modifier.
+static id bp27_swModHandleEvent(id self, SEL _cmd, id event) {
+    SEL typeSel = @selector(type);
+    if (event && [event respondsToSelector:typeSel]) {
+        long long t = ((long long (*)(id, SEL))objc_msgSend)(event, typeSel);
+        if (t > 35) {
+            SEL hSel = nil;
+            if (t == 36) hSel = NSSelectorFromString(@"handleContinuousExposeStripEdgeProtectTongueEvent:");
+            else if (t == 37) hSel = NSSelectorFromString(@"handleTapAppLayoutHeaderEvent:");
+            else if (t == 38) hSel = NSSelectorFromString(@"handlePointerCrossedDisplayBoundaryEvent:");
+            if (hSel && [self respondsToSelector:hSel]) {
+                return ((id (*)(id, SEL, id))objc_msgSend)(self, hSel, event);
+            }
+            return nil;
+        }
+    }
+    return gOrigSwModHandleEvent ? ((id (*)(id, SEL, id))gOrigSwModHandleEvent)(self, _cmd, event) : nil;
+}
+
+// Guards 16.0 NSInternalInconsistencyException "A floor modifier is required" on stale transition
+// end events during rapid app switches / empty-switcher dismissal (CORE-LEFTOVERS-0.7.9 §6).
+static void bp27_rootUpdateFloor(id self, SEL _cmd, id event) {
+    if (BP27_SwitchEnabled("window_manager") && event) {
+        SEL fSel = NSSelectorFromString(@"floorModifierForTransitionEvent:");
+        if ([self respondsToSelector:fSel]) {
+            id candidate = ((id (*)(id, SEL, id))objc_msgSend)(self, fSel, event);
+            if (!candidate) {
+                BP27_Anomaly("livewm", @"kept current floor (floorModifierForTransitionEvent: nil on %@)",
+                             NSStringFromClass(object_getClass(self)));
+                return;
+            }
+        }
+    }
+    if (gOrigRootUpdateFloor) {
+        ((void (*)(id, SEL, id))gOrigRootUpdateFloor)(self, _cmd, event);
+    }
+}
+
+// Guards 16.0 SBSceneHandle.m:0x120 assertion & live _scene wipe when a stale scene destroy
+// notification reaches a handle already tracking a newer FBScene (FINDINGS-DRAG-LOOP-0.7.9 P6).
+static void bp27_sceneHandleDestroyed(id self, SEL _cmd, id destroyed) {
+    id tracked = BP27_GetObjIvar(self, "_scene");
+    if (tracked != destroyed) {
+        BP27_Anomaly("livewm", @"ignored mismatched _noteSceneDestroyed: (handle=%p tracked=%p destroyed=%p)",
+                     self, tracked, destroyed);
+        return;
+    }
+    if (gOrigSceneHandleDestroyed) {
+        ((void (*)(id, SEL, id))gOrigSceneHandleDestroyed)(self, _cmd, destroyed);
+    }
+}
+
+// Smooth drop-shadow fade-in when an icon-zoom crop mask releases (OPEN-DIM-0.7.7 / g2h_maskshadow).
+static void bp27_fade_shadow_layers(CALayer *layer, NSUInteger depth) {
+    if (!layer || depth > 8) return;
+    if (layer.shadowRadius > 3.0 && layer.shadowOpacity > 0.01f) {
+        CABasicAnimation *anim = [CABasicAnimation animationWithKeyPath:@"shadowOpacity"];
+        anim.fromValue = @(0.0f);
+        anim.toValue = @(layer.shadowOpacity);
+        anim.duration = 0.28;
+        anim.timingFunction = [CAMediaTimingFunction functionWithName:kCAMediaTimingFunctionEaseOut];
+        [layer removeAnimationForKey:@"bp27.shadowfade"];
+        [layer addAnimation:anim forKey:@"bp27.shadowfade"];
+    }
+    for (CALayer *sub in layer.sublayers) {
+        bp27_fade_shadow_layers(sub, depth + 1);
+    }
+}
+
+static void bp27_containerSetMaskView(UIView *self, SEL _cmd, UIView *maskView) {
+    UIView *oldMask = self.maskView;
+    if (gOrigContainerSetMaskView) {
+        ((void (*)(id, SEL, id))gOrigContainerSetMaskView)(self, _cmd, maskView);
+    } else if (gContainerSuperClass) {
+        struct objc_super sup = { self, gContainerSuperClass };
+        ((void (*)(struct objc_super *, SEL, id))objc_msgSendSuper)(&sup, _cmd, maskView);
+    }
+    if (BP27_SwitchEnabled("window_manager") && BP27_SwitchEnabled("switcher_animations") &&
+        oldMask != nil && maskView == nil && self.window != nil && !self.hidden && self.alpha > 0.01) {
+        bp27_fade_shadow_layers(self.layer, 0);
+    }
+}
+
+// Synchronized rounded card mask during single-window icon-zoom open/close (CLOSE-CROP-0.7.6 / g2f_closecrop).
+// Eliminates the nested outer-window-aspect rectangle popping behind the narrower icon crossfade overlay.
+static void bp27_vcLayoutAppLayout(id self, SEL _cmd, id appLayout, unsigned long long roleMask, void (^completion)(void)) {
+    if (gOrigVCLayoutAppLayout) {
+        ((void (*)(id, SEL, id, unsigned long long, void (^)(void)))gOrigVCLayoutAppLayout)(self, _cmd, appLayout, roleMask, completion);
+    }
+    if (!appLayout || !BP27_SwitchEnabled("window_manager") || !BP27_SwitchEnabled("switcher_animations")) return;
+    if (BP27_CurrentLiveMode() == BP27WindowingModeOff) return;
+    SEL leavesSel = @selector(leafAppLayouts);
+    if (![appLayout respondsToSelector:leavesSel]) return;
+    NSArray *leaves = ((NSArray *(*)(id, SEL))objc_msgSend)(appLayout, leavesSel);
+    if (![leaves isKindOfClass:[NSArray class]] || leaves.count != 1) return;
+
+    SEL contSel = NSSelectorFromString(@"_itemContainerForAppLayoutIfExists:");
+    if (![self respondsToSelector:contSel]) return;
+    UIView *container = ((id (*)(id, SEL, id))objc_msgSend)(self, contSel, appLayout);
+    if (![container isKindOfClass:[UIView class]]) return;
+
+    id root = BP27_GetObjIvar(self, "_rootModifier");
+    SEL layoutsSel = @selector(appLayouts);
+    SEL fSel = @selector(frameForIndex:);
+    SEL fpSel = NSSelectorFromString(@"fullyPresentedFrameForIndex:frame:");
+    SEL aSel = NSSelectorFromString(@"anchorPointForIndex:");
+    if (!root || ![root respondsToSelector:layoutsSel] || ![root respondsToSelector:fSel] ||
+        ![root respondsToSelector:fpSel] || ![root respondsToSelector:aSel]) return;
+
+    NSArray *all = ((NSArray *(*)(id, SEL))objc_msgSend)(root, layoutsSel);
+    if (![all isKindOfClass:[NSArray class]]) return;
+    NSUInteger idx = [all indexOfObject:appLayout];
+    if (idx == NSNotFound) return;
+
+    CGRect frame = ((CGRect (*)(id, SEL, NSUInteger))objc_msgSend)(root, fSel, idx);
+    CGRect full = ((CGRect (*)(id, SEL, NSUInteger, CGRect))objc_msgSend)(root, fpSel, idx, frame);
+    CGRect cBounds = container.bounds;
+    if (!isfinite(frame.size.width) || !isfinite(frame.size.height) ||
+        !isfinite(cBounds.size.width) || !isfinite(cBounds.size.height) ||
+        cBounds.size.width < 10.0 || cBounds.size.height < 10.0) return;
+
+    BOOL isZoom = (fabs(frame.size.width - full.size.width) > 4.0 ||
+                   fabs(frame.size.height - full.size.height) > 4.0);
+    CGFloat bw = MIN(frame.size.width, cBounds.size.width);
+    CGFloat bh = MIN(frame.size.height, cBounds.size.height);
+    BOOL needsCrop = isZoom && (bw < cBounds.size.width - 4.0 || bh < cBounds.size.height - 4.0);
+    BOOL hadMask = [objc_getAssociatedObject(container, kBP27ZoomMaskActiveKey) boolValue];
+
+    if (needsCrop) {
+        UIView *mask = container.maskView;
+        if (!mask) {
+            mask = [[UIView alloc] initWithFrame:cBounds];
+            mask.backgroundColor = [UIColor blackColor];
+            mask.layer.cornerCurve = kCACornerCurveContinuous;
+            CGFloat startR = container.layer.presentationLayer ? container.layer.presentationLayer.cornerRadius : 20.0;
+            mask.layer.cornerRadius = (startR > 0.0) ? startR : 20.0;
+            container.maskView = mask;
+        }
+        objc_setAssociatedObject(container, kBP27ZoomMaskActiveKey, @YES, OBJC_ASSOCIATION_COPY_NONATOMIC);
+        NSUInteger gen = [objc_getAssociatedObject(container, kBP27ZoomMaskGenKey) unsignedIntegerValue] + 1;
+        objc_setAssociatedObject(container, kBP27ZoomMaskGenKey, @(gen), OBJC_ASSOCIATION_COPY_NONATOMIC);
+
+        double resp = 0.375, damp = 1.10;
+        SEL attrSel = NSSelectorFromString(@"animationAttributesForLayoutElement:");
+        if ([root respondsToSelector:attrSel]) {
+            id attrs = ((id (*)(id, SEL, id))objc_msgSend)(root, attrSel, appLayout);
+            SEL lsSel = NSSelectorFromString(@"layoutSettings");
+            id ls = (attrs && [attrs respondsToSelector:lsSel]) ? ((id (*)(id, SEL))objc_msgSend)(attrs, lsSel) : nil;
+            if (ls && [ls respondsToSelector:@selector(response)] && [ls respondsToSelector:@selector(dampingRatio)]) {
+                double r = ((double (*)(id, SEL))objc_msgSend)(ls, @selector(response));
+                double d = ((double (*)(id, SEL))objc_msgSend)(ls, @selector(dampingRatio));
+                if (isfinite(r) && r > 0.05 && r < 2.0) resp = r;
+                if (isfinite(d) && d > 0.2 && d < 3.0) damp = d;
+            }
+        }
+        CGRect targetBounds = CGRectMake(0.0, 0.0, MAX(1.0, bw), MAX(1.0, bh));
+        CGPoint targetCenter = CGPointMake(CGRectGetMidX(cBounds), CGRectGetMidY(cBounds));
+        [UIView animateWithDuration:resp delay:0.0 usingSpringWithDamping:damp initialSpringVelocity:0.0
+                            options:UIViewAnimationOptionBeginFromCurrentState | UIViewAnimationOptionAllowUserInteraction
+                         animations:^{
+            mask.bounds = targetBounds;
+            mask.center = targetCenter;
+            mask.layer.cornerRadius = MAX(20.0, MIN(bw, bh) * 0.22);
+        } completion:nil];
+    } else if (hadMask && container.maskView) {
+        UIView *mask = container.maskView;
+        objc_setAssociatedObject(container, kBP27ZoomMaskActiveKey, @NO, OBJC_ASSOCIATION_COPY_NONATOMIC);
+        NSUInteger gen = [objc_getAssociatedObject(container, kBP27ZoomMaskGenKey) unsignedIntegerValue] + 1;
+        objc_setAssociatedObject(container, kBP27ZoomMaskGenKey, @(gen), OBJC_ASSOCIATION_COPY_NONATOMIC);
+        __weak UIView *weakContainer = container;
+        [UIView animateWithDuration:0.375 delay:0.0 usingSpringWithDamping:1.0 initialSpringVelocity:0.0
+                            options:UIViewAnimationOptionBeginFromCurrentState | UIViewAnimationOptionAllowUserInteraction
+                         animations:^{
+            mask.bounds = cBounds;
+            mask.center = CGPointMake(CGRectGetMidX(cBounds), CGRectGetMidY(cBounds));
+            mask.layer.cornerRadius = 20.0;
+        } completion:^(BOOL finished) {
+            (void)finished;
+            UIView *sc = weakContainer;
+            if (!sc) return;
+            NSUInteger curGen = [objc_getAssociatedObject(sc, kBP27ZoomMaskGenKey) unsignedIntegerValue];
+            if (curGen == gen && ![objc_getAssociatedObject(sc, kBP27ZoomMaskActiveKey) boolValue]) {
+                sc.maskView = nil; // triggers bp27_containerSetMaskView smooth shadow fade-in
+            }
+        }];
+    }
+}
+
+// Multi-window Zoom stage sync (ZOOM-MULTIWINDOW-0.7.8 / g3c_stagesync):
+// Updates the shared interned SBAppLayout map so Zoom on a multi-window stage doesn't
+// center first and zoom ~1s later.
+static void bp27_medusaHandleAction(id self, SEL _cmd, id affordanceVC, long long actionType, unsigned long long source) {
+    double prevUntil = tBP27ZoomSyncUntil;
+    void *prevVC = tBP27ZoomSyncSceneVC;
+    if (BP27_SwitchEnabled("window_manager") && actionType == 9) {
+        tBP27ZoomSyncUntil = CFAbsoluteTimeGetCurrent() + 1.5;
+        tBP27ZoomSyncSceneVC = (__bridge void *)self;
+    }
+    @try {
+        if (gOrigMedusaHandleAction) {
+            ((void (*)(id, SEL, id, long long, unsigned long long))gOrigMedusaHandleAction)(self, _cmd, affordanceVC, actionType, source);
+        }
+    } @finally {
+        tBP27ZoomSyncUntil = prevUntil;
+        tBP27ZoomSyncSceneVC = prevVC;
+    }
+}
+
+static void bp27_ctxSetReqAttrs(id self, SEL _cmd, id attrs, id entity) {
+    if (gOrigCtxSetReqAttrs) {
+        ((void (*)(id, SEL, id, id))gOrigCtxSetReqAttrs)(self, _cmd, attrs, entity);
+    }
+    if (!BP27_SwitchEnabled("window_manager") || !attrs || !entity) return;
+    if (CFAbsoluteTimeGetCurrent() > tBP27ZoomSyncUntil || !tBP27ZoomSyncSceneVC) return;
+    tBP27ZoomSyncUntil = 0.0;
+    id svc = (__bridge id)tBP27ZoomSyncSceneVC;
+    tBP27ZoomSyncSceneVC = NULL;
+    SEL wsSel = NSSelectorFromString(@"_windowScene");
+    SEL scSel = @selector(switcherController);
+    SEL lsSel = @selector(layoutState);
+    SEL alSel = @selector(appLayout);
+    SEL shSel = @selector(sceneHandle);
+    SEL diSel = NSSelectorFromString(@"displayItemRepresentation");
+    SEL modSel = NSSelectorFromString(@"appLayoutByModifyingLayoutAttributes:forItem:");
+    if (![svc respondsToSelector:wsSel] || ![entity respondsToSelector:shSel]) return;
+    id ws = ((id (*)(id, SEL))objc_msgSend)(svc, wsSel);
+    id sc = (ws && [ws respondsToSelector:scSel]) ? ((id (*)(id, SEL))objc_msgSend)(ws, scSel) : nil;
+    id ls = (sc && [sc respondsToSelector:lsSel]) ? ((id (*)(id, SEL))objc_msgSend)(sc, lsSel) : nil;
+    id shown = (ls && [ls respondsToSelector:alSel]) ? ((id (*)(id, SEL))objc_msgSend)(ls, alSel) : nil;
+    if (!shown || ![shown respondsToSelector:@selector(leafAppLayouts)] || ![shown respondsToSelector:modSel]) return;
+    NSArray *leaves = ((NSArray *(*)(id, SEL))objc_msgSend)(shown, @selector(leafAppLayouts));
+    if (![leaves isKindOfClass:[NSArray class]] || leaves.count <= 1) return;
+    id sh = ((id (*)(id, SEL))objc_msgSend)(entity, shSel);
+    id di = (sh && [sh respondsToSelector:diSel]) ? ((id (*)(id, SEL))objc_msgSend)(sh, diSel) : nil;
+    if (di) {
+        (void)((id (*)(id, SEL, id, id))objc_msgSend)(shown, modSel, attrs, di);
+        BP27_DebugLog("livewm", @"synced multi-window Zoom attrs into shown stage layout (%lu windows)", (unsigned long)leaves.count);
+    }
 }
 
 void BP27_RegisterSwitcherLiveFixes(void) {
@@ -661,6 +1009,7 @@ void BP27_RegisterSwitcherLiveFixes(void) {
         if (ownImpl) {
             BP27_ReplaceMethod(winDel, sEnd, (IMP)bp27_windowDeleteTransitionDidEnd, "@@:", &gOrigWindowDeleteDidEnd);
         } else {
+            gWindowDeleteSuperClass = class_getSuperclass(winDel);
             class_addMethod(winDel, sEnd, (IMP)bp27_windowDeleteTransitionDidEnd, "@@:");
         }
         BP27_Log("livewm", @"hooked SBWindowDeleteSwitcherModifier transitionDidEnd (close+reopen blur leak fix)");
@@ -672,6 +1021,73 @@ void BP27_RegisterSwitcherLiveFixes(void) {
         if (class_getInstanceMethod(icCls, sReuse)) {
             BP27_ReplaceMethod(icCls, sReuse, (IMP)bp27_containerPrepareForReuse, "v@:", &gOrigContainerPrepareReuse);
             BP27_Log("livewm", @"hooked SBFluidSwitcherItemContainer prepareForReuse (stale gaussianBlur/mask cleanup)");
+        }
+        SEL sMask = @selector(setMaskView:);
+        unsigned int mCount = 0;
+        Method *mlist = class_copyMethodList(icCls, &mCount);
+        BOOL ownMask = NO;
+        if (mlist) {
+            for (unsigned int i = 0; i < mCount; i++) {
+                if (sel_isEqual(method_getName(mlist[i]), sMask)) { ownMask = YES; break; }
+            }
+            free(mlist);
+        }
+        if (ownMask) {
+            BP27_ReplaceMethod(icCls, sMask, (IMP)bp27_containerSetMaskView, "v@:@", &gOrigContainerSetMaskView);
+        } else {
+            gContainerSuperClass = class_getSuperclass(icCls);
+            class_addMethod(icCls, sMask, (IMP)bp27_containerSetMaskView, "v@:@");
+        }
+        BP27_Log("livewm", @"hooked SBFluidSwitcherItemContainer setMaskView: (smooth open shadow fade-in)");
+    }
+
+    if (swMod) {
+        SEL sHE = NSSelectorFromString(@"_handleEvent:");
+        if (class_getInstanceMethod(swMod, sHE)) {
+            BP27_ReplaceMethod(swMod, sHE, (IMP)bp27_swModHandleEvent, "@@:@", &gOrigSwModHandleEvent);
+            BP27_Log("livewm", @"hooked SBSwitcherModifier _handleEvent: (type > 35 over-release crash fix)");
+        }
+    }
+
+    Class rootMod = objc_getClass("SBFluidSwitcherRootSwitcherModifier");
+    if (rootMod) {
+        SEL sUF = NSSelectorFromString(@"_updateFloorModifierWithTransitionEvent:");
+        if (class_getInstanceMethod(rootMod, sUF)) {
+            BP27_ReplaceMethod(rootMod, sUF, (IMP)bp27_rootUpdateFloor, "v@:@", &gOrigRootUpdateFloor);
+            BP27_Log("livewm", @"hooked SBFluidSwitcherRootSwitcherModifier _updateFloorModifierWithTransitionEvent: (nil-floor guard)");
+        }
+    }
+
+    Class shCls = objc_getClass("SBSceneHandle");
+    if (shCls) {
+        SEL sND = NSSelectorFromString(@"_noteSceneDestroyed:");
+        if (class_getInstanceMethod(shCls, sND)) {
+            BP27_ReplaceMethod(shCls, sND, (IMP)bp27_sceneHandleDestroyed, "v@:@", &gOrigSceneHandleDestroyed);
+            BP27_Log("livewm", @"hooked SBSceneHandle _noteSceneDestroyed: (mismatched destroy wipe guard)");
+        }
+    }
+
+    if (fsvc) {
+        SEL sLay = NSSelectorFromString(@"_layoutAppLayout:roleMask:completion:");
+        if (class_getInstanceMethod(fsvc, sLay)) {
+            BP27_ReplaceMethod(fsvc, sLay, (IMP)bp27_vcLayoutAppLayout, "v@:@Q@?", &gOrigVCLayoutAppLayout);
+            BP27_Log("livewm", @"hooked SBFluidSwitcherViewController _layoutAppLayout:roleMask:completion: (icon-zoom close crop)");
+        }
+    }
+
+    Class medVC = objc_getClass("SBMedusaDecoratedDeviceApplicationSceneViewController");
+    if (medVC) {
+        SEL sHA = NSSelectorFromString(@"_topAffordanceViewController:handleActionType:transitionSource:");
+        if (class_getInstanceMethod(medVC, sHA)) {
+            BP27_ReplaceMethod(medVC, sHA, (IMP)bp27_medusaHandleAction, "v@:@qQ", &gOrigMedusaHandleAction);
+        }
+    }
+    Class ctxCls = objc_getClass("SBWorkspaceApplicationSceneTransitionContext");
+    if (ctxCls) {
+        SEL sRA = NSSelectorFromString(@"setRequestedLayoutAttributes:forEntity:");
+        if (class_getInstanceMethod(ctxCls, sRA)) {
+            BP27_ReplaceMethod(ctxCls, sRA, (IMP)bp27_ctxSetReqAttrs, "v@:@@", &gOrigCtxSetReqAttrs);
+            BP27_Log("livewm", @"hooked Zoom multi-window stage sync (g3c_stagesync)");
         }
     }
 
@@ -691,6 +1107,36 @@ void BP27_RegisterSwitcherLiveFixes(void) {
             BP27_ReplaceMethod(h2g, sOp, (IMP)bp27_homeToGridOpacity, "d@:q@Q", &gOrigHomeToGridOpacity);
             BP27_Log("livewm", @"hooked SBHomeToGridSwitcherModifier opacityForLayoutRole: (dismiss card flash fix)");
         }
+    }
+
+    Class ceRoot = objc_getClass("SBContinuousExposeRootSwitcherModifier");
+    if (ceRoot) {
+        SEL sTM = NSSelectorFromString(@"transitionModifierForMainTransitionEvent:");
+        if (class_getInstanceMethod(ceRoot, sTM)) {
+            BP27_ReplaceMethod(ceRoot, sTM, (IMP)bp27_ceRootTransitionModifier, "@@:@", &gOrigCERootTransMod);
+            BP27_Log("livewm", @"hooked SBContinuousExposeRootSwitcherModifier transitionModifierForMainTransitionEvent: (animated 2->1 / 1->2 dismiss fix)");
+        }
+    }
+
+    Class ceSw = objc_getClass("SBAppSwitcherContinuousExposeSwitcherModifier");
+    if (ceSw) {
+        SEL sTap = NSSelectorFromString(@"handleTapOutsideToDismissEvent:");
+        unsigned int mCount = 0;
+        Method *mlist = class_copyMethodList(ceSw, &mCount);
+        BOOL ownTap = NO;
+        if (mlist) {
+            for (unsigned int i = 0; i < mCount; i++) {
+                if (sel_isEqual(method_getName(mlist[i]), sTap)) { ownTap = YES; break; }
+            }
+            free(mlist);
+        }
+        if (ownTap) {
+            BP27_ReplaceMethod(ceSw, sTap, (IMP)bp27_ceTapOutsideToDismiss, "@@:@", &gOrigCETapOutside);
+        } else {
+            gCETapOutsideSuper = class_getSuperclass(ceSw);
+            class_addMethod(ceSw, sTap, (IMP)bp27_ceTapOutsideToDismiss, "@@:@");
+        }
+        BP27_Log("livewm", @"hooked SBAppSwitcherContinuousExposeSwitcherModifier handleTapOutsideToDismissEvent: (tap-empty animated dismiss)");
     }
 
     int tok = 0;

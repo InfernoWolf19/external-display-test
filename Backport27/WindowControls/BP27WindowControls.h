@@ -30,6 +30,7 @@ typedef NS_ENUM(NSUInteger, BP27WindowControlPlacement) {
 @optional
 - (void)windowControlsViewControllerDidTapClose:(BP27WindowControlsViewController *)controller;
 - (void)windowControlsViewControllerDidTapMinimize:(BP27WindowControlsViewController *)controller;
+- (void)windowControlsViewControllerDidTapAddWindow:(BP27WindowControlsViewController *)controller;
 - (void)windowControlsViewControllerDidTapMoveToDisplay:(BP27WindowControlsViewController *)controller;
 - (void)windowControlsViewController:(BP27WindowControlsViewController *)controller didSelectTilingZone:(BP27TilingZone)zone;
 @end
@@ -47,6 +48,7 @@ typedef NS_ENUM(NSUInteger, BP27WindowControlPlacement) {
 @property (nonatomic, weak, nullable) UIView *contextMenuContainerView;
 @property (nonatomic) BP27WindowControlPlacement placement;
 @property (nonatomic) BOOL supportsHoverInteractions;
+@property (nonatomic) BOOL supportsAddWindow;
 @property (nonatomic) BOOL supportsMoveToDisplay;
 @property (nonatomic, strong, readonly) BP27WindowControlsView *windowControlsView;
 @property (nonatomic, weak, nullable) id<BP27WindowControlsViewControllerDelegate> delegate;

@@ -66,6 +66,23 @@ def scan(root: str) -> int:
                     f"{dpath}:{dline}: {imp}({param}, ...) registered for [{sel}] at {path}:{line} missing __unsafe_unretained"
                 )
 
+    SUPER_REC_RE = re.compile(
+        r"struct\s+objc_super\s+\w+\s*=\s*\{[^}]*class_getSuperclass\s*\(\s*(?:object_getClass\s*\(\s*self\s*\)|\[\s*self\s+class\s*\])"
+    )
+    for dirpath, _, filenames in os.walk(root):
+        if "/.theos" in dirpath or "/packages" in dirpath:
+            continue
+        for fn in sorted(filenames):
+            if not fn.endswith((".m", ".x", ".xm", ".mm")):
+                continue
+            path = os.path.join(dirpath, fn)
+            text = open(path, encoding="utf-8", errors="replace").read()
+            for m in SUPER_REC_RE.finditer(text):
+                line = text.count("\n", 0, m.start()) + 1
+                errors.append(
+                    f"{path}:{line}: objc_super uses dynamic class_getSuperclass(self) (infinite recursion on subclasses); cache class_getSuperclass(installedClass) at hook time"
+                )
+
     if errors:
         for e in sorted(set(errors)):
             print(e)
