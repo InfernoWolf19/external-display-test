@@ -677,6 +677,15 @@
   "subject": "Backport27BBD: use object_getIvar/object_setIvar in hook_updateClone for ARC",
   "version": "0.1.0+3.500ac47"
  },
+ "com.infernowolf19.backport27:0.1.0+30.37ff28d": {
+  "date": "2026-12-29T01:04:03Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+30.37ff28d_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 30,
+  "sha": "37ff28dd0e23fc8f1939338ca311da42e56f391e",
+  "subject": "Backport27 Phase 3: SystemUIWindowingKit ObjC port (decoded 27.3.1 springs/glyphs/hover) + 6-hook SBTopAffordanceViewController",
+  "version": "0.1.0+30.37ff28d"
+ },
  "com.infernowolf19.backport27:0.1.0+4.93b11c2": {
   "date": "2026-12-28T23:19:12Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+4.93b11c2_iphoneos-arm64.deb",
