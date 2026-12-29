@@ -87,13 +87,16 @@ run_cmd ssh "${SSH_OPTS[@]}" "${SSH_USER}@${SSH_HOST}" \
 if [[ "$USERSPACE_REBOOT" -eq 1 ]]; then
   echo "==> Triggering userspace-only reboot (for daemon injection: BBD/PTR/AUD)..."
   run_cmd ssh "${SSH_OPTS[@]}" "${SSH_USER}@${SSH_HOST}" \
-    'if command -v jbctl >/dev/null 2>&1; then jbctl reboot_userspace; elif [ -x /var/jb/basebin/jbctl ]; then /var/jb/basebin/jbctl reboot_userspace; else echo "jbctl not found; skipping userspace reboot" >&2; exit 1; fi' || true
+    'rm -f /var/jb/tmp/Backport27.booting && nohup /var/jb/usr/bin/launchctl reboot userspace >/dev/null 2>&1 &' || true
   echo "==> NOTE: After a userspace reboot, enter the iPad passcode if prompted before running UI/unlock tests."
   echo "==> Waiting ${WAIT_SECS}s for userspace reboot + BootGuard window..."
   run_cmd sleep "$WAIT_SECS"
 else
-  echo "==> Running sbreload (SpringBoard reload)..."
-  run_cmd ssh "${SSH_OPTS[@]}" "${SSH_USER}@${SSH_HOST}" 'sbreload'
+  # Note: on Dopamine iPadOS 16.0, sbreload double-launches SpringBoard ~10-11s apart
+  # (even with Backport27.off.all), causing BootGuard to false-trip. killall -9 SpringBoard
+  # cleanly respawns SpringBoard once under launchd without restarting backboardd.
+  echo "==> Reloading SpringBoard (killall -9 SpringBoard)..."
+  run_cmd ssh "${SSH_OPTS[@]}" "${SSH_USER}@${SSH_HOST}" 'rm -f /var/jb/tmp/Backport27.booting && killall -9 SpringBoard'
   echo "==> Waiting ${WAIT_SECS}s for BootGuard 45s clear window..."
   run_cmd sleep "$WAIT_SECS"
 fi

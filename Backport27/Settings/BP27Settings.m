@@ -203,6 +203,7 @@ static void bp27s_apply_mode(BP27WindowingMode mode) {
         bg.colors = @[(id)[UIColor colorWithRed:0.26 green:0.34 blue:0.74 alpha:1].CGColor,
                       (id)[UIColor colorWithRed:0.58 green:0.26 blue:0.66 alpha:1].CGColor];
     }
+    bg.zPosition = -10.0;
     [self.screenView.layer addSublayer:bg];
 
     NSMutableArray<UIView *> *pieces = [NSMutableArray array];
@@ -224,18 +225,22 @@ static void bp27s_apply_mode(BP27WindowingMode mode) {
         [pieces addObjectsFromArray:@[w1, w2, w3]];
     } else {
         // Stage Manager: 3 stacked recent apps on left strip + main stage window + dock.
+        // Use explicit zPosition + 2D affine skew so CoreAnimation never depth-occludes siblings.
         for (NSInteger i = 0; i < 3; i++) {
-            UIView *st = [self _miniWindow:CGRectMake(4, 9 + i * 14, 15, 11) color:[[UIColor systemBackgroundColor] colorWithAlphaComponent:0.88] dots:NO];
-            st.layer.transform = CATransform3DMakeRotation(0.18, 0, 1, 0);
+            UIView *st = [self _miniWindow:CGRectMake(4, 9 + i * 14, 15, 11) color:[[UIColor systemBackgroundColor] colorWithAlphaComponent:0.90] dots:NO];
+            st.transform = CGAffineTransformMake(0.92, 0.12, 0.0, 1.0, 0.0, 0.0);
+            st.layer.zPosition = 2.0;
             [self.screenView addSubview:st];
             [pieces addObject:st];
         }
         UIView *mainW = [self _miniWindow:CGRectMake(24, 8, 56, 38) color:[UIColor systemBackgroundColor] dots:YES];
+        mainW.layer.zPosition = 10.0;
         [self.screenView addSubview:mainW];
         [pieces addObject:mainW];
         UIView *dock = [[UIView alloc] initWithFrame:CGRectMake(22, 51, 44, 6)];
-        dock.backgroundColor = [[UIColor whiteColor] colorWithAlphaComponent:0.55];
+        dock.backgroundColor = [[UIColor whiteColor] colorWithAlphaComponent:0.65];
         dock.layer.cornerRadius = 3.0;
+        dock.layer.zPosition = 5.0;
         [self.screenView addSubview:dock];
     }
     self.animatedPieces = pieces;
@@ -762,6 +767,19 @@ static id bp27s_prefsListSpecifiers(id self, SEL _cmd) {
     return mut;
 }
 
+static IMP gOrigViewWillAppear;
+
+static void bp27s_viewWillAppear(id self, SEL _cmd, BOOL animated) {
+    if (gOrigViewWillAppear) {
+        ((void (*)(id, SEL, BOOL))gOrigViewWillAppear)(self, _cmd, animated);
+    }
+    if (bp27s_on("native_settings") && [self isKindOfClass:[UIViewController class]]) {
+        UIViewController *vc = (UIViewController *)self;
+        vc.title = @"Multitasking & Gestures";
+        vc.navigationItem.title = @"Multitasking & Gestures";
+    }
+}
+
 static void bp27s_install_if_ready(void) {
     @synchronized ([NSObject class]) {
         if (!gHookedPrefsRoot) {
@@ -790,6 +808,8 @@ static void bp27s_install_if_ready(void) {
                       (IMP)bp27s_setPreferenceValue, "v@:@@", &gOrigSetPrefVal);
         bp27s_replace(dbsCtrl, @selector(specifiers),
                       (IMP)bp27s_specifiers, "@@:", &gOrigSpecifiers);
+        bp27s_replace(dbsCtrl, @selector(viewWillAppear:),
+                      (IMP)bp27s_viewWillAppear, "v@:B", &gOrigViewWillAppear);
         bp27s_replace(dbsCtrl, @selector(tableView:cellForRowAtIndexPath:),
                       (IMP)bp27s_cellForRow, "@@:@@", &gOrigCellForRow);
         bp27s_replace(dbsCtrl, @selector(tableView:heightForRowAtIndexPath:),

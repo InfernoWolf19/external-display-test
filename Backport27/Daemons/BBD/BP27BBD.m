@@ -15,6 +15,7 @@
 #import <mach/mach.h>
 #import <mach/mach_time.h>
 #import <mach-o/dyld.h>
+#import <mach-o/loader.h>
 #import <mach/mig.h>
 #import <objc/message.h>
 #import <objc/runtime.h>
@@ -432,7 +433,25 @@ __attribute__((constructor)) static void bp27bbd_init(void) {
             os_log_info(gBBDLog, "Backport27BBD disabled by kill switch");
             return;
         }
-        gSlide = _dyld_get_image_vmaddr_slide(0);
+        intptr_t execSlide = -1;
+        uint32_t execIdx = UINT32_MAX;
+        const char *img0Name = _dyld_get_image_name(0);
+        uint32_t imgCount = _dyld_image_count();
+        for (uint32_t i = 0; i < imgCount; i++) {
+            const struct mach_header *mh = _dyld_get_image_header(i);
+            const char *iname = _dyld_get_image_name(i);
+            if (mh && mh->filetype == MH_EXECUTE && iname && strstr(iname, "/backboardd")) {
+                execSlide = _dyld_get_image_vmaddr_slide(i);
+                execIdx = i;
+                break;
+            }
+        }
+        if (execIdx == UINT32_MAX) {
+            execSlide = _dyld_get_image_vmaddr_slide(0);
+            os_log_error(gBBDLog, "MH_EXECUTE /backboardd not found (img0=%{public}s count=%u); falling back to index 0",
+                         img0Name ? img0Name : "?", imgCount);
+        }
+        gSlide = execSlide;
         gOrder = [NSMutableArray array];
         gPrevailing = [NSMutableDictionary dictionary];
         gWatchers = [NSMutableDictionary dictionary];
@@ -444,16 +463,19 @@ __attribute__((constructor)) static void bp27bbd_init(void) {
         gFnPosterInit  = (void *(*)(void *, void *))bp27bbd_sign(kVM_PosterInit + (uintptr_t)gSlide);
         gFnPosterFlush = (void (*)(void *))bp27bbd_sign(kVM_PosterFlush + (uintptr_t)gSlide);
 
+        const uint32_t kPacibsp = 0xd503237fu;
         int installed = 0;
         if (!bp27bbd_disabled("clone")) {
             uint32_t subStart = *(const uint32_t *)(gSubsystemAddr + 8);
-            if (gFnGetMsg && subStart == BP27BBD_SUBSYSTEM_START) {
+            uint32_t uc0 = *(const uint32_t *)(kVM_UpdateClone + (uintptr_t)gSlide);
+            uint32_t hd0 = *(const uint32_t *)(kVM_Handler + (uintptr_t)gSlide);
+            if (gFnGetMsg && subStart == BP27BBD_SUBSYSTEM_START && uc0 == kPacibsp && hd0 == kPacibsp) {
                 MSHookFunction(bp27bbd_sign(kVM_UpdateClone + (uintptr_t)gSlide), (void *)hook_updateClone, (void **)&gOrigUpdateClone);
                 MSHookFunction(bp27bbd_sign(kVM_Handler + (uintptr_t)gSlide), (void *)hook_handler, (void **)&gOrigHandler);
                 installed += 2;
             } else {
-                os_log_error(gBBDLog, "skipping clone mirroring hooks: subsystem start=0x%x (expected 0x%x), getMsg=%p",
-                             subStart, BP27BBD_SUBSYSTEM_START, gFnGetMsg);
+                os_log_error(gBBDLog, "skipping clone mirroring hooks: idx=%u img0=%{public}s slide=0x%lx subStart=0x%x (expected 0x%x) uc0=0x%x hd0=0x%x getMsg=%p",
+                             execIdx, img0Name ? img0Name : "?", (long)gSlide, subStart, BP27BBD_SUBSYSTEM_START, uc0, hd0, gFnGetMsg);
             }
         }
 
@@ -473,15 +495,19 @@ __attribute__((constructor)) static void bp27bbd_init(void) {
                 gIvDPID     = class_getInstanceVariable(destCls, "_cachedPID");
                 gIvDDisplay = class_getInstanceVariable(destCls, "_displayUUID");
                 gIvDSender  = class_getInstanceVariable(destCls, "_senderInfo");
-                if (gIvRoutes && gIvRDest && gIvConfig && gIvDPID) {
+                uint32_t p1 = *(const uint32_t *)(kVM_PtrProcessOne + (uintptr_t)gSlide);
+                uint32_t p2 = *(const uint32_t *)(kVM_PtrLinkExit + (uintptr_t)gSlide);
+                if (gIvRoutes && gIvRDest && gIvConfig && gIvDPID && p1 == kPacibsp && p2 == kPacibsp) {
                     MSHookFunction(bp27bbd_sign(kVM_PtrProcessOne + (uintptr_t)gSlide), (void *)hook_processOne, (void **)&gOrigProcessOne);
                     MSHookFunction(bp27bbd_sign(kVM_PtrLinkExit + (uintptr_t)gSlide), (void *)hook_linkExit, (void **)&gOrigLinkExit);
                     installed += 2;
                 } else {
-                    os_log_error(gBBDLog, "skipping pointerexit hooks: missing required ivars");
+                    os_log_error(gBBDLog, "skipping pointerexit hooks: ivars=%d p1=0x%x p2=0x%x",
+                                 (gIvRoutes && gIvRDest && gIvConfig && gIvDPID) ? 1 : 0, p1, p2);
                 }
             }
         }
-        os_log_info(gBBDLog, "Backport27BBD loaded (20A8372): %d hook(s) installed", installed);
+        os_log(gBBDLog, "Backport27BBD loaded (20A8372): %d hook(s) installed (idx=%u img0=%{public}s slide=0x%lx)",
+               installed, execIdx, img0Name ? img0Name : "?", (long)gSlide);
     }
 }

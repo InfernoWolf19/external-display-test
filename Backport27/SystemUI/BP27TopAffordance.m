@@ -48,10 +48,7 @@ static IMP gOrigDismissAnimated;
 static BOOL bp27_should_show_traffic_lights(void) {
     if (!BP27_SwitchEnabled("top_affordance")) return NO;
     BP27WindowingMode mode = BP27_CurrentLiveMode();
-    if (mode == BP27WindowingModeWindowed) return YES;
-    char p[1024];
-    snprintf(p, sizeof(p), "%s/Backport27.enable.top_affordance_traffic_lights", BP27_TmpDir());
-    return (mode == BP27WindowingModeStageManager) && (access(p, F_OK) == 0);
+    return (mode == BP27WindowingModeWindowed || mode == BP27WindowingModeStageManager);
 }
 
 static BOOL bp27_is_closing_suppressed(UIViewController *vc) {
