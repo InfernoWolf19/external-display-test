@@ -1322,6 +1322,27 @@ Package: com.infernowolf19.backport27
 Name: Backport27
 Description: Faithful backport of iPadOS 27.3.1 (24C101) Extended Display, Stage Manager, and Windowed Mode — plus affected daemons and clients (SpringBoard, backboardd, pointeruid, audio routing, UIKit, AVKit) — to iPadOS 16.0 (20A8372). Reboot userspace after installing.
  .
+ Build 46, commit e467516: Backport27 uncapped pass: lift +553 27.3.1 methods (+14407 insns, +417 live hooks incl. CGRect/CGSize/CGPoint/UIEdgeInsets, 30/30 Unicorn)
+Maintainer: infernowolf19
+Author: infernowolf19
+Section: Tweaks
+Depends: mobilesubstrate
+Recommends: preferenceloader
+Conflicts: com.infernowolf19.backport162, com.infernowolf19.backport162bbd, com.infernowolf19.extendeddisplayenabler, com.infernowolf19.stagemanagertoggle, com.infernowolf19.speakerpicker, com.infernowolf19.audiorouteprobe, com.infernowolf19.switcherdismissfix
+Replaces: com.infernowolf19.backport162, com.infernowolf19.backport162bbd, com.infernowolf19.extendeddisplayenabler, com.infernowolf19.stagemanagertoggle, com.infernowolf19.speakerpicker, com.infernowolf19.audiorouteprobe, com.infernowolf19.switcherdismissfix
+Architecture: iphoneos-arm64
+Version: 0.1.0+46.e467516
+Installed-Size: 4896
+Filename: debs/com.infernowolf19.backport27_0.1.0+46.e467516_iphoneos-arm64.deb
+Size: 1003082
+MD5sum: 3ef6304fab4a0d831a938a8306714fe4
+SHA1: 906a39f6ccf760671b0eb3b1b4cbdcb7e4b24cb3
+SHA256: f0383f6ffd6ebd4728a97b694d9f631fa751e4b0ac3e32ca49e5799f43c8e1f3
+
+Package: com.infernowolf19.backport27
+Name: Backport27
+Description: Faithful backport of iPadOS 27.3.1 (24C101) Extended Display, Stage Manager, and Windowed Mode — plus affected daemons and clients (SpringBoard, backboardd, pointeruid, audio routing, UIKit, AVKit) — to iPadOS 16.0 (20A8372). Reboot userspace after installing.
+ .
  Build 45, commit 27be7eb: Backport27 Waves 7-8: lift Display/Focus (14m, 3/3 Unicorn) & PiP/Overlays (70m, 15/15 Unicorn, 51 live hooks), final parity matrix
 Maintainer: infernowolf19
 Author: infernowolf19

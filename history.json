@@ -821,6 +821,15 @@
   "subject": "Backport27 Waves 7-8: lift Display/Focus (14m, 3/3 Unicorn) & PiP/Overlays (70m, 15/15 Unicorn, 51 live hooks), final parity matrix",
   "version": "0.1.0+45.27be7eb"
  },
+ "com.infernowolf19.backport27:0.1.0+46.e467516": {
+  "date": "2026-12-29T04:07:54Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+46.e467516_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 46,
+  "sha": "e46751676853e505ea9ce7c8fee1b11eaa243b1b",
+  "subject": "Backport27 uncapped pass: lift +553 27.3.1 methods (+14407 insns, +417 live hooks incl. CGRect/CGSize/CGPoint/UIEdgeInsets, 30/30 Unicorn)",
+  "version": "0.1.0+46.e467516"
+ },
  "com.infernowolf19.backport27:0.1.0+5.ba9f4be": {
   "date": "2026-12-28T23:21:49Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+5.ba9f4be_iphoneos-arm64.deb",
