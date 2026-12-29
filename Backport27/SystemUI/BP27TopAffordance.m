@@ -29,6 +29,7 @@ static const void *kBP27ControlsVCKey = &kBP27ControlsVCKey;
 static const void *kBP27ControlsWrapperKey = &kBP27ControlsWrapperKey;
 static const void *kBP27LastMenuArgsKey = &kBP27LastMenuArgsKey;
 static const void *kBP27BridgeKey = &kBP27BridgeKey;
+static const void *kBP27DoubleTapKey = &kBP27DoubleTapKey;
 
 static NSHashTable<UIViewController *> *gLiveAffordances;
 static IMP gOrigViewDidLoad;
@@ -66,6 +67,17 @@ static void bp27_fire_ui_action(UIViewController *vc, const char *ivarName) {
     (void)controller;
     if (self.affordanceVC) bp27_fire_ui_action(self.affordanceVC, "_removeFromSetAction");
 }
+- (void)windowControlsViewControllerDidTapMoveToDisplay:(BP27WindowControlsViewController *)controller {
+    (void)controller;
+    if (self.affordanceVC) bp27_fire_ui_action(self.affordanceVC, "_moveToDisplayAction");
+}
+- (void)bp27_handleDoubleTapToZoom:(UITapGestureRecognizer *)gr {
+    if (gr.state != UIGestureRecognizerStateEnded) return;
+    if (!BP27_SwitchEnabled("top_affordance") || BP27_CurrentLiveMode() == BP27WindowingModeOff) return;
+    if (!CFPreferencesGetAppBooleanValue(CFSTR("SBFlexibleWindowingDoubleTapTopOfWindowToZoomEnabled"),
+                                         CFSTR("com.apple.springboard"), NULL)) return;
+    if (self.affordanceVC) bp27_fire_ui_action(self.affordanceVC, "_maximizationAction");
+}
 - (void)windowControlsViewController:(BP27WindowControlsViewController *)controller didSelectTilingZone:(BP27TilingZone)zone {
     (void)controller;
     UIViewController *vc = self.affordanceVC;
@@ -97,6 +109,7 @@ static void bp27_sync_traffic_lights(UIViewController *vc) {
         BP27WindowControlsViewController *controls = [[BP27WindowControlsViewController alloc] initWithElements:BP27WindowControlElementAll];
         controls.delegate = bridge;
         controls.placement = BP27WindowControlPlacementLeading;
+        controls.supportsMoveToDisplay = (BP27_GetObjIvar(vc, "_moveToDisplayAction") != nil);
         wrapper = [[BP27WindowControlsWrapperView alloc] initWithWindowControlsView:controls.view];
         wrapper.translatesAutoresizingMaskIntoConstraints = NO;
         vc.view.clipsToBounds = NO;
@@ -113,6 +126,35 @@ static void bp27_sync_traffic_lights(UIViewController *vc) {
     }
     wrapper.hidden = vc.view.hidden;
     if (dotsView) dotsView.hidden = YES;
+
+    BP27WindowControlsViewController *controls = objc_getAssociatedObject(vc, kBP27ControlsVCKey);
+    if (controls) {
+        controls.supportsMoveToDisplay = (BP27_GetObjIvar(vc, "_moveToDisplayAction") != nil);
+    }
+
+    // Wire real 27.3.1 SBFlexibleWindowingDoubleTapTopOfWindowToZoomEnabled setting live in BOTH Windowed Apps & Stage Manager.
+    BOOL wantDoubleTap = BP27_SwitchEnabled("top_affordance") &&
+                         (BP27_CurrentLiveMode() != BP27WindowingModeOff) &&
+                         CFPreferencesGetAppBooleanValue(CFSTR("SBFlexibleWindowingDoubleTapTopOfWindowToZoomEnabled"),
+                                                         CFSTR("com.apple.springboard"), NULL);
+    UITapGestureRecognizer *dt = objc_getAssociatedObject(vc, kBP27DoubleTapKey);
+    if (wantDoubleTap && !dt) {
+        BP27TopAffordanceControlsBridge *bridge = objc_getAssociatedObject(vc, kBP27BridgeKey);
+        if (!bridge) {
+            bridge = [BP27TopAffordanceControlsBridge new];
+            bridge.affordanceVC = vc;
+            objc_setAssociatedObject(vc, kBP27BridgeKey, bridge, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+        }
+        dt = [[UITapGestureRecognizer alloc] initWithTarget:bridge action:@selector(bp27_handleDoubleTapToZoom:)];
+        dt.numberOfTapsRequired = 2;
+        dt.cancelsTouchesInView = NO;
+        dt.delaysTouchesBegan = NO;
+        [vc.view addGestureRecognizer:dt];
+        objc_setAssociatedObject(vc, kBP27DoubleTapKey, dt, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    }
+    if (dt) {
+        dt.enabled = wantDoubleTap;
+    }
 }
 
 static void bp27_ta_viewDidLoad(UIViewController *self, SEL _cmd) {

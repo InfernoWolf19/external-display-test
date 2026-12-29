@@ -190,7 +190,22 @@
         [self _tileAction:@"Bottom Right" symbol:@"rectangle.split.2x2" zone:BP27TilingZoneBottomRightQuarter],
     ]];
     UIAction *full = [self _tileAction:@"Enter Full Screen" symbol:@"arrow.up.left.and.arrow.down.right" zone:BP27TilingZoneFullScreen];
-    return [UIMenu menuWithTitle:@"Move & Resize" children:@[full, halves, thirds, quarters]];
+    NSMutableArray<UIMenuElement *> *items = [NSMutableArray arrayWithObjects:full, halves, thirds, quarters, nil];
+    if (_supportsMoveToDisplay) {
+        __weak typeof(self) weakSelf = self;
+        UIAction *move = [UIAction actionWithTitle:@"Move to Display"
+                                             image:[UIImage systemImageNamed:@"display"]
+                                        identifier:nil
+                                           handler:^(__kindof UIAction *action) {
+            (void)action;
+            __strong typeof(weakSelf) s = weakSelf;
+            if (s && [s.delegate respondsToSelector:@selector(windowControlsViewControllerDidTapMoveToDisplay:)]) {
+                [s.delegate windowControlsViewControllerDidTapMoveToDisplay:s];
+            }
+        }];
+        [items addObject:[UIMenu menuWithTitle:@"" image:nil identifier:nil options:UIMenuOptionsDisplayInline children:@[move]]];
+    }
+    return [UIMenu menuWithTitle:@"Move & Resize" children:items];
 }
 
 @end

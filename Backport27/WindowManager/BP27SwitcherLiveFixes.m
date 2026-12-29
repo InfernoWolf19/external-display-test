@@ -40,6 +40,7 @@ static IMP gOrigSnapSceneEntity;
 static IMP gOrigTransWillBegin;
 static IMP gOrigTransDidEnd;
 static IMP gOrigHandleTimer;
+static IMP gOrigIconZoomAnchor;
 static NSHashTable *gLiveEmptyTransitions;
 static id gLastEmptyDismissEvent;
 
@@ -270,6 +271,32 @@ static void bp27_poke_switcher_defaults(void) {
              (long)mode, wantChamois ? 1 : 0, wantHideStrips ? 1 : 0, wantHideDock ? 1 : 0);
 }
 
+// Fixes stock 16.0 asymmetric zoom-close/open pivot bug (Backport162 G2F.x g2f_closepivot):
+// SBFullScreenToHomeIconZoomSwitcherModifier anchors at (0.5, 0.5) of the square icon frame
+// instead of the unzoomed window's aspect, making the left edge collapse ~2x faster than the right.
+static CGPoint bp27_iconZoomAnchorForIndex(id self, SEL _cmd, NSUInteger index) {
+    CGPoint orig = gOrigIconZoomAnchor
+        ? ((CGPoint (*)(id, SEL, NSUInteger))gOrigIconZoomAnchor)(self, _cmd, index)
+        : CGPointMake(0.5, 0.5);
+    if (!BP27_SwitchEnabled("window_manager") || !BP27_SwitchEnabled("switcher_animations")) {
+        return orig;
+    }
+    SEL fSel = @selector(frameForIndex:);
+    SEL fpSel = NSSelectorFromString(@"fullyPresentedFrameForIndex:frame:");
+    if (![self respondsToSelector:fSel] || ![self respondsToSelector:fpSel]) return orig;
+    CGRect frame = ((CGRect (*)(id, SEL, NSUInteger))objc_msgSend)(self, fSel, index);
+    if (frame.size.width <= 1.0 || frame.size.height <= 1.0) return orig;
+    CGRect full = ((CGRect (*)(id, SEL, NSUInteger, CGRect))objc_msgSend)(self, fpSel, index, frame);
+    if (full.size.width <= 1.0 || full.size.height <= 1.0) return orig;
+    if (fabs(full.size.width - frame.size.width) < 1.0 && fabs(full.size.height - frame.size.height) < 1.0) {
+        return orig;
+    }
+    CGFloat ax = (0.5 * full.size.width) / frame.size.width;
+    CGFloat ay = (0.5 * full.size.height) / frame.size.height;
+    if (ax < 0.05 || ax > 0.95 || ay < 0.05 || ay > 0.95) return orig;
+    return CGPointMake(ax, ay);
+}
+
 void BP27_RegisterSwitcherLiveFixes(void) {
     Class chSettings = objc_getClass("SBSwitcherChamoisSettings");
     if (chSettings) {
@@ -351,6 +378,15 @@ void BP27_RegisterSwitcherLiveFixes(void) {
         if (class_getInstanceMethod(swMod, sTimer)) {
             BP27_ReplaceMethod(swMod, sTimer, (IMP)bp27_handleTimerEvent, "@@:@", &gOrigHandleTimer);
             BP27_Log("livewm", @"hooked SBSwitcherModifier handleTimerEvent: (empty-switcher stuck dismiss fix)");
+        }
+    }
+
+    Class iconZoom = objc_getClass("SBFullScreenToHomeIconZoomSwitcherModifier");
+    if (iconZoom) {
+        SEL sAnchor = NSSelectorFromString(@"anchorPointForIndex:");
+        if (class_getInstanceMethod(iconZoom, sAnchor)) {
+            BP27_ReplaceMethod(iconZoom, sAnchor, (IMP)bp27_iconZoomAnchorForIndex, "{CGPoint=dd}@:Q", &gOrigIconZoomAnchor);
+            BP27_Log("livewm", @"hooked SBFullScreenToHomeIconZoomSwitcherModifier anchorPointForIndex: (centered zoom pivot fix)");
         }
     }
 
