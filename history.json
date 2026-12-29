@@ -875,6 +875,15 @@
   "subject": "Deep safety audit: add deep_safety_audit.py, restrict got_cls to __got, quarantine 3 missing-dsc160 gsyms + _blurItemContainer",
   "version": "0.1.0+50.a7aa4f9"
  },
+ "com.infernowolf19.backport27:0.1.0+51.0d1cc97": {
+  "date": "2026-12-29T04:58:23Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+51.0d1cc97_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 51,
+  "sha": "0d1cc97c12934b8cfcfde0723fdf71e0597cd24a",
+  "subject": "Backport27 extended 15-class pass: +982 audited 27.3.1 methods (+11079i, 111/111 Unicorn, +435 live hooks)",
+  "version": "0.1.0+51.0d1cc97"
+ },
  "com.infernowolf19.backport27:0.1.0+6.b34bed4": {
   "date": "2026-12-28T23:26:54Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+6.b34bed4_iphoneos-arm64.deb",
