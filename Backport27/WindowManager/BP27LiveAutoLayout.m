@@ -35,6 +35,10 @@ static BOOL gLastChanged;
 static NSString *gTiledBundleID;
 static NSInteger gTiledZone = -1;
 
+BOOL BP27_HasActiveTiledZone(void) {
+    return (gTiledBundleID.length > 0 && gTiledZone > 0);
+}
+
 void BP27_SetTiledZoneForBundle(NSString *bundleID, NSInteger zone) {
     if (!bundleID.length || zone <= 0) {
         gTiledBundleID = nil;
@@ -147,17 +151,30 @@ id BP27_ApplyLiveAutoLayoutToModel(id model, CGRect containerBounds, id dragging
     BP27Rect27 boxR = bp27_al_boundingBoxForSpace(selfP, 0ULL, spaceP, cfgP);
     CGRect box = CGRectMake(boxR.x, boxR.y, boxR.w, boxR.h);
     if (CGRectIsEmpty(box) || CGRectIsNull(box)) return model;
+    double minTop = MAX(containerBounds.origin.y + cfg.statusBarHeight, containerBounds.origin.y);
+    if (box.origin.y < minTop) {
+        double deltaY = minTop - box.origin.y;
+        box.origin.y = minTop;
+        box.size.height = MAX(100.0, box.size.height - deltaY);
+    }
     space.boundingBox = box;
 
     // 2. Run lifted 27.3.1 _isStripVisible / _isDockVisible / _stageAreaForBoundingBox
-    BOOL stripVis = bp27_al_isStripVisible(selfP, 0ULL, cfgP, 0ULL, box.origin.x, box.origin.y, box.size.width, box.size.height, 0.0) != 0;
-    BOOL dockVis  = bp27_al_isDockVisible(selfP, 0ULL, cfgP, 0ULL, box.origin.x, box.origin.y, box.size.width, box.size.height) != 0;
+    BOOL stripVis = (!hideStrips) &&
+        (bp27_al_isStripVisible(selfP, 0ULL, cfgP, 0ULL, box.origin.x, box.origin.y, box.size.width, box.size.height, 0.0) != 0);
+    BOOL dockVis  = (!hideDock) &&
+        (bp27_al_isDockVisible(selfP, 0ULL, cfgP, 0ULL, box.origin.x, box.origin.y, box.size.width, box.size.height) != 0);
     space.stripVisible = stripVis;
     space.dockVisible = dockVis;
 
     BP27Rect27 stageR = bp27_al_stageAreaForBoundingBox(selfP, 0ULL, cfgP, 0ULL, box.origin.x, box.origin.y, box.size.width, box.size.height, stripVis ? cfg.stripWidth : 0.0);
     CGRect stage = CGRectMake(stageR.x, stageR.y, stageR.w, stageR.h);
     if (!CGRectIsEmpty(stage) && !CGRectIsNull(stage)) {
+        if (stage.origin.y < minTop) {
+            double deltaY = minTop - stage.origin.y;
+            stage.origin.y = minTop;
+            stage.size.height = MAX(100.0, stage.size.height - deltaY);
+        }
         space.stageArea = stage;
     }
 

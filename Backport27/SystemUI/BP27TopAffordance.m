@@ -24,6 +24,7 @@ extern void BP27_SetTiledZoneForBundle(NSString *bundleID, NSInteger zone);
 static const void *kBP27ControlsVCKey         = &kBP27ControlsVCKey;
 static const void *kBP27ControlsWrapperKey    = &kBP27ControlsWrapperKey;
 static const void *kBP27WrapperConstraintsKey = &kBP27WrapperConstraintsKey;
+static const void *kBP27WrapperLeadingC       = &kBP27WrapperLeadingC;
 static const void *kBP27WrapperTopConstraint  = &kBP27WrapperTopConstraint;
 static const void *kBP27WrapperHostKey        = &kBP27WrapperHostKey;
 static const void *kBP27LastMenuArgsKey       = &kBP27LastMenuArgsKey;
@@ -33,6 +34,10 @@ static const void *kBP27ClosingUntilKey       = &kBP27ClosingUntilKey;
 static const void *kBP27StockHiddenStateKey   = &kBP27StockHiddenStateKey;
 static const void *kBP27LastPlacementKey      = &kBP27LastPlacementKey;
 static const void *kBP27LastStyleKey          = &kBP27LastStyleKey;
+static const void *kBP27UnderlapsSBKey        = &kBP27UnderlapsSBKey;
+static BOOL gStatusBarAvoidanceActive;
+static BOOL gAvoidanceRefreshPending;
+static CGFloat gStatusBarAvoidanceWidth;
 
 static NSHashTable<UIViewController *> *gLiveAffordances;
 static IMP gOrigViewDidLoad;
@@ -51,6 +56,8 @@ static BOOL bp27_should_show_traffic_lights(void) {
     BP27WindowingMode mode = BP27_CurrentLiveMode();
     return (mode == BP27WindowingModeWindowed || mode == BP27WindowingModeStageManager);
 }
+
+static void bp27_refresh_status_bar_avoidance(void);
 
 static BOOL bp27_is_closing_suppressed(UIViewController *vc) {
     NSNumber *until = objc_getAssociatedObject(vc, kBP27ClosingUntilKey);
@@ -111,11 +118,13 @@ static void bp27_hide_and_reset_wrapper(UIViewController *vc, BOOL detach) {
             NSArray<NSLayoutConstraint *> *old = objc_getAssociatedObject(vc, kBP27WrapperConstraintsKey);
             if (old) [NSLayoutConstraint deactivateConstraints:old];
             objc_setAssociatedObject(vc, kBP27WrapperConstraintsKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+            objc_setAssociatedObject(vc, kBP27WrapperLeadingC, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
             objc_setAssociatedObject(vc, kBP27WrapperTopConstraint, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
             objc_setAssociatedObject(vc, kBP27WrapperHostKey, nil, OBJC_ASSOCIATION_ASSIGN);
             [wrapper removeFromSuperview];
         }
     }
+    if (gStatusBarAvoidanceActive) bp27_refresh_status_bar_avoidance();
 }
 
 static void bp27_fire_ui_action(UIViewController *vc, const char *ivarName) {
@@ -258,21 +267,47 @@ static BOOL bp27_tile_window_to_zone(UIViewController *vc, BP27TilingZone zone) 
 }
 - (BOOL)gestureRecognizerShouldBegin:(UIGestureRecognizer *)gr {
     UIViewController *vc = self.affordanceVC;
-    UIView *host = gr.view;
-    if (!vc || !host) return NO;
-    CGPoint p = [gr locationInView:host];
-    CGFloat maxY = 44.0;
-    UIWindow *win = host.window;
+    UIView *target = gr.view;
+    if (!vc || !target) return NO;
+    CGPoint p = [gr locationInView:target];
+    CGFloat maxY = 58.0;
+    UIWindow *win = target.window;
     if (win) {
-        CGRect inWin = [host convertRect:host.bounds toView:win];
-        CGFloat safeTop = MAX(host.safeAreaInsets.top, win.safeAreaInsets.top);
+        CGRect inWin = [target convertRect:target.bounds toView:win];
+        CGFloat safeTop = MAX(target.safeAreaInsets.top, win.safeAreaInsets.top);
         if (safeTop < 24.0) safeTop = 26.0;
-        if (inWin.origin.y < safeTop) maxY = (safeTop - inWin.origin.y) + 42.0;
+        if (inWin.origin.y < safeTop) maxY = (safeTop - inWin.origin.y) + 46.0;
     }
     if (p.y < 0.0 || p.y > maxY) return NO;
     UIView *wrapper = objc_getAssociatedObject(vc, kBP27ControlsWrapperKey);
-    if (wrapper && !wrapper.hidden && CGRectContainsPoint(CGRectInset(wrapper.frame, -8.0, -8.0), p)) {
-        return NO;
+    if (wrapper && !wrapper.hidden && wrapper.superview) {
+        CGRect wInTarget = [wrapper convertRect:wrapper.bounds toView:target];
+        if (CGRectContainsPoint(CGRectInset(wInTarget, -8.0, -8.0), p)) {
+            return NO;
+        }
+    }
+    return YES;
+}
+- (BOOL)gestureRecognizer:(UIGestureRecognizer *)gr shouldReceiveTouch:(UITouch *)touch {
+    UIView *target = gr.view;
+    if (!target) return NO;
+    CGPoint p = [touch locationInView:target];
+    CGFloat maxY = 58.0;
+    UIWindow *win = target.window;
+    if (win) {
+        CGRect inWin = [target convertRect:target.bounds toView:win];
+        CGFloat safeTop = MAX(target.safeAreaInsets.top, win.safeAreaInsets.top);
+        if (safeTop < 24.0) safeTop = 26.0;
+        if (inWin.origin.y < safeTop) maxY = (safeTop - inWin.origin.y) + 46.0;
+    }
+    if (p.y < 0.0 || p.y > maxY) return NO;
+    UIViewController *vc = self.affordanceVC;
+    UIView *wrapper = vc ? objc_getAssociatedObject(vc, kBP27ControlsWrapperKey) : nil;
+    if (wrapper && !wrapper.hidden && wrapper.superview) {
+        CGRect wInTarget = [wrapper convertRect:wrapper.bounds toView:target];
+        if (CGRectContainsPoint(CGRectInset(wInTarget, -8.0, -8.0), p)) {
+            return NO;
+        }
     }
     return YES;
 }
@@ -286,6 +321,7 @@ shouldRecognizeSimultaneouslyWithGestureRecognizer:(UIGestureRecognizer *)other 
     if (!BP27_SwitchEnabled("top_affordance") || BP27_CurrentLiveMode() == BP27WindowingModeOff) return;
     if (!CFPreferencesGetAppBooleanValue(CFSTR("SBFlexibleWindowingDoubleTapTopOfWindowToZoomEnabled"),
                                          CFSTR("com.apple.springboard"), NULL)) return;
+    BP27_Log("topaff", @"double-tap top of window -> _maximizationAction (view=%@)", NSStringFromClass(gr.view.class));
     if (self.affordanceVC) bp27_fire_ui_action(self.affordanceVC, "_maximizationAction");
 }
 - (void)windowControlsViewController:(BP27WindowControlsViewController *)controller didSelectTilingZone:(BP27TilingZone)zone {
@@ -294,26 +330,104 @@ shouldRecognizeSimultaneouslyWithGestureRecognizer:(UIGestureRecognizer *)other 
 }
 @end
 
-// Always clear the status bar clock (top ~24-28pt) when the window sits at the top edge of the screen.
-static CGFloat bp27_safe_top_offset(UIView *host) {
+// Exact 27.3.1 SBSwitcherWindowingSettings offsets (24C101 @ 0x22ac2f978..0x22ac2f990):
+//   windowControlsInlineLeadingEdgeOffset          = 21.0
+//   windowControlsInlineTopNoSafeAreaEdgeOffset    = 11.0 (inline in status/menu bar)
+//   windowControlsInlineTopWithSafeAreaEdgeOffset  = 11.0 (below status bar on floating window)
+//   windowControlsHorizontalSafeAreaPadding        = 51.0 (22a80b8f0 @ 0x22af66298)
+static const CGFloat kBP27WCInlineLeading = 21.0;
+static const CGFloat kBP27WCInlineTop     = 11.0;
+static const CGFloat kBP27WCPillHeight    = 22.0;
+
+static void bp27_refresh_status_bar_avoidance(void) {
+    if (gAvoidanceRefreshPending) return;
+    // Never touch SBWindowSceneStatusBarManager synchronously inside layout/setHidden or before a scene exists.
+    if ([UIApplication sharedApplication].connectedScenes.count == 0) return;
+    if (!gStatusBarAvoidanceActive && (!gLiveAffordances || gLiveAffordances.count == 0)) return;
+    gAvoidanceRefreshPending = YES;
+    dispatch_async(dispatch_get_main_queue(), ^{
+        gAvoidanceRefreshPending = NO;
+        BOOL anyUnderlap = NO;
+        CGFloat barH = 24.0;
+        if (bp27_should_show_traffic_lights() && gLiveAffordances) {
+            for (UIViewController *vc in gLiveAffordances.allObjects) {
+                UIView *wrapper = objc_getAssociatedObject(vc, kBP27ControlsWrapperKey);
+                NSNumber *u = objc_getAssociatedObject(vc, kBP27UnderlapsSBKey);
+                if (u.boolValue && wrapper && !wrapper.hidden && wrapper.alpha > 0.05 && wrapper.superview && wrapper.window) {
+                    anyUnderlap = YES;
+                    UIWindow *w = wrapper.window;
+                    if (w.safeAreaInsets.top >= 20.0) barH = w.safeAreaInsets.top;
+                    break;
+                }
+            }
+        }
+        CGFloat wantW = anyUnderlap ? 74.0 : 0.0;
+        if (gStatusBarAvoidanceActive == anyUnderlap && fabs(gStatusBarAvoidanceWidth - wantW) < 0.5) {
+            return;
+        }
+        Class mgrCls = objc_getClass("SBWindowSceneStatusBarManager");
+        SEL sharedSel = NSSelectorFromString(@"windowSceneStatusBarManagerForEmbeddedDisplay");
+        SEL setSel = NSSelectorFromString(@"setAvoidanceFrame:reason:statusBar:animationSettings:");
+        if (!mgrCls || ![mgrCls respondsToSelector:sharedSel]) return;
+        id mgr = ((id (*)(id, SEL))objc_msgSend)(mgrCls, sharedSel);
+        if (!mgr || ![mgr respondsToSelector:setSel]) return;
+        gStatusBarAvoidanceActive = anyUnderlap;
+        gStatusBarAvoidanceWidth = wantW;
+        CGRect frame = anyUnderlap ? CGRectMake(0.0, 0.0, wantW, barH) : CGRectZero;
+        ((void (*)(id, SEL, CGRect, id, id, id))objc_msgSend)(mgr, setSel, frame, @"BP27WindowControls", nil, nil);
+        BP27_DebugLog("topaff", @"status bar avoidance -> (%.0f,%.0f %.0fx%.0f)",
+                      frame.origin.x, frame.origin.y, frame.size.width, frame.size.height);
+    });
+}
+
+static BOOL bp27_is_system_status_bar_hidden(void) {
+    if ([UIApplication sharedApplication].connectedScenes.count == 0) return NO;
+    Class mgrCls = objc_getClass("SBWindowSceneStatusBarManager");
+    SEL sharedSel = NSSelectorFromString(@"windowSceneStatusBarManagerForEmbeddedDisplay");
+    if (!mgrCls || ![mgrCls respondsToSelector:sharedSel]) return NO;
+    id mgr = ((id (*)(id, SEL))objc_msgSend)(mgrCls, sharedSel);
+    SEL hidSel = NSSelectorFromString(@"isStatusBarEffectivelyHidden");
+    if (mgr && [mgr respondsToSelector:hidSel]) {
+        return ((BOOL (*)(id, SEL))objc_msgSend)(mgr, hidSel);
+    }
+    return NO;
+}
+
+static CGFloat bp27_safe_top_offset(UIView *host, BOOL *outUnderlapsSB) {
     UIWindow *win = host.window;
-    if (!win) return 28.0;
+    if (!win) {
+        if (outUnderlapsSB) *outUnderlapsSB = NO;
+        return kBP27WCInlineTop;
+    }
     CGRect inWin = [host convertRect:host.bounds toView:win];
     CGFloat safeTop = MAX(host.safeAreaInsets.top, win.safeAreaInsets.top);
-    if (safeTop < 24.0) safeTop = 26.0;
-    if (inWin.origin.y < safeTop) {
-        return (safeTop - inWin.origin.y) + 2.0;
+    if (safeTop < 20.0) safeTop = 24.0;
+    // Matches 27.3.1 SBSafeAreaResolverUtility: underlapsStatusBar when window frame intersects [0,0,W,topInset].
+    BOOL underlaps = (inWin.origin.y < safeTop - 1.0);
+    if (outUnderlapsSB) *outUnderlapsSB = underlaps;
+    if (underlaps) {
+        // Place traffic lights right INSIDE the status bar band (never pushed down onto Edit / sidebar buttons).
+        CGFloat targetInWinY = MAX(1.0, round((safeTop - kBP27WCPillHeight) * 0.5));
+        return MAX(0.0, targetInWinY - inWin.origin.y);
     }
-    return 10.0;
+    return kBP27WCInlineTop;
 }
 
 static void bp27_attach_wrapper_to_host(UIViewController *vc, BP27WindowControlsWrapperView *wrapper, UIView *host) {
-    CGFloat wantTop = bp27_safe_top_offset(host);
+    BOOL underlaps = NO;
+    CGFloat wantTop = bp27_safe_top_offset(host, &underlaps);
+    objc_setAssociatedObject(vc, kBP27UnderlapsSBKey, @(underlaps), OBJC_ASSOCIATION_COPY_NONATOMIC);
+    BOOL rtl = ([UIApplication sharedApplication].userInterfaceLayoutDirection == UIUserInterfaceLayoutDirectionRightToLeft);
+    CGFloat wantLead = rtl ? -kBP27WCInlineLeading : kBP27WCInlineLeading;
     UIView *curHost = objc_getAssociatedObject(vc, kBP27WrapperHostKey);
     if (curHost == host && wrapper.superview == host) {
         NSLayoutConstraint *topC = objc_getAssociatedObject(vc, kBP27WrapperTopConstraint);
+        NSLayoutConstraint *leadC = objc_getAssociatedObject(vc, kBP27WrapperLeadingC);
         if (topC && fabs(topC.constant - wantTop) > 0.5) {
             topC.constant = wantTop;
+        }
+        if (leadC && fabs(leadC.constant - wantLead) > 0.5) {
+            leadC.constant = wantLead;
         }
         return;
     }
@@ -325,10 +439,9 @@ static void bp27_attach_wrapper_to_host(UIViewController *vc, BP27WindowControls
     [host addSubview:wrapper];
     [host bringSubviewToFront:wrapper];
 
-    BOOL rtl = ([UIApplication sharedApplication].userInterfaceLayoutDirection == UIUserInterfaceLayoutDirectionRightToLeft);
     NSLayoutConstraint *hPin = rtl
-        ? [wrapper.trailingAnchor constraintEqualToAnchor:host.trailingAnchor constant:-14.0]
-        : [wrapper.leadingAnchor constraintEqualToAnchor:host.leadingAnchor constant:14.0];
+        ? [wrapper.trailingAnchor constraintEqualToAnchor:host.trailingAnchor constant:wantLead]
+        : [wrapper.leadingAnchor constraintEqualToAnchor:host.leadingAnchor constant:wantLead];
     NSLayoutConstraint *vPin = [wrapper.topAnchor constraintEqualToAnchor:host.topAnchor constant:wantTop];
     NSArray<NSLayoutConstraint *> *constraints = @[
         hPin,
@@ -338,6 +451,7 @@ static void bp27_attach_wrapper_to_host(UIViewController *vc, BP27WindowControls
     ];
     [NSLayoutConstraint activateConstraints:constraints];
     objc_setAssociatedObject(vc, kBP27WrapperConstraintsKey, constraints, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    objc_setAssociatedObject(vc, kBP27WrapperLeadingC, hPin, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     objc_setAssociatedObject(vc, kBP27WrapperTopConstraint, vPin, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     objc_setAssociatedObject(vc, kBP27WrapperHostKey, host, OBJC_ASSOCIATION_ASSIGN);
 }
@@ -396,12 +510,18 @@ static void bp27_sync_traffic_lights(UIViewController *vc) {
     bp27_set_stock_pill_hidden(vc, YES);
 
     BOOL hidden = bp27_is_affordance_hidden(vc);
+    BOOL underlaps = [objc_getAssociatedObject(vc, kBP27UnderlapsSBKey) boolValue];
+    // Coordinate full-screen traffic lights with status bar auto-hide (27.3.1 SBSafeAreaResolverUtility / SBAffordancePresenceController).
+    if (!hidden && underlaps && bp27_is_system_status_bar_hidden()) {
+        hidden = YES;
+    }
     if (hidden) {
         bp27_hide_and_reset_wrapper(vc, NO);
     } else if (wrapper.hidden || wrapper.alpha < 0.99) {
         wrapper.hidden = NO;
         wrapper.alpha = 1.0;
     }
+    bp27_refresh_status_bar_avoidance();
 
     BP27WindowControlsViewController *controls = objc_getAssociatedObject(vc, kBP27ControlsVCKey);
     if (controls) {
@@ -430,13 +550,22 @@ static void bp27_sync_traffic_lights(UIViewController *vc) {
     }
 
     // Wire real 27.3.1 SBFlexibleWindowingDoubleTapTopOfWindowToZoomEnabled across the full top strip
-    // of host (vc.view itself is only the tiny stock centered pill rect).
+    // of SBMedusaDecoratedDeviceApplicationSceneViewController.view (delegate) or host as fallback,
+    // because vc.view / its direct superview may only cover the pill or sit behind the scene view.
+    UIView *dtTarget = host;
+    id vcDelegate = [vc respondsToSelector:@selector(delegate)] ? ((id (*)(id, SEL))objc_msgSend)(vc, @selector(delegate)) : nil;
+    if ([vcDelegate isKindOfClass:[UIViewController class]]) {
+        UIViewController *dvc = (UIViewController *)vcDelegate;
+        if (dvc.isViewLoaded && dvc.view && dvc.view.window) {
+            dtTarget = dvc.view;
+        }
+    }
     BOOL wantDoubleTap = BP27_SwitchEnabled("top_affordance") &&
                          (BP27_CurrentLiveMode() != BP27WindowingModeOff) &&
                          CFPreferencesGetAppBooleanValue(CFSTR("SBFlexibleWindowingDoubleTapTopOfWindowToZoomEnabled"),
                                                          CFSTR("com.apple.springboard"), NULL);
     UITapGestureRecognizer *dt = objc_getAssociatedObject(vc, kBP27DoubleTapKey);
-    if (wantDoubleTap && (!dt || dt.view != host)) {
+    if (wantDoubleTap && (!dt || dt.view != dtTarget)) {
         if (dt && dt.view) [dt.view removeGestureRecognizer:dt];
         BP27TopAffordanceControlsBridge *bridge = objc_getAssociatedObject(vc, kBP27BridgeKey);
         if (!bridge) {
@@ -449,8 +578,11 @@ static void bp27_sync_traffic_lights(UIViewController *vc) {
         dt.cancelsTouchesInView = NO;
         dt.delaysTouchesBegan = NO;
         dt.delegate = bridge;
-        [host addGestureRecognizer:dt];
+        [dtTarget addGestureRecognizer:dt];
         objc_setAssociatedObject(vc, kBP27DoubleTapKey, dt, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+        BP27_DebugLog("topaff", @"attached double-tap zoom recognizer to %@ (bounds=%.0fx%.0f host=%@)",
+                      NSStringFromClass(dtTarget.class), dtTarget.bounds.size.width, dtTarget.bounds.size.height,
+                      NSStringFromClass(host.class));
     }
     if (dt && dt.enabled != wantDoubleTap) {
         dt.enabled = wantDoubleTap;

@@ -924,6 +924,22 @@ static CGRect bp27_clamp_frame(CGRect frame, CGRect bounds, double minW, double 
     if (outMask) *outMask = (NSInteger)mask;
     return item;
 }
+// Exact 7-arg selector called by lifted 27.3.1 bp27_al_snapPositionIfNecessary (BP27AutoLayoutLift.gen.c:1310).
+- (NSInteger)_snapPositionOfItem:(BP27AutoLayoutItem *)item
+                          toRect:(CGRect)rect
+                         inSpace:(BP27AutoLayoutSpace *)space
+         autoLayoutConfiguration:(BP27WindowingConfig *)config
+               considerAdjacency:(BOOL)adjacency
+                snappedEdgesMask:(NSInteger)existingMask
+         itemForPotentialPairing:(nullable id)pairingItem {
+    (void)space; (void)pairingItem;
+    if (!item || !config) return existingMask;
+    return (NSInteger)[self _snapPositionOfItem:item
+                                         toRect:rect
+                                         config:config
+                                      adjacency:adjacency
+                                       existing:(BP27SnappedEdge)existingMask];
+}
 - (BP27AutoLayoutItem *)_snapSizeOfItem:(BP27AutoLayoutItem *)item
                      ifNecessaryForSpace:(BP27AutoLayoutSpace *)space
                            configuration:(BP27WindowingConfig *)config

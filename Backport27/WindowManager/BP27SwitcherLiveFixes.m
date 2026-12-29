@@ -32,6 +32,7 @@ extern BP27FlexibleWindowingAutoLayoutController *BP27_SharedLayoutController(vo
 extern BP27WindowingSwitcherPersonality *BP27_SharedPersonality(void);
 extern const char *bp27_autolayout_preflight_all(void);
 extern id BP27_ApplyLiveAutoLayoutToModel(id model, CGRect containerBounds, id draggingItem, BOOL liftReady);
+extern BOOL BP27_HasActiveTiledZone(void);
 typedef struct { double x, y, w, h; } BP27LiftRect;
 extern BP27LiftRect bp27_al_stageAreaForBoundingBox(uint64_t self_, uint64_t cmd_, uint64_t space_, uint64_t slideOver_,
                                                     double bx, double by, double bw, double bh, double stripW);
@@ -53,6 +54,9 @@ static IMP gOrigTransWillBegin;
 static IMP gOrigTransDidEnd;
 static IMP gOrigHandleTimer;
 static IMP gOrigIconZoomAnchor;
+static IMP gOrigIconZoomBlur;
+static Class gIconZoomSuper;
+static IMP gOrigHorizCenterModel;
 static IMP gOrigWindowDeleteDidEnd;
 static Class gWindowDeleteSuperClass;
 static IMP gOrigContainerPrepareReuse;
@@ -440,6 +444,38 @@ static CGPoint bp27_iconZoomAnchorForIndex(id self, SEL _cmd, NSUInteger index) 
     CGFloat ay = (0.5 * full.size.height) / frame.size.height;
     if (!isfinite(ax) || !isfinite(ay) || ax < 0.05 || ax > 0.95 || ay < 0.05 || ay > 0.95) return orig;
     return CGPointMake(ax, ay);
+}
+
+// Fixes 1-frame unblurred Home Screen flash on Yellow Minimize (v2_ymin_zoom #08 @ 299.5ms):
+// SBFullScreenToHomeIconZoomSwitcherModifier inherits homeScreenBackdropBlurProgress, which briefly
+// reports 0.0 during prepare phase before the icon zoom shrink commits.
+static double bp27_iconZoomBackdropBlur(id self, SEL _cmd) {
+    double orig = 0.0;
+    if (gOrigIconZoomBlur) {
+        orig = ((double (*)(id, SEL))gOrigIconZoomBlur)(self, _cmd);
+    } else if (gIconZoomSuper) {
+        struct objc_super sup = { self, gIconZoomSuper };
+        orig = ((double (*)(struct objc_super *, SEL))objc_msgSendSuper)(&sup, _cmd);
+    }
+    if (BP27_SwitchEnabled("window_manager") && BP27_SwitchEnabled("switcher_animations") &&
+        BP27_CurrentLiveMode() != BP27WindowingModeOff) {
+        SEL phSel = @selector(transitionPhase);
+        if ([self respondsToSelector:phSel]) {
+            unsigned long long phase = ((unsigned long long (*)(id, SEL))objc_msgSend)(self, phSel);
+            if (phase <= 1) return 1.0;
+        }
+    }
+    return orig;
+}
+
+// Fixes 16.0 forcibly re-centering tiled windows (Right Half stayed centered at x=328) and lets
+// Windowed Apps keep free-form horizontal placement like iPadOS 27.3.1.
+static void bp27_horizontallyCenterModel(id self, SEL _cmd, id model) {
+    if (BP27_SwitchEnabled("window_manager") &&
+        (BP27_HasActiveTiledZone() || BP27_CurrentLiveMode() == BP27WindowingModeWindowed)) {
+        return;
+    }
+    ((void (*)(id, SEL, id))gOrigHorizCenterModel)(self, _cmd, model);
 }
 
 // Fixes 16.0 stuck whole-window blur after Close + reopen (AUDIT-BLUR-0.6.3):
@@ -1028,6 +1064,11 @@ void BP27_RegisterSwitcherLiveFixes(void) {
                                "@@:@{CGRect={CGPoint=dd}{CGSize=dd}}@@@", &gOrigModelForPreferred);
             BP27_Log("livewm", @"hooked SBChamoisOverlappingController (wired live to BP27FlexibleLayout)");
         }
+        SEL sHCenter = NSSelectorFromString(@"_horizontallyCenterModel:");
+        if (class_getInstanceMethod(overlapCls, sHCenter)) {
+            BP27_ReplaceMethod(overlapCls, sHCenter, (IMP)bp27_horizontallyCenterModel, "v@:@", &gOrigHorizCenterModel);
+            BP27_Log("livewm", @"hooked SBChamoisOverlappingController _horizontallyCenterModel: (tiled/Windowed pin fix)");
+        }
     }
 
     Class swDefs = objc_getClass("SBAppSwitcherDefaults");
@@ -1082,6 +1123,23 @@ void BP27_RegisterSwitcherLiveFixes(void) {
             BP27_ReplaceMethod(iconZoom, sAnchor, (IMP)bp27_iconZoomAnchorForIndex, "{CGPoint=dd}@:Q", &gOrigIconZoomAnchor);
             BP27_Log("livewm", @"hooked SBFullScreenToHomeIconZoomSwitcherModifier anchorPointForIndex: (centered zoom pivot fix)");
         }
+        SEL sBlur = NSSelectorFromString(@"homeScreenBackdropBlurProgress");
+        unsigned int mCount = 0;
+        Method *mlist = class_copyMethodList(iconZoom, &mCount);
+        BOOL ownBlur = NO;
+        if (mlist) {
+            for (unsigned int i = 0; i < mCount; i++) {
+                if (sel_isEqual(method_getName(mlist[i]), sBlur)) { ownBlur = YES; break; }
+            }
+            free(mlist);
+        }
+        if (ownBlur) {
+            BP27_ReplaceMethod(iconZoom, sBlur, (IMP)bp27_iconZoomBackdropBlur, "d@:", &gOrigIconZoomBlur);
+        } else {
+            gIconZoomSuper = class_getSuperclass(iconZoom);
+            class_addMethod(iconZoom, sBlur, (IMP)bp27_iconZoomBackdropBlur, "d@:");
+        }
+        BP27_Log("livewm", @"hooked SBFullScreenToHomeIconZoomSwitcherModifier homeScreenBackdropBlurProgress (Yellow Minimize flash fix)");
     }
 
     Class winDel = objc_getClass("SBWindowDeleteSwitcherModifier");
