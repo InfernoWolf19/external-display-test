@@ -812,6 +812,15 @@
   "subject": "Backport27 Waves 5-6: lift 45 TopAffordance/MenuBar methods (9 live hooks, 6/6 Unicorn), verify zero dead toggles",
   "version": "0.1.0+44.ce80aa5"
  },
+ "com.infernowolf19.backport27:0.1.0+45.27be7eb": {
+  "date": "2026-12-29T03:56:46Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+45.27be7eb_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 45,
+  "sha": "27be7ebf17ccf860f32fb241f6b1fca62979a50c",
+  "subject": "Backport27 Waves 7-8: lift Display/Focus (14m, 3/3 Unicorn) & PiP/Overlays (70m, 15/15 Unicorn, 51 live hooks), final parity matrix",
+  "version": "0.1.0+45.27be7eb"
+ },
  "com.infernowolf19.backport27:0.1.0+5.ba9f4be": {
   "date": "2026-12-28T23:21:49Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+5.ba9f4be_iphoneos-arm64.deb",
