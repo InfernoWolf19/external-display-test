@@ -641,6 +641,15 @@
   "subject": "Backport27: wire Move to Display, live Double-Tap to Zoom, and centered home-icon zoom pivot fix",
   "version": "0.1.0+26.4d0d99f"
  },
+ "com.infernowolf19.backport27:0.1.0+27.7828cc1": {
+  "date": "2026-12-29T00:47:23Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+27.7828cc1_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 27,
+  "sha": "7828cc1691be471dc0aa7ce53f3badc6ee1751c4",
+  "subject": "Backport27 Phase 0: full a2c27 recompiler, Slide v5 resolver, selmap/ivarmap, bodydiff27, and docs",
+  "version": "0.1.0+27.7828cc1"
+ },
  "com.infernowolf19.backport27:0.1.0+3.500ac47": {
   "date": "2026-12-28T23:14:21Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+3.500ac47_iphoneos-arm64.deb",
