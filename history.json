@@ -479,15 +479,6 @@
   "subject": "DELTA-SWEEP Pass 9: the 2239 SpringBoard methods that exist only in 16.2 (1577 relevant): verdicts PORTED / NEEDED / CHAIN / UNREACHED / NOCALLER with the caller scan",
   "version": "0.7.9+415.85c4342"
  },
- "com.infernowolf19.backport27:0.1.0+19.6b8ffc9": {
-  "date": "2026-12-29T00:15:15Z",
-  "file": "debs/com.infernowolf19.backport27_0.1.0+19.6b8ffc9_iphoneos-arm64.deb",
-  "package": "com.infernowolf19.backport27",
-  "run": 19,
-  "sha": "6b8ffc9bcb669c082c645d3e2dd60e8c4f5c8660",
-  "subject": "Backport27: add verified 27.3.1 snap-padding, corner radius, and pair-resize defaults",
-  "version": "0.1.0+19.6b8ffc9"
- },
  "com.infernowolf19.backport27:0.1.0+20.ba68bb2": {
   "date": "2026-12-29T00:20:52Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+20.ba68bb2_iphoneos-arm64.deb",
@@ -1018,5 +1009,14 @@
   "sha": "9e30167a1cbce29df0b759ca6528d6381a562a8e",
   "subject": "Fix Portrait Recent Apps strip (prefersStripHidden), live isZoomed sync, keyboard dismiss on Add/Close/Minimize, and CE2H prepare/slide-out",
   "version": "0.1.0+79.9e30167"
+ },
+ "com.infernowolf19.backport27:0.1.0+80.461a293": {
+  "date": "2026-12-30T03:42:39Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+80.461a293_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 80,
+  "sha": "461a29365a68b73097f6f959d97068ed21b6b6fa",
+  "subject": "Fix live SBMenuBarManager (SGM activation, anchored popovers, localized names, dismiss), clean CE2H revert, and 350ms SB avoidance refresh",
+  "version": "0.1.0+80.461a293"
  }
 }
