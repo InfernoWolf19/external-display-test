@@ -479,15 +479,6 @@
   "subject": "DELTA-SWEEP Pass 9: the 2239 SpringBoard methods that exist only in 16.2 (1577 relevant): verdicts PORTED / NEEDED / CHAIN / UNREACHED / NOCALLER with the caller scan",
   "version": "0.7.9+415.85c4342"
  },
- "com.infernowolf19.backport27:0.1.0+23.b530f3c": {
-  "date": "2026-12-29T00:33:08Z",
-  "file": "debs/com.infernowolf19.backport27_0.1.0+23.b530f3c_iphoneos-arm64.deb",
-  "package": "com.infernowolf19.backport27",
-  "run": 23,
-  "sha": "b530f3c3bd0aed90abcf62e40b85b788abea6e9f",
-  "subject": "Backport27: fix Zoom/Unzoom title lag, recycled resize-grabber auto-hide, and snapshot cache disconnect crash",
-  "version": "0.1.0+23.b530f3c"
- },
  "com.infernowolf19.backport27:0.1.0+24.3522921": {
   "date": "2026-12-29T00:33:52Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+24.3522921_iphoneos-arm64.deb",
@@ -1018,5 +1009,14 @@
   "sha": "1cdf18e8470680e2b525afc008bc77e75b72ba17",
   "subject": "Fix MenuBar gating/auto-dismiss, menu tile blink, CE transitions, and anchorPointForIndex crash",
   "version": "0.1.0+83.1cdf18e"
+ },
+ "com.infernowolf19.backport27:0.1.0+84.26272d1": {
+  "date": "2026-12-30T12:37:07Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+84.26272d1_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 84,
+  "sha": "26272d157690f80f385e936a2602acac0c1f4d10",
+  "subject": "Fix CE *ForIndex: NSNotFound crash family and Add Another Window um=4 Home flash",
+  "version": "0.1.0+84.26272d1"
  }
 }
