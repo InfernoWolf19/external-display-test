@@ -479,15 +479,6 @@
   "subject": "DELTA-SWEEP Pass 9: the 2239 SpringBoard methods that exist only in 16.2 (1577 relevant): verdicts PORTED / NEEDED / CHAIN / UNREACHED / NOCALLER with the caller scan",
   "version": "0.7.9+415.85c4342"
  },
- "com.infernowolf19.backport27:0.1.0+26.4d0d99f": {
-  "date": "2026-12-29T00:36:16Z",
-  "file": "debs/com.infernowolf19.backport27_0.1.0+26.4d0d99f_iphoneos-arm64.deb",
-  "package": "com.infernowolf19.backport27",
-  "run": 26,
-  "sha": "4d0d99fd5b6fa46b0a579a05206704fdba729afc",
-  "subject": "Backport27: wire Move to Display, live Double-Tap to Zoom, and centered home-icon zoom pivot fix",
-  "version": "0.1.0+26.4d0d99f"
- },
  "com.infernowolf19.backport27:0.1.0+27.7828cc1": {
   "date": "2026-12-29T00:47:23Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+27.7828cc1_iphoneos-arm64.deb",
@@ -1018,5 +1009,14 @@
   "sha": "89f361a912f05806f3be7e0cc167e1a544cc9bc4",
   "subject": "Backport27: 31/31 CE OOB guards, 20 CALLMSG/CALLSUPER ABI fixes, live sbHidden + 27.3.1 HomeGrabber auto-hide",
   "version": "0.1.0+86.89f361a"
+ },
+ "com.infernowolf19.backport27:0.1.0+87.8ae552a": {
+  "date": "2026-12-30T14:09:57Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+87.8ae552a_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 87,
+  "sha": "8ae552aef9ab71b7738acfdfde33713d7b8b723c",
+  "subject": "Backport27: suppress 8pt dockH launch bounce, fix global status-bar legibility & FS pill delay, catch 2 goto CALLSUPER ABI bugs",
+  "version": "0.1.0+87.8ae552a"
  }
 }
