@@ -2,6 +2,7 @@
 // SWKWindowControlsViewController backed by BP27WindowControlsView (exact 27.3.1 springs & hover/glyph morphing)
 // and SBWindowControlsWrapperView (pass-through hit-testing).
 
+#import "Compat/BP27Compat.h"
 #import "WindowControls/BP27WindowControls.h"
 
 extern void BP27_LiftRegisterClassAlias(NSString *name27, Class targetCls) __attribute__((weak_import));
@@ -36,7 +37,19 @@ extern void BP27_LiftRegisterClassAlias(NSString *name27, Class targetCls) __att
         return NO;
     }
     CGPoint local = [self convertPoint:point toView:_windowControlsView];
-    return [_windowControlsView pointInside:local withEvent:event];
+    BOOL hit = [_windowControlsView pointInside:local withEvent:event];
+    if (hit || (point.x >= -20.0 && point.x <= 150.0 && point.y >= -20.0 && point.y <= 80.0)) {
+        static CFAbsoluteTime sLastPI;
+        CFAbsoluteTime now = CFAbsoluteTimeGetCurrent();
+        if (hit || now - sLastPI > 0.25) {
+            sLastPI = now;
+            BP27_DebugLog("wc", @"wrapper.pointInside (%.1f,%.1f) -> %d wf=%.0f,%.0f %.0fx%.0f sup=%@",
+                     point.x, point.y, hit ? 1 : 0,
+                     self.frame.origin.x, self.frame.origin.y, self.frame.size.width, self.frame.size.height,
+                     self.superview ? NSStringFromClass(self.superview.class) : @"nil");
+        }
+    }
+    return hit;
 }
 
 @end
@@ -172,9 +185,10 @@ extern void BP27_LiftRegisterClassAlias(NSString *name27, Class targetCls) __att
     return [self tilingMenu];
 }
 
-- (UIAction *)_tileAction:(NSString *)title symbol:(NSString *)symbol zone:(BP27TilingZone)zone {
+- (UIAction *)_tileAction:(NSString *)title symbol:(NSString *)symbol fallback:(nullable NSString *)fallback zone:(BP27TilingZone)zone {
     __weak typeof(self) weakSelf = self;
     UIImage *img = [UIImage systemImageNamed:symbol];
+    if (!img && fallback) img = [UIImage systemImageNamed:fallback];
     return [UIAction actionWithTitle:title image:img identifier:nil handler:^(__kindof UIAction *action) {
         (void)action;
         __strong typeof(weakSelf) s = weakSelf;
@@ -186,23 +200,25 @@ extern void BP27_LiftRegisterClassAlias(NSString *name27, Class targetCls) __att
 
 - (UIMenu *)tilingMenu {
     UIMenu *halves = [UIMenu menuWithTitle:@"Halves" image:nil identifier:nil options:UIMenuOptionsDisplayInline children:@[
-        [self _tileAction:@"Left Half"   symbol:@"rectangle.lefthalf.filled"   zone:BP27TilingZoneLeftHalf],
-        [self _tileAction:@"Right Half"  symbol:@"rectangle.righthalf.filled"  zone:BP27TilingZoneRightHalf],
-        [self _tileAction:@"Top Half"    symbol:@"rectangle.tophalf.filled"    zone:BP27TilingZoneTopHalf],
-        [self _tileAction:@"Bottom Half" symbol:@"rectangle.bottomhalf.filled" zone:BP27TilingZoneBottomHalf],
+        [self _tileAction:@"Left Half"   symbol:@"rectangle.lefthalf.filled"   fallback:nil zone:BP27TilingZoneLeftHalf],
+        [self _tileAction:@"Right Half"  symbol:@"rectangle.righthalf.filled"  fallback:nil zone:BP27TilingZoneRightHalf],
+        [self _tileAction:@"Top Half"    symbol:@"rectangle.tophalf.filled"    fallback:nil zone:BP27TilingZoneTopHalf],
+        [self _tileAction:@"Bottom Half" symbol:@"rectangle.bottomhalf.filled" fallback:nil zone:BP27TilingZoneBottomHalf],
     ]];
     UIMenu *thirds = [UIMenu menuWithTitle:@"Thirds" image:nil identifier:nil options:UIMenuOptionsDisplayInline children:@[
-        [self _tileAction:@"Left Third"   symbol:@"rectangle.split.3x1" zone:BP27TilingZoneLeftThird],
-        [self _tileAction:@"Center Third" symbol:@"rectangle.center.inset.filled" zone:BP27TilingZoneCenterThird],
-        [self _tileAction:@"Right Third"  symbol:@"rectangle.split.3x1.fill" zone:BP27TilingZoneRightThird],
+        [self _tileAction:@"Left Third"   symbol:@"rectangle.leadingthird.inset.filled"  fallback:@"rectangle.split.3x1"           zone:BP27TilingZoneLeftThird],
+        [self _tileAction:@"Center Third" symbol:@"rectangle.center.inset.filled"        fallback:@"rectangle.split.3x1"           zone:BP27TilingZoneCenterThird],
+        [self _tileAction:@"Right Third"  symbol:@"rectangle.trailingthird.inset.filled" fallback:@"rectangle.split.3x1.fill"      zone:BP27TilingZoneRightThird],
     ]];
     UIMenu *quarters = [UIMenu menuWithTitle:@"Quarters" image:nil identifier:nil options:UIMenuOptionsDisplayInline children:@[
-        [self _tileAction:@"Top Left"     symbol:@"rectangle.split.2x2" zone:BP27TilingZoneTopLeftQuarter],
-        [self _tileAction:@"Top Right"    symbol:@"rectangle.split.2x2" zone:BP27TilingZoneTopRightQuarter],
-        [self _tileAction:@"Bottom Left"  symbol:@"rectangle.split.2x2" zone:BP27TilingZoneBottomLeftQuarter],
-        [self _tileAction:@"Bottom Right" symbol:@"rectangle.split.2x2" zone:BP27TilingZoneBottomRightQuarter],
+        [self _tileAction:@"Top Left"     symbol:@"rectangle.inset.topleft.filled"     fallback:@"rectangle.split.2x2" zone:BP27TilingZoneTopLeftQuarter],
+        [self _tileAction:@"Top Right"    symbol:@"rectangle.inset.topright.filled"    fallback:@"rectangle.split.2x2" zone:BP27TilingZoneTopRightQuarter],
+        [self _tileAction:@"Bottom Left"  symbol:@"rectangle.inset.bottomleft.filled"  fallback:@"rectangle.split.2x2" zone:BP27TilingZoneBottomLeftQuarter],
+        [self _tileAction:@"Bottom Right" symbol:@"rectangle.inset.bottomright.filled" fallback:@"rectangle.split.2x2" zone:BP27TilingZoneBottomRightQuarter],
     ]];
-    UIAction *full = [self _tileAction:@"Enter Full Screen" symbol:@"arrow.up.left.and.arrow.down.right" zone:BP27TilingZoneFullScreen];
+    UIAction *full = _isZoomed
+        ? [self _tileAction:@"Exit Full Screen"  symbol:@"arrow.down.right.and.arrow.up.left" fallback:nil zone:BP27TilingZoneFullScreen]
+        : [self _tileAction:@"Enter Full Screen" symbol:@"arrow.up.left.and.arrow.down.right" fallback:nil zone:BP27TilingZoneFullScreen];
     NSMutableArray<UIMenuElement *> *items = [NSMutableArray arrayWithObjects:full, halves, thirds, quarters, nil];
     if (_supportsAddWindow) {
         __weak typeof(self) weakSelf = self;

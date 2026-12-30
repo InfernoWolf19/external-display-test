@@ -32,6 +32,10 @@ extern void       bp27_al_updateCompactedFrames(uint64_t a0, uint64_t a1, uint64
 
 static NSString *gLastSig;
 static BOOL gLastChanged;
+static NSDictionary<NSString *, NSValue *> *gLastCenters;
+static NSDictionary<NSString *, NSNumber *> *gLastPartial;
+static NSDictionary<NSString *, NSNumber *> *gLastFull;
+static CGRect gLastBoundingBox;
 static NSString *gTiledBundleID;
 static NSInteger gTiledZone = -1;
 
@@ -48,6 +52,10 @@ void BP27_SetTiledZoneForBundle(NSString *bundleID, NSInteger zone) {
         gTiledZone = zone;
     }
     gLastSig = nil; // Force next auto-layout pass to apply the new zone.
+    gLastCenters = nil;
+    gLastPartial = nil;
+    gLastFull = nil;
+    gLastBoundingBox = CGRectZero;
 }
 
 static BOOL bp27_apply_tiled_zone_center(BP27AutoLayoutItem *item, CGRect containerBounds,
@@ -75,8 +83,19 @@ static BOOL bp27_apply_tiled_zone_center(BP27AutoLayoutItem *item, CGRect contai
         case 12: /* BottomRightQuarter */cx = availX + availW - hw; cy = availY + availH - hh; break;
         default: return NO;
     }
-    cx = MIN(availX + availW - hw, MAX(availX + hw, cx));
-    cy = MIN(availY + availH - hh, MAX(availY + hh, cy));
+    if (item.size.width >= availW) {
+        cx = CGRectGetMidX(containerBounds);
+    } else {
+        cx = MIN(availX + availW - hw, MAX(availX + hw, cx));
+    }
+    if (item.size.height >= availH) {
+        double maxNoTop = containerBounds.size.height - topClear;
+        cy = (topClear > 0.0 && item.size.height <= maxNoTop)
+            ? (containerBounds.origin.y + topClear + hh)
+            : CGRectGetMidY(containerBounds);
+    } else {
+        cy = MIN(availY + availH - hh, MAX(availY + hh, cy));
+    }
     item.position = CGPointMake(round(cx), round(cy));
     return YES;
 }
@@ -130,6 +149,47 @@ id BP27_ApplyLiveAutoLayoutToModel(id model, CGRect containerBounds, id dragging
     }
     if (layoutItems.count == 0) return model;
     if (gLastSig && [gLastSig isEqualToString:sig]) {
+        // Re-apply cached 27.3.1 computed layout onto the fresh SBChamoisOverlappingModel!
+        // Previously returning raw `model` dropped right-edge/corner pinning on Call 2+.
+        if (gLastChanged && gLastCenters.count > 0 &&
+            [model respondsToSelector:@selector(centersForItems)] &&
+            [model respondsToSelector:@selector(setCentersForItems:)]) {
+            NSMutableDictionary *centers = [((NSDictionary *(*)(id, SEL))objc_msgSend)(model, @selector(centersForItems)) mutableCopy];
+            if (centers) {
+                for (NSString *k in gLastCenters) {
+                    id raw = keyToRaw[k];
+                    if (raw) centers[raw] = gLastCenters[k];
+                }
+                ((void (*)(id, SEL, id))objc_msgSend)(model, @selector(setCentersForItems:), centers);
+            }
+        }
+        if (gLastPartial.count > 0 &&
+            [model respondsToSelector:@selector(partiallyOccludedForItems)] &&
+            [model respondsToSelector:@selector(setPartiallyOccludedForItems:)]) {
+            NSMutableDictionary *partial = [((NSDictionary *(*)(id, SEL))objc_msgSend)(model, @selector(partiallyOccludedForItems)) mutableCopy];
+            if (partial) {
+                for (NSString *k in gLastPartial) {
+                    id raw = keyToRaw[k];
+                    if (raw) partial[raw] = gLastPartial[k];
+                }
+                ((void (*)(id, SEL, id))objc_msgSend)(model, @selector(setPartiallyOccludedForItems:), partial);
+            }
+        }
+        if (gLastFull.count > 0 &&
+            [model respondsToSelector:@selector(fullyOccludedForItems)] &&
+            [model respondsToSelector:@selector(setFullyOccludedForItems:)]) {
+            NSMutableDictionary *full = [((NSDictionary *(*)(id, SEL))objc_msgSend)(model, @selector(fullyOccludedForItems)) mutableCopy];
+            if (full) {
+                for (NSString *k in gLastFull) {
+                    id raw = keyToRaw[k];
+                    if (raw) full[raw] = gLastFull[k];
+                }
+                ((void (*)(id, SEL, id))objc_msgSend)(model, @selector(setFullyOccludedForItems:), full);
+            }
+        }
+        if (!CGRectIsEmpty(gLastBoundingBox) && [model respondsToSelector:@selector(setBoundingBox:)]) {
+            ((void (*)(id, SEL, CGRect))objc_msgSend)(model, @selector(setBoundingBox:), gLastBoundingBox);
+        }
         return model;
     }
     gLastSig = [sig copy];
@@ -237,9 +297,15 @@ id BP27_ApplyLiveAutoLayoutToModel(id model, CGRect containerBounds, id dragging
 
     BOOL anyDelta = NO;
     NSMutableString *deltaDesc = [NSMutableString string];
+    NSMutableDictionary<NSString *, NSValue *> *cachedCenters = [NSMutableDictionary dictionaryWithCapacity:layoutItems.count];
+    NSMutableDictionary<NSString *, NSNumber *> *cachedPartial = [NSMutableDictionary dictionaryWithCapacity:layoutItems.count];
+    NSMutableDictionary<NSString *, NSNumber *> *cachedFull = [NSMutableDictionary dictionaryWithCapacity:layoutItems.count];
     for (BP27AutoLayoutItem *li in layoutItems) {
         id raw = keyToRaw[li.identifier];
         if (!raw) continue;
+        cachedCenters[li.identifier] = [NSValue valueWithCGPoint:li.position];
+        cachedPartial[li.identifier] = @(li.isOverlapped);
+        cachedFull[li.identifier] = @(li.isFullyOccluded);
         if (centers) {
             CGPoint origC = ((CGPoint (*)(id, SEL, id))objc_msgSend)(model, @selector(centerForItem:), raw);
             if (fabs(origC.x - li.position.x) > 0.5 || fabs(origC.y - li.position.y) > 0.5) {
@@ -254,6 +320,11 @@ id BP27_ApplyLiveAutoLayoutToModel(id model, CGRect containerBounds, id dragging
         if (partial) partial[raw] = @(li.isOverlapped);
         if (full)    full[raw] = @(li.isFullyOccluded);
     }
+    gLastCenters = [cachedCenters copy];
+    gLastPartial = [cachedPartial copy];
+    gLastFull = [cachedFull copy];
+    gLastBoundingBox = space.boundingBox;
+    gLastChanged = anyDelta;
 
     if (anyDelta && centers && [model respondsToSelector:@selector(setCentersForItems:)]) {
         ((void (*)(id, SEL, id))objc_msgSend)(model, @selector(setCentersForItems:), centers);
@@ -268,8 +339,7 @@ id BP27_ApplyLiveAutoLayoutToModel(id model, CGRect containerBounds, id dragging
         ((void (*)(id, SEL, CGRect))objc_msgSend)(model, @selector(setBoundingBox:), space.boundingBox);
     }
 
-    if (anyDelta || !gLastChanged) {
-        gLastChanged = anyDelta;
+    if (anyDelta) {
         BP27_Log("lift27", @"27.3.1 AutoLayout LIVE (n=%lu occ=%.2f groups=%lu strip=%d dock=%d moved=%d box=%.0f,%.0f %.0fx%.0f)%@",
                  (unsigned long)layoutItems.count, space.occupiedAreaPercentage,
                  (unsigned long)space.groups.count, stripVis ? 1 : 0, dockVis ? 1 : 0,

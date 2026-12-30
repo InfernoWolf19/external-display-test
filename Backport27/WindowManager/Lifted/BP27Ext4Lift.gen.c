@@ -6849,7 +6849,7 @@ uint64_t bp27_ext4_SBReduceMotionHomeGestureSwitcherModifier_handleTransitionEve
     X[1] = (uint64_t)SEL(LIFT27_SELS, 0); CALLMSG(x);
     X[22] = (uint64_t)(X[0]);
     RT_RELEASE(((void *)X[21]));
-    { uint64_t a_ = X[22], b_ = (3LL), r_ = a_ - b_; lift27_set_nzcv_sub64(a_, b_, r_, &N, &Z, &C, &V); }
+    { uint64_t a_ = X[22], b_ = (2LL), r_ = a_ - b_; lift27_set_nzcv_sub64(a_, b_, r_, &N, &Z, &C, &V); }
     if (!C) goto L_22aba22c4;
     X[0] = (uint64_t)(X[19]);
     X[2] = (uint64_t)(uint32_t)(0x1ULL);
@@ -8239,7 +8239,7 @@ uint64_t bp27_ext4_SBTransitionSwitcherModifier_isPreparingLayout(uint64_t a0, u
     X[8] = (uint64_t)((uint64_t)IVOFF(LIFT27_IVS, 0));
     X[8] = (uint64_t)(X[0] + X[8]);
     X[8] = (uint64_t)(LD64(X[8]));
-    { uint64_t a_ = X[8], b_ = (2LL), r_ = a_ - b_; lift27_set_nzcv_sub64(a_, b_, r_, &N, &Z, &C, &V); }
+    { uint64_t a_ = X[8], b_ = (1LL), r_ = a_ - b_; lift27_set_nzcv_sub64(a_, b_, r_, &N, &Z, &C, &V); }
     X[0] = (uint64_t)(uint32_t)((Z) ? 1ULL : 0ULL);
     return X[0];
     return X[0];
@@ -8276,7 +8276,7 @@ uint64_t bp27_ext4_SBTransitionSwitcherModifier_isUpdatingLayout(uint64_t a0, ui
     X[8] = (uint64_t)((uint64_t)IVOFF(LIFT27_IVS, 0));
     X[8] = (uint64_t)(X[0] + X[8]);
     X[8] = (uint64_t)(LD64(X[8]));
-    X[8] = (uint64_t)(X[8] - (3LL));
+    X[8] = (uint64_t)(X[8] - (2LL));
     { uint64_t a_ = X[8], b_ = (2LL), r_ = a_ - b_; lift27_set_nzcv_sub64(a_, b_, r_, &N, &Z, &C, &V); }
     X[0] = (uint64_t)(uint32_t)((!C) ? 1ULL : 0ULL);
     return X[0];
@@ -13717,7 +13717,7 @@ uint64_t bp27_ext4_SBShelfZoomTransitionModifier__isEffectivelyInShelf(uint64_t 
     if (!Z) goto L_22a8674f8;
     X[0] = (uint64_t)(X[19]);
     X[1] = (uint64_t)SEL(LIFT27_SELS, 0); CALLMSG(x);
-    { uint64_t a_ = X[0], b_ = (2LL), r_ = a_ - b_; lift27_set_nzcv_sub64(a_, b_, r_, &N, &Z, &C, &V); }
+    { uint64_t a_ = X[0], b_ = (1LL), r_ = a_ - b_; lift27_set_nzcv_sub64(a_, b_, r_, &N, &Z, &C, &V); }
     X[20] = (uint64_t)(uint32_t)((Z) ? 1ULL : 0ULL);
     X[8] = (uint64_t)(LD64((X[19] + X[21])));
     if (X[8] == 0ULL) goto L_22a867500;
@@ -13730,7 +13730,7 @@ L_22a8674f8:
 L_22a867500:
     X[0] = (uint64_t)(X[19]);
     X[1] = (uint64_t)SEL(LIFT27_SELS, 0); CALLMSG(x);
-    { uint64_t a_ = X[0], b_ = (2LL), r_ = a_ - b_; lift27_set_nzcv_sub64(a_, b_, r_, &N, &Z, &C, &V); }
+    { uint64_t a_ = X[0], b_ = (1LL), r_ = a_ - b_; lift27_set_nzcv_sub64(a_, b_, r_, &N, &Z, &C, &V); }
     X[8] = (uint64_t)(uint32_t)(((C && !Z)) ? 1ULL : 0ULL);
 L_22a867510:
     X[8] = (uint64_t)(uint32_t)((((uint64_t)(uint32_t)X[20])) | (((uint64_t)(uint32_t)X[8])));
@@ -17363,7 +17363,7 @@ double bp27_ext4_SBCrossfadeDosidoSwitcherModifier_opacityForLayoutRole_inAppLay
     X[0] = (uint64_t)(X[22]);
     X[2] = (uint64_t)(X[20]);
     X[1] = (uint64_t)SEL(LIFT27_SELS, 1); CALLMSG(x);
-    { uint64_t a_ = X[23], b_ = (2LL), r_ = a_ - b_; lift27_set_nzcv_sub64(a_, b_, r_, &N, &Z, &C, &V); }
+    { uint64_t a_ = X[23], b_ = (1LL), r_ = a_ - b_; lift27_set_nzcv_sub64(a_, b_, r_, &N, &Z, &C, &V); }
     if ((C && !Z)) goto L_22ab57a20;
     VR[8][0] = DB((double)(1.0)); VR[8][1] = 0ULL;
     if (((((uint64_t)(uint32_t)X[0]) >> 0) & 1ULL) != 0ULL) goto L_22ab57a68;
@@ -17827,7 +17827,7 @@ uint64_t bp27_ext4_SBShelfExpansionSwitcherModifier__isEffectivelyInShelf(uint64
     X[29] = (uint64_t)(X[31] + (16LL));
     X[19] = (uint64_t)(X[0]);
     X[1] = (uint64_t)SEL(LIFT27_SELS, 0); CALLMSG(x);
-    { uint64_t a_ = X[0], b_ = (2LL), r_ = a_ - b_; lift27_set_nzcv_sub64(a_, b_, r_, &N, &Z, &C, &V); }
+    { uint64_t a_ = X[0], b_ = (1LL), r_ = a_ - b_; lift27_set_nzcv_sub64(a_, b_, r_, &N, &Z, &C, &V); }
     X[8] = (uint64_t)(uint32_t)((Z) ? 1ULL : 0ULL);
     X[9] = (uint64_t)(0x2724e3000ULL); /* adrp x9 */
     X[9] = (uint64_t)((uint64_t)IVOFF(LIFT27_IVS, 0));
@@ -18825,7 +18825,7 @@ uint64_t bp27_ext4_SBShelfExpansionSwitcherModifier_shouldUpdateAnimatableProper
     { uint64_t a_ = X[31]; ST64(a_, X[29]); ST64(a_ + 8, X[30]); }
     X[29] = (uint64_t)(X[31]);
     X[1] = (uint64_t)SEL(LIFT27_SELS, 0); CALLMSG(x);
-    { uint64_t a_ = X[0], b_ = (2LL), r_ = a_ - b_; lift27_set_nzcv_sub64(a_, b_, r_, &N, &Z, &C, &V); }
+    { uint64_t a_ = X[0], b_ = (1LL), r_ = a_ - b_; lift27_set_nzcv_sub64(a_, b_, r_, &N, &Z, &C, &V); }
     X[0] = (uint64_t)(uint32_t)((!Z) ? 1ULL : 0ULL);
     { uint64_t a_ = X[31]; X[29] = (uint64_t)(LD64(a_)); X[30] = (uint64_t)(LD64(a_ + 8)); }
     X[31] = (uint64_t)(X[31] + (16LL));

@@ -46,11 +46,17 @@ static IMP gOrigSBViewInit;
 static IMP gOrigSBViewAvoidance;
 static IMP gOrigSBViewScrollToTop;
 static IMP gOrigDevAppScrollToTop;
+static IMP gOrigCCDidDismiss;
+static IMP gOrigCCDidEndTransition;
+static IMP gOrigCCWillPresent;
+static IMP gOrigLSReallySetLocked;
 static CFAbsoluteTime gLastSBScrollTapTime;
 static CGPoint gLastSBScrollTapPt;
 
 static NSHashTable<UIViewController *> *gLiveAffordances;
 static void bp27_refresh_overlay_window_visibility(void);
+static void bp27_ensure_system_double_tap_registered(void);
+static void bp27_dump_sb_diag(UIViewController *vc, NSString *reason);
 static BOOL bp27_fire_double_tap_zoom_active(NSString *source, CGPoint ptInBar);
 static BOOL bp27_is_closing_suppressed(UIViewController *vc);
 static void bp27_fire_ui_action(UIViewController *vc, const char *ivarName);
@@ -156,16 +162,63 @@ static BOOL bp27_is_double_tap_zoom_enabled(void) {
                                            CFSTR("com.apple.springboard"), NULL) != 0;
 }
 
+static CFAbsoluteTime gLastDoubleTapZoomFire;
+
 static BOOL bp27_toggle_zoom_on_vc(UIViewController *vc, NSString *source) {
     if (!vc) return NO;
+    CFAbsoluteTime now = CFAbsoluteTimeGetCurrent();
+    if (now - gLastDoubleTapZoomFire < 0.55) {
+        BP27_DebugLog("topaff", @"debounced duplicate double-tap zoom (%@ dt=%.0fms)",
+                      source, (now - gLastDoubleTapZoomFire) * 1000.0);
+        return YES;
+    }
+    gLastDoubleTapZoomFire = now;
     BP27_SetTiledZoneForBundle(nil, -1);
     UIAction *act = BP27_GetObjIvar(vc, "_maximizationAction");
     id delegate = [vc respondsToSelector:@selector(delegate)] ? ((id (*)(id, SEL))objc_msgSend)(vc, @selector(delegate)) : nil;
+    id sh = (delegate && [delegate respondsToSelector:@selector(sceneHandle)])
+        ? ((id (*)(id, SEL))objc_msgSend)(delegate, @selector(sceneHandle)) : nil;
+    long long supported = (sh && [sh respondsToSelector:NSSelectorFromString(@"_supportedSizingPolicies")])
+        ? ((long long (*)(id, SEL))objc_msgSend)(sh, NSSelectorFromString(@"_supportedSizingPolicies")) : -1;
+    long long curPolicy = -1;
+    CGSize curSz = CGSizeZero;
+    if (delegate && [delegate respondsToSelector:@selector(view)] && ((UIViewController *)delegate).isViewLoaded) {
+        curSz = ((UIViewController *)delegate).view.bounds.size;
+    }
+    if (sh) {
+        id ws = ([delegate isKindOfClass:[UIViewController class]] && ((UIViewController *)delegate).isViewLoaded && ((UIViewController *)delegate).view.window)
+            ? ((UIViewController *)delegate).view.window.windowScene : nil;
+        if (!ws) {
+            SEL wsSel = NSSelectorFromString(@"_windowScene");
+            ws = (delegate && [delegate respondsToSelector:wsSel]) ? ((id (*)(id, SEL))objc_msgSend)(delegate, wsSel) : nil;
+        }
+        id sc = (ws && [ws respondsToSelector:@selector(switcherController)]) ? ((id (*)(id, SEL))objc_msgSend)(ws, @selector(switcherController)) : nil;
+        id ls = (sc && [sc respondsToSelector:@selector(layoutState)]) ? ((id (*)(id, SEL))objc_msgSend)(sc, @selector(layoutState)) : nil;
+        id al = (ls && [ls respondsToSelector:@selector(appLayout)]) ? ((id (*)(id, SEL))objc_msgSend)(ls, @selector(appLayout)) : nil;
+        SEL diSel = NSSelectorFromString(@"displayItemRepresentation");
+        SEL laSel = NSSelectorFromString(@"layoutAttributesForItem:");
+        id di = [sh respondsToSelector:diSel] ? ((id (*)(id, SEL))objc_msgSend)(sh, diSel) : nil;
+        id la = (al && di && [al respondsToSelector:laSel]) ? ((id (*)(id, SEL, id))objc_msgSend)(al, laSel, di) : nil;
+        if (!la && al && [al respondsToSelector:@selector(allItems)] && [al respondsToSelector:laSel]) {
+            NSArray *items = ((NSArray *(*)(id, SEL))objc_msgSend)(al, @selector(allItems));
+            if (items.count == 1) la = ((id (*)(id, SEL, id))objc_msgSend)(al, laSel, items.firstObject);
+        }
+        if (la && [la respondsToSelector:@selector(sizingPolicy)]) {
+            curPolicy = ((long long (*)(id, SEL))objc_msgSend)(la, @selector(sizingPolicy));
+        }
+        BP27_DebugLog("zoomdiag", @"sh=%d ws=%d sc=%d ls=%d al=%d di=%d la=%d pol=%lld sup=0x%llx",
+                 sh != nil, ws != nil, sc != nil, ls != nil, al != nil, di != nil, la != nil,
+                 curPolicy, (unsigned long long)supported);
+    }
     SEL haSel = NSSelectorFromString(@"_topAffordanceViewController:handleActionType:transitionSource:");
     if (delegate && [delegate respondsToSelector:haSel]) {
-        BP27_Log("topaff", @"double-tap zoom (%@) -> delegate handleActionType:9 (title=%@)",
-                 source, [act respondsToSelector:@selector(title)] ? act.title : @"?");
+        BP27_Log("topaff", @"double-tap zoom (%@) -> delegate handleActionType:9 (title=%@ sup=0x%llx pol=%lld sz=%.0fx%.0f)",
+                 source, [act respondsToSelector:@selector(title)] ? act.title : @"?",
+                 (unsigned long long)supported, curPolicy, curSz.width, curSz.height);
         ((void (*)(id, SEL, id, long long, long long))objc_msgSend)(delegate, haSel, vc, 9LL, 1LL);
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.65 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+            bp27_dump_sb_diag(vc, @"after_dt_zoom");
+        });
         return YES;
     }
     BP27_Log("topaff", @"double-tap zoom (%@) -> _maximizationAction title=%@",
@@ -301,22 +354,28 @@ static void bp27_fire_ui_action(UIViewController *vc, const char *ivarName) {
 @end
 
 static BOOL bp27_zone_norm_rect(BP27TilingZone zone, CGSize *outSize, CGPoint *outCenter) {
-    double x = 0.0, y = 0.0, w = 1.0, h = 1.0;
+    // Leave 24pt top safe area and 12pt bottom margin on full-height tiled zones (halves/thirds)
+    // so windows never slide under the status bar to y=-12 or render white-on-white clock text.
+    CGFloat screenH = [UIScreen mainScreen].bounds.size.height;
+    if (screenH < 400.0) screenH = 1194.0;
+    double topFrac = 24.0 / screenH;
+    double botFrac = 12.0 / screenH;
+    double usableH = 1.0 - topFrac - botFrac;
+    double x = 0.0, y = topFrac, w = 1.0, h = usableH;
     switch (zone) {
-        case BP27TilingZoneLeftHalf:           x = 0.0;       y = 0.0; w = 0.5;        h = 1.0; break;
-        case BP27TilingZoneRightHalf:          x = 0.5;       y = 0.0; w = 0.5;        h = 1.0; break;
-        case BP27TilingZoneTopHalf:            x = 0.0;       y = 0.0; w = 1.0;        h = 0.5; break;
-        case BP27TilingZoneBottomHalf:         x = 0.0;       y = 0.5; w = 1.0;        h = 0.5; break;
-        case BP27TilingZoneLeftThird:          x = 0.0;       y = 0.0; w = 1.0 / 3.0;  h = 1.0; break;
-        case BP27TilingZoneCenterThird:        x = 1.0 / 3.0; y = 0.0; w = 1.0 / 3.0;  h = 1.0; break;
-        case BP27TilingZoneRightThird:         x = 2.0 / 3.0; y = 0.0; w = 1.0 / 3.0;  h = 1.0; break;
-        case BP27TilingZoneTopLeftQuarter:     x = 0.0;       y = 0.0; w = 0.5;        h = 0.5; break;
-        case BP27TilingZoneTopRightQuarter:    x = 0.5;       y = 0.0; w = 0.5;        h = 0.5; break;
-        case BP27TilingZoneBottomLeftQuarter:  x = 0.0;       y = 0.5; w = 0.5;        h = 0.5; break;
-        case BP27TilingZoneBottomRightQuarter: x = 0.5;       y = 0.5; w = 0.5;        h = 0.5; break;
+        case BP27TilingZoneLeftHalf:           x = 0.0;       y = topFrac; w = 0.5;        h = usableH; break;
+        case BP27TilingZoneRightHalf:          x = 0.5;       y = topFrac; w = 0.5;        h = usableH; break;
+        case BP27TilingZoneTopHalf:            x = 0.0;       y = topFrac; w = 1.0;        h = usableH * 0.5; break;
+        case BP27TilingZoneBottomHalf:         x = 0.0;       y = topFrac + usableH * 0.5; w = 1.0; h = usableH * 0.5; break;
+        case BP27TilingZoneLeftThird:          x = 0.0;       y = topFrac; w = 1.0 / 3.0;  h = usableH; break;
+        case BP27TilingZoneCenterThird:        x = 1.0 / 3.0; y = topFrac; w = 1.0 / 3.0;  h = usableH; break;
+        case BP27TilingZoneRightThird:         x = 2.0 / 3.0; y = topFrac; w = 1.0 / 3.0;  h = usableH; break;
+        case BP27TilingZoneTopLeftQuarter:     x = 0.0;       y = topFrac; w = 0.5;        h = usableH * 0.5; break;
+        case BP27TilingZoneTopRightQuarter:    x = 0.5;       y = topFrac; w = 0.5;        h = usableH * 0.5; break;
+        case BP27TilingZoneBottomLeftQuarter:  x = 0.0;       y = topFrac + usableH * 0.5; w = 0.5; h = usableH * 0.5; break;
+        case BP27TilingZoneBottomRightQuarter: x = 0.5;       y = topFrac + usableH * 0.5; w = 0.5; h = usableH * 0.5; break;
         default: return NO;
     }
-    // Keep crisp inset margin below the status bar and off screen edges.
     if (outSize) *outSize = CGSizeMake(w, h);
     if (outCenter) *outCenter = CGPointMake(x + w * 0.5, y + h * 0.5);
     return YES;
@@ -428,20 +487,22 @@ static BOOL bp27_tile_window_to_zone(UIViewController *vc, BP27TilingZone zone) 
 - (BOOL)gestureRecognizerShouldBegin:(UIGestureRecognizer *)gr {
     UIViewController *vc = self.affordanceVC;
     UIView *target = gr.view;
-    if (!vc || !target) return NO;
-    CGPoint p = [gr locationInView:target];
+    if (!vc || !target || !vc.isViewLoaded || bp27_is_closing_suppressed(vc)) return NO;
+    UIView *bandView = (vc.view.superview && vc.view.superview.window) ? vc.view.superview : target;
+    if (!bandView.window || bp27_unlocked_environment_mode(bandView.window) != 3) return NO;
+    CGPoint p = [gr locationInView:bandView];
     CGFloat maxY = 58.0;
-    UIWindow *win = target.window;
+    UIWindow *win = bandView.window;
     if (win) {
-        CGRect inWin = [target convertRect:target.bounds toView:win];
-        CGFloat safeTop = MAX(target.safeAreaInsets.top, win.safeAreaInsets.top);
+        CGRect inWin = [bandView convertRect:bandView.bounds toView:win];
+        CGFloat safeTop = MAX(bandView.safeAreaInsets.top, win.safeAreaInsets.top);
         if (safeTop < 24.0) safeTop = 26.0;
         if (inWin.origin.y < safeTop) maxY = (safeTop - inWin.origin.y) + 46.0;
     }
-    if (p.y < 0.0 || p.y > maxY) return NO;
+    if (p.x < 0.0 || p.x > bandView.bounds.size.width || p.y < 0.0 || p.y > maxY) return NO;
     UIView *wrapper = objc_getAssociatedObject(vc, kBP27ControlsWrapperKey);
     if (wrapper && !wrapper.hidden && wrapper.superview) {
-        CGRect wInTarget = [wrapper convertRect:wrapper.bounds toView:target];
+        CGRect wInTarget = [wrapper convertRect:wrapper.bounds toView:bandView];
         if (CGRectContainsPoint(CGRectInset(wInTarget, -8.0, -8.0), p)) {
             return NO;
         }
@@ -449,22 +510,30 @@ static BOOL bp27_tile_window_to_zone(UIViewController *vc, BP27TilingZone zone) 
     return YES;
 }
 - (BOOL)gestureRecognizer:(UIGestureRecognizer *)gr shouldReceiveTouch:(UITouch *)touch {
+    UIViewController *vc = self.affordanceVC;
     UIView *target = gr.view;
-    if (!target) return NO;
-    CGPoint p = [touch locationInView:target];
+    if (!vc || !target || !vc.isViewLoaded || bp27_is_closing_suppressed(vc)) return NO;
+    UIView *bandView = (vc.view.superview && vc.view.superview.window) ? vc.view.superview : target;
+    if (!bandView.window || bp27_unlocked_environment_mode(bandView.window) != 3) return NO;
+    CGPoint p = [touch locationInView:bandView];
     CGFloat maxY = 58.0;
-    UIWindow *win = target.window;
+    UIWindow *win = bandView.window;
     if (win) {
-        CGRect inWin = [target convertRect:target.bounds toView:win];
-        CGFloat safeTop = MAX(target.safeAreaInsets.top, win.safeAreaInsets.top);
+        CGRect inWin = [bandView convertRect:bandView.bounds toView:win];
+        CGFloat safeTop = MAX(bandView.safeAreaInsets.top, win.safeAreaInsets.top);
         if (safeTop < 24.0) safeTop = 26.0;
         if (inWin.origin.y < safeTop) maxY = (safeTop - inWin.origin.y) + 46.0;
     }
-    if (p.y < 0.0 || p.y > maxY) return NO;
-    UIViewController *vc = self.affordanceVC;
-    UIView *wrapper = vc ? objc_getAssociatedObject(vc, kBP27ControlsWrapperKey) : nil;
+    BOOL ok = !(p.x < 0.0 || p.x > bandView.bounds.size.width || p.y < 0.0 || p.y > maxY);
+    if (p.y >= -20.0 && p.y <= 100.0) {
+        BP27_DebugLog("dtz", @"recv=%d band=%@ p=%.0f,%.0f maxY=%.0f b=%.0fx%.0f",
+                      ok ? 1 : 0, NSStringFromClass(bandView.class), p.x, p.y, maxY,
+                      bandView.bounds.size.width, bandView.bounds.size.height);
+    }
+    if (!ok) return NO;
+    UIView *wrapper = objc_getAssociatedObject(vc, kBP27ControlsWrapperKey);
     if (wrapper && !wrapper.hidden && wrapper.superview) {
-        CGRect wInTarget = [wrapper convertRect:wrapper.bounds toView:target];
+        CGRect wInTarget = [wrapper convertRect:wrapper.bounds toView:bandView];
         if (CGRectContainsPoint(CGRectInset(wInTarget, -8.0, -8.0), p)) {
             return NO;
         }
@@ -540,6 +609,116 @@ static void bp27_apply_leading_sb_shift(UIView *sbHostView, BOOL active) {
 
 static NSHashTable<UIView *> *gLiveSceneStatusBars;
 
+static void bp27_dump_sb_diag(UIViewController *vc, NSString *reason) {
+    id sh = nil;
+    if (vc) {
+        SEL shSel = @selector(sceneHandle);
+        sh = [vc respondsToSelector:shSel] ? ((id (*)(id, SEL))objc_msgSend)(vc, shSel) : nil;
+        if (!sh && [vc respondsToSelector:@selector(delegate)]) {
+            id del = ((id (*)(id, SEL))objc_msgSend)(vc, @selector(delegate));
+            if (del && [del respondsToSelector:shSel]) sh = ((id (*)(id, SEL))objc_msgSend)(del, shSel);
+        }
+    }
+    NSString *bid = @"?";
+    if (sh && [sh respondsToSelector:@selector(application)]) {
+        id app = ((id (*)(id, SEL))objc_msgSend)(sh, @selector(application));
+        if (app && [app respondsToSelector:@selector(bundleIdentifier)]) {
+            id b = ((id (*)(id, SEL))objc_msgSend)(app, @selector(bundleIdentifier));
+            if ([b isKindOfClass:[NSString class]]) bid = b;
+        }
+    }
+    BOOL clientHid = NO;
+    SEL scIfSel = NSSelectorFromString(@"sceneIfExists");
+    id fbScene = (sh && [sh respondsToSelector:scIfSel]) ? ((id (*)(id, SEL))objc_msgSend)(sh, scIfSel) : nil;
+    if (fbScene && [fbScene respondsToSelector:@selector(uiClientSettings)]) {
+        id cs = ((id (*)(id, SEL))objc_msgSend)(fbScene, @selector(uiClientSettings));
+        if (cs && [cs respondsToSelector:@selector(statusBarHidden)]) {
+            clientHid = ((BOOL (*)(id, SEL))objc_msgSend)(cs, @selector(statusBarHidden));
+        }
+    }
+    NSSet *forced = sh ? BP27_GetObjIvar(sh, "_statusBarForcedHiddenReasons") : nil;
+    Class mgrCls = objc_getClass("SBWindowSceneStatusBarManager");
+    SEL sharedSel = NSSelectorFromString(@"windowSceneStatusBarManagerForEmbeddedDisplay");
+    id mgr = (mgrCls && [mgrCls respondsToSelector:sharedSel]) ? ((id (*)(id, SEL))objc_msgSend)(mgrCls, sharedSel) : nil;
+    UIWindow *gWin = (mgr && [mgr respondsToSelector:@selector(statusBarWindow)]) ? ((id (*)(id, SEL))objc_msgSend)(mgr, @selector(statusBarWindow)) : nil;
+    BOOL effHid = (mgr && [mgr respondsToSelector:@selector(isStatusBarEffectivelyHidden)]) ? ((BOOL (*)(id, SEL))objc_msgSend)(mgr, @selector(isStatusBarEffectivelyHidden)) : NO;
+    UIView *wr = vc ? objc_getAssociatedObject(vc, kBP27ControlsWrapperKey) : nil;
+    BP27_DebugLog("sbdiag", @"[%@] bid=%@ cliH=%d forced=%@ effH=%d wr=(h=%d a=%.2f sup=%@) ov=(h=%d a=%.2f) gWin=(h=%d a=%.2f lvl=%.0f f=%.0f,%.0f %.0fx%.0f)",
+             reason, bid, clientHid ? 1 : 0, forced ?: @"{}", effHid ? 1 : 0,
+             wr ? (wr.hidden ? 1 : 0) : -1, wr ? wr.alpha : -1.0,
+             (wr && wr.superview) ? NSStringFromClass(wr.superview.class) : @"nil",
+             gOverlayWindow ? (gOverlayWindow.hidden ? 1 : 0) : -1, gOverlayWindow ? gOverlayWindow.alpha : -1.0,
+             gWin ? (gWin.hidden ? 1 : 0) : -1, gWin ? gWin.alpha : -1.0, gWin ? gWin.windowLevel : -1.0,
+             gWin ? gWin.frame.origin.x : 0, gWin ? gWin.frame.origin.y : 0,
+             gWin ? gWin.frame.size.width : 0, gWin ? gWin.frame.size.height : 0);
+    if (gWin) {
+        NSMutableArray<UIView *> *gq = [NSMutableArray arrayWithObject:gWin];
+        NSUInteger gv = 0; int gf = 0;
+        SEL regSel = NSSelectorFromString(@"regionWithIdentifier:");
+        while (gq.count > 0 && gv < 256 && gf < 2) {
+            UIView *cur = gq.firstObject; [gq removeObjectAtIndex:0]; gv++;
+            if ([NSStringFromClass(cur.class) isEqualToString:@"_UIStatusBar"]) {
+                id l = [cur respondsToSelector:regSel] ? ((id (*)(id, SEL, id))objc_msgSend)(cur, regSel, @"leading") : nil;
+                id t = [cur respondsToSelector:regSel] ? ((id (*)(id, SEL, id))objc_msgSend)(cur, regSel, @"trailing") : nil;
+                BOOL lEn = l && [l respondsToSelector:@selector(isEnabled)] && ((BOOL (*)(id, SEL))objc_msgSend)(l, @selector(isEnabled));
+                BOOL tEn = t && [t respondsToSelector:@selector(isEnabled)] && ((BOOL (*)(id, SEL))objc_msgSend)(t, @selector(isEnabled));
+                double lA = (l && [l respondsToSelector:@selector(alpha)]) ? ((double (*)(id, SEL))objc_msgSend)(l, @selector(alpha)) : -1;
+                double tA = (t && [t respondsToSelector:@selector(alpha)]) ? ((double (*)(id, SEL))objc_msgSend)(t, @selector(alpha)) : -1;
+                long long st = [cur respondsToSelector:@selector(style)] ? ((long long (*)(id, SEL))objc_msgSend)(cur, @selector(style)) : -1;
+                id fg = [cur respondsToSelector:@selector(foregroundColor)] ? ((id (*)(id, SEL))objc_msgSend)(cur, @selector(foregroundColor)) : nil;
+                BP27_DebugLog("sbdiag", @"  gWin_UISB#%d h=%d a=%.2f lead(en=%d,a=%.2f) trail(en=%d,a=%.2f) style=%lld fg=%@",
+                         gf++, cur.hidden ? 1 : 0, cur.alpha, lEn ? 1 : 0, lA, tEn ? 1 : 0, tA, st, fg ?: @"nil");
+                continue;
+            }
+            for (UIView *sub in cur.subviews) [gq addObject:sub];
+        }
+    }
+    if (gLiveSceneStatusBars) {
+        int n = 0;
+        for (UIView *sbv in gLiveSceneStatusBars.allObjects) {
+            if (!sbv.window || n >= 4) continue;
+            UIView *sb = BP27_GetObjIvar(sbv, "_statusBar");
+            UIView *wrap = BP27_GetObjIvar(sbv, "_statusBarWrapperView");
+            id parts = (sb && [sb respondsToSelector:@selector(enabledPartIdentifiers)])
+                ? ((id (*)(id, SEL))objc_msgSend)(sb, @selector(enabledPartIdentifiers)) : nil;
+            BOOL sbEff = [sbv respondsToSelector:@selector(isStatusBarEffectivelyHidden)]
+                ? ((BOOL (*)(id, SEL))objc_msgSend)(sbv, @selector(isStatusBarEffectivelyHidden)) : NO;
+            BP27_DebugLog("sbdiag", @"  sbView#%d win=%@ h=%d a=%.2f effH=%d wrapH=%d wrapA=%.2f sbH=%d sbA=%.2f parts=%@ f=%.0f,%.0f %.0fx%.0f",
+                     n++, NSStringFromClass(sbv.window.class), sbv.hidden ? 1 : 0, sbv.alpha, sbEff ? 1 : 0,
+                     wrap ? (wrap.hidden ? 1 : 0) : -1, wrap ? wrap.alpha : -1.0,
+                     sb ? (sb.hidden ? 1 : 0) : -1, sb ? sb.alpha : -1.0,
+                     parts ? @(((NSArray *)parts).count) : @"nil",
+                     sbv.frame.origin.x, sbv.frame.origin.y, sbv.frame.size.width, sbv.frame.size.height);
+        }
+    }
+    if (vc && vc.isViewLoaded && vc.view.window) {
+        NSMutableArray<UIView *> *q = [NSMutableArray arrayWithObject:vc.view.window];
+        NSUInteger visited = 0;
+        int found = 0;
+        SEL regSel = NSSelectorFromString(@"regionWithIdentifier:");
+        while (q.count > 0 && visited < 512 && found < 4) {
+            UIView *cur = q.firstObject; [q removeObjectAtIndex:0]; visited++;
+            if ([NSStringFromClass(cur.class) isEqualToString:@"_UIStatusBar"]) {
+                id l = [cur respondsToSelector:regSel] ? ((id (*)(id, SEL, id))objc_msgSend)(cur, regSel, @"leading") : nil;
+                id t = [cur respondsToSelector:regSel] ? ((id (*)(id, SEL, id))objc_msgSend)(cur, regSel, @"trailing") : nil;
+                BOOL lEn = l && [l respondsToSelector:@selector(isEnabled)] && ((BOOL (*)(id, SEL))objc_msgSend)(l, @selector(isEnabled));
+                BOOL tEn = t && [t respondsToSelector:@selector(isEnabled)] && ((BOOL (*)(id, SEL))objc_msgSend)(t, @selector(isEnabled));
+                double lA = (l && [l respondsToSelector:@selector(alpha)]) ? ((double (*)(id, SEL))objc_msgSend)(l, @selector(alpha)) : -1;
+                double tA = (t && [t respondsToSelector:@selector(alpha)]) ? ((double (*)(id, SEL))objc_msgSend)(t, @selector(alpha)) : -1;
+                long long st = [cur respondsToSelector:@selector(style)] ? ((long long (*)(id, SEL))objc_msgSend)(cur, @selector(style)) : -1;
+                UIView *sup = cur.superview;
+                BP27_DebugLog("sbdiag", @"  _UISB#%d h=%d a=%.2f sup=%@(h=%d,a=%.2f) lead(en=%d,a=%.2f) trail(en=%d,a=%.2f) style=%lld f=%.0f,%.0f %.0fx%.0f",
+                         found++, cur.hidden ? 1 : 0, cur.alpha, sup ? NSStringFromClass(sup.class) : @"nil",
+                         sup ? (sup.hidden ? 1 : 0) : -1, sup ? sup.alpha : -1.0,
+                         lEn ? 1 : 0, lA, tEn ? 1 : 0, tA, st,
+                         cur.frame.origin.x, cur.frame.origin.y, cur.frame.size.width, cur.frame.size.height);
+                continue;
+            }
+            for (UIView *sub in cur.subviews) [q addObject:sub];
+        }
+    }
+}
+
 static void bp27_refresh_status_bar_avoidance(void) {
     if (gAvoidanceRefreshPending) return;
     if ([UIApplication sharedApplication].connectedScenes.count == 0) return;
@@ -554,10 +733,15 @@ static void bp27_refresh_status_bar_avoidance(void) {
                 UIView *wrapper = objc_getAssociatedObject(vc, kBP27ControlsWrapperKey);
                 NSNumber *u = objc_getAssociatedObject(vc, kBP27UnderlapsSBKey);
                 if (u.boolValue && wrapper && !wrapper.hidden && wrapper.alpha > 0.05 && wrapper.superview && wrapper.window) {
-                    anyUnderlap = YES;
-                    UIWindow *w = wrapper.window;
-                    if (w.safeAreaInsets.top >= 20.0) barH = w.safeAreaInsets.top;
-                    break;
+                    UIView *host = vc.isViewLoaded ? vc.view.superview : nil;
+                    CGRect inWin = (host && host.window) ? [host convertRect:host.bounds toView:host.window] : CGRectZero;
+                    // Only shift the leading clock/date when the window actually overlaps the leading edge.
+                    if (inWin.origin.x < 120.0 && inWin.origin.x >= -10.0) {
+                        anyUnderlap = YES;
+                        UIWindow *w = wrapper.window;
+                        if (w.safeAreaInsets.top >= 20.0) barH = w.safeAreaInsets.top;
+                        break;
+                    }
                 }
             }
         }
@@ -654,14 +838,22 @@ static void bp27_attach_wrapper_to_host(UIViewController *vc, BP27WindowControls
     UIView *targetHost = host;
     BOOL useOverlay = NO;
     if (underlaps && host.window.windowScene) {
-        UIWindow *ow = bp27_overlay_window_for_scene(host.window.windowScene);
-        if (ow && ow.rootViewController.view) {
-            targetHost = ow.rootViewController.view;
-            CGFloat safeTop = MAX(host.safeAreaInsets.top, host.window.safeAreaInsets.top);
-            if (safeTop < 20.0) safeTop = 24.0;
-            // Center pill vertically inside the 24pt status bar band (exact inline placement).
-            wantTop = MAX(1.0, round((safeTop - kBP27WCPillHeight) * 0.5));
-            useOverlay = YES;
+        CGRect inWin = [host convertRect:host.bounds toView:host.window];
+        BOOL touchesLeadingSB = (!rtl && inWin.origin.x >= -10.0 && inWin.origin.x < 120.0) ||
+                                (rtl && CGRectGetMaxX(inWin) > host.window.bounds.size.width - 120.0);
+        if (touchesLeadingSB) {
+            UIWindow *ow = bp27_overlay_window_for_scene(host.window.windowScene);
+            if (ow && ow.rootViewController.view) {
+                targetHost = ow.rootViewController.view;
+                CGFloat safeTop = MAX(host.safeAreaInsets.top, host.window.safeAreaInsets.top);
+                if (safeTop < 20.0) safeTop = 24.0;
+                // Center pill vertically inside the 24pt status bar band and anchor to window's actual leading edge.
+                wantTop = MAX(1.0, round((safeTop - kBP27WCPillHeight) * 0.5));
+                wantLead = rtl
+                    ? -(MAX(0.0, host.window.bounds.size.width - CGRectGetMaxX(inWin)) + kBP27WCInlineLeading)
+                    : (MAX(0.0, inWin.origin.x) + kBP27WCInlineLeading);
+                useOverlay = YES;
+            }
         }
     }
     objc_setAssociatedObject(vc, kBP27MountedOverlayKey, @(useOverlay), OBJC_ASSOCIATION_COPY_NONATOMIC);
@@ -784,6 +976,14 @@ static void bp27_sync_traffic_lights(UIViewController *vc) {
     if (!prevDiag || ![prevDiag isEqualToString:diag]) {
         objc_setAssociatedObject(vc, kBP27LastDiagKey, diag, OBJC_ASSOCIATION_COPY_NONATOMIC);
         BP27_Log("topaff", @"sync %@", diag);
+        if (underlaps && envMode == 3 && !lockOrCC) {
+            dispatch_async(dispatch_get_main_queue(), ^{
+                bp27_dump_sb_diag(vc, sbHidden ? @"u1_sbH1" : @"u1_sbH0");
+            });
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1.1 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+                bp27_dump_sb_diag(vc, @"u1_settled");
+            });
+        }
     }
 
     if (hidden) {
@@ -821,21 +1021,18 @@ static void bp27_sync_traffic_lights(UIViewController *vc) {
         }
     }
 
-    // Wire real 27.3.1 SBFlexibleWindowingDoubleTapTopOfWindowToZoomEnabled across the full top strip
-    // of SBMedusaDecoratedDeviceApplicationSceneViewController.view (delegate) or host as fallback,
-    // because vc.view / its direct superview may only cover the pill or sit behind the scene view.
-    UIView *dtTarget = host;
-    id vcDelegate = [vc respondsToSelector:@selector(delegate)] ? ((id (*)(id, SEL))objc_msgSend)(vc, @selector(delegate)) : nil;
-    if ([vcDelegate isKindOfClass:[UIViewController class]]) {
-        UIViewController *dvc = (UIViewController *)vcDelegate;
-        if (dvc.isViewLoaded && dvc.view && dvc.view.window) {
-            dtTarget = dvc.view;
-        }
-    }
+    // Wire real 27.3.1 SBFlexibleWindowingDoubleTapTopOfWindowToZoomEnabled via SBSystemGestureManager
+    // so floating windows receive top-strip double taps even when FBScene remote content swallows
+    // touches on SBHitTestExtendedView; shouldReceiveTouch clamps strictly to host's top 58pt band
+    // outside the traffic-light wrapper with cancelsTouchesInView=NO.
     BOOL wantDoubleTap = BP27_SwitchEnabled("top_affordance") &&
                          (BP27_CurrentLiveMode() != BP27WindowingModeOff) &&
                          CFPreferencesGetAppBooleanValue(CFSTR("SBFlexibleWindowingDoubleTapTopOfWindowToZoomEnabled"),
                                                          CFSTR("com.apple.springboard"), NULL);
+    if (wantDoubleTap) {
+        bp27_ensure_system_double_tap_registered();
+    }
+    UIView *dtTarget = host;
     UITapGestureRecognizer *dt = objc_getAssociatedObject(vc, kBP27DoubleTapKey);
     if (wantDoubleTap && (!dt || dt.view != dtTarget)) {
         if (dt && dt.view) [dt.view removeGestureRecognizer:dt];
@@ -914,6 +1111,13 @@ static void bp27_ta_updateContextMenu(UIViewController *self, SEL _cmd,
 
     NSArray *args = @[@(role), @(spaceCfg), @(floatingCfg), @(orientation), @(isZoomed)];
     objc_setAssociatedObject(self, kBP27LastMenuArgsKey, args, OBJC_ASSOCIATION_COPY_NONATOMIC);
+    BP27WindowControlsViewController *controls = objc_getAssociatedObject(self, kBP27ControlsVCKey);
+    if (controls) {
+        if (controls.isZoomed != isZoomed) {
+            controls.isZoomed = isZoomed;
+            [controls resetInteractionState];
+        }
+    }
     bp27_sync_traffic_lights(self);
 }
 
@@ -985,6 +1189,148 @@ static void bp27_ta_dismissAnimated(UIViewController *self, SEL _cmd, BOOL anima
     bp27_mark_closing(self, 0.5);
     bp27_hide_and_reset_wrapper(self, YES);
     ((void (*)(id, SEL, BOOL))gOrigDismissAnimated)(self, _cmd, animated);
+}
+
+@interface BP27SystemDoubleTapZoomHandler : NSObject <UIGestureRecognizerDelegate>
+@property (nonatomic, weak) UIViewController *lastMatchedVC;
+@end
+
+static BP27SystemDoubleTapZoomHandler *gSysDoubleTapHandler;
+static UITapGestureRecognizer *gSysDoubleTapGR;
+
+static UIViewController *bp27_match_floating_vc_for_touch(UITouch *touch, UIView *refView) {
+    if (!gLiveAffordances || !touch) return nil;
+    UIViewController *best = nil;
+    NSString *rej = nil;
+    for (UIViewController *vc in gLiveAffordances.allObjects) {
+        if (!vc || !vc.isViewLoaded) { rej = @"unloaded"; continue; }
+        if (bp27_is_closing_suppressed(vc)) { rej = @"closing"; continue; }
+        UIView *bandView = vc.view.superview;
+        if (!bandView || !bandView.window || bandView.hidden || bandView.alpha <= 0.01) {
+            rej = [NSString stringWithFormat:@"band(%p,w=%d,h=%d,a=%.2f)", bandView, bandView.window != nil, bandView.hidden, bandView.alpha];
+            continue;
+        }
+        long long env = bp27_unlocked_environment_mode(bandView.window);
+        if (env != 3) { rej = [NSString stringWithFormat:@"env=%lld", env]; continue; }
+        if (bp27_is_lock_or_cc_active()) { rej = @"lcc"; continue; }
+        UIWindow *win = bandView.window;
+        CGPoint inTouchWin = touch.window ? [touch locationInView:touch.window] : [touch locationInView:refView];
+        CGPoint p = [bandView convertPoint:inTouchWin fromView:nil];
+        CGFloat maxY = 58.0;
+        CGRect inWin = [bandView convertRect:bandView.bounds toView:win];
+        CGFloat safeTop = MAX(bandView.safeAreaInsets.top, win.safeAreaInsets.top);
+        if (safeTop < 24.0) safeTop = 26.0;
+        if (inWin.origin.y < safeTop) maxY = (safeTop - inWin.origin.y) + 46.0;
+        if (p.x < 0.0 || p.x > bandView.bounds.size.width || p.y < 0.0 || p.y > maxY) {
+            rej = [NSString stringWithFormat:@"oob(p=%.0f,%.0f maxY=%.0f inW=%.0f,%.0f %.0fx%.0f)",
+                   p.x, p.y, maxY, inWin.origin.x, inWin.origin.y, inWin.size.width, inWin.size.height];
+            continue;
+        }
+        UIView *wrapper = objc_getAssociatedObject(vc, kBP27ControlsWrapperKey);
+        if (wrapper && !wrapper.hidden && wrapper.superview) {
+            CGRect wInTarget = [wrapper convertRect:wrapper.bounds toView:bandView];
+            if (CGRectContainsPoint(CGRectInset(wInTarget, -8.0, -8.0), p)) { rej = @"inWrap"; continue; }
+        }
+        best = vc;
+        break;
+    }
+    if (!best && rej) {
+        static CFAbsoluteTime sLastRej;
+        CFAbsoluteTime now = CFAbsoluteTimeGetCurrent();
+        if (now - sLastRej > 0.35) { sLastRej = now; BP27_DebugLog("dtz", @"sysGR rej=%@", rej); }
+    }
+    (void)refView;
+    return best;
+}
+
+@implementation BP27SystemDoubleTapZoomHandler
+- (UIView *)viewForSystemGestureRecognizer:(UIGestureRecognizer *)recognizer {
+    (void)recognizer;
+    static int sVLogs;
+    UIView *ret = nil;
+    UIViewController *vc = self.lastMatchedVC;
+    if (vc && vc.isViewLoaded && vc.view.window) ret = vc.view.window;
+    if (!ret && gLiveAffordances) {
+        for (UIViewController *cand in gLiveAffordances.allObjects) {
+            if (cand && cand.isViewLoaded && cand.view.window) { ret = cand.view.window; break; }
+        }
+    }
+    if (sVLogs < 6) { sVLogs++; BP27_DebugLog("dtz", @"sysGR view=%@", ret ? NSStringFromClass(ret.class) : @"nil"); }
+    return ret;
+}
+- (BOOL)gestureRecognizer:(UIGestureRecognizer *)gr shouldReceiveTouch:(UITouch *)touch {
+    BOOL en = bp27_is_double_tap_zoom_enabled();
+    UIViewController *matched = en ? bp27_match_floating_vc_for_touch(touch, gr.view) : nil;
+    static CFAbsoluteTime sLastDTZ;
+    CFAbsoluteTime now = CFAbsoluteTimeGetCurrent();
+    if (matched || now - sLastDTZ > 0.35) {
+        sLastDTZ = now;
+        CGPoint wp = gr.view ? [touch locationInView:gr.view] : CGPointZero;
+        BP27_DebugLog("dtz", @"sysGR touch en=%d match=%d wp=%.0f,%.0f nAff=%lu",
+                 en ? 1 : 0, matched != nil, wp.x, wp.y, (unsigned long)gLiveAffordances.count);
+    }
+    if (!matched) return NO;
+    self.lastMatchedVC = matched;
+    return YES;
+}
+- (BOOL)gestureRecognizerShouldBegin:(UIGestureRecognizer *)gr {
+    (void)gr;
+    return bp27_is_double_tap_zoom_enabled() && self.lastMatchedVC != nil;
+}
+- (BOOL)gestureRecognizer:(UIGestureRecognizer *)gr
+shouldRecognizeSimultaneouslyWithGestureRecognizer:(UIGestureRecognizer *)other {
+    (void)gr; (void)other;
+    return YES;
+}
+- (void)handleSystemDoubleTap:(UITapGestureRecognizer *)gr {
+    if (gr.state != UIGestureRecognizerStateEnded) return;
+    UIViewController *vc = self.lastMatchedVC;
+    self.lastMatchedVC = nil;
+    if (vc && bp27_is_double_tap_zoom_enabled()) {
+        bp27_toggle_zoom_on_vc(vc, @"SBSystemGestureManager");
+    }
+}
+@end
+
+static IMP gOrigSGMIsTouch;
+static IMP gOrigSGMShouldEnable;
+
+static BOOL bp27_sgm_isTouchGestureWithType(id self, SEL _cmd, unsigned long long type) {
+    if (type == 0xB2701ULL) return YES;
+    return gOrigSGMIsTouch ? ((BOOL (*)(id, SEL, unsigned long long))gOrigSGMIsTouch)(self, _cmd, type) : NO;
+}
+
+static BOOL bp27_sgm_shouldEnableWithType(id self, SEL _cmd, unsigned long long type) {
+    if (type == 0xB2701ULL) return bp27_is_double_tap_zoom_enabled();
+    return gOrigSGMShouldEnable ? ((BOOL (*)(id, SEL, unsigned long long))gOrigSGMShouldEnable)(self, _cmd, type) : NO;
+}
+
+static void bp27_ensure_system_double_tap_registered(void) {
+    if (gSysDoubleTapGR) return;
+    Class sgmCls = objc_getClass("SBSystemGestureManager");
+    SEL mdSel = NSSelectorFromString(@"mainDisplayManager");
+    SEL addSel = NSSelectorFromString(@"addGestureRecognizer:withType:");
+    if (!sgmCls || ![sgmCls respondsToSelector:mdSel]) return;
+    if (!gOrigSGMIsTouch) {
+        SEL itSel = NSSelectorFromString(@"_isTouchGestureWithType:");
+        if (class_getInstanceMethod(sgmCls, itSel))
+            BP27_ReplaceMethod(sgmCls, itSel, (IMP)bp27_sgm_isTouchGestureWithType, "B@:Q", &gOrigSGMIsTouch);
+        SEL seSel = NSSelectorFromString(@"shouldEnableSystemGestureWithType:");
+        if (class_getInstanceMethod(sgmCls, seSel))
+            BP27_ReplaceMethod(sgmCls, seSel, (IMP)bp27_sgm_shouldEnableWithType, "B@:Q", &gOrigSGMShouldEnable);
+    }
+    id sgm = ((id (*)(id, SEL))objc_msgSend)(sgmCls, mdSel);
+    if (!sgm || ![sgm respondsToSelector:addSel]) return;
+    gSysDoubleTapHandler = [BP27SystemDoubleTapZoomHandler new];
+    UITapGestureRecognizer *gr = [[UITapGestureRecognizer alloc] initWithTarget:gSysDoubleTapHandler
+                                                                         action:@selector(handleSystemDoubleTap:)];
+    gr.numberOfTapsRequired = 2;
+    gr.cancelsTouchesInView = NO;
+    gr.delaysTouchesBegan = NO;
+    gr.delegate = gSysDoubleTapHandler;
+    ((void (*)(id, SEL, id, unsigned long long))objc_msgSend)(sgm, addSel, gr, 0xB2701ULL);
+    gSysDoubleTapGR = gr;
+    BP27_Log("topaff", @"registered SBSystemGestureManager double-tap zoom recognizer (type=0xB2701, touch+enabled hooked)");
 }
 
 static void bp27_refresh_all_affordances(void) {
@@ -1098,6 +1444,34 @@ static void bp27_devAppScrollToTop(id self, SEL _cmd, id gr) {
     }
 }
 
+static void bp27_refresh_all_affordances_soon(void) {
+    if (!BP27_SwitchEnabled("top_affordance") || !gLiveAffordances) return;
+    bp27_refresh_all_affordances();
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.10 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        bp27_refresh_all_affordances();
+    });
+}
+
+static void bp27_cc_didDismiss(id self, SEL _cmd) {
+    if (gOrigCCDidDismiss) ((void (*)(id, SEL))gOrigCCDidDismiss)(self, _cmd);
+    bp27_refresh_all_affordances_soon();
+}
+
+static void bp27_cc_didEndTransition(id self, SEL _cmd) {
+    if (gOrigCCDidEndTransition) ((void (*)(id, SEL))gOrigCCDidEndTransition)(self, _cmd);
+    bp27_refresh_all_affordances_soon();
+}
+
+static void bp27_cc_willPresent(id self, SEL _cmd) {
+    if (gOrigCCWillPresent) ((void (*)(id, SEL))gOrigCCWillPresent)(self, _cmd);
+    bp27_refresh_all_affordances_soon();
+}
+
+static void bp27_ls_reallySetUILocked(id self, SEL _cmd, BOOL locked) {
+    if (gOrigLSReallySetLocked) ((void (*)(id, SEL, BOOL))gOrigLSReallySetLocked)(self, _cmd, locked);
+    bp27_refresh_all_affordances_soon();
+}
+
 void BP27_RegisterTopAffordanceSlice(void) {
     Class cls = objc_getClass("SBTopAffordanceViewController");
     if (!cls) {
@@ -1173,6 +1547,28 @@ void BP27_RegisterTopAffordanceSlice(void) {
         if (class_getInstanceMethod(devAppCls, sttSel)) {
             BP27_ReplaceMethod(devAppCls, sttSel, (IMP)bp27_devAppScrollToTop, "v@:@", &gOrigDevAppScrollToTop);
             BP27_Log("topaff", @"hooked SBDeviceApplicationSceneViewController _statusBarScrollToTop: (floating window double-tap zoom)");
+        }
+    }
+
+    Class ccCls = objc_getClass("SBControlCenterController");
+    if (ccCls) {
+        SEL ddSel = NSSelectorFromString(@"_didDismiss");
+        if (class_getInstanceMethod(ccCls, ddSel))
+            BP27_ReplaceMethod(ccCls, ddSel, (IMP)bp27_cc_didDismiss, "v@:", &gOrigCCDidDismiss);
+        SEL detSel = NSSelectorFromString(@"_didEndTransition");
+        if (class_getInstanceMethod(ccCls, detSel))
+            BP27_ReplaceMethod(ccCls, detSel, (IMP)bp27_cc_didEndTransition, "v@:", &gOrigCCDidEndTransition);
+        SEL wpSel = NSSelectorFromString(@"_willPresent");
+        if (class_getInstanceMethod(ccCls, wpSel))
+            BP27_ReplaceMethod(ccCls, wpSel, (IMP)bp27_cc_willPresent, "v@:", &gOrigCCWillPresent);
+        BP27_Log("topaff", @"hooked SBControlCenterController (_didDismiss/_didEndTransition/_willPresent) for pill re-sync");
+    }
+    Class lsCls = objc_getClass("SBLockScreenManager");
+    if (lsCls) {
+        SEL rslSel = NSSelectorFromString(@"_reallySetUILocked:");
+        if (class_getInstanceMethod(lsCls, rslSel)) {
+            BP27_ReplaceMethod(lsCls, rslSel, (IMP)bp27_ls_reallySetUILocked, "v@:B", &gOrigLSReallySetLocked);
+            BP27_Log("topaff", @"hooked SBLockScreenManager _reallySetUILocked: for pill re-sync");
         }
     }
 

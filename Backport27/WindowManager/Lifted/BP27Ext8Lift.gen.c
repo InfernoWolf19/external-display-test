@@ -139,7 +139,7 @@ double bp27_ext8_SBRotationSwitcherModifier_rotationAngleForIndex(uint64_t a0, u
     X[19] = (uint64_t)(X[2]);
     X[20] = (uint64_t)(X[0]);
     X[1] = (uint64_t)SEL(LIFT27_SELS, 0); CALLMSG(x);
-    { uint64_t a_ = X[0], b_ = (2LL), r_ = a_ - b_; lift27_set_nzcv_sub64(a_, b_, r_, &N, &Z, &C, &V); }
+    { uint64_t a_ = X[0], b_ = (1LL), r_ = a_ - b_; lift27_set_nzcv_sub64(a_, b_, r_, &N, &Z, &C, &V); }
     if (!Z) goto L_22a64d54c;
     X[8] = (uint64_t)(0x2724e3000ULL); /* adrp x8 */
     X[8] = (uint64_t)((uint64_t)IVOFF(LIFT27_IVS, 0));

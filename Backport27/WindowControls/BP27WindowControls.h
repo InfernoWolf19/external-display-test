@@ -50,6 +50,7 @@ typedef NS_ENUM(NSUInteger, BP27WindowControlPlacement) {
 @property (nonatomic) BOOL supportsHoverInteractions;
 @property (nonatomic) BOOL supportsAddWindow;
 @property (nonatomic) BOOL supportsMoveToDisplay;
+@property (nonatomic) BOOL isZoomed;
 @property (nonatomic, strong, readonly) BP27WindowControlsView *windowControlsView;
 @property (nonatomic, weak, nullable) id<BP27WindowControlsViewControllerDelegate> delegate;
 

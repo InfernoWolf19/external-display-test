@@ -2872,7 +2872,7 @@ uint64_t bp27_ext19_SBShelfIconBounceTransitionModifier_bounceIconGenerationCoun
     X[21] = (uint64_t)(LD64((X[31] + (48LL))));
     X[0] = (uint64_t)(X[20]);
     X[1] = (uint64_t)SEL(LIFT27_SELS, 1); CALLMSG(x);
-    { uint64_t a_ = X[0], b_ = (2LL), r_ = a_ - b_; lift27_set_nzcv_sub64(a_, b_, r_, &N, &Z, &C, &V); }
+    { uint64_t a_ = X[0], b_ = (1LL), r_ = a_ - b_; lift27_set_nzcv_sub64(a_, b_, r_, &N, &Z, &C, &V); }
     if (Z) { uint64_t a_=X[21], b_=(1LL), r_=a_-b_; lift27_set_nzcv_sub64(a_,b_,r_,&N,&Z,&C,&V); } else { N=0; Z=0; C=0; V=0; }
     X[0] = (uint64_t)((Z) ? (((X[19]) + 1)) : (X[19]));
     { uint64_t a_ = (X[31] + (96LL)); X[29] = (uint64_t)(LD64(a_)); X[30] = (uint64_t)(LD64(a_ + 8)); }

@@ -6,6 +6,7 @@
 //   bounceCollapseSpring  : damping=0.86, response=0.15
 //   bounceScale           : 0.96
 
+#import "Compat/BP27Compat.h"
 #import "WindowControls/BP27WindowControlsView.h"
 #import <objc/message.h>
 
@@ -251,6 +252,7 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
 
 - (void)_handleTap:(UITapGestureRecognizer *)gr {
     if (gr.state == UIGestureRecognizerStateEnded && _enabled && _tapHandler) {
+        BP27_DebugLog("wc", @"dot._handleTap v=%ld st=%ld", (long)_variant, (long)_interactionState);
         [self _cancelHoverTimeout];
         _tapHandler(self);
     }
@@ -648,6 +650,10 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
     NSTimeInterval now = CACurrentMediaTime();
     if (_interactionState <= BP27WindowControlsInteractionStateCompact) {
         _lastExpandTimestamp = now;
+        BP27_DebugLog("wc", @"expand %ld -> Active (cap=%.0f,%.0f %.0fx%.0f)",
+                 (long)_interactionState,
+                 _containerView.frame.origin.x, _containerView.frame.origin.y,
+                 _containerView.frame.size.width, _containerView.frame.size.height);
         [self setInteractionState:BP27WindowControlsInteractionStateActive animated:YES];
         [self _scheduleAutoCollapse];
         return YES;
@@ -661,6 +667,7 @@ static NSString *bp27_dot_label(BP27WindowControlVariant v) {
 
 - (void)_handleCapsuleTap:(UITapGestureRecognizer *)gr {
     if (gr.state != UIGestureRecognizerStateEnded) return;
+    BP27_DebugLog("wc", @"capsuleTap st=%ld dt=%.0fms", (long)_interactionState, (CACurrentMediaTime() - _lastExpandTimestamp) * 1000.0);
     if (_interactionState <= BP27WindowControlsInteractionStateCompact) {
         [self _expandIfCollapsed];
     } else if (!_presentingMenu && (CACurrentMediaTime() - _lastExpandTimestamp >= 0.25)) {

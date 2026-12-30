@@ -6061,7 +6061,7 @@ L_22ad37ff0:
     { uint64_t a_ = X[0], b_ = X[8], r_ = a_ - b_; lift27_set_nzcv_sub64(a_, b_, r_, &N, &Z, &C, &V); }
     if (Z) goto L_22ad38070;
 L_22ad38020:
-    { uint64_t a_ = X[22], b_ = (2LL), r_ = a_ - b_; lift27_set_nzcv_sub64(a_, b_, r_, &N, &Z, &C, &V); }
+    { uint64_t a_ = X[22], b_ = (1LL), r_ = a_ - b_; lift27_set_nzcv_sub64(a_, b_, r_, &N, &Z, &C, &V); }
     if (!Z) goto L_22ad3805c;
     X[0] = (uint64_t)(X[21]);
     X[2] = (uint64_t)(uint32_t)(0x0ULL);
@@ -6077,7 +6077,7 @@ L_22ad38020:
     X[20] = (uint64_t)(X[22]);
     goto L_22ad38070;
 L_22ad3805c:
-    { uint64_t a_ = X[22], b_ = (3LL), r_ = a_ - b_; lift27_set_nzcv_sub64(a_, b_, r_, &N, &Z, &C, &V); }
+    { uint64_t a_ = X[22], b_ = (2LL), r_ = a_ - b_; lift27_set_nzcv_sub64(a_, b_, r_, &N, &Z, &C, &V); }
     if (!C) goto L_22ad38070;
     X[0] = (uint64_t)(X[21]);
     X[2] = (uint64_t)(uint32_t)(0x1ULL);

@@ -1101,7 +1101,7 @@ uint64_t bp27_ext9_SBSplitDisplayItemPulseTransitionSwitcherModifier_handleTrans
     X[1] = (uint64_t)SEL(LIFT27_SELS, 0); CALLMSG(x);
     X[21] = (uint64_t)(X[0]);
     RT_RELEASE(((void *)X[20]));
-    { uint64_t a_ = X[21], b_ = (2LL), r_ = a_ - b_; lift27_set_nzcv_sub64(a_, b_, r_, &N, &Z, &C, &V); }
+    { uint64_t a_ = X[21], b_ = (1LL), r_ = a_ - b_; lift27_set_nzcv_sub64(a_, b_, r_, &N, &Z, &C, &V); }
     if (!Z) goto L_22aad1500;
     X[8] = (uint64_t)(0x268ae2000ULL); /* adrp x8 */
     X[0] = (uint64_t)((uint64_t)CLS(LIFT27_CLS, 1));

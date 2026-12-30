@@ -48,6 +48,9 @@ static IMP gOrigStripHideThreshold;
 static IMP gOrigLayoutAttrs;
 static IMP gOrigModelForPreferred;
 static IMP gOrigChamoisEverEnabled;
+static IMP gOrigModelByModifyingBlock;
+static __thread const void *tLastTiledModel;
+static __thread double tSkipModifyUntil;
 static IMP gOrigSetupLiveOverlay;
 static IMP gOrigSnapSceneEntity;
 static IMP gOrigTransWillBegin;
@@ -55,6 +58,7 @@ static IMP gOrigTransDidEnd;
 static IMP gOrigHandleTimer;
 static IMP gOrigIconZoomAnchor;
 static IMP gOrigIconZoomBlur;
+static IMP gOrigIconZoomOpacity;
 static Class gIconZoomSuper;
 static IMP gOrigHorizCenterModel;
 static IMP gOrigFlexGridHeights;
@@ -82,6 +86,8 @@ static const void *kBP27ZoomMaskActiveKey = &kBP27ZoomMaskActiveKey;
 static const void *kBP27ZoomMaskGenKey = &kBP27ZoomMaskGenKey;
 static __thread double tBP27ZoomSyncUntil;
 static __thread void *tBP27ZoomSyncSceneVC;
+static __thread BOOL tBP27ZoomForceUnzoom;
+static NSMutableDictionary<NSString *, NSValue *> *gSavedFloatingNormRects;
 static NSHashTable *gLiveEmptyTransitions;
 static id gLastEmptyDismissEvent;
 
@@ -292,8 +298,27 @@ static id bp27_modelForPreferredModel(id self, SEL _cmd, id preferredModel, CGRe
             ? ((CGRect (*)(id, SEL))objc_msgSend)(res, boundsSel)
             : initialStageFrame;
         res = BP27_ApplyLiveAutoLayoutToModel(res, container, draggingItem, gAutoLayoutLiftReady);
+        if (BP27_HasActiveTiledZone() || BP27_CurrentLiveMode() == BP27WindowingModeWindowed) {
+            tLastTiledModel = (__bridge const void *)res;
+            tSkipModifyUntil = CACurrentMediaTime() + 0.05;
+        }
     }
     return res;
+}
+
+// Fixes 16.0 SBDisplayItemLayoutAttributesCalculator block 0x1c611b61c (0x1c611b6ec fmin d8,d1,#0.0)
+// shifting boundingBox and every item left back to x=211 (horizontal center) whenever a window
+// is tiled/placed on the right half, right third, Top Right, or Bottom Right.
+static id bp27_modelByModifyingModelWithBlock(id self, SEL _cmd, id block) {
+    if (tLastTiledModel == (__bridge const void *)self && CACurrentMediaTime() <= tSkipModifyUntil) {
+        tLastTiledModel = NULL;
+        tSkipModifyUntil = 0.0;
+        if (BP27_SwitchEnabled("window_manager") &&
+            (BP27_HasActiveTiledZone() || BP27_CurrentLiveMode() == BP27WindowingModeWindowed)) {
+            return self;
+        }
+    }
+    return ((id (*)(id, SEL, id))gOrigModelByModifyingBlock)(self, _cmd, block);
 }
 
 static BOOL bp27_chamoisEverEnabled(id self, SEL _cmd) {
@@ -448,9 +473,15 @@ static CGPoint bp27_iconZoomAnchorForIndex(id self, SEL _cmd, NSUInteger index) 
     return CGPointMake(ax, ay);
 }
 
-// Fixes 1-frame unblurred Home Screen flash on Yellow Minimize (v2_ymin_zoom #08 @ 299.5ms):
-// SBFullScreenToHomeIconZoomSwitcherModifier inherits homeScreenBackdropBlurProgress, which briefly
-// reports 0.0 during prepare phase before the icon zoom shrink commits.
+// Fixes 1-frame unblurred Home Screen flash on Yellow Minimize (close/minimize) AND fixes the
+// 1-frame full-size app flash + premature blur on app OPEN (d1_open_settings #27, d2_open_clock #29,
+// d3_open_safari #29 — all logged iconZoom phase=1 dir=0 orig=0.00!).
+// In 16.0 SBFullScreenToHomeIconZoomSwitcherModifier: _direction == 0 is OPEN (Home -> App) in
+// our live Windowed/StageManager logs; _direction == 1 is CLOSE/MINIMIZE (App -> Home).
+static double gLastIconZoomStart;
+static int gIconZoomOpLogs;
+static int gIconZoomBlurLogs;
+
 static double bp27_iconZoomBackdropBlur(id self, SEL _cmd) {
     double orig = 0.0;
     if (gOrigIconZoomBlur) {
@@ -464,7 +495,46 @@ static double bp27_iconZoomBackdropBlur(id self, SEL _cmd) {
         SEL phSel = @selector(transitionPhase);
         if ([self respondsToSelector:phSel]) {
             unsigned long long phase = ((unsigned long long (*)(id, SEL))objc_msgSend)(self, phSel);
-            if (phase <= 1) return 1.0;
+            Ivar ivDir = class_getInstanceVariable(objc_getClass("SBFullScreenToHomeIconZoomSwitcherModifier"), "_direction");
+            unsigned long long dir = ivDir ? *(const unsigned long long *)((const uint8_t *)(__bridge const void *)self + ivar_getOffset(ivDir)) : 0ULL;
+            if (phase <= 1) {
+                gLastIconZoomStart = CFAbsoluteTimeGetCurrent();
+                gIconZoomOpLogs = 0;
+                gIconZoomBlurLogs = 0;
+            }
+            if (gIconZoomBlurLogs < 12) {
+                gIconZoomBlurLogs++;
+                BP27_DebugLog("izdiag", @"blur phase=%llu dir=%llu orig=%.2f ret=%.2f",
+                         phase, dir, orig, (phase <= 1) ? ((dir == 1) ? 1.0 : 0.0) : orig);
+            }
+            if (phase <= 1) {
+                return (dir == 1) ? 1.0 : 0.0;
+            }
+        }
+    }
+    return orig;
+}
+
+static double bp27_iconZoomOpacity(id self, SEL _cmd, long long role, id appLayout, NSUInteger index) {
+    double orig = gOrigIconZoomOpacity
+        ? ((double (*)(id, SEL, long long, id, NSUInteger))gOrigIconZoomOpacity)(self, _cmd, role, appLayout, index)
+        : 1.0;
+    if (BP27_SwitchEnabled("window_manager") && BP27_SwitchEnabled("switcher_animations") &&
+        BP27_CurrentLiveMode() != BP27WindowingModeOff) {
+        SEL phSel = @selector(transitionPhase);
+        SEL izSel = NSSelectorFromString(@"_isIndexZoomAppLayout:");
+        if ([self respondsToSelector:phSel] && [self respondsToSelector:izSel]) {
+            unsigned long long phase = ((unsigned long long (*)(id, SEL))objc_msgSend)(self, phSel);
+            Ivar ivDir = class_getInstanceVariable(objc_getClass("SBFullScreenToHomeIconZoomSwitcherModifier"), "_direction");
+            unsigned long long dir = ivDir ? *(const unsigned long long *)((const uint8_t *)(__bridge const void *)self + ivar_getOffset(ivDir)) : 0ULL;
+            BOOL isZoom = ((BOOL (*)(id, SEL, NSUInteger))objc_msgSend)(self, izSel, index);
+            double ret = (phase <= 1 && dir == 0 && isZoom) ? 0.0 : orig;
+            if (gIconZoomOpLogs < 20 && isZoom) {
+                gIconZoomOpLogs++;
+                BP27_DebugLog("izdiag", @"op phase=%llu dir=%llu role=%lld idx=%lu isZ=%d orig=%.2f ret=%.2f",
+                         phase, dir, role, (unsigned long)index, isZoom ? 1 : 0, orig, ret);
+            }
+            return ret;
         }
     }
     return orig;
@@ -509,6 +579,8 @@ static id bp27_flexGridHeights(id self, SEL _cmd, double safeHeight, double mini
                 if (isfinite(s) && s >= 0.0 && s <= 64.0) spacing = s;
             }
             bp27_insert_desc_unique(mut, (safeHeight - spacing) * 0.5);
+            bp27_insert_desc_unique(mut, safeHeight - 36.0);
+            bp27_insert_desc_unique(mut, safeHeight - 48.0);
             return mut;
         }
         return res;
@@ -518,7 +590,9 @@ static id bp27_flexGridHeights(id self, SEL _cmd, double safeHeight, double mini
 
 static id bp27_flexGridWidths(id self, SEL _cmd, double safeWidth, double minimumWidth) {
     if (BP27_SwitchEnabled("window_manager") && BP27_CurrentLiveMode() != BP27WindowingModeOff) {
-        double loweredMin = MIN(minimumWidth, 260.0);
+        // Match iPadOS 27.3.1 SBSwitcherWindowingSettings minimumWindowWidthDuringPairResize = 300.0
+        // so narrow 1/3 windows never crowd inline traffic lights against navbars.
+        double loweredMin = MIN(minimumWidth, 300.0);
         id res = ((id (*)(id, SEL, double, double))gOrigFlexGridWidths)(self, _cmd, safeWidth, loweredMin);
         if ([res isKindOfClass:[NSArray class]] && safeWidth >= 600.0) {
             NSMutableArray<NSNumber *> *mut = [res isKindOfClass:[NSMutableArray class]] ? res : [res mutableCopy];
@@ -528,8 +602,9 @@ static id bp27_flexGridWidths(id self, SEL _cmd, double safeWidth, double minimu
                 double s = ((double (*)(id, SEL))objc_msgSend)(attrs, @selector(stageInterItemSpacing));
                 if (isfinite(s) && s >= 0.0 && s <= 64.0) spacing = s;
             }
-            bp27_insert_desc_unique(mut, (safeWidth - spacing) * 0.5);
-            bp27_insert_desc_unique(mut, (safeWidth - spacing * 2.0) / 3.0);
+            bp27_insert_desc_unique(mut, MAX(300.0, (safeWidth - spacing) * 0.5));
+            double third = (safeWidth - spacing * 2.0) / 3.0;
+            bp27_insert_desc_unique(mut, MAX(300.0, third));
             return mut;
         }
         return res;
@@ -633,12 +708,22 @@ static id bp27_homeGestureLayoutSettings(id self, SEL _cmd, id appLayout, id set
 // Compute the slide distance against ALL cards' rendered right edges (not just the visible chain
 // starting at count-1), so every card glides smoothly completely off the left edge instead of
 // vanishing on frame 1 or stopping stuck at x=0..360.
+static double gH2GStartTime;
+static int gH2GLogs;
+static __thread BOOL tInCEDistLead;
+
 static double bp27_ceDistanceToLeadingEdge(id self, SEL _cmd, NSUInteger idx) {
+    if (tInCEDistLead) {
+        return gOrigCEDistLead ? ((double (*)(id, SEL, NSUInteger))gOrigCEDistLead)(self, _cmd, idx) : 0.0;
+    }
+    tInCEDistLead = YES;
+    double t0 = CACurrentMediaTime();
     double orig = gOrigCEDistLead
         ? ((double (*)(id, SEL, NSUInteger))gOrigCEDistLead)(self, _cmd, idx)
         : 0.0;
     if (!BP27_SwitchEnabled("window_manager") || !BP27_SwitchEnabled("switcher_animations") ||
         BP27_CurrentLiveMode() == BP27WindowingModeOff) {
+        tInCEDistLead = NO;
         return orig;
     }
     SEL fSel = @selector(frameForIndex:);
@@ -648,11 +733,15 @@ static double bp27_ceDistanceToLeadingEdge(id self, SEL _cmd, NSUInteger idx) {
     SEL rtlSel = NSSelectorFromString(@"isRTLEnabled");
     SEL hsSel = NSSelectorFromString(@"_horizontalSpacing");
     if (![self respondsToSelector:fSel] || ![self respondsToSelector:sSel] || ![self respondsToSelector:alSel]) {
+        tInCEDistLead = NO;
         return orig;
     }
     NSArray *layouts = ((NSArray *(*)(id, SEL))objc_msgSend)(self, alSel);
     NSUInteger count = [layouts isKindOfClass:[NSArray class]] ? layouts.count : 0;
-    if (count == 0) return orig;
+    if (count == 0) {
+        tInCEDistLead = NO;
+        return orig;
+    }
     CGRect bounds = [self respondsToSelector:vbSel]
         ? ((CGRect (*)(id, SEL))objc_msgSend)(self, vbSel)
         : CGRectMake(0, 0, 1194, 834);
@@ -671,6 +760,13 @@ static double bp27_ceDistanceToLeadingEdge(id self, SEL _cmd, NSUInteger idx) {
         double edge = rtl ? (bounds.size.width - (cx - halfW)) : (cx + halfW);
         double d = edge + gap;
         if (isfinite(d) && d > best) best = d;
+    }
+    tInCEDistLead = NO;
+    double dtMs = (CACurrentMediaTime() - t0) * 1000.0;
+    if (dtMs > 5.0 || (gH2GStartTime > 0 && gH2GLogs < 6)) {
+        gH2GLogs++;
+        BP27_DebugLog("h2gdiag", @"ceDistLead idx=%lu n=%lu orig=%.1f best=%.1f dt=%.1fms",
+                 (unsigned long)idx, (unsigned long)count, orig, best, dtMs);
     }
     return best;
 }
@@ -693,6 +789,15 @@ static double bp27_homeToGridBackdropBlur(id self, SEL _cmd) {
         if ([self respondsToSelector:dirSel] && [self respondsToSelector:phSel]) {
             long long dir = ((long long (*)(id, SEL))objc_msgSend)(self, dirSel);
             unsigned long long phase = ((unsigned long long (*)(id, SEL))objc_msgSend)(self, phSel);
+            if (dir == 0 && phase <= 1) {
+                gH2GStartTime = CACurrentMediaTime();
+                gH2GLogs = 0;
+            }
+            if (gH2GLogs < 10) {
+                gH2GLogs++;
+                BP27_DebugLog("h2gdiag", @"blur dir=%lld ph=%llu orig=%.2f dt=%.1fms",
+                         dir, phase, orig, gH2GStartTime > 0 ? (CACurrentMediaTime() - gH2GStartTime) * 1000.0 : -1.0);
+            }
             if (dir == 0 && phase <= 1) return 1.0;
             if (dir == 0 && phase >= 2) return 0.0;
             if (dir == 1 && phase <= 1) return 0.0;
@@ -703,44 +808,358 @@ static double bp27_homeToGridBackdropBlur(id self, SEL _cmd) {
 }
 
 static double bp27_homeToGridOpacity(id self, SEL _cmd, long long role, id appLayout, NSUInteger index) {
-    double orig = ((double (*)(id, SEL, long long, id, NSUInteger))gOrigHomeToGridOpacity)(self, _cmd, role, appLayout, index);
-    if (orig > 0.0 && BP27_SwitchEnabled("window_manager") && BP27_SwitchEnabled("switcher_animations") &&
-        BP27_CurrentLiveMode() != BP27WindowingModeOff) {
-        SEL dirSel = @selector(direction);
-        SEL effSel = NSSelectorFromString(@"isEffectivelyHome");
-        SEL mulSel = NSSelectorFromString(@"multitaskingModifier");
-        SEL fSel = @selector(frameForIndex:);
-        SEL sSel = @selector(scaleForIndex:);
-        SEL vbSel = NSSelectorFromString(@"switcherViewBounds");
-        if ([self respondsToSelector:dirSel] && [self respondsToSelector:effSel] && [self respondsToSelector:mulSel]) {
-            long long dir = ((long long (*)(id, SEL))objc_msgSend)(self, dirSel);
-            BOOL effHome = ((BOOL (*)(id, SEL))objc_msgSend)(self, effSel);
-            id multi = ((id (*)(id, SEL))objc_msgSend)(self, mulSel);
-            Class ceMulti = objc_getClass("SBAppSwitcherContinuousExposeSwitcherModifier");
-            if (dir == 0 && effHome && ceMulti && [multi isKindOfClass:ceMulti]) {
-                // Only suppress opacity as a safety net if the slid frame would still sit on screen.
-                if ([self respondsToSelector:fSel] && [self respondsToSelector:sSel] && [self respondsToSelector:vbSel]) {
-                    CGRect f = ((CGRect (*)(id, SEL, NSUInteger))objc_msgSend)(self, fSel, index);
-                    double sc = ((double (*)(id, SEL, NSUInteger))objc_msgSend)(self, sSel, index);
-                    CGRect bounds = ((CGRect (*)(id, SEL))objc_msgSend)(self, vbSel);
-                    if (isfinite(f.origin.x) && isfinite(f.size.width) && isfinite(sc) && sc > 0.0) {
-                        double w = f.size.width * sc, h = f.size.height * sc;
-                        CGRect rendered = CGRectMake(CGRectGetMidX(f) - w * 0.5, CGRectGetMidY(f) - h * 0.5, w, h);
-                        if (!CGRectIntersectsRect(rendered, bounds)) {
-                            return orig; // Already slid fully off-screen: keep visible so it slides smoothly!
-                        }
-                    }
-                }
-                return 0.0;
-            }
-        }
+    // Do NOT suppress opacity for cards still intersecting screen bounds — that caused all 6 cards
+    // to vanish in 1 frame on empty-space tap dismiss (m7_switcher_tap_empty_p0 #024 -> #025).
+    // Let SBHomeToGridSwitcherModifier / bp27_ceDistanceToLeadingEdge slide cards smoothly off-screen.
+    double r = ((double (*)(id, SEL, long long, id, NSUInteger))gOrigHomeToGridOpacity)(self, _cmd, role, appLayout, index);
+    if (gH2GStartTime > 0 && gH2GLogs < 16) {
+        gH2GLogs++;
+        unsigned long long ph = [self respondsToSelector:@selector(transitionPhase)]
+            ? ((unsigned long long (*)(id, SEL))objc_msgSend)(self, @selector(transitionPhase)) : 99ULL;
+        long long dir = [self respondsToSelector:@selector(direction)]
+            ? ((long long (*)(id, SEL))objc_msgSend)(self, @selector(direction)) : -1LL;
+        CGRect f = [self respondsToSelector:@selector(frameForIndex:)]
+            ? ((CGRect (*)(id, SEL, NSUInteger))objc_msgSend)(self, @selector(frameForIndex:), index) : CGRectZero;
+        BP27_DebugLog("h2gdiag", @"op dir=%lld ph=%llu idx=%lu r=%.2f f=%.0f,%.0f %.0fx%.0f dt=%.1fms",
+                 dir, ph, (unsigned long)index, r, f.origin.x, f.origin.y, f.size.width, f.size.height,
+                 (CACurrentMediaTime() - gH2GStartTime) * 1000.0);
     }
-    return orig;
+    return r;
 }
 
 // Fixes stock 16.0 lack of animation when dismissing App Switcher via empty-space tap or
 // empty-switcher dismiss (SBContinuousExposeRootSwitcherModifier returns nil for animated
 // non-gesture 2->1 and 1->2 transitions — 16.2+/27.3.1 fill with HomeToGrid / ToHome).
+// 1:1 ObjC port of iPadOS 27.3.1 SBContinuousExposeToHomeSwitcherModifier (24C101 0x22a50f580..0x22a5107c0).
+// Replaces 16.0's SBHomeToGridSwitcherModifier fallback on 2->1 / 1->2 Continuous Expose transitions,
+// which stalled 203-424ms and vanished all cards in 1 frame because multitaskingModifier is CE, not Grid.
+static const void *kBP27CE2HDirKey     = &kBP27CE2HDirKey;
+static const void *kBP27CE2HExpKey     = &kBP27CE2HExpKey;
+static const void *kBP27CE2HCacheKey   = &kBP27CE2HCacheKey;
+static Class gBP27CE2HClass;
+
+static int gCE2HTraceLogs;
+
+static BOOL bp27_ce2h_is_effectively_home(id self) {
+    long long dir = [objc_getAssociatedObject(self, kBP27CE2HDirKey) longLongValue];
+    BOOL prep = [self respondsToSelector:@selector(isPreparingLayout)] && ((BOOL (*)(id, SEL))objc_msgSend)(self, @selector(isPreparingLayout));
+    BOOL upd  = [self respondsToSelector:@selector(isUpdatingLayout)] && ((BOOL (*)(id, SEL))objc_msgSend)(self, @selector(isUpdatingLayout));
+    return (prep && dir == 1) || (upd && dir == 0);
+}
+
+static void bp27_ce2h_trace(id self, const char *what, double val) {
+    if (gCE2HTraceLogs >= 20) return;
+    gCE2HTraceLogs++;
+    long long dir = [objc_getAssociatedObject(self, kBP27CE2HDirKey) longLongValue];
+    unsigned long long ph = [self respondsToSelector:@selector(transitionPhase)]
+        ? ((unsigned long long (*)(id, SEL))objc_msgSend)(self, @selector(transitionPhase)) : 99ULL;
+    BOOL prep = [self respondsToSelector:@selector(isPreparingLayout)] && ((BOOL (*)(id, SEL))objc_msgSend)(self, @selector(isPreparingLayout));
+    BOOL upd  = [self respondsToSelector:@selector(isUpdatingLayout)] && ((BOOL (*)(id, SEL))objc_msgSend)(self, @selector(isUpdatingLayout));
+    BP27_DebugLog("ce2h", @"%s dir=%lld ph=%llu prep=%d upd=%d eff=%d val=%.2f",
+             what, dir, ph, prep ? 1 : 0, upd ? 1 : 0, bp27_ce2h_is_effectively_home(self) ? 1 : 0, val);
+}
+
+static NSDictionary *bp27_ce2h_snapshot(id self) {
+    NSDictionary *cached = objc_getAssociatedObject(self, kBP27CE2HCacheKey);
+    if (cached) return cached;
+    id exp = objc_getAssociatedObject(self, kBP27CE2HExpKey);
+    __block NSSet *vis = nil;
+    __block NSMutableDictionary<NSNumber *, NSValue *> *frames = [NSMutableDictionary dictionary];
+    __block NSMutableDictionary<NSNumber *, NSNumber *> *scales = [NSMutableDictionary dictionary];
+    __block NSMutableDictionary<NSNumber *, NSNumber *> *radii  = [NSMutableDictionary dictionary];
+    __block NSMutableDictionary<NSNumber *, NSNumber *> *opacities = [NSMutableDictionary dictionary];
+    NSArray *layouts = [self respondsToSelector:@selector(appLayouts)]
+        ? ((NSArray *(*)(id, SEL))objc_msgSend)(self, @selector(appLayouts)) : nil;
+    NSUInteger cnt = [layouts isKindOfClass:[NSArray class]] ? layouts.count : 0;
+    SEL ptSel = NSSelectorFromString(@"performTransactionWithTemporaryChildModifier:usingBlock:");
+    if (exp && [self respondsToSelector:ptSel]) {
+        ((void (*)(id, SEL, id, void (^)(void)))objc_msgSend)(self, ptSel, exp, ^{
+            if ([exp respondsToSelector:@selector(visibleAppLayouts)]) {
+                vis = [((id (*)(id, SEL))objc_msgSend)(exp, @selector(visibleAppLayouts)) copy];
+            }
+            if ((!vis || vis.count == 0) && cnt > 0) {
+                vis = [NSSet setWithArray:layouts];
+            }
+            SEL fSel = @selector(frameForIndex:);
+            SEL sSel = @selector(scaleForIndex:);
+            SEL oSel = NSSelectorFromString(@"opacityForLayoutRole:inAppLayout:atIndex:");
+            for (NSUInteger i = 0; i < cnt; i++) {
+                id al = layouts[i];
+                if (vis && ![vis containsObject:al]) continue;
+                if ([exp respondsToSelector:fSel]) {
+                    CGRect f = ((CGRect (*)(id, SEL, NSUInteger))objc_msgSend)(exp, fSel, i);
+                    if (isfinite(f.origin.x) && isfinite(f.origin.y) && isfinite(f.size.width) && isfinite(f.size.height)) {
+                        frames[@(i)] = [NSValue valueWithCGRect:f];
+                    }
+                }
+                if ([exp respondsToSelector:sSel]) {
+                    double sc = ((double (*)(id, SEL, NSUInteger))objc_msgSend)(exp, sSel, i);
+                    if (isfinite(sc) && sc > 0.0) scales[@(i)] = @(sc);
+                }
+                if ([exp respondsToSelector:oSel]) {
+                    double op = ((double (*)(id, SEL, long long, id, NSUInteger))objc_msgSend)(exp, oSel, 1LL, al, i);
+                    if (isfinite(op)) opacities[@(i)] = @(op);
+                }
+                radii[@(i)] = @(18.0);
+            }
+        });
+    }
+    if ((!vis || vis.count == 0) && cnt > 0) {
+        vis = [NSSet setWithArray:layouts];
+    }
+    NSDictionary *snap = @{
+        @"vis": vis ?: [NSSet set],
+        @"frames": frames,
+        @"scales": scales,
+        @"opacities": opacities,
+        @"radii": radii,
+    };
+    if ((vis.count > 0 && frames.count > 0) || cnt == 0) {
+        objc_setAssociatedObject(self, kBP27CE2HCacheKey, snap, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    }
+    BP27_DebugLog("ce2h", @"snap dir=%lld n=%lu vis=%lu frames=%lu scales=%lu ops=%lu",
+             [objc_getAssociatedObject(self, kBP27CE2HDirKey) longLongValue],
+             (unsigned long)cnt, (unsigned long)vis.count, (unsigned long)frames.count,
+             (unsigned long)scales.count, (unsigned long)opacities.count);
+    return snap;
+}
+
+static id bp27_ce2h_transitionWillBegin(id self, SEL _cmd) {
+    gCE2HTraceLogs = 0;
+    struct objc_super sup = { self, class_getSuperclass(gBP27CE2HClass) };
+    id resp = ((id (*)(struct objc_super *, SEL))objc_msgSendSuper)(&sup, _cmd);
+    objc_setAssociatedObject(self, kBP27CE2HCacheKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    (void)bp27_ce2h_snapshot(self);
+    Class ulCls = objc_getClass("SBUpdateLayoutSwitcherEventResponse");
+    Class chainCls = objc_getClass("SBSwitcherModifierEventResponse");
+    SEL appSel = NSSelectorFromString(@"responseByAppendingResponse:toResponse:");
+    SEL ulInit = NSSelectorFromString(@"initWithOptions:updateMode:");
+    long long dir = [objc_getAssociatedObject(self, kBP27CE2HDirKey) longLongValue];
+    if (dir == 1) {
+        SEL recSel = NSSelectorFromString(@"recentAppLayouts");
+        SEL adjSel = NSSelectorFromString(@"adjustedAppLayoutsForAppLayouts:");
+        NSArray *rec = [self respondsToSelector:recSel] ? ((id (*)(id, SEL))objc_msgSend)(self, recSel) : nil;
+        if (rec && [self respondsToSelector:adjSel]) {
+            rec = ((id (*)(id, SEL, id))objc_msgSend)(self, adjSel, rec);
+        }
+        id first = ([rec isKindOfClass:[NSArray class]] && rec.count > 0) ? rec.firstObject : nil;
+        Class scCls = objc_getClass("SBScrollToAppLayoutSwitcherEventResponse");
+        SEL scInit = NSSelectorFromString(@"initWithAppLayout:alignment:animated:");
+        if (first && scCls && chainCls && [chainCls respondsToSelector:appSel]) {
+            id scr = [scCls alloc];
+            if ([scr respondsToSelector:scInit]) {
+                scr = ((id (*)(id, SEL, id, long long, BOOL))objc_msgSend)(scr, scInit, first, 0LL, NO);
+                if (scr) resp = ((id (*)(id, SEL, id, id))objc_msgSend)(chainCls, appSel, scr, resp);
+            }
+        }
+    }
+    if (ulCls && chainCls && [chainCls respondsToSelector:appSel]) {
+        id ul = [ulCls alloc];
+        if ([ul respondsToSelector:ulInit]) {
+            // Use options=0x1e, updateMode=2 in transitionWillBegin so prep state (cards=1, blur=1, hsAlpha=0)
+            // commits synchronously for all elements before transitionWillUpdate animates out (0x1e, um=3).
+            ul = ((id (*)(id, SEL, unsigned long long, long long))objc_msgSend)(ul, ulInit, 0x1eULL, 2LL);
+            if (ul) resp = ((id (*)(id, SEL, id, id))objc_msgSend)(chainCls, appSel, ul, resp);
+        }
+    }
+    return resp;
+}
+
+static id bp27_ce2h_transitionWillUpdate(id self, SEL _cmd) {
+    struct objc_super sup = { self, class_getSuperclass(gBP27CE2HClass) };
+    id resp = ((id (*)(struct objc_super *, SEL))objc_msgSendSuper)(&sup, _cmd);
+    Class ulCls = objc_getClass("SBUpdateLayoutSwitcherEventResponse");
+    Class chainCls = objc_getClass("SBSwitcherModifierEventResponse");
+    SEL appSel = NSSelectorFromString(@"responseByAppendingResponse:toResponse:");
+    SEL ulInit = NSSelectorFromString(@"initWithOptions:updateMode:");
+    if (ulCls && chainCls && [chainCls respondsToSelector:appSel]) {
+        id ul = [ulCls alloc];
+        if ([ul respondsToSelector:ulInit]) {
+            ul = ((id (*)(id, SEL, unsigned long long, long long))objc_msgSend)(ul, ulInit, 0x1eULL, 3LL);
+            if (ul) resp = ((id (*)(id, SEL, id, id))objc_msgSend)(chainCls, appSel, ul, resp);
+        }
+    }
+    return resp;
+}
+
+static id bp27_ce2h_visibleAppLayouts(id self, SEL _cmd) {
+    (void)_cmd;
+    return bp27_ce2h_snapshot(self)[@"vis"];
+}
+
+static CGRect bp27_ce2h_frameForIndex(id self, SEL _cmd, NSUInteger idx) {
+    NSValue *v = bp27_ce2h_snapshot(self)[@"frames"][@(idx)];
+    if (v) return [v CGRectValue];
+    struct objc_super sup = { self, class_getSuperclass(gBP27CE2HClass) };
+    return ((CGRect (*)(struct objc_super *, SEL, NSUInteger))objc_msgSendSuper)(&sup, _cmd, idx);
+}
+
+static double bp27_ce2h_scaleForIndex(id self, SEL _cmd, NSUInteger idx) {
+    NSNumber *n = bp27_ce2h_snapshot(self)[@"scales"][@(idx)];
+    double base = n ? n.doubleValue : 1.0;
+    if (!n) {
+        struct objc_super sup = { self, class_getSuperclass(gBP27CE2HClass) };
+        base = ((double (*)(struct objc_super *, SEL, NSUInteger))objc_msgSendSuper)(&sup, _cmd, idx);
+    }
+    return bp27_ce2h_is_effectively_home(self) ? (base * 0.88) : base;
+}
+
+static double bp27_ce2h_opacityForRole(id self, SEL _cmd, long long role, id appLayout, NSUInteger idx) {
+    (void)_cmd; (void)role; (void)appLayout;
+    double ret = 1.0;
+    if (bp27_ce2h_is_effectively_home(self)) {
+        ret = 0.0;
+    } else {
+        NSNumber *n = bp27_ce2h_snapshot(self)[@"opacities"][@(idx)];
+        ret = n ? n.doubleValue : 1.0;
+    }
+    if (idx == 0) bp27_ce2h_trace(self, "op0", ret);
+    return ret;
+}
+
+static double bp27_ce2h_titleAndIconOpacity(id self, SEL _cmd, NSUInteger idx) {
+    (void)_cmd; (void)idx;
+    return bp27_ce2h_is_effectively_home(self) ? 0.0 : 1.0;
+}
+
+static double bp27_ce2h_hsAlpha(id self, SEL _cmd) {
+    (void)_cmd;
+    double ret = bp27_ce2h_is_effectively_home(self) ? 1.0 : 0.0;
+    bp27_ce2h_trace(self, "hsAlpha", ret);
+    return ret;
+}
+
+static double bp27_ce2h_hsScale(id self, SEL _cmd) {
+    (void)_cmd;
+    long long dir = [objc_getAssociatedObject(self, kBP27CE2HDirKey) longLongValue];
+    if (dir == 0) return 1.0; // Avoid shrunken Home flash on 2->1 dismiss.
+    return bp27_ce2h_is_effectively_home(self) ? 1.0 : 0.90;
+}
+
+static double bp27_ce2h_hsBlur(id self, SEL _cmd) {
+    (void)_cmd;
+    double ret = bp27_ce2h_is_effectively_home(self) ? 0.0 : 1.0;
+    bp27_ce2h_trace(self, "hsBlur", ret);
+    return ret;
+}
+
+static double bp27_ce2h_hsDimming(id self, SEL _cmd) {
+    (void)_cmd;
+    return bp27_ce2h_is_effectively_home(self) ? 0.0 : 0.14;
+}
+
+static long long bp27_ce2h_blurType(id self, SEL _cmd) {
+    (void)self; (void)_cmd;
+    // Match SBAppSwitcherContinuousExposeSwitcherModifier homeScreenBackdropBlurType (2).
+    // Returning 3 rebuilt CABackdropLayer on 2->1 (#038..#039 unblurred Home flash!).
+    return 2LL;
+}
+
+static long long bp27_ce2h_wallpaperStyle(id self, SEL _cmd) {
+    (void)self; (void)_cmd;
+    return 1LL;
+}
+
+static BOOL bp27_ce2h_yes(id self, SEL _cmd) { (void)self; (void)_cmd; return YES; }
+
+static BOOL bp27_ce2h_swInteractive(id self, SEL _cmd) {
+    (void)_cmd;
+    return [objc_getAssociatedObject(self, kBP27CE2HDirKey) longLongValue] == 1;
+}
+
+static id bp27_ce2h_animAttrs(id self, SEL _cmd, id elem) {
+    (void)_cmd;
+    Class attrCls = objc_getClass("SBMutableSwitcherAnimationAttributes");
+    if (!attrCls) return nil;
+    id attrs = [[attrCls alloc] init];
+    long long dir = [objc_getAssociatedObject(self, kBP27CE2HDirKey) longLongValue];
+    SEL setUM = NSSelectorFromString(@"setUpdateMode:");
+    SEL setLS = NSSelectorFromString(@"setLayoutSettings:");
+    SEL setOS = NSSelectorFromString(@"setOpacitySettings:");
+    SEL setPS = NSSelectorFromString(@"setPositionSettings:");
+    SEL setSS = NSSelectorFromString(@"setScaleSettings:");
+    SEL setCS = NSSelectorFromString(@"setCornerRadiusSettings:");
+    if ([attrs respondsToSelector:setUM]) ((void (*)(id, SEL, long long))objc_msgSend)(attrs, setUM, 3LL);
+    id sw = [self respondsToSelector:@selector(switcherSettings)]
+        ? ((id (*)(id, SEL))objc_msgSend)(self, @selector(switcherSettings)) : nil;
+    id anim = (sw && [sw respondsToSelector:@selector(animationSettings)])
+        ? ((id (*)(id, SEL))objc_msgSend)(sw, @selector(animationSettings)) : nil;
+    // Match 16.0 SBHomeToGridSwitcherModifier.animationAttributesForLayoutElement:
+    // dir==0 -> switcherToHomeSettings + switcherToHomeOpacitySettings
+    // dir==1 -> toggleAppSwitcherSettings
+    SEL lsSel = (dir == 1) ? NSSelectorFromString(@"toggleAppSwitcherSettings")
+                           : NSSelectorFromString(@"switcherToHomeSettings");
+    SEL osSel = NSSelectorFromString(@"switcherToHomeOpacitySettings");
+    id ls = (anim && [anim respondsToSelector:lsSel]) ? ((id (*)(id, SEL))objc_msgSend)(anim, lsSel) : nil;
+    if (!ls && anim && [anim respondsToSelector:@selector(layoutSettings)]) {
+        ls = ((id (*)(id, SEL))objc_msgSend)(anim, @selector(layoutSettings));
+    }
+    id os = (anim && [anim respondsToSelector:osSel]) ? ((id (*)(id, SEL))objc_msgSend)(anim, osSel) : nil;
+    Class bsCls = objc_getClass("SBFFluidBehaviorSettings");
+    double lsResp = (ls && [ls respondsToSelector:@selector(response)])
+        ? ((double (*)(id, SEL))objc_msgSend)(ls, @selector(response)) : 0.0;
+    if ((!ls || !isfinite(lsResp) || lsResp < 0.12) && bsCls) {
+        ls = [[bsCls alloc] init];
+        if ([ls respondsToSelector:@selector(setDefaultValues)]) ((void (*)(id, SEL))objc_msgSend)(ls, @selector(setDefaultValues));
+        if ([ls respondsToSelector:@selector(setDampingRatio:)]) ((void (*)(id, SEL, double))objc_msgSend)(ls, @selector(setDampingRatio:), 1.0);
+        if ([ls respondsToSelector:@selector(setResponse:)]) ((void (*)(id, SEL, double))objc_msgSend)(ls, @selector(setResponse:), 0.35);
+    }
+    double osResp = (os && [os respondsToSelector:@selector(response)])
+        ? ((double (*)(id, SEL))objc_msgSend)(os, @selector(response)) : 0.0;
+    if ((!os || !isfinite(osResp) || osResp < 0.12) && bsCls) {
+        // 16.0's switcherToHomeOpacitySettings returns response=0.000, causing all 6 cards to
+        // vanish in 1 frame and a 1-frame unblurred Home flash (#038). Use smooth 0.26s decay.
+        os = [[bsCls alloc] init];
+        if ([os respondsToSelector:@selector(setDefaultValues)]) ((void (*)(id, SEL))objc_msgSend)(os, @selector(setDefaultValues));
+        if ([os respondsToSelector:@selector(setDampingRatio:)]) ((void (*)(id, SEL, double))objc_msgSend)(os, @selector(setDampingRatio:), 1.0);
+        if ([os respondsToSelector:@selector(setResponse:)]) ((void (*)(id, SEL, double))objc_msgSend)(os, @selector(setResponse:), 0.26);
+    }
+    if (ls && [attrs respondsToSelector:setLS]) ((void (*)(id, SEL, id))objc_msgSend)(attrs, setLS, ls);
+    if (os && [attrs respondsToSelector:setOS]) ((void (*)(id, SEL, id))objc_msgSend)(attrs, setOS, os);
+    if (ls && [attrs respondsToSelector:setPS]) ((void (*)(id, SEL, id))objc_msgSend)(attrs, setPS, ls);
+    if (ls && [attrs respondsToSelector:setSS]) ((void (*)(id, SEL, id))objc_msgSend)(attrs, setSS, ls);
+    if (ls && [attrs respondsToSelector:setCS]) ((void (*)(id, SEL, id))objc_msgSend)(attrs, setCS, ls);
+    static int sCe2hAnimLogsDir[2];
+    int dIdx = (dir == 1) ? 1 : 0;
+    if (sCe2hAnimLogsDir[dIdx] < 4) {
+        sCe2hAnimLogsDir[dIdx]++;
+        double lsR = (ls && [ls respondsToSelector:@selector(response)]) ? ((double (*)(id, SEL))objc_msgSend)(ls, @selector(response)) : -1;
+        double osR = (os && [os respondsToSelector:@selector(response)]) ? ((double (*)(id, SEL))objc_msgSend)(os, @selector(response)) : -1;
+        BP27_DebugLog("ce2h", @"animAttrs dir=%d elem=%@ lsR=%.3f osR=%.3f",
+                      dIdx, elem ? NSStringFromClass(object_getClass(elem)) : @"nil", lsR, osR);
+    }
+    return attrs;
+}
+
+static Class bp27_ce2h_class(void) {
+    if (gBP27CE2HClass) return gBP27CE2HClass;
+    Class superCls = objc_getClass("SBTransitionSwitcherModifier");
+    if (!superCls) return Nil;
+    Class c = objc_allocateClassPair(superCls, "BP27ContinuousExposeToHomeModifier", 0);
+    if (!c) { gBP27CE2HClass = objc_getClass("BP27ContinuousExposeToHomeModifier"); return gBP27CE2HClass; }
+    class_addMethod(c, @selector(transitionWillBegin), (IMP)bp27_ce2h_transitionWillBegin, "@@:");
+    class_addMethod(c, @selector(transitionWillUpdate), (IMP)bp27_ce2h_transitionWillUpdate, "@@:");
+    class_addMethod(c, @selector(visibleAppLayouts), (IMP)bp27_ce2h_visibleAppLayouts, "@@:");
+    class_addMethod(c, @selector(frameForIndex:), (IMP)bp27_ce2h_frameForIndex, "{CGRect={CGPoint=dd}{CGSize=dd}}@:Q");
+    class_addMethod(c, @selector(scaleForIndex:), (IMP)bp27_ce2h_scaleForIndex, "d@:Q");
+    class_addMethod(c, NSSelectorFromString(@"opacityForLayoutRole:inAppLayout:atIndex:"), (IMP)bp27_ce2h_opacityForRole, "d@:q@Q");
+    class_addMethod(c, NSSelectorFromString(@"titleAndIconOpacityForIndex:"), (IMP)bp27_ce2h_titleAndIconOpacity, "d@:Q");
+    class_addMethod(c, NSSelectorFromString(@"homeScreenAlpha"), (IMP)bp27_ce2h_hsAlpha, "d@:");
+    class_addMethod(c, NSSelectorFromString(@"homeScreenScale"), (IMP)bp27_ce2h_hsScale, "d@:");
+    class_addMethod(c, NSSelectorFromString(@"homeScreenBackdropBlurProgress"), (IMP)bp27_ce2h_hsBlur, "d@:");
+    class_addMethod(c, NSSelectorFromString(@"homeScreenDimmingAlpha"), (IMP)bp27_ce2h_hsDimming, "d@:");
+    class_addMethod(c, NSSelectorFromString(@"homeScreenBackdropBlurType"), (IMP)bp27_ce2h_blurType, "q@:");
+    class_addMethod(c, NSSelectorFromString(@"wallpaperStyle"), (IMP)bp27_ce2h_wallpaperStyle, "q@:");
+    class_addMethod(c, NSSelectorFromString(@"isHomeScreenContentRequired"), (IMP)bp27_ce2h_yes, "B@:");
+    class_addMethod(c, NSSelectorFromString(@"isWallpaperRequiredForSwitcher"), (IMP)bp27_ce2h_yes, "B@:");
+    class_addMethod(c, NSSelectorFromString(@"isSwitcherWindowVisible"), (IMP)bp27_ce2h_yes, "B@:");
+    class_addMethod(c, NSSelectorFromString(@"isSwitcherWindowUserInteractionEnabled"), (IMP)bp27_ce2h_swInteractive, "B@:");
+    class_addMethod(c, NSSelectorFromString(@"animationAttributesForLayoutElement:"), (IMP)bp27_ce2h_animAttrs, "@@:@");
+    objc_registerClassPair(c);
+    gBP27CE2HClass = c;
+    return c;
+}
+
 static id bp27_ceRootTransitionModifier(id self, SEL _cmd, id event) {
     id orig = gOrigCERootTransMod
         ? ((id (*)(id, SEL, id))gOrigCERootTransMod)(self, _cmd, event)
@@ -771,16 +1190,19 @@ static id bp27_ceRootTransitionModifier(id self, SEL _cmd, id event) {
         ? ((id (*)(id, SEL, id))objc_msgSend)(self, mmSel, event) : nil;
     if (!mm) mm = BP27_GetObjIvar(self, "_multitaskingModifier");
     id mmCopy = (mm && [mm respondsToSelector:@selector(copy)]) ? [mm copy] : mm;
-    Class h2gCls = objc_getClass("SBHomeToGridSwitcherModifier");
-    SEL initSel = NSSelectorFromString(@"initWithTransitionID:direction:multitaskingModifier:");
-    if (tid && mmCopy && h2gCls) {
-        id obj = [h2gCls alloc];
-        if ([obj respondsToSelector:initSel]) {
+    Class ce2hCls = bp27_ce2h_class();
+    SEL initSel = NSSelectorFromString(@"initWithTransitionID:");
+    if (tid && mmCopy && ce2hCls) {
+        double t0 = CACurrentMediaTime();
+        id mod = [ce2hCls alloc];
+        if ([mod respondsToSelector:initSel]) {
             long long dir = (toM == 2) ? 1LL : 0LL;
-            id mod = ((id (*)(id, SEL, id, long long, id))objc_msgSend)(obj, initSel, tid, dir, mmCopy);
+            mod = ((id (*)(id, SEL, id))objc_msgSend)(mod, initSel, tid);
             if (mod) {
-                BP27_DebugLog("livewm", @"filled nil CE root %lld->%lld transition with SBHomeToGridSwitcherModifier (dir=%lld)",
-                              fromM, toM, dir);
+                objc_setAssociatedObject(mod, kBP27CE2HDirKey, @(dir), OBJC_ASSOCIATION_COPY_NONATOMIC);
+                objc_setAssociatedObject(mod, kBP27CE2HExpKey, mmCopy, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+                BP27_Log("livewm", @"filled nil CE root %lld->%lld with BP27ContinuousExposeToHomeModifier (dir=%lld init=%.2fms)",
+                         fromM, toM, dir, (CACurrentMediaTime() - t0) * 1000.0);
                 return mod;
             }
         }
@@ -819,6 +1241,10 @@ static id bp27_ceTapOutsideToDismiss(id self, SEL _cmd, id event) {
         if (req && [pr respondsToSelector:initSel]) {
             pr = ((id (*)(id, SEL, id, BOOL))objc_msgSend)(pr, initSel, req, NO);
             if (pr) {
+                SEL hrSel = NSSelectorFromString(@"handleWithReason:");
+                if (event && [event respondsToSelector:hrSel]) {
+                    ((void (*)(id, SEL, id))objc_msgSend)(event, hrSel, @"BP27TapOutside");
+                }
                 BP27_DebugLog("livewm", @"CE switcher tap-outside -> animated home dismiss");
                 return ((id (*)(id, SEL, id, id))objc_msgSend)(chainCls, appSel, pr, resp);
             }
@@ -952,6 +1378,19 @@ static void bp27_vcLayoutAppLayout(id self, SEL _cmd, id appLayout, unsigned lon
 
     BOOL isZoom = (fabs(frame.size.width - full.size.width) > 4.0 ||
                    fabs(frame.size.height - full.size.height) > 4.0);
+    if (gLastIconZoomStart > 0.0 && (CFAbsoluteTimeGetCurrent() - gLastIconZoomStart) < 0.25 &&
+        frame.origin.x >= -10.0 && frame.origin.x < 1200.0 && gIconZoomOpLogs < 24) {
+        gIconZoomOpLogs++;
+        CALayer *pres = container.layer.presentationLayer;
+        double mSc = container.layer.transform.m11;
+        double pSc = pres ? pres.transform.m11 : -1.0;
+        double pOp = pres ? pres.opacity : -1.0;
+        BP27_DebugLog("izdiag", @"vcLay dt=%.0fms a=%.2f pOp=%.2f mSc=%.2f pSc=%.2f f=%.0f,%.0f %.0fx%.0f keys=%@",
+                 (CFAbsoluteTimeGetCurrent() - gLastIconZoomStart) * 1000.0,
+                 container.alpha, pOp, mSc, pSc,
+                 frame.origin.x, frame.origin.y, frame.size.width, frame.size.height,
+                 container.layer.animationKeys ?: @[]);
+    }
     CGFloat bw = MIN(frame.size.width, cBounds.size.width);
     CGFloat bh = MIN(frame.size.height, cBounds.size.height);
     BOOL needsCrop = isZoom && (bw < cBounds.size.width - 4.0 || bh < cBounds.size.height - 4.0);
@@ -1017,15 +1456,121 @@ static void bp27_vcLayoutAppLayout(id self, SEL _cmd, id appLayout, unsigned lon
     }
 }
 
-// Multi-window Zoom stage sync (ZOOM-MULTIWINDOW-0.7.8 / g3c_stagesync):
-// Updates the shared interned SBAppLayout map so Zoom on a multi-window stage doesn't
-// center first and zoom ~1s later.
+static id bp27_window_scene_for_svc(id svc) {
+    if (!svc) return nil;
+    if ([svc isKindOfClass:[UIViewController class]]) {
+        UIViewController *vc = (UIViewController *)svc;
+        if (vc.isViewLoaded && vc.view.window && vc.view.window.windowScene) {
+            return vc.view.window.windowScene;
+        }
+    }
+    SEL wsSel = NSSelectorFromString(@"_windowScene");
+    return [svc respondsToSelector:wsSel] ? ((id (*)(id, SEL))objc_msgSend)(svc, wsSel) : nil;
+}
+
+static NSString *bp27_bundle_id_for_entity(id entity) {
+    if (!entity || ![entity respondsToSelector:@selector(sceneHandle)]) return nil;
+    id sh = ((id (*)(id, SEL))objc_msgSend)(entity, @selector(sceneHandle));
+    if (!sh || ![sh respondsToSelector:@selector(application)]) return nil;
+    id app = ((id (*)(id, SEL))objc_msgSend)(sh, @selector(application));
+    if (!app || ![app respondsToSelector:@selector(bundleIdentifier)]) return nil;
+    id bid = ((id (*)(id, SEL))objc_msgSend)(app, @selector(bundleIdentifier));
+    return [bid isKindOfClass:[NSString class]] ? bid : nil;
+}
+
+static BOOL bp27_request_unzoom_rect(id svc, NSString *bid) {
+    if (!svc || ![svc respondsToSelector:@selector(sceneHandle)]) return NO;
+    id handle = ((id (*)(id, SEL))objc_msgSend)(svc, @selector(sceneHandle));
+    Class wsCls = objc_getClass("SBWorkspace");
+    Class entCls = objc_getClass("SBDeviceApplicationSceneEntity");
+    if (!handle || !wsCls || !entCls || ![wsCls respondsToSelector:@selector(mainWorkspace)]) return NO;
+    id ws = ((id (*)(id, SEL))objc_msgSend)(wsCls, @selector(mainWorkspace));
+    SEL initEnt = NSSelectorFromString(@"initWithApplicationSceneHandle:");
+    SEL reqSel = NSSelectorFromString(@"requestTransitionWithOptions:displayConfiguration:builder:validator:");
+    if (!ws || ![ws respondsToSelector:reqSel]) return NO;
+    id ent = [entCls alloc];
+    if (![ent respondsToSelector:initEnt]) return NO;
+    ent = ((id (*)(id, SEL, id))objc_msgSend)(ent, initEnt, handle);
+    if (!ent) return NO;
+    CGSize normSize = CGSizeMake(0.76, 0.72);
+    CGPoint normCenter = CGPointMake(0.50, 0.48);
+    NSValue *saved = bid ? gSavedFloatingNormRects[bid] : nil;
+    if (saved) {
+        CGRect r = [saved CGRectValue];
+        if (r.origin.x >= 0.25 && r.origin.x <= 0.84 && r.origin.y >= 0.25 && r.origin.y <= 0.84) {
+            normSize = CGSizeMake(r.origin.x, r.origin.y);
+            normCenter = CGPointMake(MIN(0.85, MAX(0.15, r.size.width)),
+                                     MIN(0.85, MAX(0.15, r.size.height)));
+        }
+    }
+    ((BOOL (*)(id, SEL, unsigned long long, id, id, id))objc_msgSend)(ws, reqSel, 0ULL, nil, ^(id req) {
+        SEL setSrc = @selector(setSource:);
+        if ([req respondsToSelector:setSrc]) ((void (*)(id, SEL, long long))objc_msgSend)(req, setSrc, 0x32LL);
+        SEL modApp = NSSelectorFromString(@"modifyApplicationContext:");
+        if ([req respondsToSelector:modApp]) {
+            ((void (*)(id, SEL, id))objc_msgSend)(req, modApp, ^(id ctx) {
+                SEL setFront = NSSelectorFromString(@"_setRequestedFrontmostEntity:");
+                SEL getAttr = NSSelectorFromString(@"requestedLayoutAttributesForEntity:");
+                SEL setAttr = NSSelectorFromString(@"setRequestedLayoutAttributes:forEntity:");
+                SEL modPol = NSSelectorFromString(@"attributesByModifyingSizingPolicy:");
+                SEL modSC = NSSelectorFromString(@"attributesByModifyingSize:center:");
+                SEL fence = NSSelectorFromString(@"setFencesAnimations:");
+                if ([ctx respondsToSelector:setFront]) ((void (*)(id, SEL, id))objc_msgSend)(ctx, setFront, ent);
+                id attrs = [ctx respondsToSelector:getAttr] ? ((id (*)(id, SEL, id))objc_msgSend)(ctx, getAttr, ent) : nil;
+                if (attrs && [attrs respondsToSelector:modPol] && [attrs respondsToSelector:modSC] && [ctx respondsToSelector:setAttr]) {
+                    attrs = ((id (*)(id, SEL, long long))objc_msgSend)(attrs, modPol, 0LL);
+                    attrs = ((id (*)(id, SEL, CGSize, CGPoint))objc_msgSend)(attrs, modSC, normSize, normCenter);
+                    ((void (*)(id, SEL, id, id))objc_msgSend)(ctx, setAttr, attrs, ent);
+                }
+                if ([ctx respondsToSelector:fence]) ((void (*)(id, SEL, BOOL))objc_msgSend)(ctx, fence, YES);
+            });
+        }
+    }, nil);
+    BP27_DebugLog("zoomdiag", @"direct SBWorkspace Unzoom bid=%@ -> normSz=%.2fx%.2f ctr=%.2f,%.2f",
+             bid ?: @"?", normSize.width, normSize.height, normCenter.x, normCenter.y);
+    return YES;
+}
+
+// Multi-window Zoom stage sync (ZOOM-MULTIWINDOW-0.7.8 / g3c_stagesync) + symmetric
+// Full Screen <-> Floating Zoom/Unzoom toggle (27.3.1 toggleFullScreenDisplayItem:).
 static void bp27_medusaHandleAction(id self, SEL _cmd, id affordanceVC, long long actionType, unsigned long long source) {
     double prevUntil = tBP27ZoomSyncUntil;
     void *prevVC = tBP27ZoomSyncSceneVC;
-    if (BP27_SwitchEnabled("window_manager") && actionType == 9) {
+    BOOL prevForceUnzoom = tBP27ZoomForceUnzoom;
+    if (BP27_SwitchEnabled("window_manager") && actionType == 9 && BP27_CurrentLiveMode() != BP27WindowingModeOff) {
         tBP27ZoomSyncUntil = CFAbsoluteTimeGetCurrent() + 1.5;
         tBP27ZoomSyncSceneVC = (__bridge void *)self;
+        tBP27ZoomForceUnzoom = NO;
+        if ([self isKindOfClass:[UIViewController class]]) {
+            UIViewController *svc = (UIViewController *)self;
+            if (svc.isViewLoaded && svc.view.window) {
+                UIWindow *win = svc.view.window;
+                CGRect cur = [svc.view convertRect:svc.view.bounds toView:win];
+                CGSize ws = win.bounds.size;
+                if (ws.width > 100.0 && ws.height > 100.0) {
+                    BOOL isVisuallyFull = (cur.size.width >= ws.width - 10.0 && cur.size.height >= ws.height - 40.0);
+                    tBP27ZoomForceUnzoom = isVisuallyFull;
+                    NSString *bid = bp27_bundle_id_for_entity(self);
+                    if (!isVisuallyFull && bid.length > 0 && cur.size.width >= 200.0 && cur.size.height >= 200.0) {
+                        if (!gSavedFloatingNormRects) gSavedFloatingNormRects = [NSMutableDictionary dictionary];
+                        CGRect norm = CGRectMake(cur.size.width / ws.width,
+                                                 cur.size.height / ws.height,
+                                                 CGRectGetMidX(cur) / ws.width,
+                                                 CGRectGetMidY(cur) / ws.height);
+                        gSavedFloatingNormRects[bid] = [NSValue valueWithCGRect:norm];
+                    }
+                    BP27_DebugLog("zoomdiag", @"medusaHA9 bid=%@ cur=%.0f,%.0f %.0fx%.0f win=%.0fx%.0f forceUnzoom=%d",
+                             bid ?: @"?", cur.origin.x, cur.origin.y, cur.size.width, cur.size.height,
+                             ws.width, ws.height, isVisuallyFull ? 1 : 0);
+                    if (isVisuallyFull && bp27_request_unzoom_rect(self, bid)) {
+                        tBP27ZoomSyncUntil = prevUntil;
+                        tBP27ZoomSyncSceneVC = prevVC;
+                        tBP27ZoomForceUnzoom = prevForceUnzoom;
+                        return;
+                    }
+                }
+            }
+        }
     }
     @try {
         if (gOrigMedusaHandleAction) {
@@ -1034,27 +1579,61 @@ static void bp27_medusaHandleAction(id self, SEL _cmd, id affordanceVC, long lon
     } @finally {
         tBP27ZoomSyncUntil = prevUntil;
         tBP27ZoomSyncSceneVC = prevVC;
+        tBP27ZoomForceUnzoom = prevForceUnzoom;
     }
 }
 
 static void bp27_ctxSetReqAttrs(id self, SEL _cmd, id attrs, id entity) {
-    if (gOrigCtxSetReqAttrs) {
-        ((void (*)(id, SEL, id, id))gOrigCtxSetReqAttrs)(self, _cmd, attrs, entity);
+    id effAttrs = attrs;
+    BOOL inZoom = (BP27_SwitchEnabled("window_manager") && attrs && entity &&
+                   CFAbsoluteTimeGetCurrent() <= tBP27ZoomSyncUntil && tBP27ZoomSyncSceneVC);
+    if (inZoom && BP27_CurrentLiveMode() != BP27WindowingModeOff) {
+        long long reqPol = [attrs respondsToSelector:@selector(sizingPolicy)]
+            ? ((long long (*)(id, SEL))objc_msgSend)(attrs, @selector(sizingPolicy)) : -1;
+        if (tBP27ZoomForceUnzoom && reqPol != 0) {
+            SEL modPol = NSSelectorFromString(@"attributesByModifyingSizingPolicy:");
+            SEL modSC = NSSelectorFromString(@"attributesByModifyingSize:center:");
+            if ([effAttrs respondsToSelector:modPol]) {
+                effAttrs = ((id (*)(id, SEL, long long))objc_msgSend)(effAttrs, modPol, 0LL);
+            }
+            NSString *bid = bp27_bundle_id_for_entity(entity);
+            CGSize normSize = CGSizeMake(0.84, 0.80);
+            CGPoint normCenter = CGPointMake(0.50, 0.50);
+            NSValue *saved = bid ? gSavedFloatingNormRects[bid] : nil;
+            if (saved) {
+                CGRect r = [saved CGRectValue];
+                if (r.origin.x >= 0.25 && r.origin.x <= 0.94 && r.origin.y >= 0.25 && r.origin.y <= 0.92) {
+                    normSize = CGSizeMake(r.origin.x, r.origin.y);
+                    normCenter = CGPointMake(MIN(0.85, MAX(0.15, r.size.width)),
+                                             MIN(0.85, MAX(0.15, r.size.height)));
+                }
+            }
+            if ([effAttrs respondsToSelector:modSC]) {
+                effAttrs = ((id (*)(id, SEL, CGSize, CGPoint))objc_msgSend)(effAttrs, modSC, normSize, normCenter);
+            }
+            BP27_DebugLog("zoomdiag", @"override Zoom->Unzoom bid=%@ reqPol %lld->0 normSz=%.2fx%.2f ctr=%.2f,%.2f",
+                     bid ?: @"?", reqPol, normSize.width, normSize.height, normCenter.x, normCenter.y);
+        } else {
+            BP27_DebugLog("zoomdiag", @"ctxSetReqAttrs reqPol=%lld forceUnzoom=%d entity=%@",
+                     reqPol, tBP27ZoomForceUnzoom ? 1 : 0, NSStringFromClass(object_getClass(entity)));
+        }
     }
-    if (!BP27_SwitchEnabled("window_manager") || !attrs || !entity) return;
-    if (CFAbsoluteTimeGetCurrent() > tBP27ZoomSyncUntil || !tBP27ZoomSyncSceneVC) return;
+    if (gOrigCtxSetReqAttrs) {
+        ((void (*)(id, SEL, id, id))gOrigCtxSetReqAttrs)(self, _cmd, effAttrs, entity);
+    }
+    if (!inZoom) return;
     tBP27ZoomSyncUntil = 0.0;
     id svc = (__bridge id)tBP27ZoomSyncSceneVC;
     tBP27ZoomSyncSceneVC = NULL;
-    SEL wsSel = NSSelectorFromString(@"_windowScene");
+    tBP27ZoomForceUnzoom = NO;
     SEL scSel = @selector(switcherController);
     SEL lsSel = @selector(layoutState);
     SEL alSel = @selector(appLayout);
     SEL shSel = @selector(sceneHandle);
     SEL diSel = NSSelectorFromString(@"displayItemRepresentation");
     SEL modSel = NSSelectorFromString(@"appLayoutByModifyingLayoutAttributes:forItem:");
-    if (![svc respondsToSelector:wsSel] || ![entity respondsToSelector:shSel]) return;
-    id ws = ((id (*)(id, SEL))objc_msgSend)(svc, wsSel);
+    if (![entity respondsToSelector:shSel]) return;
+    id ws = bp27_window_scene_for_svc(svc);
     id sc = (ws && [ws respondsToSelector:scSel]) ? ((id (*)(id, SEL))objc_msgSend)(ws, scSel) : nil;
     id ls = (sc && [sc respondsToSelector:lsSel]) ? ((id (*)(id, SEL))objc_msgSend)(sc, lsSel) : nil;
     id shown = (ls && [ls respondsToSelector:alSel]) ? ((id (*)(id, SEL))objc_msgSend)(ls, alSel) : nil;
@@ -1064,7 +1643,7 @@ static void bp27_ctxSetReqAttrs(id self, SEL _cmd, id attrs, id entity) {
     id sh = ((id (*)(id, SEL))objc_msgSend)(entity, shSel);
     id di = (sh && [sh respondsToSelector:diSel]) ? ((id (*)(id, SEL))objc_msgSend)(sh, diSel) : nil;
     if (di) {
-        (void)((id (*)(id, SEL, id, id))objc_msgSend)(shown, modSel, attrs, di);
+        (void)((id (*)(id, SEL, id, id))objc_msgSend)(shown, modSel, effAttrs, di);
         BP27_DebugLog("livewm", @"synced multi-window Zoom attrs into shown stage layout (%lu windows)", (unsigned long)leaves.count);
     }
 }
@@ -1143,6 +1722,15 @@ void BP27_RegisterSwitcherLiveFixes(void) {
         BP27_Log("livewm", @"hooked _SBDisplayItemFlexibleGrid heights/widths (27.3.1 half/third/quarter tiling)");
     }
 
+    Class overlapModelCls = objc_getClass("SBChamoisOverlappingModel");
+    if (overlapModelCls) {
+        SEL sModBlk = NSSelectorFromString(@"modelByModifyingModelWithBlock:");
+        if (class_getInstanceMethod(overlapModelCls, sModBlk)) {
+            BP27_ReplaceMethod(overlapModelCls, sModBlk, (IMP)bp27_modelByModifyingModelWithBlock, "@@:@?", &gOrigModelByModifyingBlock);
+            BP27_Log("livewm", @"hooked SBChamoisOverlappingModel modelByModifyingModelWithBlock: (0x1c611b6ec right-edge pin fix)");
+        }
+    }
+
     Class swDefs = objc_getClass("SBAppSwitcherDefaults");
     if (swDefs) {
         SEL sEver = NSSelectorFromString(@"chamoisEverEnabled");
@@ -1211,7 +1799,12 @@ void BP27_RegisterSwitcherLiveFixes(void) {
             gIconZoomSuper = class_getSuperclass(iconZoom);
             class_addMethod(iconZoom, sBlur, (IMP)bp27_iconZoomBackdropBlur, "d@:");
         }
-        BP27_Log("livewm", @"hooked SBFullScreenToHomeIconZoomSwitcherModifier homeScreenBackdropBlurProgress (Yellow Minimize flash fix)");
+        BP27_Log("livewm", @"hooked SBFullScreenToHomeIconZoomSwitcherModifier homeScreenBackdropBlurProgress (open/close blur flash fix)");
+        SEL sOp = NSSelectorFromString(@"opacityForLayoutRole:inAppLayout:atIndex:");
+        if (class_getInstanceMethod(iconZoom, sOp)) {
+            BP27_ReplaceMethod(iconZoom, sOp, (IMP)bp27_iconZoomOpacity, "d@:q@Q", &gOrigIconZoomOpacity);
+            BP27_Log("livewm", @"hooked SBFullScreenToHomeIconZoomSwitcherModifier opacityForLayoutRole: (1-frame open flash fix)");
+        }
     }
 
     Class winDel = objc_getClass("SBWindowDeleteSwitcherModifier");
@@ -1386,4 +1979,24 @@ void BP27_RegisterSwitcherLiveFixes(void) {
         (void)token;
         bp27_poke_switcher_defaults();
     });
+    [[NSNotificationCenter defaultCenter] addObserverForName:@"SBFloatingDockControllerFrameDidChangeNotification"
+                                                      object:nil queue:[NSOperationQueue mainQueue]
+                                                  usingBlock:^(NSNotification *note) {
+        if (!BP27_SwitchEnabled("window_manager")) return;
+        id fv = note.userInfo[@"SBFloatingDockControllerFrame"];
+        if (fv && [fv respondsToSelector:@selector(CGRectValue)]) {
+            CGRect r = [fv CGRectValue];
+            BP27_DebugLog("dockdiag", @"dockFrame=%.0f,%.0f %.0fx%.0f dtIz=%.0fms",
+                     r.origin.x, r.origin.y, r.size.width, r.size.height,
+                     gLastIconZoomStart > 0 ? (CFAbsoluteTimeGetCurrent() - gLastIconZoomStart) * 1000.0 : -1.0);
+        }
+    }];
+    [[NSNotificationCenter defaultCenter] addObserverForName:@"SBFloatingDockControllerHeightDidChangeNotification"
+                                                      object:nil queue:[NSOperationQueue mainQueue]
+                                                  usingBlock:^(NSNotification *note) {
+        if (!BP27_SwitchEnabled("window_manager")) return;
+        BP27_DebugLog("dockdiag", @"dockHeight=%@ dtIz=%.0fms",
+                 note.userInfo[@"SBFloatingDockControllerHeight"] ?: note.userInfo,
+                 gLastIconZoomStart > 0 ? (CFAbsoluteTimeGetCurrent() - gLastIconZoomStart) * 1000.0 : -1.0);
+    }];
 }

@@ -16607,7 +16607,7 @@ uint64_t bp27_ext3_SBSceneResizeGestureSwitcherModifier_handleTransitionEvent(ui
     X[1] = (uint64_t)SEL(LIFT27_SELS, 0); CALLMSG(x);
     X[22] = (uint64_t)(X[0]);
     RT_RELEASE(((void *)X[21]));
-    { uint64_t a_ = X[22], b_ = (3LL), r_ = a_ - b_; lift27_set_nzcv_sub64(a_, b_, r_, &N, &Z, &C, &V); }
+    { uint64_t a_ = X[22], b_ = (2LL), r_ = a_ - b_; lift27_set_nzcv_sub64(a_, b_, r_, &N, &Z, &C, &V); }
     if (!Z) goto L_22ad7d294;
     X[0] = (uint64_t)(X[19]);
     X[2] = (uint64_t)(uint32_t)(0x1ULL);
@@ -22958,7 +22958,7 @@ uint64_t bp27_ext3_SBRevealContinuousExposeStripOverflowGestureModifier_handleTr
     X[1] = (uint64_t)SEL(LIFT27_SELS, 0); CALLMSG(x);
     X[22] = (uint64_t)(X[0]);
     RT_RELEASE(((void *)X[21]));
-    { uint64_t a_ = X[22], b_ = (3LL), r_ = a_ - b_; lift27_set_nzcv_sub64(a_, b_, r_, &N, &Z, &C, &V); }
+    { uint64_t a_ = X[22], b_ = (2LL), r_ = a_ - b_; lift27_set_nzcv_sub64(a_, b_, r_, &N, &Z, &C, &V); }
     if (!C) goto L_22a459bb0;
     X[0] = (uint64_t)(X[19]);
     X[2] = (uint64_t)(uint32_t)(0x1ULL);
