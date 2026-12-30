@@ -508,36 +508,129 @@ static CGRect bp27_drag_frameForIndex(id self, SEL _cmd, NSUInteger index) {
     return shifted;
 }
 
-static IMP gOrigFSCEAnchorPoint;
-static IMP gOrigCECrossblurAnchorPoint;
+typedef struct { double a, b, c, d; } BP27CornerRadii;
+typedef struct { double a, b; } BP27WallpaperGradAttrs;
 
-// Fixes 16.0 SIGABRT crash (SpringBoard-2026-12-30-120404.ips):
-// SBContinuousExposeCrossblurModifier anchorPointForIndex: (0x1c6368360) can forward an
-// out-of-bounds / NSNotFound index into SBFullScreenContinuousExposeSwitcherModifier
-// anchorPointForIndex: (0x1c613daf0), which calls [self.appLayouts objectAtIndex:index]
-// without bounds checking during concurrent tile + app-launch crossblur transitions.
-static CGPoint bp27_fsCE_anchorPointForIndex(id self, SEL _cmd, NSUInteger index) {
+static IMP gOrigFSCEAnchorPoint;
+static IMP gOrigFSCEFrame;
+static IMP gOrigFSCEScale;
+static IMP gOrigFSCECornerRadii;
+static IMP gOrigFSCEWallpaperGrad;
+static IMP gOrigFSCEWallpaperDim;
+static IMP gOrigFSCETitleIconOpacity;
+static IMP gOrigCECrossblurAnchorPoint;
+static IMP gOrigCECrossblurFrame;
+static IMP gOrigCECrossblurScale;
+static IMP gOrigCECrossblurCornerRadii;
+static IMP gOrigCECrossblurTitleIconOpacity;
+static int gOOBGuardLogs;
+
+static BOOL bp27_idx_in_bounds(id self, NSUInteger index, const char *who) {
     if ([self respondsToSelector:@selector(appLayouts)]) {
         NSArray *layouts = ((NSArray *(*)(id, SEL))objc_msgSend)(self, @selector(appLayouts));
         if (![layouts isKindOfClass:[NSArray class]] || index >= layouts.count) {
-            return CGPointMake(0.5, 0.5);
+            if (gOOBGuardLogs < 8) {
+                gOOBGuardLogs++;
+                BP27_DebugLog("livewm", @"guarded OOB %s index=%lu count=%lu",
+                              who, (unsigned long)index,
+                              [layouts isKindOfClass:[NSArray class]] ? (unsigned long)layouts.count : 0UL);
+            }
+            return NO;
         }
     }
+    return YES;
+}
+
+// Fixes 16.0 SIGABRT crash family (SpringBoard-2026-12-30-120404.ips / 121609.ips):
+// SBContinuousExposeCrossblurModifier forwards an out-of-bounds / NSNotFound index
+// (from _indexOfFromAppLayout during concurrent tile + app-launch transitions) into
+// SBFullScreenContinuousExposeSwitcherModifier, and all 12 methods across both classes
+// call [self.appLayouts objectAtIndex:index] with zero bounds checking.
+static CGPoint bp27_fsCE_anchorPointForIndex(id self, SEL _cmd, NSUInteger index) {
+    if (!bp27_idx_in_bounds(self, index, "fsCE.anchorPoint")) return CGPointMake(0.5, 0.5);
     return gOrigFSCEAnchorPoint
         ? ((CGPoint (*)(id, SEL, NSUInteger))gOrigFSCEAnchorPoint)(self, _cmd, index)
         : CGPointMake(0.5, 0.5);
 }
 
+static CGRect bp27_fsCE_frameForIndex(id self, SEL _cmd, NSUInteger index) {
+    if (!bp27_idx_in_bounds(self, index, "fsCE.frame")) return CGRectZero;
+    return gOrigFSCEFrame
+        ? ((CGRect (*)(id, SEL, NSUInteger))gOrigFSCEFrame)(self, _cmd, index)
+        : CGRectZero;
+}
+
+static double bp27_fsCE_scaleForIndex(id self, SEL _cmd, NSUInteger index) {
+    if (!bp27_idx_in_bounds(self, index, "fsCE.scale")) return 1.0;
+    return gOrigFSCEScale
+        ? ((double (*)(id, SEL, NSUInteger))gOrigFSCEScale)(self, _cmd, index)
+        : 1.0;
+}
+
+static BP27CornerRadii bp27_fsCE_cornerRadiiForIndex(id self, SEL _cmd, NSUInteger index) {
+    BP27CornerRadii z = {0.0, 0.0, 0.0, 0.0};
+    if (!bp27_idx_in_bounds(self, index, "fsCE.cornerRadii")) return z;
+    return gOrigFSCECornerRadii
+        ? ((BP27CornerRadii (*)(id, SEL, NSUInteger))gOrigFSCECornerRadii)(self, _cmd, index)
+        : z;
+}
+
+static BP27WallpaperGradAttrs bp27_fsCE_wallpaperGradForIndex(id self, SEL _cmd, NSUInteger index) {
+    BP27WallpaperGradAttrs z = {0.0, 0.0};
+    if (!bp27_idx_in_bounds(self, index, "fsCE.wallpaperGrad")) return z;
+    return gOrigFSCEWallpaperGrad
+        ? ((BP27WallpaperGradAttrs (*)(id, SEL, NSUInteger))gOrigFSCEWallpaperGrad)(self, _cmd, index)
+        : z;
+}
+
+static double bp27_fsCE_wallpaperDimForIndex(id self, SEL _cmd, NSUInteger index) {
+    if (!bp27_idx_in_bounds(self, index, "fsCE.wallpaperDim")) return 0.0;
+    return gOrigFSCEWallpaperDim
+        ? ((double (*)(id, SEL, NSUInteger))gOrigFSCEWallpaperDim)(self, _cmd, index)
+        : 0.0;
+}
+
+static double bp27_fsCE_titleIconOpacityForIndex(id self, SEL _cmd, NSUInteger index) {
+    if (!bp27_idx_in_bounds(self, index, "fsCE.titleIconOpacity")) return 0.0;
+    return gOrigFSCETitleIconOpacity
+        ? ((double (*)(id, SEL, NSUInteger))gOrigFSCETitleIconOpacity)(self, _cmd, index)
+        : 0.0;
+}
+
 static CGPoint bp27_ceCrossblur_anchorPointForIndex(id self, SEL _cmd, NSUInteger index) {
-    if ([self respondsToSelector:@selector(appLayouts)]) {
-        NSArray *layouts = ((NSArray *(*)(id, SEL))objc_msgSend)(self, @selector(appLayouts));
-        if (![layouts isKindOfClass:[NSArray class]] || index >= layouts.count) {
-            return CGPointMake(0.5, 0.5);
-        }
-    }
+    if (!bp27_idx_in_bounds(self, index, "ceCB.anchorPoint")) return CGPointMake(0.5, 0.5);
     return gOrigCECrossblurAnchorPoint
         ? ((CGPoint (*)(id, SEL, NSUInteger))gOrigCECrossblurAnchorPoint)(self, _cmd, index)
         : CGPointMake(0.5, 0.5);
+}
+
+static CGRect bp27_ceCrossblur_frameForIndex(id self, SEL _cmd, NSUInteger index) {
+    if (!bp27_idx_in_bounds(self, index, "ceCB.frame")) return CGRectZero;
+    return gOrigCECrossblurFrame
+        ? ((CGRect (*)(id, SEL, NSUInteger))gOrigCECrossblurFrame)(self, _cmd, index)
+        : CGRectZero;
+}
+
+static double bp27_ceCrossblur_scaleForIndex(id self, SEL _cmd, NSUInteger index) {
+    if (!bp27_idx_in_bounds(self, index, "ceCB.scale")) return 1.0;
+    return gOrigCECrossblurScale
+        ? ((double (*)(id, SEL, NSUInteger))gOrigCECrossblurScale)(self, _cmd, index)
+        : 1.0;
+}
+
+static BP27CornerRadii bp27_ceCrossblur_cornerRadiiForIndex(id self, SEL _cmd, NSUInteger index) {
+    BP27CornerRadii z = {0.0, 0.0, 0.0, 0.0};
+    if (!bp27_idx_in_bounds(self, index, "ceCB.cornerRadii")) return z;
+    return gOrigCECrossblurCornerRadii
+        ? ((BP27CornerRadii (*)(id, SEL, NSUInteger))gOrigCECrossblurCornerRadii)(self, _cmd, index)
+        : z;
+}
+
+static double bp27_ceCrossblur_titleIconOpacityForIndex(id self, SEL _cmd, NSUInteger index) {
+    if (!bp27_idx_in_bounds(self, index, "ceCB.titleIconOpacity")) return 0.0;
+    return gOrigCECrossblurTitleIconOpacity
+        ? ((double (*)(id, SEL, NSUInteger))gOrigCECrossblurTitleIconOpacity)(self, _cmd, index)
+        : 0.0;
 }
 
 // Matches 27.3.1 (which removed 16.0's hiddenContentStatusBarPartsForLayoutRole:inAppLayout: override
@@ -1486,16 +1579,18 @@ static double bp27_ceSwToApp_hsBlur(id self, SEL _cmd) {
     return ((double (*)(struct objc_super *, SEL))objc_msgSendSuper)(&sup, _cmd);
 }
 
+static Class gFSPeekSuper;
 static IMP gOrigFSPeekWillBegin;
-// Fixes 1-frame sharp Home flash on Add Another Window (p45_addwin_solo #047):
+// Fixes 1-frame sharp Home flash on Add Another Window (p45_addwin_solo #047, p56_addwin_solo #047):
 // 16.0 SBFullScreenToPeekSwitcherModifier (0x1c637f464) emitted options=0x4, updateMode=4,
-// skipping non-animated prepare layout of the foreground window before sliding to Peek.
+// skipping non-animated prepare layout and jumping straight to Home for 1 frame before sliding
+// the foreground window to Peek. Call super directly (dropping um=4) and emit options=0x1e, um=2.
 static id bp27_fsPeek_transitionWillBegin(id self, SEL _cmd) {
-    id resp = gOrigFSPeekWillBegin
-        ? ((id (*)(id, SEL))gOrigFSPeekWillBegin)(self, _cmd)
-        : nil;
+    id resp = nil;
     if (BP27_SwitchEnabled("window_manager") && BP27_SwitchEnabled("switcher_animations") &&
-        BP27_CurrentLiveMode() != BP27WindowingModeOff) {
+        BP27_CurrentLiveMode() != BP27WindowingModeOff && gFSPeekSuper) {
+        struct objc_super sup = { self, gFSPeekSuper };
+        resp = ((id (*)(struct objc_super *, SEL))objc_msgSendSuper)(&sup, _cmd);
         Class ulCls = objc_getClass("SBUpdateLayoutSwitcherEventResponse");
         Class chainCls = objc_getClass("SBSwitcherModifierEventResponse");
         SEL ulInit = NSSelectorFromString(@"initWithOptions:updateMode:");
@@ -1507,8 +1602,11 @@ static id bp27_fsPeek_transitionWillBegin(id self, SEL _cmd) {
                 if (ul) resp = ((id (*)(id, SEL, id, id))objc_msgSend)(chainCls, appSel, ul, resp);
             }
         }
+        return resp;
     }
-    return resp;
+    return gOrigFSPeekWillBegin
+        ? ((id (*)(id, SEL))gOrigFSPeekWillBegin)(self, _cmd)
+        : nil;
 }
 
 static IMP gOrigCEAppSwBlurType;
@@ -2468,8 +2566,9 @@ void BP27_RegisterSwitcherLiveFixes(void) {
 
     Class fsPeek = objc_getClass("SBFullScreenToPeekSwitcherModifier");
     if (fsPeek && bp27_class_has_own_sel(fsPeek, @selector(transitionWillBegin))) {
+        gFSPeekSuper = class_getSuperclass(fsPeek);
         BP27_ReplaceMethod(fsPeek, @selector(transitionWillBegin), (IMP)bp27_fsPeek_transitionWillBegin, "@@:", &gOrigFSPeekWillBegin);
-        BP27_Log("livewm", @"hooked SBFullScreenToPeekSwitcherModifier transitionWillBegin (Add Window #047 flash fix)");
+        BP27_Log("livewm", @"hooked SBFullScreenToPeekSwitcherModifier transitionWillBegin (replaced um=4 with 0x1e,um=2)");
     }
 
     Class ceRoot = objc_getClass("SBContinuousExposeRootSwitcherModifier");
@@ -2545,15 +2644,46 @@ void BP27_RegisterSwitcherLiveFixes(void) {
             BP27_Log("livewm", @"hooked SBFullScreenContinuousExposeSwitcherModifier hiddenContentStatusBarPartsForLayoutRole: (status bar visibility fix)");
         }
         SEL sAP = @selector(anchorPointForIndex:);
-        if (bp27_class_has_own_sel(fsCE, sAP)) {
+        if (bp27_class_has_own_sel(fsCE, sAP))
             BP27_ReplaceMethod(fsCE, sAP, (IMP)bp27_fsCE_anchorPointForIndex, "{CGPoint=dd}@:Q", &gOrigFSCEAnchorPoint);
-            BP27_Log("livewm", @"hooked SBFullScreenContinuousExposeSwitcherModifier anchorPointForIndex: (NSNotFound crash guard)");
-        }
+        SEL sFr = @selector(frameForIndex:);
+        if (bp27_class_has_own_sel(fsCE, sFr))
+            BP27_ReplaceMethod(fsCE, sFr, (IMP)bp27_fsCE_frameForIndex, "{CGRect={CGPoint=dd}{CGSize=dd}}@:Q", &gOrigFSCEFrame);
+        SEL sSc = @selector(scaleForIndex:);
+        if (bp27_class_has_own_sel(fsCE, sSc))
+            BP27_ReplaceMethod(fsCE, sSc, (IMP)bp27_fsCE_scaleForIndex, "d@:Q", &gOrigFSCEScale);
+        SEL sCR = NSSelectorFromString(@"cornerRadiiForIndex:");
+        if (bp27_class_has_own_sel(fsCE, sCR))
+            BP27_ReplaceMethod(fsCE, sCR, (IMP)bp27_fsCE_cornerRadiiForIndex, "{UIRectCornerRadii=dddd}@:Q", &gOrigFSCECornerRadii);
+        SEL sWG = NSSelectorFromString(@"wallpaperGradientAttributesForIndex:");
+        if (bp27_class_has_own_sel(fsCE, sWG))
+            BP27_ReplaceMethod(fsCE, sWG, (IMP)bp27_fsCE_wallpaperGradForIndex, "{SBSwitcherGradientWallpaperAttributes=dd}@:Q", &gOrigFSCEWallpaperGrad);
+        SEL sWD = NSSelectorFromString(@"_wallpaperDimmingForIndex:");
+        if (bp27_class_has_own_sel(fsCE, sWD))
+            BP27_ReplaceMethod(fsCE, sWD, (IMP)bp27_fsCE_wallpaperDimForIndex, "d@:Q", &gOrigFSCEWallpaperDim);
+        SEL sTI = NSSelectorFromString(@"titleAndIconOpacityForIndex:");
+        if (bp27_class_has_own_sel(fsCE, sTI))
+            BP27_ReplaceMethod(fsCE, sTI, (IMP)bp27_fsCE_titleIconOpacityForIndex, "d@:Q", &gOrigFSCETitleIconOpacity);
+        BP27_Log("livewm", @"hooked SBFullScreenContinuousExposeSwitcherModifier 7/7 *ForIndex: NSNotFound guards");
     }
     Class ceCB = objc_getClass("SBContinuousExposeCrossblurModifier");
-    if (ceCB && bp27_class_has_own_sel(ceCB, @selector(anchorPointForIndex:))) {
-        BP27_ReplaceMethod(ceCB, @selector(anchorPointForIndex:), (IMP)bp27_ceCrossblur_anchorPointForIndex, "{CGPoint=dd}@:Q", &gOrigCECrossblurAnchorPoint);
-        BP27_Log("livewm", @"hooked SBContinuousExposeCrossblurModifier anchorPointForIndex: (NSNotFound crash guard)");
+    if (ceCB) {
+        SEL sAP = @selector(anchorPointForIndex:);
+        if (bp27_class_has_own_sel(ceCB, sAP))
+            BP27_ReplaceMethod(ceCB, sAP, (IMP)bp27_ceCrossblur_anchorPointForIndex, "{CGPoint=dd}@:Q", &gOrigCECrossblurAnchorPoint);
+        SEL sFr = @selector(frameForIndex:);
+        if (bp27_class_has_own_sel(ceCB, sFr))
+            BP27_ReplaceMethod(ceCB, sFr, (IMP)bp27_ceCrossblur_frameForIndex, "{CGRect={CGPoint=dd}{CGSize=dd}}@:Q", &gOrigCECrossblurFrame);
+        SEL sSc = @selector(scaleForIndex:);
+        if (bp27_class_has_own_sel(ceCB, sSc))
+            BP27_ReplaceMethod(ceCB, sSc, (IMP)bp27_ceCrossblur_scaleForIndex, "d@:Q", &gOrigCECrossblurScale);
+        SEL sCR = NSSelectorFromString(@"cornerRadiiForIndex:");
+        if (bp27_class_has_own_sel(ceCB, sCR))
+            BP27_ReplaceMethod(ceCB, sCR, (IMP)bp27_ceCrossblur_cornerRadiiForIndex, "{UIRectCornerRadii=dddd}@:Q", &gOrigCECrossblurCornerRadii);
+        SEL sTI = NSSelectorFromString(@"titleAndIconOpacityForIndex:");
+        if (bp27_class_has_own_sel(ceCB, sTI))
+            BP27_ReplaceMethod(ceCB, sTI, (IMP)bp27_ceCrossblur_titleIconOpacityForIndex, "d@:Q", &gOrigCECrossblurTitleIconOpacity);
+        BP27_Log("livewm", @"hooked SBContinuousExposeCrossblurModifier 5/5 *ForIndex: NSNotFound guards");
     }
 
     // Minimal 1-shot diagnostic in case Settings still returns empty validPartIdentifiers after Fix 2.
