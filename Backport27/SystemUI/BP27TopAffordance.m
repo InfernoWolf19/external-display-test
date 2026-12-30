@@ -389,8 +389,13 @@ static void bp27_fire_ui_action(UIViewController *vc, const char *ivarName) {
 static BOOL bp27_zone_norm_rect(BP27TilingZone zone, CGSize *outSize, CGPoint *outCenter) {
     // Leave 24pt top safe area and 12pt bottom margin on full-height tiled zones (halves/thirds)
     // so windows never slide under the status bar to y=-12 or render white-on-white clock text.
+    CGFloat screenW = [UIScreen mainScreen].bounds.size.width;
     CGFloat screenH = [UIScreen mainScreen].bounds.size.height;
+    if (screenW < 320.0) screenW = 834.0;
     if (screenH < 400.0) screenH = 1194.0;
+    // Match 27.3.1 minimumWindowWidthDuringPairResize = 300.0 so thirds on 834pt Portrait
+    // don't send 278pt (< 300pt floor).
+    double minThirdW = MIN(1.0, MAX(1.0 / 3.0, 300.0 / screenW));
     double topFrac = 24.0 / screenH;
     double botFrac = 12.0 / screenH;
     double usableH = 1.0 - topFrac - botFrac;
@@ -400,9 +405,9 @@ static BOOL bp27_zone_norm_rect(BP27TilingZone zone, CGSize *outSize, CGPoint *o
         case BP27TilingZoneRightHalf:          x = 0.5;       y = topFrac; w = 0.5;        h = usableH; break;
         case BP27TilingZoneTopHalf:            x = 0.0;       y = topFrac; w = 1.0;        h = usableH * 0.5; break;
         case BP27TilingZoneBottomHalf:         x = 0.0;       y = topFrac + usableH * 0.5; w = 1.0; h = usableH * 0.5; break;
-        case BP27TilingZoneLeftThird:          x = 0.0;       y = topFrac; w = 1.0 / 3.0;  h = usableH; break;
-        case BP27TilingZoneCenterThird:        x = 1.0 / 3.0; y = topFrac; w = 1.0 / 3.0;  h = usableH; break;
-        case BP27TilingZoneRightThird:         x = 2.0 / 3.0; y = topFrac; w = 1.0 / 3.0;  h = usableH; break;
+        case BP27TilingZoneLeftThird:          x = 0.0;       y = topFrac; w = minThirdW;  h = usableH; break;
+        case BP27TilingZoneCenterThird:        x = (1.0 - minThirdW) * 0.5; y = topFrac; w = minThirdW; h = usableH; break;
+        case BP27TilingZoneRightThird:         x = 1.0 - minThirdW; y = topFrac; w = minThirdW; h = usableH; break;
         case BP27TilingZoneTopLeftQuarter:     x = 0.0;       y = topFrac; w = 0.5;        h = usableH * 0.5; break;
         case BP27TilingZoneTopRightQuarter:    x = 0.5;       y = topFrac; w = 0.5;        h = usableH * 0.5; break;
         case BP27TilingZoneBottomLeftQuarter:  x = 0.0;       y = topFrac + usableH * 0.5; w = 0.5; h = usableH * 0.5; break;
@@ -461,7 +466,9 @@ static BOOL bp27_tile_window_to_zone(UIViewController *vc, BP27TilingZone zone) 
     if (![ent respondsToSelector:initEnt]) return NO;
     ent = ((id (*)(id, SEL, id))objc_msgSend)(ent, initEnt, handle);
     if (!ent) return NO;
-    ((BOOL (*)(id, SEL, unsigned long long, id, id, id))objc_msgSend)(ws, reqSel, 0ULL, nil, ^(id req) {
+    __block BOOL hadAttrs = NO;
+    __block long long origPol = -1;
+    BOOL wsOk = ((BOOL (*)(id, SEL, unsigned long long, id, id, id))objc_msgSend)(ws, reqSel, 0ULL, nil, ^(id req) {
         SEL setSrc = @selector(setSource:);
         if ([req respondsToSelector:setSrc]) ((void (*)(id, SEL, long long))objc_msgSend)(req, setSrc, 0x32LL);
         SEL modApp = NSSelectorFromString(@"modifyApplicationContext:");
@@ -475,6 +482,16 @@ static BOOL bp27_tile_window_to_zone(UIViewController *vc, BP27TilingZone zone) 
                 SEL fence = NSSelectorFromString(@"setFencesAnimations:");
                 if ([ctx respondsToSelector:setFront]) ((void (*)(id, SEL, id))objc_msgSend)(ctx, setFront, ent);
                 id attrs = [ctx respondsToSelector:getAttr] ? ((id (*)(id, SEL, id))objc_msgSend)(ctx, getAttr, ent) : nil;
+                hadAttrs = (attrs != nil);
+                if (attrs && [attrs respondsToSelector:@selector(sizingPolicy)]) {
+                    origPol = ((long long (*)(id, SEL))objc_msgSend)(attrs, @selector(sizingPolicy));
+                }
+                if (!attrs) {
+                    Class laCls = objc_getClass("SBDisplayItemLayoutAttributes");
+                    if (laCls && [laCls instancesRespondToSelector:modPol]) {
+                        attrs = [[laCls alloc] init];
+                    }
+                }
                 if (attrs && [attrs respondsToSelector:modPol] && [attrs respondsToSelector:modSC] && [ctx respondsToSelector:setAttr]) {
                     attrs = ((id (*)(id, SEL, long long))objc_msgSend)(attrs, modPol, 0LL);
                     attrs = ((id (*)(id, SEL, CGSize, CGPoint))objc_msgSend)(attrs, modSC, normSize, normCenter);
@@ -484,8 +501,9 @@ static BOOL bp27_tile_window_to_zone(UIViewController *vc, BP27TilingZone zone) 
             });
         }
     }, nil);
-    BP27_Log("topaff", @"tiled window to zone=%ld norm=(%.2f,%.2f center=%.2f,%.2f)",
-             (long)zone, normSize.width, normSize.height, normCenter.x, normCenter.y);
+    BP27_Log("topaff", @"tiled window to zone=%ld norm=(%.2f,%.2f center=%.2f,%.2f) hadAttrs=%d origPol=%lld wsOk=%d",
+             (long)zone, normSize.width, normSize.height, normCenter.x, normCenter.y,
+             hadAttrs ? 1 : 0, origPol, wsOk ? 1 : 0);
     return YES;
 }
 
@@ -615,35 +633,59 @@ static const CGFloat kBP27WCInlineLeading = 21.0;
 static const CGFloat kBP27WCInlineTop     = 11.0;
 static const CGFloat kBP27WCPillHeight    = 22.0;
 
+static NSHashTable<UIView *> *gLiveUIStatusBars;
+extern void BP27_ReconcileSceneStatusBar(UIView *sb);
+
+void BP27_RegisterLiveUIStatusBar(UIView *sb) {
+    if (!sb) return;
+    if (!gLiveUIStatusBars) gLiveUIStatusBars = [NSHashTable weakObjectsHashTable];
+    [gLiveUIStatusBars addObject:sb];
+}
+
+static void bp27_shift_one_uisb(UIView *cur, UIView *sbHostView, BOOL active, CGFloat tx, NSUInteger idx) {
+    SEL regSel = NSSelectorFromString(@"regionWithIdentifier:");
+    SEL contentSel = @selector(contentView);
+    if (![cur respondsToSelector:regSel]) return;
+    id leading = ((id (*)(id, SEL, id))objc_msgSend)(cur, regSel, @"leading");
+    if (!leading || ![leading respondsToSelector:contentSel]) return;
+    UIView *cv = ((id (*)(id, SEL))objc_msgSend)(leading, contentSel);
+    if ([cv isKindOfClass:[UIView class]] && fabs(cv.transform.tx - tx) > 0.5) {
+        cv.transform = active ? CGAffineTransformMakeTranslation(tx, 0.0) : CGAffineTransformIdentity;
+        BP27_Log("topaff", @"shifted _UIStatusBar#%lu (%@) leading tx=%.0f frame=%.0f,%.0f %.0fx%.0f",
+                 (unsigned long)idx, NSStringFromClass(sbHostView.class),
+                 tx, cv.frame.origin.x, cv.frame.origin.y, cv.frame.size.width, cv.frame.size.height);
+    }
+}
+
 static void bp27_apply_leading_sb_shift(UIView *sbHostView, BOOL active) {
     if (!sbHostView) return;
     BOOL rtl = ([UIApplication sharedApplication].userInterfaceLayoutDirection == UIUserInterfaceLayoutDirectionRightToLeft);
     CGFloat tx = active ? (rtl ? -58.0 : 58.0) : 0.0;
-    SEL regSel = NSSelectorFromString(@"regionWithIdentifier:");
-    SEL contentSel = @selector(contentView);
+    NSUInteger found = 0;
+    // Fast O(1) path via weak registry (never truncated by multi-window subview counts > 512).
+    if (gLiveUIStatusBars) {
+        for (UIView *sb in gLiveUIStatusBars.allObjects) {
+            if (!sb || ![sb isDescendantOfView:sbHostView]) continue;
+            found++;
+            BP27_ReconcileSceneStatusBar(sb);
+            bp27_shift_one_uisb(sb, sbHostView, active, tx, found);
+        }
+    }
+    if (found > 0) return;
+    // Fallback BFS with raised cap (skipping UILabel/UIImageView leaf trees).
     NSMutableArray<UIView *> *queue = [NSMutableArray arrayWithObject:sbHostView];
     NSUInteger visited = 0;
-    NSUInteger found = 0;
-    while (queue.count > 0 && visited < 512) {
+    while (queue.count > 0 && visited < 4096) {
         UIView *cur = queue.firstObject;
         [queue removeObjectAtIndex:0];
         visited++;
         if ([NSStringFromClass(cur.class) isEqualToString:@"_UIStatusBar"]) {
             found++;
-            if ([cur respondsToSelector:regSel]) {
-                id leading = ((id (*)(id, SEL, id))objc_msgSend)(cur, regSel, @"leading");
-                if (leading && [leading respondsToSelector:contentSel]) {
-                    UIView *cv = ((id (*)(id, SEL))objc_msgSend)(leading, contentSel);
-                    if ([cv isKindOfClass:[UIView class]] && fabs(cv.transform.tx - tx) > 0.5) {
-                        cv.transform = active ? CGAffineTransformMakeTranslation(tx, 0.0) : CGAffineTransformIdentity;
-                        BP27_Log("topaff", @"shifted _UIStatusBar#%lu (%@) leading tx=%.0f frame=%.0f,%.0f %.0fx%.0f",
-                                 (unsigned long)found, NSStringFromClass(sbHostView.class),
-                                 tx, cv.frame.origin.x, cv.frame.origin.y, cv.frame.size.width, cv.frame.size.height);
-                    }
-                }
-            }
+            BP27_RegisterLiveUIStatusBar(cur);
+            bp27_shift_one_uisb(cur, sbHostView, active, tx, found);
             continue;
         }
+        if ([cur isKindOfClass:[UILabel class]] || [cur isKindOfClass:[UIImageView class]]) continue;
         for (UIView *sub in cur.subviews) [queue addObject:sub];
     }
     if (!found) {

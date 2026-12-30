@@ -95,6 +95,8 @@ static id gLastEmptyDismissEvent;
 
 // Reads the authoritative live mode written by BP27Settings.m / BP27SystemUI.m (0=Off, 1=Windowed, 2=StageManager).
 extern BOOL BP27_ActiveSceneWantsStatusBarHidden(void);
+extern void BP27_RegisterLiveUIStatusBar(UIView *sb);
+static const void *kBP27RestoredPartsKey = &kBP27RestoredPartsKey;
 BP27WindowingMode BP27_CurrentLiveMode(void) {
     Boolean exists = false;
     CFIndex val = CFPreferencesGetAppIntegerValue(CFSTR("BP27WindowingMode"), CFSTR("com.apple.springboard"), &exists);
@@ -304,32 +306,74 @@ static BOOL bp27_global_sb_is_faded_out(void) {
     return YES;
 }
 
-// Fixes stock 16.0 blank status bar on full-screen Settings (p22_stock_set_fs.png, p32/p34_set_fs.png):
-// SpringBoard fades out the global UIStatusBarWindow and renders the scene's own _UIStatusBar
-// (style=2, alpha=1.00, 834x24), but leaves enabledPartIdentifiers=@[] (both time and battery hidden)
-// even when cliH==0 and forced=={}. Re-enable all parts (nil, matching 0x1c5e5bde8) only for a
-// full-width top-edge scene status bar when the global bar is faded out and the app wants a status bar.
-static void bp27_uisb_setEnabledParts(UIView *self, SEL _cmd, NSArray *parts) {
-    NSArray *eff = parts;
-    if (parts != nil && [parts isKindOfClass:[NSArray class]] && parts.count == 0 &&
-        BP27_SwitchEnabled("window_manager") && BP27_SwitchEnabled("top_affordance") &&
-        BP27_CurrentLiveMode() != BP27WindowingModeOff && self.window &&
-        [NSStringFromClass(self.window.class) isEqualToString:@"SBMainSwitcherWindow"] &&
-        self.bounds.size.width >= 300.0 && self.bounds.size.height <= 40.0) {
-        CGRect inWin = [self convertRect:self.bounds toView:self.window];
-        if (inWin.origin.y <= 4.0 && inWin.size.width >= self.window.bounds.size.width - 10.0 &&
-            bp27_global_sb_is_faded_out() && !BP27_ActiveSceneWantsStatusBarHidden()) {
-            eff = nil;
-            if (gSBFixLogs < 8) {
-                gSBFixLogs++;
-                BP27_Log("sbfix", @"restored empty enabledPartIdentifiers -> nil on full-width scene _UIStatusBar (%.0fx%.0f)",
-                         inWin.size.width, inWin.size.height);
+static void bp27_apply_parts_policy(UIView *sb, NSArray *incomingParts, BOOL useIncoming) {
+    if (!sb || !gOrigUISBSetEnabledParts) return;
+    if (!BP27_SwitchEnabled("window_manager") || !BP27_SwitchEnabled("top_affordance") ||
+        BP27_CurrentLiveMode() == BP27WindowingModeOff) {
+        if (useIncoming) ((void (*)(id, SEL, id))gOrigUISBSetEnabledParts)(sb, @selector(setEnabledPartIdentifiers:), incomingParts);
+        return;
+    }
+    if (!sb.window || ![NSStringFromClass(sb.window.class) isEqualToString:@"SBMainSwitcherWindow"] ||
+        sb.bounds.size.width < 200.0 || sb.bounds.size.height > 40.0) {
+        if (useIncoming) ((void (*)(id, SEL, id))gOrigUISBSetEnabledParts)(sb, @selector(setEnabledPartIdentifiers:), incomingParts);
+        return;
+    }
+    CGRect inWin = [sb convertRect:sb.bounds toView:sb.window];
+    BOOL isFullWidthTop = (inWin.origin.y <= 4.0 && inWin.size.width >= sb.window.bounds.size.width - 10.0);
+    BOOL wantRestoreNil = isFullWidthTop && bp27_global_sb_is_faded_out() && !BP27_ActiveSceneWantsStatusBarHidden();
+    BOOL didRestore = [objc_getAssociatedObject(sb, kBP27RestoredPartsKey) boolValue];
+
+    if (useIncoming) {
+        NSArray *eff = incomingParts;
+        if (incomingParts != nil && [incomingParts isKindOfClass:[NSArray class]] && incomingParts.count == 0) {
+            if (wantRestoreNil) {
+                eff = nil;
+                objc_setAssociatedObject(sb, kBP27RestoredPartsKey, @YES, OBJC_ASSOCIATION_COPY_NONATOMIC);
+                if (gSBFixLogs < 8) {
+                    gSBFixLogs++;
+                    BP27_Log("sbfix", @"restored empty enabledPartIdentifiers -> nil on full-width scene _UIStatusBar (%.0fx%.0f)",
+                             inWin.size.width, inWin.size.height);
+                }
+            } else {
+                objc_setAssociatedObject(sb, kBP27RestoredPartsKey, @NO, OBJC_ASSOCIATION_COPY_NONATOMIC);
             }
+        } else if (incomingParts == nil && !isFullWidthTop && didRestore) {
+            eff = @[];
+            objc_setAssociatedObject(sb, kBP27RestoredPartsKey, @NO, OBJC_ASSOCIATION_COPY_NONATOMIC);
+        } else if (didRestore) {
+            objc_setAssociatedObject(sb, kBP27RestoredPartsKey, @NO, OBJC_ASSOCIATION_COPY_NONATOMIC);
         }
+        ((void (*)(id, SEL, id))gOrigUISBSetEnabledParts)(sb, @selector(setEnabledPartIdentifiers:), eff);
+        return;
     }
-    if (gOrigUISBSetEnabledParts) {
-        ((void (*)(id, SEL, id))gOrigUISBSetEnabledParts)(self, _cmd, eff);
+
+    // Reconcile pass triggered on layout / resize / mode / foreground transitions:
+    SEL epSel = @selector(enabledPartIdentifiers);
+    if (![sb respondsToSelector:epSel]) return;
+    NSArray *cur = ((id (*)(id, SEL))objc_msgSend)(sb, epSel);
+    if (wantRestoreNil && cur != nil && [cur isKindOfClass:[NSArray class]] && cur.count == 0) {
+        objc_setAssociatedObject(sb, kBP27RestoredPartsKey, @YES, OBJC_ASSOCIATION_COPY_NONATOMIC);
+        ((void (*)(id, SEL, id))gOrigUISBSetEnabledParts)(sb, @selector(setEnabledPartIdentifiers:), nil);
+        BP27_DebugLog("sbfix", @"reconciled full-width scene _UIStatusBar @[] -> nil (%.0fx%.0f)",
+                      inWin.size.width, inWin.size.height);
+    } else if (!isFullWidthTop && didRestore && cur == nil) {
+        objc_setAssociatedObject(sb, kBP27RestoredPartsKey, @NO, OBJC_ASSOCIATION_COPY_NONATOMIC);
+        ((void (*)(id, SEL, id))gOrigUISBSetEnabledParts)(sb, @selector(setEnabledPartIdentifiers:), @[]);
+        BP27_DebugLog("sbfix", @"reconciled floating scene _UIStatusBar nil -> @[] (%.0fx%.0f)",
+                      inWin.size.width, inWin.size.height);
     }
+}
+
+void BP27_ReconcileSceneStatusBar(UIView *sb) {
+    bp27_apply_parts_policy(sb, nil, NO);
+}
+
+// Fixes stock 16.0 blank status bar on full-screen Settings (p22_stock_set_fs.png, p32/p34_set_fs.png)
+// AND prevents leaking restored parts onto a floating window when it shrinks (p39_clk_lthird.png).
+static void bp27_uisb_setEnabledParts(UIView *self, SEL _cmd, NSArray *parts) {
+    (void)_cmd;
+    BP27_RegisterLiveUIStatusBar(self);
+    bp27_apply_parts_policy(self, parts, YES);
 }
 
 static void bp27_coord_setHSBlur(id self, SEL _cmd, id cc, double prog, long long mode, id comp) {

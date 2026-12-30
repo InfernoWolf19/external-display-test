@@ -819,7 +819,15 @@ previewForHighlightingMenuWithConfiguration:(UIContextMenuConfiguration *)config
         : _lastCollapsedInteractionState;
     _hasPreContextMenuState = NO;
     if (restore > BP27WindowControlsInteractionStateHover) restore = _lastCollapsedInteractionState;
-    [self setInteractionState:restore animated:YES];
+    if (animator) {
+        __weak typeof(self) weakSelf = self;
+        [animator addAnimations:^{
+            typeof(self) s = weakSelf;
+            if (s) [s setInteractionState:restore animated:NO];
+        }];
+    } else {
+        [self setInteractionState:restore animated:YES];
+    }
 }
 
 @end
