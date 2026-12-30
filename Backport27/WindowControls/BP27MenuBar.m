@@ -665,12 +665,60 @@ static const void *kBP27MBVCKey = &kBP27MBVCKey;
 @property (nonatomic, weak) UIWindow *lastWindow;
 @end
 
+static BOOL bp27_mb_can_activate_in_window(UIWindow *win) {
+    Class lsCls = objc_getClass("SBLockScreenManager");
+    SEL shared = NSSelectorFromString(@"sharedInstanceIfExists");
+    if (lsCls && [lsCls respondsToSelector:shared]) {
+        id ls = ((id (*)(id, SEL))objc_msgSend)(lsCls, shared);
+        if (ls && [ls respondsToSelector:@selector(isUILocked)] &&
+            ((BOOL (*)(id, SEL))objc_msgSend)(ls, @selector(isUILocked))) {
+            return NO;
+        }
+    }
+    Class csCls = objc_getClass("SBCoverSheetPresentationManager");
+    if (csCls && [csCls respondsToSelector:@selector(sharedInstance)]) {
+        id cs = ((id (*)(id, SEL))objc_msgSend)(csCls, @selector(sharedInstance));
+        if (cs && [cs respondsToSelector:@selector(isVisible)] &&
+            ((BOOL (*)(id, SEL))objc_msgSend)(cs, @selector(isVisible))) {
+            return NO;
+        }
+    }
+    Class ccCls = objc_getClass("SBControlCenterController");
+    if (ccCls && [ccCls respondsToSelector:shared]) {
+        id cc = ((id (*)(id, SEL))objc_msgSend)(ccCls, shared);
+        if (cc && [cc respondsToSelector:@selector(isVisible)] &&
+            ((BOOL (*)(id, SEL))objc_msgSend)(cc, @selector(isVisible))) {
+            return NO;
+        }
+    }
+    UIWindowScene *scene = (win && [win respondsToSelector:@selector(windowScene)]) ? win.windowScene : nil;
+    if (!scene) {
+        for (UIScene *s in [UIApplication sharedApplication].connectedScenes) {
+            if ([s isKindOfClass:[UIWindowScene class]] && s.activationState == UISceneActivationStateForegroundActive) {
+                scene = (UIWindowScene *)s;
+                break;
+            }
+        }
+    }
+    if (scene && [scene respondsToSelector:@selector(switcherController)]) {
+        id sc = ((id (*)(id, SEL))objc_msgSend)(scene, @selector(switcherController));
+        id ls = (sc && [sc respondsToSelector:@selector(layoutState)]) ? ((id (*)(id, SEL))objc_msgSend)(sc, @selector(layoutState)) : nil;
+        SEL emSel = NSSelectorFromString(@"unlockedEnvironmentMode");
+        if (ls && [ls respondsToSelector:emSel]) {
+            long long em = ((long long (*)(id, SEL))objc_msgSend)(ls, emSel);
+            if (em != 3) return NO;
+        }
+    }
+    return YES;
+}
+
 @implementation BP27MenuBarSystemGestureDelegate
 - (BOOL)gestureRecognizer:(UIGestureRecognizer *)gr shouldReceiveTouch:(UITouch *)touch {
     BP27MenuBarManager *m = self.manager;
     if (!m || !BP27_SwitchEnabled("menu_bar") || BP27_CurrentLiveMode() == BP27WindowingModeOff) return NO;
     UIWindow *win = touch.view.window;
     if (!win) return NO;
+    if (!m.isMenuBarVisible && !bp27_mb_can_activate_in_window(win)) return NO;
     CGPoint p = [touch locationInView:win];
     CGFloat w = win.bounds.size.width;
     if (m.isMenuBarVisible) {
@@ -707,6 +755,7 @@ shouldRecognizeSimultaneouslyWithGestureRecognizer:(UIGestureRecognizer *)other 
     BP27MenuBarManager *m = self.manager;
     if (!m || !BP27_SwitchEnabled("menu_bar") || BP27_CurrentLiveMode() == BP27WindowingModeOff) return;
     if (!m.isMenuBarVisible) {
+        if (!bp27_mb_can_activate_in_window(self.lastWindow)) return;
         BP27_Log("menubar", @"activation SGM tap -> visible=1");
         [m setMenuBarVisible:YES animated:YES source:@"statusBarCenterTap"];
         return;
@@ -722,7 +771,7 @@ shouldRecognizeSimultaneouslyWithGestureRecognizer:(UIGestureRecognizer *)other 
     if (gr.state != UIGestureRecognizerStateEnded) return;
     BP27MenuBarManager *m = self.manager;
     if (!m || !BP27_SwitchEnabled("menu_bar") || BP27_CurrentLiveMode() == BP27WindowingModeOff) return;
-    if (m.isMenuBarVisible) return;
+    if (m.isMenuBarVisible || !bp27_mb_can_activate_in_window(self.lastWindow)) return;
     BP27_Log("menubar", @"activation SGM centerSwipeDown -> visible=1");
     [m setMenuBarVisible:YES animated:YES source:@"statusBarCenterSwipeDown"];
 }
@@ -782,6 +831,7 @@ static void bp27_mb_register_system_gestures(BP27MenuBarManager *mgr) {
 
 @implementation BP27MenuBarManager {
     BOOL _menuBarVisible;
+    NSTimer *_visibilityGuardTimer;
     __weak BP27MenuBarViewController *_activeVC;
     __weak BP27MenuBarWindow *_activeWindow;
     BP27MenuBarInvocationMetric *_invMetric;
@@ -802,8 +852,28 @@ static void bp27_mb_register_system_gestures(BP27MenuBarManager *mgr) {
         _invMetric = [BP27MenuBarInvocationMetric new];
         _selMetric = [BP27MenuBarItemSelectionMetric new];
         _searchMetric = [BP27MenuBarSearchMetric new];
+        int lockTok = 0;
+        notify_register_dispatch("com.apple.springboard.lockstate", &lockTok, dispatch_get_main_queue(), ^(int token) {
+            uint64_t state = 0;
+            notify_get_state(token, &state);
+            if (state != 0) {
+                BP27MenuBarManager *m = [BP27MenuBarManager sharedManager];
+                if (m.isMenuBarVisible) [m setMenuBarVisible:NO animated:NO source:@"lockstate"];
+            }
+        });
     }
     return self;
+}
+
+- (void)_bp27_visibilityGuardTick {
+    if (!_menuBarVisible) {
+        [_visibilityGuardTimer invalidate];
+        _visibilityGuardTimer = nil;
+        return;
+    }
+    if (!bp27_mb_can_activate_in_window(_activeWindow)) {
+        [self setMenuBarVisible:NO animated:NO source:@"autoGuard"];
+    }
 }
 
 - (BOOL)isMenuBarVisible { return _menuBarVisible; }
@@ -841,6 +911,7 @@ static void bp27_mb_register_system_gestures(BP27MenuBarManager *mgr) {
 - (void)_handleCenterTap:(UITapGestureRecognizer *)gr {
     if (gr.state != UIGestureRecognizerStateEnded) return;
     if (!BP27_SwitchEnabled("menu_bar") || BP27_CurrentLiveMode() == BP27WindowingModeOff) return;
+    if (!_menuBarVisible && !bp27_mb_can_activate_in_window(_activeWindow)) return;
     BOOL next = !_menuBarVisible;
     BP27_Log("menubar", @"activation statusBarCenterTap -> visible=%d", next ? 1 : 0);
     [self setMenuBarVisible:next animated:YES source:@"statusBarCenterTap"];
@@ -849,7 +920,7 @@ static void bp27_mb_register_system_gestures(BP27MenuBarManager *mgr) {
 - (void)_handleCenterSwipeDown:(UISwipeGestureRecognizer *)gr {
     if (gr.state != UIGestureRecognizerStateEnded) return;
     if (!BP27_SwitchEnabled("menu_bar") || BP27_CurrentLiveMode() == BP27WindowingModeOff) return;
-    if (_menuBarVisible) return;
+    if (_menuBarVisible || !bp27_mb_can_activate_in_window(_activeWindow)) return;
     BP27_Log("menubar", @"activation statusBarCenterSwipeDown -> visible=1");
     [self setMenuBarVisible:YES animated:YES source:@"statusBarCenterSwipeDown"];
 }
@@ -899,6 +970,9 @@ static void bp27_mb_register_system_gestures(BP27MenuBarManager *mgr) {
 }
 
 - (void)setMenuBarVisible:(BOOL)visible animated:(BOOL)animated source:(NSString *)source {
+    if (visible && !bp27_mb_can_activate_in_window(_activeWindow)) {
+        return;
+    }
     if (visible) {
         if (_activeWindow && _activeWindow.windowScene) {
             _activeWindow.frame = _activeWindow.windowScene.coordinateSpace.bounds;
@@ -934,6 +1008,18 @@ static void bp27_mb_register_system_gestures(BP27MenuBarManager *mgr) {
         }
     }
     _menuBarVisible = visible;
+    if (visible) {
+        if (!_visibilityGuardTimer) {
+            _visibilityGuardTimer = [NSTimer scheduledTimerWithTimeInterval:0.12
+                                                                     target:self
+                                                                   selector:@selector(_bp27_visibilityGuardTick)
+                                                                   userInfo:nil
+                                                                    repeats:YES];
+        }
+    } else {
+        [_visibilityGuardTimer invalidate];
+        _visibilityGuardTimer = nil;
+    }
     [_activeVC setBarRevealed:visible animated:animated];
 }
 

@@ -191,10 +191,16 @@ extern void BP27_LiftRegisterClassAlias(NSString *name27, Class targetCls) __att
     if (!img && fallback) img = [UIImage systemImageNamed:fallback];
     return [UIAction actionWithTitle:title image:img identifier:nil handler:^(__kindof UIAction *action) {
         (void)action;
-        __strong typeof(weakSelf) s = weakSelf;
-        if (s && [s.delegate respondsToSelector:@selector(windowControlsViewController:didSelectTilingZone:)]) {
-            [s.delegate windowControlsViewController:s didSelectTilingZone:zone];
-        }
+        __weak typeof(self) innerWeak = weakSelf;
+        // Let UIContextMenuInteraction finish dismissing its dimming/portal overlay before
+        // SBWorkspace commits the resize/tile transition (eliminates p44_set_lthird #037 blink;
+        // p45_menu_outside proved pure menu dismissal itself has zero blink).
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.08 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+            __strong typeof(innerWeak) s = innerWeak;
+            if (s && [s.delegate respondsToSelector:@selector(windowControlsViewController:didSelectTilingZone:)]) {
+                [s.delegate windowControlsViewController:s didSelectTilingZone:zone];
+            }
+        });
     }];
 }
 

@@ -544,7 +544,14 @@ static void bp27_force_keyboard_away(void) {
 - (void)windowControlsViewControllerDidTapAddWindow:(BP27WindowControlsViewController *)controller {
     (void)controller;
     bp27_force_keyboard_away();
-    if (self.affordanceVC) bp27_fire_ui_action(self.affordanceVC, "_addToSetAction");
+    __weak UIViewController *weakVC = self.affordanceVC;
+    if (!weakVC) return;
+    // Let UIContextMenuInteraction finish tearing down its dimming/portal overlay before
+    // SBFullScreenToPeekSwitcherModifier transitions the app scene to Split View picker (p38 #046).
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.08 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        UIViewController *vc = weakVC;
+        if (vc) bp27_fire_ui_action(vc, "_addToSetAction");
+    });
 }
 - (void)windowControlsViewControllerDidTapMoveToDisplay:(BP27WindowControlsViewController *)controller {
     (void)controller;
