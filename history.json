@@ -479,15 +479,6 @@
   "subject": "DELTA-SWEEP Pass 9: the 2239 SpringBoard methods that exist only in 16.2 (1577 relevant): verdicts PORTED / NEEDED / CHAIN / UNREACHED / NOCALLER with the caller scan",
   "version": "0.7.9+415.85c4342"
  },
- "com.infernowolf19.backport27:0.1.0+24.3522921": {
-  "date": "2026-12-29T00:33:52Z",
-  "file": "debs/com.infernowolf19.backport27_0.1.0+24.3522921_iphoneos-arm64.deb",
-  "package": "com.infernowolf19.backport27",
-  "run": 24,
-  "sha": "35229210e26f8db19c28b653d1c8bfbc6c175448",
-  "subject": "Backport27: raise Windowed Apps maximumNumberOfAppsOnStage to verified 16.0 role limit (7)",
-  "version": "0.1.0+24.3522921"
- },
  "com.infernowolf19.backport27:0.1.0+25.dc2d732": {
   "date": "2026-12-29T00:34:58Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+25.dc2d732_iphoneos-arm64.deb",
@@ -1018,5 +1009,14 @@
   "sha": "26272d157690f80f385e936a2602acac0c1f4d10",
   "subject": "Fix CE *ForIndex: NSNotFound crash family and Add Another Window um=4 Home flash",
   "version": "0.1.0+84.26272d1"
+ },
+ "com.infernowolf19.backport27:0.1.0+85.09c4994": {
+  "date": "2026-12-30T12:44:45Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+85.09c4994_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 85,
+  "sha": "09c49943d8063ae0bbc9c4175c5d1c18b91cbd60",
+  "subject": "Fix AppToApp drop flash, LAYOUT preview mini-strip sync, and orphaned Settings header",
+  "version": "0.1.0+85.09c4994"
  }
 }
