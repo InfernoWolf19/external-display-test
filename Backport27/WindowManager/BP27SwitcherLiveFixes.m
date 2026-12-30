@@ -195,6 +195,57 @@ static double bp27_stripHideThreshold(id self, SEL _cmd, unsigned long long coun
     return ((double (*)(id, SEL, unsigned long long, CGRect, id))gOrigStripHideThreshold)(self, _cmd, count, bounds, attrs);
 }
 
+// Stabilizes transient 2–6ms SBFloatingDock icon-swap height spikes (e.g. 104pt -> 112pt -> 104pt
+// seen in dockdiag on app launch) so layoutAttributes/maximumWindowHeightWithDock/FBScene never
+// oscillate by 8pt and leave an 8.0pt pure-black bottom sliver in Books/YouTube/Reminders/Safari.
+// A genuinely taller Dock (still taller after 250ms) is adopted cleanly with no hardcoded height.
+static double bp27_stabilized_dock_height(double incomingDockH, BOOL isEmbedded) {
+    if (!isEmbedded || !isfinite(incomingDockH) || incomingDockH <= 1.0) return incomingDockH;
+    static double sStableDockH;
+    static double sPendingDockH;
+    static CFAbsoluteTime sPendingSince;
+    static CFAbsoluteTime sLastPendingSeen;
+    if (sStableDockH <= 1.0) {
+        sStableDockH = incomingDockH;
+        sPendingDockH = 0.0;
+        return incomingDockH;
+    }
+    if (incomingDockH <= sStableDockH + 0.5) {
+        // Equal or shorter: accept immediately (if shorter by >2pt, adopt as new steady baseline).
+        if (incomingDockH < sStableDockH - 2.0) sStableDockH = incomingDockH;
+        sPendingDockH = 0.0;
+        sLastPendingSeen = 0.0;
+        return sStableDockH;
+    }
+    double delta = incomingDockH - sStableDockH;
+    if (delta > 24.0) {
+        // Large deliberate change (not an 8pt icon-swap bounce): accept immediately.
+        sStableDockH = incomingDockH;
+        sPendingDockH = 0.0;
+        sLastPendingSeen = 0.0;
+        return incomingDockH;
+    }
+    CFAbsoluteTime now = CFAbsoluteTimeGetCurrent();
+    if (fabs(incomingDockH - sPendingDockH) > 0.5 || (sLastPendingSeen > 0.0 && (now - sLastPendingSeen) > 0.15)) {
+        sPendingDockH = incomingDockH;
+        sPendingSince = now;
+        sLastPendingSeen = now;
+        BP27_DebugLog("dockdiag", @"suppressed transient dockH spike %.1f -> %.1f (holding %.1f)",
+                      sStableDockH, incomingDockH, sStableDockH);
+        return sStableDockH;
+    }
+    sLastPendingSeen = now;
+    if (now - sPendingSince >= 0.25) {
+        BP27_DebugLog("dockdiag", @"adopted sustained dockH %.1f -> %.1f after %.0fms",
+                      sStableDockH, incomingDockH, (now - sPendingSince) * 1000.0);
+        sStableDockH = incomingDockH;
+        sPendingDockH = 0.0;
+        sLastPendingSeen = 0.0;
+        return incomingDockH;
+    }
+    return sStableDockH;
+}
+
 static id bp27_layoutAttrsForContainerBounds(id self, SEL _cmd,
                                             CGRect bounds, CGRect nativePixelBounds,
                                             long long orientation, double dockHeight,
@@ -203,6 +254,9 @@ static id bp27_layoutAttrsForContainerBounds(id self, SEL _cmd,
                                             BOOL isEmbeddedDisplay) {
     BP27WindowingMode mode = BP27_CurrentLiveMode();
     if (BP27_SwitchEnabled("window_manager")) {
+        if (mode != BP27WindowingModeOff) {
+            dockHeight = bp27_stabilized_dock_height(dockHeight, isEmbeddedDisplay);
+        }
         if (mode == BP27WindowingModeWindowed) {
             prefersStripHidden = YES;
             prefersDockHidden = YES;
@@ -243,17 +297,20 @@ static id bp27_layoutAttrsForContainerBounds(id self, SEL _cmd,
             CGSize cur = ((CGSize (*)(id, SEL))objc_msgSend)(attrs, @selector(defaultWindowSize));
             if (target.width < cur.width - 8.0 || target.height < cur.height - 8.0) {
                 ((void (*)(id, SEL, CGSize))objc_msgSend)(attrs, @selector(setDefaultWindowSize:), target);
+                double maxH = [attrs respondsToSelector:@selector(maximumWindowHeightWithDock)]
+                    ? ((double (*)(id, SEL))objc_msgSend)(attrs, @selector(maximumWindowHeightWithDock)) : -1.0;
                 static NSString *sLastDefSig;
-                NSString *defSig = [NSString stringWithFormat:@"%ld|%.0fx%.0f|%d|%d|%.0fx%.0f",
+                NSString *defSig = [NSString stringWithFormat:@"%ld|%.0fx%.0f|%d|%d|%.0fx%.0f|%.1f|%.1f",
                                     (long)mode, bounds.size.width, bounds.size.height,
                                     prefersStripHidden ? 1 : 0, prefersDockHidden ? 1 : 0,
-                                    target.width, target.height];
+                                    target.width, target.height, dockHeight, statusBarHeight];
                 if (![defSig isEqualToString:sLastDefSig]) {
                     sLastDefSig = defSig;
-                    BP27_Log("livewm", @"defaultWindowSize %.0fx%.0f -> %.0fx%.0f (mode=%ld bounds=%.0fx%.0f hs=%d hd=%d)",
+                    BP27_Log("livewm", @"defaultWindowSize %.0fx%.0f -> %.0fx%.0f (mode=%ld bounds=%.0fx%.0f hs=%d hd=%d dockH=%.1f sbH=%.1f maxH=%.1f)",
                              cur.width, cur.height, target.width, target.height,
                              (long)mode, bounds.size.width, bounds.size.height,
-                             prefersStripHidden ? 1 : 0, prefersDockHidden ? 1 : 0);
+                             prefersStripHidden ? 1 : 0, prefersDockHidden ? 1 : 0,
+                             dockHeight, statusBarHeight, maxH);
                 }
             }
         }

@@ -20,14 +20,28 @@ CALL_RE = re.compile(r"CALL(MSG|SUPER)\((x|v|d|point|size|rect|insets|pair)\)")
 SRET_RE = re.compile(r"CALL(MSG|SUPER)\(sret\d+\)")
 
 
-def infer_from_use(lines: list, j: int, rk: str):
+def infer_from_use(lines: list, j: int, rk: str, labels: dict = None):
     wx, wv = ({0} if rk == "x" else set()), set()
     used_x0 = False
     used_x1 = False
     used_vr = set()
-    for k in range(j + 1, min(len(lines), j + 14)):
+    k = j + 1
+    hops = 0
+    seen = set()
+    while k < len(lines) and hops < 16:
         lk = lines[k].strip()
-        if not lk or lk.startswith(("L_", "goto ", "}")):
+        hops += 1
+        if not lk or lk.startswith("L_"):
+            k += 1
+            continue
+        if lk.startswith("goto "):
+            lbl = lk[5:].rstrip(";")
+            if labels and lbl in labels and lbl not in seen:
+                seen.add(lbl)
+                k = labels[lbl]
+                continue
+            break
+        if lk.startswith("}"):
             break
         if lk.startswith("return "):
             if rk != "x" and 0 not in wx and re.search(r"\bX\[0\](?!\w)", lk):
@@ -70,6 +84,7 @@ def infer_from_use(lines: list, j: int, rk: str):
             mv = re.match(r"VR\[(\d+)\]", lhs.strip())
             if mv:
                 wv.add(int(mv.group(1)))
+        k += 1
     if rk != "x":
         if used_x0 and not used_vr:
             return "x"
@@ -103,6 +118,7 @@ def main():
             for m in re.finditer(r"^static const char \*const (bp27_\w+)_sels\[\] = \{ (.*?) \};", src, re.M)
         }
         lines = src.splitlines()
+        labels = {m.group(1): idx for idx, ln in enumerate(lines) if (m := re.match(r"^(L_[0-9a-fA-F]+):$", ln.strip()))}
         cur = "?"
         fixed_here = 0
         for j, ln in enumerate(lines):
@@ -115,7 +131,7 @@ def main():
             ck, rk = cm.group(1), cm.group(2)
             if rk == "pair":
                 continue
-            want = infer_from_use(lines, j, rk)
+            want = infer_from_use(lines, j, rk, labels)
             if not want:
                 continue
             # Refine point vs size / rect vs insets when selector name clearly specifies it

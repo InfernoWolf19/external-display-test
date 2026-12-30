@@ -421,6 +421,9 @@ static BOOL bp27_zone_norm_rect(BP27TilingZone zone, CGSize *outSize, CGPoint *o
     return YES;
 }
 
+static void bp27_refresh_all_affordances(void);
+static id bp27_scene_handle_for_vc(UIViewController *vc);
+
 static BOOL bp27_tile_window_to_zone(UIViewController *vc, BP27TilingZone zone) {
     if (!vc) return NO;
     BP27WindowingMode mode = BP27_CurrentLiveMode();
@@ -431,6 +434,14 @@ static BOOL bp27_tile_window_to_zone(UIViewController *vc, BP27TilingZone zone) 
         } else {
             bp27_fire_ui_action(vc, "_fullScreenAction");
         }
+        // Re-sync inline [●●●] + status-bar shift + Home Bar once the Full Screen animation lands
+        // (fixes p6_fs_on transient where inline pill waited for the next sbH diff).
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.40 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+            bp27_refresh_all_affordances();
+        });
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.90 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+            bp27_refresh_all_affordances();
+        });
         return YES;
     }
     CGSize normSize = CGSizeZero;
@@ -900,6 +911,57 @@ static void bp27_refresh_status_bar_avoidance(void) {
                 if ([seenWins containsObject:vc.view.window]) continue;
                 [seenWins addObject:vc.view.window];
                 bp27_apply_leading_sb_shift(vc.view.window, anyUnderlap);
+            }
+        }
+        // Also ensure global status bar foreground stays legible when light-mode windows
+        // fill the top band in Windowed Apps / Stage Manager (fixes p9_win_cal white-on-white).
+        if (globalSBWin && !bp27_is_lock_or_cc_active()) {
+            BOOL anyLightTop = NO;
+            BOOL anyDarkTop = NO;
+            if (!anyUnderlap && bp27_should_show_traffic_lights() && gLiveAffordances) {
+                for (UIViewController *vc in gLiveAffordances.allObjects) {
+                    if (!vc || !vc.isViewLoaded || bp27_is_closing_suppressed(vc)) continue;
+                    UIView *host = vc.view.superview;
+                    if (!host || !host.window || host.hidden || host.alpha <= 0.05) continue;
+                    if (bp27_unlocked_environment_mode(host.window) != 3) continue;
+                    CGRect inWin = [host convertRect:host.bounds toView:host.window];
+                    // Only switch global status bar to dark-on-light when a light window actually
+                    // sits behind the top status bar band (not when windows start below y=24 wallpaper).
+                    if (inWin.origin.y > 12.0 || CGRectGetMaxY(inWin) < 20.0) continue;
+                    long long st = -1;
+                    id sh = bp27_scene_handle_for_vc(vc);
+                    SEL provSel = NSSelectorFromString(@"statusBarStateProvider");
+                    SEL stSel = NSSelectorFromString(@"statusBarStyle");
+                    if (sh && [sh respondsToSelector:provSel]) {
+                        id prov = ((id (*)(id, SEL))objc_msgSend)(sh, provSel);
+                        if (prov && [prov respondsToSelector:stSel]) st = ((long long (*)(id, SEL))objc_msgSend)(prov, stSel);
+                    }
+                    if (st == 3 || (st == 0 && vc.overrideUserInterfaceStyle != UIUserInterfaceStyleDark) ||
+                        vc.overrideUserInterfaceStyle == UIUserInterfaceStyleLight) anyLightTop = YES;
+                    else if (st == 1 || vc.overrideUserInterfaceStyle == UIUserInterfaceStyleDark) anyDarkTop = YES;
+                    BP27_DebugLog("topaff", @"sbLegibility cand st=%lld ov=%ld y=%.0f",
+                                  st, (long)vc.overrideUserInterfaceStyle, inWin.origin.y);
+                }
+            }
+            BOOL wantDarkText = (!anyUnderlap && anyLightTop && !anyDarkTop);
+            static BOOL sLastDarkSBText;
+            static __weak UIView *sLastGBWin;
+            if (wantDarkText != sLastDarkSBText || globalSBWin != sLastGBWin) {
+                sLastDarkSBText = wantDarkText;
+                sLastGBWin = globalSBWin;
+                NSMutableArray<UIView *> *gq = [NSMutableArray arrayWithObject:globalSBWin];
+                NSUInteger gv = 0;
+                SEL fgSel = @selector(setForegroundColor:);
+                while (gq.count > 0 && gv < 128) {
+                    UIView *cur = gq.firstObject; [gq removeObjectAtIndex:0]; gv++;
+                    if ([NSStringFromClass(cur.class) isEqualToString:@"_UIStatusBar"] && [cur respondsToSelector:fgSel]) {
+                        ((void (*)(id, SEL, id))objc_msgSend)(cur, fgSel, wantDarkText ? [UIColor blackColor] : nil);
+                        BP27_Log("topaff", @"global _UIStatusBar legibility -> %s (anyLight=%d anyDark=%d)",
+                                 wantDarkText ? "dark-on-light" : "auto", anyLightTop ? 1 : 0, anyDarkTop ? 1 : 0);
+                        break;
+                    }
+                    for (UIView *sub in cur.subviews) [gq addObject:sub];
+                }
             }
         }
         bp27_refresh_overlay_window_visibility();

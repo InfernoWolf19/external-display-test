@@ -737,7 +737,7 @@ double bp27_ext23_SBFluidSwitcherTouchPassThroughScrollView_velocityScaleFactor(
     X[8] = (uint64_t)(0x1f735f000ULL); /* adrp x8 */
     X[1] = (uint64_t)((uint64_t)SEL(LIFT27_SELS, 1)); /* methname */
     X[0] = (uint64_t)(X[31]);
-    CALLSUPER(x);
+    CALLSUPER(d);
     goto L_22a3c1c2c;
 L_22a3c1c24:
     X[8] = (uint64_t)(0x22af65000ULL); /* adrp x8 */
