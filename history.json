@@ -479,15 +479,6 @@
   "subject": "DELTA-SWEEP Pass 9: the 2239 SpringBoard methods that exist only in 16.2 (1577 relevant): verdicts PORTED / NEEDED / CHAIN / UNREACHED / NOCALLER with the caller scan",
   "version": "0.7.9+415.85c4342"
  },
- "com.infernowolf19.backport27:0.1.0+27.7828cc1": {
-  "date": "2026-12-29T00:47:23Z",
-  "file": "debs/com.infernowolf19.backport27_0.1.0+27.7828cc1_iphoneos-arm64.deb",
-  "package": "com.infernowolf19.backport27",
-  "run": 27,
-  "sha": "7828cc1691be471dc0aa7ce53f3badc6ee1751c4",
-  "subject": "Backport27 Phase 0: full a2c27 recompiler, Slide v5 resolver, selmap/ivarmap, bodydiff27, and docs",
-  "version": "0.1.0+27.7828cc1"
- },
  "com.infernowolf19.backport27:0.1.0+28.965b4d4": {
   "date": "2026-12-29T00:53:56Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+28.965b4d4_iphoneos-arm64.deb",
@@ -1018,5 +1009,14 @@
   "sha": "8ae552aef9ab71b7738acfdfde33713d7b8b723c",
   "subject": "Backport27: suppress 8pt dockH launch bounce, fix global status-bar legibility & FS pill delay, catch 2 goto CALLSUPER ABI bugs",
   "version": "0.1.0+87.8ae552a"
+ },
+ "com.infernowolf19.backport27:0.1.0+88.79b620f": {
+  "date": "2026-12-30T14:16:34Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+88.79b620f_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 88,
+  "sha": "79b620f6a3b7c0c0aea1402ae699f02d198ea3b4",
+  "subject": "Backport27: floor portrait/embedded dockH [96,112) to 112.0 to stop 10-vs-11 Dock icon 8pt sliver",
+  "version": "0.1.0+88.79b620f"
  }
 }
