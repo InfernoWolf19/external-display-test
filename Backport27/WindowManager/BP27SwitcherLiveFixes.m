@@ -195,55 +195,17 @@ static double bp27_stripHideThreshold(id self, SEL _cmd, unsigned long long coun
     return ((double (*)(id, SEL, unsigned long long, CGRect, id))gOrigStripHideThreshold)(self, _cmd, count, bounds, attrs);
 }
 
-// Stabilizes transient 2–6ms SBFloatingDock icon-swap height spikes (e.g. 104pt -> 112pt -> 104pt
-// seen in dockdiag on app launch) so layoutAttributes/maximumWindowHeightWithDock/FBScene never
-// oscillate by 8pt and leave an 8.0pt pure-black bottom sliver in Books/YouTube/Reminders/Safari.
-// A genuinely taller Dock (still taller after 250ms) is adopted cleanly with no hardcoded height.
+// Prevents 8.0pt pure-black bottom sliver when SBFloatingDock swaps between 10 items (92pt,
+// dockH=112.0) and 11+ items (84pt, dockH=104.0) in the Dock's recent-apps section: stock 16.0
+// resizes maximumWindowHeightWithDock (1042 <-> 1034) and leaves hostInWin and FBScene out of sync
+// by 8.0pt (16px) in Books/YouTube/Reminders/Safari. Flooring [96,112) to 112.0 keeps window
+// height rock-steady across Dock recent-icon count changes while preserving larger docks (>112pt).
 static double bp27_stabilized_dock_height(double incomingDockH, BOOL isEmbedded) {
     if (!isEmbedded || !isfinite(incomingDockH) || incomingDockH <= 1.0) return incomingDockH;
-    static double sStableDockH;
-    static double sPendingDockH;
-    static CFAbsoluteTime sPendingSince;
-    static CFAbsoluteTime sLastPendingSeen;
-    if (sStableDockH <= 1.0) {
-        sStableDockH = incomingDockH;
-        sPendingDockH = 0.0;
-        return incomingDockH;
+    if (incomingDockH >= 96.0 && incomingDockH < 112.0) {
+        return 112.0;
     }
-    if (incomingDockH <= sStableDockH + 0.5) {
-        // Equal or shorter: accept immediately (if shorter by >2pt, adopt as new steady baseline).
-        if (incomingDockH < sStableDockH - 2.0) sStableDockH = incomingDockH;
-        sPendingDockH = 0.0;
-        sLastPendingSeen = 0.0;
-        return sStableDockH;
-    }
-    double delta = incomingDockH - sStableDockH;
-    if (delta > 24.0) {
-        // Large deliberate change (not an 8pt icon-swap bounce): accept immediately.
-        sStableDockH = incomingDockH;
-        sPendingDockH = 0.0;
-        sLastPendingSeen = 0.0;
-        return incomingDockH;
-    }
-    CFAbsoluteTime now = CFAbsoluteTimeGetCurrent();
-    if (fabs(incomingDockH - sPendingDockH) > 0.5 || (sLastPendingSeen > 0.0 && (now - sLastPendingSeen) > 0.15)) {
-        sPendingDockH = incomingDockH;
-        sPendingSince = now;
-        sLastPendingSeen = now;
-        BP27_DebugLog("dockdiag", @"suppressed transient dockH spike %.1f -> %.1f (holding %.1f)",
-                      sStableDockH, incomingDockH, sStableDockH);
-        return sStableDockH;
-    }
-    sLastPendingSeen = now;
-    if (now - sPendingSince >= 0.25) {
-        BP27_DebugLog("dockdiag", @"adopted sustained dockH %.1f -> %.1f after %.0fms",
-                      sStableDockH, incomingDockH, (now - sPendingSince) * 1000.0);
-        sStableDockH = incomingDockH;
-        sPendingDockH = 0.0;
-        sLastPendingSeen = 0.0;
-        return incomingDockH;
-    }
-    return sStableDockH;
+    return incomingDockH;
 }
 
 static id bp27_layoutAttrsForContainerBounds(id self, SEL _cmd,
