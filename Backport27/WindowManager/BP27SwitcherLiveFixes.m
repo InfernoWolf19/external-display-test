@@ -1579,6 +1579,31 @@ static double bp27_ceSwToApp_hsBlur(id self, SEL _cmd) {
     return ((double (*)(struct objc_super *, SEL))objc_msgSendSuper)(&sup, _cmd);
 }
 
+static IMP gOrigCEApp2AppWillBegin;
+// Matches our CE2H / ceSwToApp / fsPeek prepare-layout fix:
+// 16.0 SBContinuousExposeAppToAppModifier (0x1c610bac0) emits options=0x2, updateMode=2,
+// omitting backdrop/dock/home flags during drop/app-switch transitions (p54_strip_dragin #104).
+static id bp27_ceApp2App_transitionWillBegin(id self, SEL _cmd) {
+    id resp = gOrigCEApp2AppWillBegin
+        ? ((id (*)(id, SEL))gOrigCEApp2AppWillBegin)(self, _cmd)
+        : nil;
+    if (BP27_SwitchEnabled("window_manager") && BP27_SwitchEnabled("switcher_animations") &&
+        BP27_CurrentLiveMode() != BP27WindowingModeOff) {
+        Class ulCls = objc_getClass("SBUpdateLayoutSwitcherEventResponse");
+        Class chainCls = objc_getClass("SBSwitcherModifierEventResponse");
+        SEL ulInit = NSSelectorFromString(@"initWithOptions:updateMode:");
+        SEL appSel = NSSelectorFromString(@"responseByAppendingResponse:toResponse:");
+        if (ulCls && chainCls && [chainCls respondsToSelector:appSel]) {
+            id ul = [ulCls alloc];
+            if ([ul respondsToSelector:ulInit]) {
+                ul = ((id (*)(id, SEL, unsigned long long, long long))objc_msgSend)(ul, ulInit, 0x1eULL, 2LL);
+                if (ul) resp = ((id (*)(id, SEL, id, id))objc_msgSend)(chainCls, appSel, ul, resp);
+            }
+        }
+    }
+    return resp;
+}
+
 static Class gFSPeekSuper;
 static IMP gOrigFSPeekWillBegin;
 // Fixes 1-frame sharp Home flash on Add Another Window (p45_addwin_solo #047, p56_addwin_solo #047):
@@ -2562,6 +2587,12 @@ void BP27_RegisterSwitcherLiveFixes(void) {
         else class_addMethod(ceSwToApp, sHB, (IMP)bp27_ceSwToApp_hsBlur, "d@:");
 
         BP27_Log("livewm", @"hooked SBContinuousExposeSwitcherToAppModifier phase-1 hold + transitionWillBegin (27.3.1 #109/#117 grid flash fix)");
+    }
+
+    Class ceApp2App = objc_getClass("SBContinuousExposeAppToAppModifier");
+    if (ceApp2App && bp27_class_has_own_sel(ceApp2App, @selector(transitionWillBegin))) {
+        BP27_ReplaceMethod(ceApp2App, @selector(transitionWillBegin), (IMP)bp27_ceApp2App_transitionWillBegin, "@@:", &gOrigCEApp2AppWillBegin);
+        BP27_Log("livewm", @"hooked SBContinuousExposeAppToAppModifier transitionWillBegin (0x1e,um=2 drop flash guard)");
     }
 
     Class fsPeek = objc_getClass("SBFullScreenToPeekSwitcherModifier");

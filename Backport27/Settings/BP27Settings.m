@@ -640,12 +640,21 @@ static id bp27s_hsPadSpecifiers(id self, SEL _cmd) {
     NSMutableArray *filtered = [NSMutableArray array];
     for (id spec in (NSArray *)orig) {
         NSString *sid = bp27s_spec_id(spec);
-        if ([sid isEqualToString:@"MULTITASKING"] || [sid isEqualToString:@"CONTINUOUS_EXPOSE"]) {
+        if ([sid isEqualToString:@"MULTITASKING"] || [sid isEqualToString:@"MULTITASKING_GROUP"] ||
+            [sid isEqualToString:@"CONTINUOUS_EXPOSE"] || [sid containsString:@"CONTINUOUS_EXPOSE"] ||
+            [sid containsString:@"CONTINUOUS-EXPOSE"]) {
             continue;
         }
         NSString *name = [spec respondsToSelector:@selector(name)] ? ((id (*)(id, SEL))objc_msgSend)(spec, @selector(name)) : nil;
-        if ([name isKindOfClass:[NSString class]] && [name isEqualToString:@"Stage Manager"]) {
+        if ([name isKindOfClass:[NSString class]] &&
+            ([name isEqualToString:@"Stage Manager"] || [name caseInsensitiveCompare:@"Multitasking"] == NSOrderedSame)) {
             continue;
+        }
+        if ([spec respondsToSelector:@selector(propertyForKey:)]) {
+            NSString *footer = ((id (*)(id, SEL, id))objc_msgSend)(spec, @selector(propertyForKey:), @"footerText");
+            if ([footer isKindOfClass:[NSString class]] && [footer containsString:@"Stage Manager"]) {
+                continue;
+            }
         }
         [filtered addObject:spec];
     }
@@ -653,6 +662,34 @@ static id bp27s_hsPadSpecifiers(id self, SEL _cmd) {
     if (!iv) iv = class_getInstanceVariable(class_getSuperclass([self class]), "_specifiers");
     if (iv) object_setIvar(self, iv, filtered);
     return filtered;
+}
+
+static void bp27s_sync_layout_cell(UITableViewCell *cell) {
+    if (!cell || ![NSStringFromClass(cell.class) isEqualToString:@"DBSContinuousExposeLayoutTableViewCell"]) return;
+    SEL animViewSel = NSSelectorFromString(@"animationView");
+    SEL stateForSel = NSSelectorFromString(@"animationViewStateShowStrip:showDock:");
+    SEL animateSel  = NSSelectorFromString(@"animateToState:animated:");
+    if (![cell respondsToSelector:animViewSel] || ![cell respondsToSelector:stateForSel]) return;
+    id animView = ((id (*)(id, SEL))objc_msgSend)(cell, animViewSel);
+    if (!animView || ![animView respondsToSelector:animateSel]) return;
+    Method mState = class_getInstanceMethod(cell.class, stateForSel);
+    Method mAnim  = class_getInstanceMethod([animView class], animateSel);
+    if (!mState || !mAnim) return;
+    const char *retState = method_copyReturnType(mState);
+    BOOL retIsObj = (retState && retState[0] == '@');
+    BOOL retIsInt = (retState && (retState[0] == 'q' || retState[0] == 'Q' || retState[0] == 'i' || retState[0] == 'I'));
+    if (retState) free((void *)retState);
+    char argAnim[16] = {0};
+    method_getArgumentType(mAnim, 2, argAnim, sizeof(argAnim) - 1);
+    BOOL showStrip = !bp27s_pref_bool(kKeyHideStrips, NO);
+    BOOL showDock  = !bp27s_pref_bool(kKeyHideDock, NO);
+    if (retIsObj && argAnim[0] == '@') {
+        id st = ((id (*)(id, SEL, BOOL, BOOL))objc_msgSend)(cell, stateForSel, showStrip, showDock);
+        ((void (*)(id, SEL, id, BOOL))objc_msgSend)(animView, animateSel, st, NO);
+    } else if (retIsInt && (argAnim[0] == 'q' || argAnim[0] == 'Q' || argAnim[0] == 'i' || argAnim[0] == 'I')) {
+        long long st = ((long long (*)(id, SEL, BOOL, BOOL))objc_msgSend)(cell, stateForSel, showStrip, showDock);
+        ((void (*)(id, SEL, long long, BOOL))objc_msgSend)(animView, animateSel, st, NO);
+    }
 }
 
 static UITableViewCell *bp27s_cellForRow(id self, SEL _cmd, UITableView *tv, NSIndexPath *indexPath) {
@@ -669,7 +706,11 @@ static UITableViewCell *bp27s_cellForRow(id self, SEL _cmd, UITableView *tv, NSI
             return cell;
         }
     }
-    return ((id (*)(id, SEL, id, id))gOrigCellForRow)(self, _cmd, tv, indexPath);
+    UITableViewCell *cell = ((id (*)(id, SEL, id, id))gOrigCellForRow)(self, _cmd, tv, indexPath);
+    if (bp27s_on("native_settings")) {
+        bp27s_sync_layout_cell(cell);
+    }
+    return cell;
 }
 
 static CGFloat bp27s_heightForRow(id self, SEL _cmd, UITableView *tv, NSIndexPath *indexPath) {
