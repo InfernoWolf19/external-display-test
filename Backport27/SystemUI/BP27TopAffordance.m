@@ -456,6 +456,18 @@ static BOOL bp27_tile_window_to_zone(UIViewController *vc, BP27TilingZone zone) 
     return YES;
 }
 
+static void bp27_force_keyboard_away(void) {
+    Class arbCls = NSClassFromString(@"_UIKeyboardArbiterManager");
+    SEL sharedSel = NSSelectorFromString(@"sharedArbiterManager");
+    SEL forceSel = NSSelectorFromString(@"forceKeyboardAway");
+    if (arbCls && [arbCls respondsToSelector:sharedSel]) {
+        id mgr = ((id (*)(id, SEL))objc_msgSend)(arbCls, sharedSel);
+        if (mgr && [mgr respondsToSelector:forceSel]) {
+            ((void (*)(id, SEL))objc_msgSend)(mgr, forceSel);
+        }
+    }
+}
+
 @implementation BP27TopAffordanceControlsBridge
 - (void)windowControlsViewControllerDidTapClose:(BP27WindowControlsViewController *)controller {
     (void)controller;
@@ -465,6 +477,7 @@ static BOOL bp27_tile_window_to_zone(UIViewController *vc, BP27TilingZone zone) 
     // Block viewDidLayoutSubviews from re-attaching the blur capsule mid-close animation.
     bp27_mark_closing(vc, 0.85);
     bp27_hide_and_reset_wrapper(vc, YES);
+    bp27_force_keyboard_away();
     bp27_fire_ui_action(vc, "_closeAction");
 }
 - (void)windowControlsViewControllerDidTapMinimize:(BP27WindowControlsViewController *)controller {
@@ -474,10 +487,12 @@ static BOOL bp27_tile_window_to_zone(UIViewController *vc, BP27TilingZone zone) 
     if (!vc) return;
     bp27_mark_closing(vc, 0.5);
     bp27_hide_and_reset_wrapper(vc, NO);
+    bp27_force_keyboard_away();
     bp27_fire_ui_action(vc, "_removeFromSetAction");
 }
 - (void)windowControlsViewControllerDidTapAddWindow:(BP27WindowControlsViewController *)controller {
     (void)controller;
+    bp27_force_keyboard_away();
     if (self.affordanceVC) bp27_fire_ui_action(self.affordanceVC, "_addToSetAction");
 }
 - (void)windowControlsViewControllerDidTapMoveToDisplay:(BP27WindowControlsViewController *)controller {
@@ -1012,6 +1027,13 @@ static void bp27_sync_traffic_lights(UIViewController *vc) {
         BOOL supportsMove = bp27_should_show_move_to_display(vc);
         if (controls.supportsMoveToDisplay != supportsMove) {
             controls.supportsMoveToDisplay = supportsMove;
+        }
+        CGSize winSz = vc.view.window.bounds.size;
+        BOOL visuallyZoomed = (winSz.width > 100.0 && winSz.height > 100.0 &&
+                               inWin.size.width >= winSz.width - 10.0 &&
+                               inWin.size.height >= winSz.height - 40.0);
+        if (controls.isZoomed != visuallyZoomed) {
+            controls.isZoomed = visuallyZoomed;
         }
         UIUserInterfaceStyle style = vc.overrideUserInterfaceStyle;
         NSNumber *lastS = objc_getAssociatedObject(vc, kBP27LastStyleKey);

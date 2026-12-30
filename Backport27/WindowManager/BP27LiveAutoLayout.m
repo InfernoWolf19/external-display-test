@@ -263,7 +263,7 @@ id BP27_ApplyLiveAutoLayoutToModel(id model, CGRect containerBounds, id dragging
     if (!draggingItem && layoutItems.count == 1 && containerBounds.size.width > 400.0) {
         BP27AutoLayoutItem *only = layoutItems[0];
         BOOL pinned = NO;
-        BOOL wideStrip = (mode == BP27WindowingModeStageManager && !hideStrips && stripVis && containerBounds.size.width > 900.0);
+        BOOL wideStrip = (mode == BP27WindowingModeStageManager && !hideStrips && stripVis && containerBounds.size.width > 700.0);
         if (gTiledBundleID.length && gTiledZone > 0 && [only.identifier containsString:gTiledBundleID]) {
             double stripClear = wideStrip ? MAX(cfg.stripWidth + 16.0, 120.0) : 12.0;
             double topClear = 24.0;

@@ -46,6 +46,7 @@ static IMP gOrigMaxAppsOnStage;
 static IMP gOrigPinResizeMargin;
 static IMP gOrigStripHideThreshold;
 static IMP gOrigLayoutAttrs;
+static IMP gOrigFSVCPrefersStripHidden;
 static IMP gOrigModelForPreferred;
 static IMP gOrigChamoisEverEnabled;
 static IMP gOrigModelByModifyingBlock;
@@ -113,6 +114,19 @@ static BOOL bp27_shouldPreferStripHidden(id self, SEL _cmd, id windowScene, long
         }
     }
     return ((BOOL (*)(id, SEL, id, long long))gOrigPreferStripHidden)(self, _cmd, windowScene, orientation);
+}
+
+static BOOL bp27_fsvcPrefersStripHidden(id self, SEL _cmd) {
+    if (BP27_SwitchEnabled("window_manager")) {
+        BP27WindowingMode mode = BP27_CurrentLiveMode();
+        if (mode == BP27WindowingModeWindowed) return YES;
+        if (mode == BP27WindowingModeStageManager) {
+            return CFPreferencesGetAppBooleanValue(CFSTR("SBChamoisHideStrips"), CFSTR("com.apple.springboard"), NULL);
+        }
+    }
+    return gOrigFSVCPrefersStripHidden
+        ? ((BOOL (*)(id, SEL))gOrigFSVCPrefersStripHidden)(self, _cmd)
+        : NO;
 }
 
 static BOOL bp27_shouldPreferDockHidden(id self, SEL _cmd, id windowScene) {
@@ -291,6 +305,19 @@ static id bp27_modelForPreferredModel(id self, SEL _cmd, id preferredModel, CGRe
     }
     id res = ((id (*)(id, SEL, id, CGRect, id, id, id))gOrigModelForPreferred)(
         self, _cmd, preferredModel, initialStageFrame, layoutAttributes, draggingItem, modelBeforeDragging);
+    static const void *sPrevDragItem;
+    const void *curDragItem = (__bridge const void *)draggingItem;
+    if (curDragItem != sPrevDragItem) {
+        sPrevDragItem = curDragItem;
+        if (res && [res respondsToSelector:@selector(boundingBox)]) {
+            CGRect bb = ((CGRect (*)(id, SEL))objc_msgSend)(res, @selector(boundingBox));
+            BP27_DebugLog("dragdiag", @"drag %s -> pre-lift bb=%.0f,%.0f %.0fx%.0f init=%.0f,%.0f %.0fx%.0f",
+                          curDragItem ? "BEGIN" : "END",
+                          bb.origin.x, bb.origin.y, bb.size.width, bb.size.height,
+                          initialStageFrame.origin.x, initialStageFrame.origin.y,
+                          initialStageFrame.size.width, initialStageFrame.size.height);
+        }
+    }
     if (res && gAutoLayoutLiftReady && BP27_SwitchEnabled("window_manager") &&
         BP27_SwitchEnabled("lift_autolayout") && BP27_CurrentLiveMode() != BP27WindowingModeOff) {
         SEL boundsSel = @selector(containerBounds);
@@ -956,9 +983,11 @@ static id bp27_ce2h_transitionWillBegin(id self, SEL _cmd) {
     if (ulCls && chainCls && [chainCls respondsToSelector:appSel]) {
         id ul = [ulCls alloc];
         if ([ul respondsToSelector:ulInit]) {
-            // Use options=0x1e, updateMode=2 in transitionWillBegin so prep state (cards=1, blur=1, hsAlpha=0)
-            // commits synchronously for all elements before transitionWillUpdate animates out (0x1e, um=3).
-            ul = ((id (*)(id, SEL, unsigned long long, long long))objc_msgSend)(ul, ulInit, 0x1eULL, 2LL);
+            // Match 16.0 SBHomeToSwitcherSwitcherModifier.transitionWillBegin (0x1c5ed2d34):
+            // dir==1 (Home->Switcher) uses options=0x1e, um=2; dir==0 (Switcher->Home) uses options=0x2, um=2
+            // so we don't synchronously rebuild Home backdrop / style during prepare (#038 sharp flash!).
+            unsigned long long prepOpts = (dir == 1) ? 0x1eULL : 0x2ULL;
+            ul = ((id (*)(id, SEL, unsigned long long, long long))objc_msgSend)(ul, ulInit, prepOpts, 2LL);
             if (ul) resp = ((id (*)(id, SEL, id, id))objc_msgSend)(chainCls, appSel, ul, resp);
         }
     }
@@ -988,10 +1017,27 @@ static id bp27_ce2h_visibleAppLayouts(id self, SEL _cmd) {
 }
 
 static CGRect bp27_ce2h_frameForIndex(id self, SEL _cmd, NSUInteger idx) {
+    CGRect f = CGRectZero;
     NSValue *v = bp27_ce2h_snapshot(self)[@"frames"][@(idx)];
-    if (v) return [v CGRectValue];
-    struct objc_super sup = { self, class_getSuperclass(gBP27CE2HClass) };
-    return ((CGRect (*)(struct objc_super *, SEL, NSUInteger))objc_msgSendSuper)(&sup, _cmd, idx);
+    if (v) {
+        f = [v CGRectValue];
+    } else {
+        struct objc_super sup = { self, class_getSuperclass(gBP27CE2HClass) };
+        f = ((CGRect (*)(struct objc_super *, SEL, NSUInteger))objc_msgSendSuper)(&sup, _cmd, idx);
+    }
+    if (bp27_ce2h_is_effectively_home(self) && isfinite(f.origin.x) && isfinite(f.size.width)) {
+        SEL vbSel = NSSelectorFromString(@"switcherViewBounds");
+        CGRect bounds = [self respondsToSelector:vbSel]
+            ? ((CGRect (*)(id, SEL))objc_msgSend)(self, vbSel)
+            : CGRectMake(0.0, 0.0, 1194.0, 834.0);
+        BOOL rtl = [self respondsToSelector:NSSelectorFromString(@"isRTLEnabled")] &&
+                   ((BOOL (*)(id, SEL))objc_msgSend)(self, NSSelectorFromString(@"isRTLEnabled"));
+        // Slide all cards smoothly off the leading edge instead of dropping opacity to 0 in 1 frame
+        // (16.0 SBFluidSwitcherViewController skips CE opacitySettings on 2->1, vanishing all cards on #035).
+        double slide = MAX(bounds.size.width, 834.0) + 96.0;
+        f.origin.x += rtl ? slide : -slide;
+    }
+    return f;
 }
 
 static double bp27_ce2h_scaleForIndex(id self, SEL _cmd, NSUInteger idx) {
@@ -1001,25 +1047,32 @@ static double bp27_ce2h_scaleForIndex(id self, SEL _cmd, NSUInteger idx) {
         struct objc_super sup = { self, class_getSuperclass(gBP27CE2HClass) };
         base = ((double (*)(struct objc_super *, SEL, NSUInteger))objc_msgSendSuper)(&sup, _cmd, idx);
     }
-    return bp27_ce2h_is_effectively_home(self) ? (base * 0.88) : base;
+    return bp27_ce2h_is_effectively_home(self) ? (base * 0.96) : base;
 }
 
 static double bp27_ce2h_opacityForRole(id self, SEL _cmd, long long role, id appLayout, NSUInteger idx) {
     (void)_cmd; (void)role; (void)appLayout;
-    double ret = 1.0;
-    if (bp27_ce2h_is_effectively_home(self)) {
-        ret = 0.0;
-    } else {
-        NSNumber *n = bp27_ce2h_snapshot(self)[@"opacities"][@(idx)];
-        ret = n ? n.doubleValue : 1.0;
-    }
+    // Keep cards opaque during the slide-out/slide-in so every frame shows smooth spring motion
+    // instead of popping out on frame 0 when 16.0 skips opacitySettings on CE 2->1 transitions.
+    NSNumber *n = bp27_ce2h_snapshot(self)[@"opacities"][@(idx)];
+    double ret = n ? n.doubleValue : 1.0;
     if (idx == 0) bp27_ce2h_trace(self, "op0", ret);
     return ret;
 }
 
 static double bp27_ce2h_titleAndIconOpacity(id self, SEL _cmd, NSUInteger idx) {
-    (void)_cmd; (void)idx;
-    return bp27_ce2h_is_effectively_home(self) ? 0.0 : 1.0;
+    (void)self; (void)_cmd; (void)idx;
+    return 1.0;
+}
+
+static double bp27_ce2h_shadowOpacity(id self, SEL _cmd, long long role, NSUInteger idx) {
+    (void)self; (void)_cmd; (void)role; (void)idx;
+    return 1.0;
+}
+
+static double bp27_ce2h_titleOpacity(id self, SEL _cmd, NSUInteger idx) {
+    (void)self; (void)_cmd; (void)idx;
+    return 1.0;
 }
 
 static double bp27_ce2h_hsAlpha(id self, SEL _cmd) {
@@ -1144,6 +1197,8 @@ static Class bp27_ce2h_class(void) {
     class_addMethod(c, @selector(scaleForIndex:), (IMP)bp27_ce2h_scaleForIndex, "d@:Q");
     class_addMethod(c, NSSelectorFromString(@"opacityForLayoutRole:inAppLayout:atIndex:"), (IMP)bp27_ce2h_opacityForRole, "d@:q@Q");
     class_addMethod(c, NSSelectorFromString(@"titleAndIconOpacityForIndex:"), (IMP)bp27_ce2h_titleAndIconOpacity, "d@:Q");
+    class_addMethod(c, NSSelectorFromString(@"titleOpacityForIndex:"), (IMP)bp27_ce2h_titleOpacity, "d@:Q");
+    class_addMethod(c, NSSelectorFromString(@"shadowOpacityForLayoutRole:atIndex:"), (IMP)bp27_ce2h_shadowOpacity, "d@:qQ");
     class_addMethod(c, NSSelectorFromString(@"homeScreenAlpha"), (IMP)bp27_ce2h_hsAlpha, "d@:");
     class_addMethod(c, NSSelectorFromString(@"homeScreenScale"), (IMP)bp27_ce2h_hsScale, "d@:");
     class_addMethod(c, NSSelectorFromString(@"homeScreenBackdropBlurProgress"), (IMP)bp27_ce2h_hsBlur, "d@:");
@@ -1745,6 +1800,11 @@ void BP27_RegisterSwitcherLiveFixes(void) {
         if (class_getInstanceMethod(fsvc, sSetup)) {
             BP27_ReplaceMethod(fsvc, sSetup, (IMP)bp27_setupLiveOverlay, "v@:@@@", &gOrigSetupLiveOverlay);
             BP27_Log("livewm", @"hooked SBFluidSwitcherViewController _setupLiveContentOverlayForAppLayout: (resize-grabber auto-hide fix)");
+        }
+        SEL sPrefStrip = NSSelectorFromString(@"prefersStripHidden");
+        if (class_getInstanceMethod(fsvc, sPrefStrip)) {
+            BP27_ReplaceMethod(fsvc, sPrefStrip, (IMP)bp27_fsvcPrefersStripHidden, "B@:", &gOrigFSVCPrefersStripHidden);
+            BP27_Log("livewm", @"hooked SBFluidSwitcherViewController prefersStripHidden (27.3.1 Portrait strip toggle parity)");
         }
     }
 
