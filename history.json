@@ -479,15 +479,6 @@
   "subject": "DELTA-SWEEP Pass 9: the 2239 SpringBoard methods that exist only in 16.2 (1577 relevant): verdicts PORTED / NEEDED / CHAIN / UNREACHED / NOCALLER with the caller scan",
   "version": "0.7.9+415.85c4342"
  },
- "com.infernowolf19.backport27:0.1.0+21.8b06a0f": {
-  "date": "2026-12-29T00:22:18Z",
-  "file": "debs/com.infernowolf19.backport27_0.1.0+21.8b06a0f_iphoneos-arm64.deb",
-  "package": "com.infernowolf19.backport27",
-  "run": 21,
-  "sha": "8b06a0f745e2c35ed055f65a1a03b4cb42f1a31b",
-  "subject": "Backport27: exact 27.3.1 compacted frames (0.6 pull + scale rounding), dock drop margin, and updated parity matrix",
-  "version": "0.1.0+21.8b06a0f"
- },
  "com.infernowolf19.backport27:0.1.0+22.4cbfa9d": {
   "date": "2026-12-29T00:31:41Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+22.4cbfa9d_iphoneos-arm64.deb",
@@ -1018,5 +1009,14 @@
   "sha": "8f883aa683ec8b719d26fb3349c7d37d6ff8a7fe",
   "subject": "Fix drag-release jump, CE2H sharp Home flash, Settings blank status bar, and 300pt floor",
   "version": "0.1.0+81.8f883aa"
+ },
+ "com.infernowolf19.backport27:0.1.0+82.64ed169": {
+  "date": "2026-12-30T11:14:41Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+82.64ed169_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 82,
+  "sha": "64ed169ea23903d005aa4bd035e55d5c5cf56f06",
+  "subject": "Fix multi-window status bar shift cap, floating duplicate SB leak, and 300pt third clamp",
+  "version": "0.1.0+82.64ed169"
  }
 }
