@@ -479,15 +479,6 @@
   "subject": "DELTA-SWEEP Pass 9: the 2239 SpringBoard methods that exist only in 16.2 (1577 relevant): verdicts PORTED / NEEDED / CHAIN / UNREACHED / NOCALLER with the caller scan",
   "version": "0.7.9+415.85c4342"
  },
- "com.infernowolf19.backport27:0.1.0+25.dc2d732": {
-  "date": "2026-12-29T00:34:58Z",
-  "file": "debs/com.infernowolf19.backport27_0.1.0+25.dc2d732_iphoneos-arm64.deb",
-  "package": "com.infernowolf19.backport27",
-  "run": 25,
-  "sha": "dc2d7322f49362c765637f4e03a0fd2edd3ac133",
-  "subject": "Backport27: hide Stage Manager layout card outside Stage Manager, exact snapguard provider check, and empty-switcher dismiss fix",
-  "version": "0.1.0+25.dc2d732"
- },
  "com.infernowolf19.backport27:0.1.0+26.4d0d99f": {
   "date": "2026-12-29T00:36:16Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+26.4d0d99f_iphoneos-arm64.deb",
@@ -1018,5 +1009,14 @@
   "sha": "09c49943d8063ae0bbc9c4175c5d1c18b91cbd60",
   "subject": "Fix AppToApp drop flash, LAYOUT preview mini-strip sync, and orphaned Settings header",
   "version": "0.1.0+85.09c4994"
+ },
+ "com.infernowolf19.backport27:0.1.0+86.89f361a": {
+  "date": "2026-12-30T13:49:30Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+86.89f361a_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 86,
+  "sha": "89f361a912f05806f3be7e0cc167e1a544cc9bc4",
+  "subject": "Backport27: 31/31 CE OOB guards, 20 CALLMSG/CALLSUPER ABI fixes, live sbHidden + 27.3.1 HomeGrabber auto-hide",
+  "version": "0.1.0+86.89f361a"
  }
 }
