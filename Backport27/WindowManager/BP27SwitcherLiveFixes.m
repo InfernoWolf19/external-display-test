@@ -466,7 +466,10 @@ static BOOL bp27_drag_is_stage_item(id self, NSUInteger index) {
 // 1:1 port of 27.3.1 SBFlexibleWindowingWindowDragSwitcherModifier _draggingItemScreenCenterForSize:scale: (0x22aaf80e4):
 // keep anchorPoint at (0.5, 0.5) and bake the grab-offset into frameForIndex: so resetting
 // anchorPoint at drag handoff can never teleport the window center to the finger endpoint.
+static BOOL bp27_idx_in_bounds(id self, NSUInteger index, const char *who);
+
 static CGPoint bp27_drag_anchorPointForIndex(id self, SEL _cmd, NSUInteger index) {
+    if (!bp27_idx_in_bounds(self, index, "ceDrag.anchorPoint")) return CGPointMake(0.5, 0.5);
     CGPoint orig = gOrigDragAnchorPoint
         ? ((CGPoint (*)(id, SEL, NSUInteger))gOrigDragAnchorPoint)(self, _cmd, index)
         : CGPointMake(0.5, 0.5);
@@ -478,6 +481,7 @@ static CGPoint bp27_drag_anchorPointForIndex(id self, SEL _cmd, NSUInteger index
 }
 
 static CGRect bp27_drag_frameForIndex(id self, SEL _cmd, NSUInteger index) {
+    if (!bp27_idx_in_bounds(self, index, "ceDrag.frame")) return CGRectZero;
     CGRect orig = gOrigDragFrame
         ? ((CGRect (*)(id, SEL, NSUInteger))gOrigDragFrame)(self, _cmd, index)
         : CGRectZero;
@@ -1577,6 +1581,97 @@ static double bp27_ceSwToApp_hsBlur(id self, SEL _cmd) {
     if (gOrigCESwToAppHSBlur) return ((double (*)(id, SEL))gOrigCESwToAppHSBlur)(self, _cmd);
     struct objc_super sup = { self, gCESwToAppSuper };
     return ((double (*)(struct objc_super *, SEL))objc_msgSendSuper)(&sup, _cmd);
+}
+
+static int bp27_install_extra_ce_oob_guards(void) {
+    enum { K_RECT = 0, K_PT = 1, K_SCALE = 2, K_ZERO = 3, K_RADII = 4, K_GRAD = 5 };
+    static const struct { const char *cls; const char *sel; int kind; } kGuards[] = {
+        { "SBContinuousExposeIdentifierSlideModifier",           "frameForIndex:",                       K_RECT  },
+        { "SBRevealContinuousExposeStripOverflowGestureModifier","frameForIndex:",                       K_RECT  },
+        { "SBRevealContinuousExposeStripOverflowGestureModifier","scaleForIndex:",                       K_SCALE },
+        { "SBPeekHomeScreenContinuousExposeSwitcherModifier",    "frameForIndex:",                       K_RECT  },
+        { "SBPeekHomeScreenContinuousExposeSwitcherModifier",    "scaleForIndex:",                       K_SCALE },
+        { "SBPeekHomeScreenContinuousExposeSwitcherModifier",    "cornerRadiiForIndex:",                 K_RADII },
+        { "SBContinuousExposeWindowDragSwitcherModifier",        "scaleForIndex:",                       K_SCALE },
+        { "SBContinuousExposeWindowDragSwitcherModifier",        "cornerRadiiForIndex:",                 K_RADII },
+        { "SBContinuousExposeWindowDragSwitcherModifier",        "titleAndIconOpacityForIndex:",         K_ZERO  },
+        { "SBContinuousExposeWindowDragSwitcherModifier",        "wallpaperGradientAttributesForIndex:", K_GRAD  },
+        { "SBInlineAppExposeContinuousExposeSwitcherModifier",   "frameForIndex:",                       K_RECT  },
+        { "SBInlineAppExposeContinuousExposeSwitcherModifier",   "scaleForIndex:",                       K_SCALE },
+        { "SBInlineAppExposeContinuousExposeSwitcherModifier",   "cornerRadiiForIndex:",                 K_RADII },
+        { "SBHomeScreenContinuousExposeSwitcherModifier",        "frameForIndex:",                       K_RECT  },
+        { "SBAppSwitcherContinuousExposeSwitcherModifier",       "anchorPointForIndex:",                 K_PT    },
+        { "SBAppSwitcherContinuousExposeSwitcherModifier",       "scaleForIndex:",                       K_SCALE },
+        { "SBAppSwitcherContinuousExposeSwitcherModifier",       "titleAndIconOpacityForIndex:",         K_ZERO  },
+    };
+    int installed = 0;
+    for (size_t i = 0; i < sizeof(kGuards) / sizeof(kGuards[0]); i++) {
+        Class cls = objc_getClass(kGuards[i].cls);
+        SEL sel = NSSelectorFromString([NSString stringWithUTF8String:kGuards[i].sel]);
+        if (!cls || !bp27_class_has_own_sel(cls, sel)) continue;
+        Method m = class_getInstanceMethod(cls, sel);
+        if (!m) continue;
+        IMP orig = method_getImplementation(m);
+        const char *tag = kGuards[i].cls;
+        IMP wrap = NULL;
+        const char *types = NULL;
+        switch (kGuards[i].kind) {
+            case K_RECT:
+                types = "{CGRect={CGPoint=dd}{CGSize=dd}}@:Q";
+                wrap = imp_implementationWithBlock(^CGRect(id self, NSUInteger idx) {
+                    if (!bp27_idx_in_bounds(self, idx, tag)) return CGRectZero;
+                    return ((CGRect (*)(id, SEL, NSUInteger))orig)(self, sel, idx);
+                });
+                break;
+            case K_PT:
+                types = "{CGPoint=dd}@:Q";
+                wrap = imp_implementationWithBlock(^CGPoint(id self, NSUInteger idx) {
+                    if (!bp27_idx_in_bounds(self, idx, tag)) return CGPointMake(0.5, 0.5);
+                    return ((CGPoint (*)(id, SEL, NSUInteger))orig)(self, sel, idx);
+                });
+                break;
+            case K_SCALE:
+                types = "d@:Q";
+                wrap = imp_implementationWithBlock(^double(id self, NSUInteger idx) {
+                    if (!bp27_idx_in_bounds(self, idx, tag)) return 1.0;
+                    return ((double (*)(id, SEL, NSUInteger))orig)(self, sel, idx);
+                });
+                break;
+            case K_ZERO:
+                types = "d@:Q";
+                wrap = imp_implementationWithBlock(^double(id self, NSUInteger idx) {
+                    if (!bp27_idx_in_bounds(self, idx, tag)) return 0.0;
+                    return ((double (*)(id, SEL, NSUInteger))orig)(self, sel, idx);
+                });
+                break;
+            case K_RADII:
+                types = "{UIRectCornerRadii=dddd}@:Q";
+                wrap = imp_implementationWithBlock(^BP27CornerRadii(id self, NSUInteger idx) {
+                    BP27CornerRadii z = {0.0, 0.0, 0.0, 0.0};
+                    if (!bp27_idx_in_bounds(self, idx, tag)) return z;
+                    return ((BP27CornerRadii (*)(id, SEL, NSUInteger))orig)(self, sel, idx);
+                });
+                break;
+            case K_GRAD:
+                types = "{SBSwitcherGradientWallpaperAttributes=dd}@:Q";
+                wrap = imp_implementationWithBlock(^BP27WallpaperGradAttrs(id self, NSUInteger idx) {
+                    BP27WallpaperGradAttrs z = {0.0, 0.0};
+                    if (!bp27_idx_in_bounds(self, idx, tag)) return z;
+                    return ((BP27WallpaperGradAttrs (*)(id, SEL, NSUInteger))orig)(self, sel, idx);
+                });
+                break;
+        }
+        if (wrap && types) {
+            BP27_ReplaceMethod(cls, sel, wrap, types, NULL);
+            installed++;
+        }
+    }
+    return installed;
+}
+
+static void bp27_register_extra_guards_note(void) {
+    int n = bp27_install_extra_ce_oob_guards();
+    BP27_Log("livewm", @"installed %d/17 extra SB*ContinuousExpose*Modifier *ForIndex: NSNotFound guards (31/31 total)", n);
 }
 
 static IMP gOrigCEApp2AppWillBegin;
@@ -2716,6 +2811,7 @@ void BP27_RegisterSwitcherLiveFixes(void) {
             BP27_ReplaceMethod(ceCB, sTI, (IMP)bp27_ceCrossblur_titleIconOpacityForIndex, "d@:Q", &gOrigCECrossblurTitleIconOpacity);
         BP27_Log("livewm", @"hooked SBContinuousExposeCrossblurModifier 5/5 *ForIndex: NSNotFound guards");
     }
+    bp27_register_extra_guards_note();
 
     // Minimal 1-shot diagnostic in case Settings still returns empty validPartIdentifiers after Fix 2.
     Class sbViewCls = objc_getClass("SBMainDisplaySceneLayoutStatusBarView");

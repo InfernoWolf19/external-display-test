@@ -3832,12 +3832,12 @@ void bp27_ext10_SBDeviceApplicationSceneView__updateEdgeProtectAndAutoHideOnHome
     X[8] = (uint64_t)(X[19] + X[8]);
     X[0] = (uint64_t)(LD64(X[8]));
     if (((uint64_t)(uint32_t)X[21]) == 0ULL) goto L_22a9ce75c;
-    X[1] = (uint64_t)SEL(LIFT27_SELS, 3); CALLMSG(x);
+    X[1] = (uint64_t)SEL(LIFT27_SELS, 3); CALLMSG(d);
     X[0] = (uint64_t)(LD64((X[31] + (8LL))));
     X[1] = (uint64_t)SEL(LIFT27_SELS, 4); CALLMSG(v);
     goto L_22a9ce768;
 L_22a9ce75c:
-    X[1] = (uint64_t)SEL(LIFT27_SELS, 5); CALLMSG(x);
+    X[1] = (uint64_t)SEL(LIFT27_SELS, 5); CALLMSG(d);
     X[0] = (uint64_t)(LD64((X[31] + (8LL))));
     X[1] = (uint64_t)SEL(LIFT27_SELS, 6); CALLMSG(v);
 L_22a9ce768:
@@ -6080,7 +6080,7 @@ double bp27_ext10_SBFluidScrunchGestureRecognizer_incrementalGestureMotionForCan
     FCMP(FD(VR[0][0]), FD(VR[0][0]));
     if (V) goto L_22aaae270;
     X[0] = (uint64_t)(X[19]);
-    X[1] = (uint64_t)SEL(LIFT27_SELS, 2); CALLMSG(size);
+    X[1] = (uint64_t)SEL(LIFT27_SELS, 2); CALLMSG(d);
     VR[1][0] = 0x0ULL; VR[1][1] = 0x0ULL;
     VR[9][0] = DB((double)(FMA_(FD(VR[0][0]), FD(VR[8][0]), FD(VR[1][0])))); VR[9][1] = 0ULL;
 L_22aaae238:

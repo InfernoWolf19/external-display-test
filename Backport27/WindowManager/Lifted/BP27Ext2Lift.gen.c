@@ -32529,7 +32529,7 @@ uint64_t bp27_ext2_SBInCallTransientOverlayViewController_prefersStatusBarHidden
     goto L_22a7c0594;
 L_22a7c0580:
     X[0] = (uint64_t)(X[19]);
-    X[1] = (uint64_t)SEL(LIFT27_SELS, 2); CALLMSG(x);
+    X[1] = (uint64_t)SEL(LIFT27_SELS, 2); CALLMSG(d);
     VR[1][0] = 0x0ULL; VR[1][1] = 0x0ULL;
     CALLFN(LIFT27_GSYM, 0, x);
     X[20] = (uint64_t)(X[0]);

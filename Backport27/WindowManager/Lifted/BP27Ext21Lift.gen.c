@@ -3355,7 +3355,7 @@ L_22a220868:
     X[8] = (uint64_t)(0x1f63ac000ULL); /* adrp x8 */
     X[1] = (uint64_t)((uint64_t)SEL(LIFT27_SELS, 5)); /* methname */
     X[0] = (uint64_t)(X[31]);
-    CALLSUPER(x);
+    CALLSUPER(d);
 L_22a220884:
     { uint64_t a_ = (X[31] + (48LL)); X[29] = (uint64_t)(LD64(a_)); X[30] = (uint64_t)(LD64(a_ + 8)); }
     { uint64_t a_ = (X[31] + (32LL)); X[20] = (uint64_t)(LD64(a_)); X[19] = (uint64_t)(LD64(a_ + 8)); }
@@ -3425,7 +3425,7 @@ L_22a223c38:
     X[8] = (uint64_t)(0x1f6415000ULL); /* adrp x8 */
     X[1] = (uint64_t)((uint64_t)SEL(LIFT27_SELS, 5)); /* methname */
     X[0] = (uint64_t)(X[31]);
-    CALLSUPER(x);
+    CALLSUPER(d);
 L_22a223c54:
     { uint64_t a_ = (X[31] + (48LL)); X[29] = (uint64_t)(LD64(a_)); X[30] = (uint64_t)(LD64(a_ + 8)); }
     { uint64_t a_ = (X[31] + (32LL)); X[20] = (uint64_t)(LD64(a_)); X[19] = (uint64_t)(LD64(a_ + 8)); }
@@ -3547,7 +3547,7 @@ L_22a223ba0:
     X[8] = (uint64_t)(0x1f6375000ULL); /* adrp x8 */
     X[1] = (uint64_t)((uint64_t)SEL(LIFT27_SELS, 5)); /* methname */
     X[0] = (uint64_t)(X[31]);
-    CALLSUPER(x);
+    CALLSUPER(d);
 L_22a223bbc:
     { uint64_t a_ = (X[31] + (48LL)); X[29] = (uint64_t)(LD64(a_)); X[30] = (uint64_t)(LD64(a_ + 8)); }
     { uint64_t a_ = (X[31] + (32LL)); X[20] = (uint64_t)(LD64(a_)); X[19] = (uint64_t)(LD64(a_ + 8)); }

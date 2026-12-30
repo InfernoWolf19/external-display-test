@@ -60,6 +60,8 @@ static void bp27_dump_sb_diag(UIViewController *vc, NSString *reason);
 static BOOL bp27_fire_double_tap_zoom_active(NSString *source, CGPoint ptInBar);
 static BOOL bp27_is_closing_suppressed(UIViewController *vc);
 static void bp27_fire_ui_action(UIViewController *vc, const char *ivarName);
+static void bp27_diag_bottom_sliver_once(UIViewController *vc, UIView *host);
+static void bp27_sync_home_grabbers_for_vc(UIViewController *vc, BOOL sbHidden);
 
 @interface BP27WindowControlsOverlayWindow : UIWindow
 @end
@@ -1085,6 +1087,7 @@ static void bp27_sync_traffic_lights(UIViewController *vc) {
     } else if (lockOrCC) {
         hidden = YES;
     }
+    bp27_diag_bottom_sliver_once(vc, host);
 
     CGRect inWin = [host convertRect:host.bounds toView:vc.view.window];
     NSString *diag = [NSString stringWithFormat:@"u=%d sbH=%d hid=%d ov=%d env=%lld lcc=%d vcH=%d vwH=%d a=%.2f y=%.0f h=%.0f",
@@ -1097,6 +1100,9 @@ static void bp27_sync_traffic_lights(UIViewController *vc) {
     if (!prevDiag || ![prevDiag isEqualToString:diag]) {
         objc_setAssociatedObject(vc, kBP27LastDiagKey, diag, OBJC_ASSOCIATION_COPY_NONATOMIC);
         BP27_Log("topaff", @"sync %@", diag);
+        if (envMode == 3 && !lockOrCC) {
+            bp27_sync_home_grabbers_for_vc(vc, sbHidden);
+        }
         if (underlaps && envMode == 3 && !lockOrCC) {
             dispatch_async(dispatch_get_main_queue(), ^{
                 bp27_dump_sb_diag(vc, sbHidden ? @"u1_sbH1" : @"u1_sbH0");
@@ -1598,6 +1604,266 @@ static void bp27_cc_willPresent(id self, SEL _cmd) {
     bp27_refresh_all_affordances_soon();
 }
 
+static id bp27_scene_handle_for_vc(UIViewController *vc) {
+    if (!vc) return nil;
+    SEL shSel = @selector(sceneHandle);
+    id sh = [vc respondsToSelector:shSel] ? ((id (*)(id, SEL))objc_msgSend)(vc, shSel) : nil;
+    if (!sh && [vc respondsToSelector:@selector(delegate)]) {
+        id del = ((id (*)(id, SEL))objc_msgSend)(vc, @selector(delegate));
+        if (del && [del respondsToSelector:shSel]) {
+            sh = ((id (*)(id, SEL))objc_msgSend)(del, shSel);
+        }
+    }
+    return sh;
+}
+
+static void bp27_diag_bottom_sliver_once(UIViewController *vc, UIView *host) {
+    if (!vc || !host || !host.window) return;
+    id sh = bp27_scene_handle_for_vc(vc);
+    if (!sh || ![sh respondsToSelector:@selector(application)]) return;
+    id app = ((id (*)(id, SEL))objc_msgSend)(sh, @selector(application));
+    NSString *bid = (app && [app respondsToSelector:@selector(bundleIdentifier)])
+        ? ((id (*)(id, SEL))objc_msgSend)(app, @selector(bundleIdentifier)) : nil;
+    if (!bid.length) return;
+    CGRect hInWin = [host convertRect:host.bounds toView:host.window];
+    if (hInWin.size.width < 250.0 || hInWin.size.height < 400.0) return;
+    SEL scIfSel = NSSelectorFromString(@"sceneIfExists");
+    id fbScene = [sh respondsToSelector:scIfSel] ? ((id (*)(id, SEL))objc_msgSend)(sh, scIfSel) : nil;
+    CGRect sFrame = CGRectZero;
+    UIEdgeInsets sSafe = UIEdgeInsetsZero;
+    if (fbScene && [fbScene respondsToSelector:@selector(uiSettings)]) {
+        id ss = ((id (*)(id, SEL))objc_msgSend)(fbScene, @selector(uiSettings));
+        if (ss && [ss respondsToSelector:@selector(frame)]) sFrame = ((CGRect (*)(id, SEL))objc_msgSend)(ss, @selector(frame));
+        if (ss && [ss respondsToSelector:@selector(safeAreaInsetsPortrait)]) sSafe = ((UIEdgeInsets (*)(id, SEL))objc_msgSend)(ss, @selector(safeAreaInsetsPortrait));
+    }
+    BOOL mismatch = (sFrame.size.height > 100.0 && fabs(sFrame.size.height - hInWin.size.height) >= 1.0);
+    if (!mismatch && ![bid isEqualToString:@"com.apple.iBooks"]) return;
+    static NSMutableSet<NSString *> *sLogged;
+    if (!sLogged) sLogged = [NSMutableSet set];
+    NSString *key = [NSString stringWithFormat:@"%@|%.0fx%.0f|%.0fx%.0f", bid, hInWin.size.width, hInWin.size.height, sFrame.size.width, sFrame.size.height];
+    if ([sLogged containsObject:key] || sLogged.count >= 16) return;
+    [sLogged addObject:key];
+    // Dump sceneView/contentView subview frames inside host/delegate
+    id del = [vc respondsToSelector:@selector(delegate)] ? ((id (*)(id, SEL))objc_msgSend)(vc, @selector(delegate)) : nil;
+    UIView *delV = ([del isKindOfClass:[UIViewController class]] && ((UIViewController *)del).isViewLoaded) ? ((UIViewController *)del).view : nil;
+    NSMutableString *subs = [NSMutableString string];
+    for (UIView *sub in (delV ? delV.subviews : host.subviews)) {
+        [subs appendFormat:@",%@(%.0f,%.0f %.0fx%.0f)", NSStringFromClass(sub.class),
+         sub.frame.origin.x, sub.frame.origin.y, sub.frame.size.width, sub.frame.size.height];
+    }
+    // Check SBAppLayout layoutAttributes sizingPolicy/size if available
+    CGSize laSz = CGSizeZero; long long laPol = -1;
+    id ws = host.window.windowScene;
+    id sc = (ws && [ws respondsToSelector:@selector(switcherController)]) ? ((id (*)(id, SEL))objc_msgSend)(ws, @selector(switcherController)) : nil;
+    id ls = (sc && [sc respondsToSelector:@selector(layoutState)]) ? ((id (*)(id, SEL))objc_msgSend)(sc, @selector(layoutState)) : nil;
+    id al = (ls && [ls respondsToSelector:@selector(appLayout)]) ? ((id (*)(id, SEL))objc_msgSend)(ls, @selector(appLayout)) : nil;
+    SEL diSel = NSSelectorFromString(@"displayItemRepresentation");
+    SEL laSel = NSSelectorFromString(@"layoutAttributesForItem:");
+    id di = [sh respondsToSelector:diSel] ? ((id (*)(id, SEL))objc_msgSend)(sh, diSel) : nil;
+    id la = (al && di && [al respondsToSelector:laSel]) ? ((id (*)(id, SEL, id))objc_msgSend)(al, laSel, di) : nil;
+    if (la && [la respondsToSelector:@selector(sizingPolicy)]) laPol = ((long long (*)(id, SEL))objc_msgSend)(la, @selector(sizingPolicy));
+    if (la && [la respondsToSelector:@selector(attributedSize)]) laSz = ((CGSize (*)(id, SEL))objc_msgSend)(la, @selector(attributedSize));
+    BP27_DebugLog("sliverdiag", @"bid=%@ hostInWin=%.0f,%.0f %.0fx%.0f sceneF=%.0f,%.0f %.0fx%.0f laPol=%lld laSz=%.3fx%.3f safe=%.0f/%.0f subs=[%@]",
+             bid, hInWin.origin.x, hInWin.origin.y, hInWin.size.width, hInWin.size.height,
+             sFrame.origin.x, sFrame.origin.y, sFrame.size.width, sFrame.size.height,
+             laPol, laSz.width, laSz.height, sSafe.top, sSafe.bottom, subs);
+}
+
+static NSHashTable<UIView *> *gLiveHomeGrabbers;
+
+static BOOL bp27_is_app_scene_home_grabber(UIView *hg) {
+    if (!hg) return NO;
+    if ([hg respondsToSelector:@selector(delegate)]) {
+        id del = ((id (*)(id, SEL))objc_msgSend)(hg, @selector(delegate));
+        if (del && [NSStringFromClass([del class]) containsString:@"Keyboard"]) return NO;
+    }
+    UIView *sup = hg.superview;
+    while (sup) {
+        NSString *cn = NSStringFromClass([sup class]);
+        if ([cn containsString:@"CoverSheet"] || [cn containsString:@"LockScreen"] || [cn containsString:@"Keyboard"]) return NO;
+        if ([cn containsString:@"SceneView"] || [cn containsString:@"SwitcherItemContainer"] ||
+            [cn containsString:@"GrabberRotationView"] || [cn containsString:@"SpaceOverlay"]) {
+            return YES;
+        }
+        sup = sup.superview;
+    }
+    return NO;
+}
+
+static void bp27_track_home_grabber(UIView *hg) {
+    if (!hg) return;
+    if (!gLiveHomeGrabbers) gLiveHomeGrabbers = [NSHashTable weakObjectsHashTable];
+    if (![gLiveHomeGrabbers containsObject:hg]) {
+        [gLiveHomeGrabbers addObject:hg];
+        NSMutableString *chain = [NSMutableString string];
+        UIView *v = hg.superview;
+        for (int i = 0; i < 4 && v; i++) {
+            [chain appendFormat:@"->%@", NSStringFromClass(v.class)];
+            v = v.superview;
+        }
+        id del = [hg respondsToSelector:@selector(delegate)] ? ((id (*)(id, SEL))objc_msgSend)(hg, @selector(delegate)) : nil;
+        BP27_Log("homebar", @"tracked %p del=%@ chain=%@ app=%d",
+                 hg, del ? NSStringFromClass([del class]) : @"nil", chain,
+                 bp27_is_app_scene_home_grabber(hg) ? 1 : 0);
+    }
+}
+
+static void bp27_apply_2731_home_grabber_autohide(UIView *hg, BOOL sbHidden, BOOL appRequestsAutoHide) {
+    if (!hg || !bp27_is_app_scene_home_grabber(hg)) return;
+    BOOL active = BP27_SwitchEnabled("top_affordance") && (BP27_CurrentLiveMode() != BP27WindowingModeOff);
+    if (!active) return;
+    SEL getAH = @selector(autoHides);
+    SEL setAH = @selector(setAutoHides:);
+    SEL turnOn = NSSelectorFromString(@"turnOnAutoHideWithInitialDelay:");
+    SEL resetAH = NSSelectorFromString(@"resetAutoHideWithInitialDelay:");
+    BOOL wasAH = [hg respondsToSelector:getAH] && ((BOOL (*)(id, SEL))objc_msgSend)(hg, getAH);
+    double delay = (sbHidden || appRequestsAutoHide) ? 1.0 : 2.0;
+    if (!wasAH) {
+        if ([hg respondsToSelector:turnOn]) {
+            ((void (*)(id, SEL, double))objc_msgSend)(hg, turnOn, delay);
+        } else if ([hg respondsToSelector:setAH]) {
+            ((void (*)(id, SEL, BOOL))objc_msgSend)(hg, setAH, YES);
+        }
+    } else if ([hg respondsToSelector:resetAH]) {
+        ((void (*)(id, SEL, double))objc_msgSend)(hg, resetAH, delay);
+    }
+    BOOL nowAH = [hg respondsToSelector:getAH] && ((BOOL (*)(id, SEL))objc_msgSend)(hg, getAH);
+    BOOL effAH = [hg respondsToSelector:NSSelectorFromString(@"_autohideEffectivelyEnabled")]
+        && ((BOOL (*)(id, SEL))objc_msgSend)(hg, NSSelectorFromString(@"_autohideEffectivelyEnabled"));
+    BOOL isHid = [hg respondsToSelector:@selector(isHidden)] && ((BOOL (*)(id, SEL))objc_msgSend)(hg, @selector(isHidden));
+    static NSString *sLastHGLog;
+    NSString *sig = [NSString stringWithFormat:@"%p|%d|%d|%d|%d|%d", hg, sbHidden ? 1 : 0, appRequestsAutoHide ? 1 : 0, wasAH ? 1 : 0, nowAH ? 1 : 0, effAH ? 1 : 0];
+    if (![sig isEqualToString:sLastHGLog]) {
+        sLastHGLog = sig;
+        BP27_Log("homebar", @"apply %p sbH=%d appReq=%d wasAH=%d nowAH=%d effAH=%d hid=%d a=%.2f delay=%.1f",
+                 hg, sbHidden ? 1 : 0, appRequestsAutoHide ? 1 : 0, wasAH ? 1 : 0, nowAH ? 1 : 0, effAH ? 1 : 0,
+                 isHid ? 1 : 0, hg.alpha, delay);
+        if (sbHidden) {
+            __weak UIView *weakHG = hg;
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1.8 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+                UIView *s = weakHG;
+                if (!s) return;
+                BOOL hid2 = [s respondsToSelector:@selector(isHidden)] && ((BOOL (*)(id, SEL))objc_msgSend)(s, @selector(isHidden));
+                UIView *pill = BP27_GetObjIvar(s, "_pillView");
+                long long pres = [s respondsToSelector:@selector(presence)] ? ((long long (*)(id, SEL))objc_msgSend)(s, @selector(presence)) : -1;
+                BP27_Log("homebar", @"after1.8s %p hid=%d a=%.2f vwH=%d pres=%lld pillA=%.2f",
+                         s, hid2 ? 1 : 0, s.alpha, s.hidden ? 1 : 0, pres, pill ? pill.alpha : -1.0);
+            });
+        }
+    }
+}
+
+static void bp27_sync_home_grabbers_for_vc(UIViewController *vc, BOOL sbHidden) {
+    if (!vc || !vc.isViewLoaded || !vc.view.window) return;
+    if (!BP27_SwitchEnabled("top_affordance") || BP27_CurrentLiveMode() == BP27WindowingModeOff) return;
+    id sh = bp27_scene_handle_for_vc(vc);
+    BOOL appReq = NO;
+    SEL reqSel = NSSelectorFromString(@"isAutoHideEnabledForHomeAffordance");
+    if (sh && [sh respondsToSelector:reqSel]) {
+        appReq = ((BOOL (*)(id, SEL))objc_msgSend)(sh, reqSel);
+    }
+    SEL hgSel = @selector(homeGrabberView);
+    NSMutableSet<UIView *> *found = [NSMutableSet set];
+    if (gLiveHomeGrabbers) {
+        for (UIView *hg in gLiveHomeGrabbers.allObjects) {
+            if (hg && hg.window == vc.view.window) [found addObject:hg];
+        }
+    }
+    id del = [vc respondsToSelector:@selector(delegate)] ? ((id (*)(id, SEL))objc_msgSend)(vc, @selector(delegate)) : nil;
+    if (del && [del respondsToSelector:hgSel]) {
+        UIView *hg = ((id (*)(id, SEL))objc_msgSend)(del, hgSel);
+        if (hg) { bp27_track_home_grabber(hg); [found addObject:hg]; }
+    }
+    if (found.count == 0) {
+        // Walk vc.view.window up to 1024 views to discover SBHomeGrabberView instances.
+        NSMutableArray<UIView *> *q = [NSMutableArray arrayWithObject:vc.view.window];
+        NSUInteger visited = 0;
+        while (q.count > 0 && visited < 1024) {
+            UIView *cur = q.firstObject; [q removeObjectAtIndex:0]; visited++;
+            if ([NSStringFromClass(cur.class) isEqualToString:@"SBHomeGrabberView"]) {
+                bp27_track_home_grabber(cur);
+                [found addObject:cur];
+                continue;
+            }
+            if ([cur isKindOfClass:[UILabel class]] || [cur isKindOfClass:[UIImageView class]]) continue;
+            for (UIView *sub in cur.subviews) [q addObject:sub];
+        }
+        if (found.count == 0) {
+            static BOOL sLogMiss;
+            if (!sLogMiss) { sLogMiss = YES; BP27_Log("homebar", @"no SBHomeGrabberView found in %@ (visited=%lu)", NSStringFromClass(vc.view.window.class), (unsigned long)visited); }
+        }
+    }
+    for (UIView *hg in found) {
+        bp27_apply_2731_home_grabber_autohide(hg, sbHidden, appReq);
+    }
+}
+
+static IMP gOrigSBProvClientDiff;
+static IMP gOrigSBProvSettingsDiff;
+
+static void bp27_sbprov_clientDiff(id self, SEL _cmd, id handle, id diff, id ctx) {
+    if (gOrigSBProvClientDiff) ((void (*)(id, SEL, id, id, id))gOrigSBProvClientDiff)(self, _cmd, handle, diff, ctx);
+    if (BP27_SwitchEnabled("top_affordance") && gLiveAffordances && gLiveAffordances.count > 0) {
+        dispatch_async(dispatch_get_main_queue(), ^{
+            for (UIViewController *vc in gLiveAffordances.allObjects) {
+                if (vc && vc.isViewLoaded) {
+                    bp27_sync_traffic_lights(vc);
+                    BOOL sbH = bp27_is_system_status_bar_hidden(vc);
+                    bp27_sync_home_grabbers_for_vc(vc, sbH);
+                }
+            }
+        });
+    }
+}
+
+static void bp27_sbprov_settingsDiff(id self, SEL _cmd, id handle, id diff, id prev) {
+    if (gOrigSBProvSettingsDiff) ((void (*)(id, SEL, id, id, id))gOrigSBProvSettingsDiff)(self, _cmd, handle, diff, prev);
+    if (BP27_SwitchEnabled("top_affordance") && gLiveAffordances && gLiveAffordances.count > 0) {
+        dispatch_async(dispatch_get_main_queue(), ^{
+            for (UIViewController *vc in gLiveAffordances.allObjects) {
+                if (vc && vc.isViewLoaded) {
+                    bp27_sync_traffic_lights(vc);
+                    BOOL sbH = bp27_is_system_status_bar_hidden(vc);
+                    bp27_sync_home_grabbers_for_vc(vc, sbH);
+                }
+            }
+        });
+    }
+}
+
+static IMP gOrigHGAutohideEff;
+static IMP gOrigHGTurnOff;
+
+static BOOL bp27_hg_autohideEffectivelyEnabled(UIView *self, SEL _cmd) {
+    bp27_track_home_grabber(self);
+    BOOL orig = gOrigHGAutohideEff ? ((BOOL (*)(id, SEL))gOrigHGAutohideEff)(self, _cmd) : NO;
+    if (orig) return YES;
+    if (BP27_SwitchEnabled("top_affordance") && BP27_CurrentLiveMode() != BP27WindowingModeOff) {
+        // 16.0 turnOnAutoHideWithInitialDelay: (0x1c6187110) early-returns if this is YES while
+        // _autoHides is still NO; only override to YES once autoHides is actually enabled (when
+        // settings.autoHideOverride == BSSettingFlagNo would otherwise suppress 27.3.1 auto-hide).
+        BOOL autoHides = [self respondsToSelector:@selector(autoHides)] &&
+                         ((BOOL (*)(id, SEL))objc_msgSend)(self, @selector(autoHides));
+        return autoHides && bp27_is_app_scene_home_grabber(self);
+    }
+    return NO;
+}
+
+static void bp27_hg_turnOffAutoHide(UIView *self, SEL _cmd, double delay) {
+    bp27_track_home_grabber(self);
+    if (BP27_SwitchEnabled("top_affordance") && BP27_CurrentLiveMode() != BP27WindowingModeOff &&
+        BP27_ActiveSceneWantsStatusBarHidden() && bp27_is_app_scene_home_grabber(self)) {
+        BOOL isAH = [self respondsToSelector:@selector(autoHides)] && ((BOOL (*)(id, SEL))objc_msgSend)(self, @selector(autoHides));
+        SEL sel = isAH ? NSSelectorFromString(@"resetAutoHideWithInitialDelay:")
+                       : NSSelectorFromString(@"turnOnAutoHideWithInitialDelay:");
+        if ([self respondsToSelector:sel]) {
+            ((void (*)(id, SEL, double))objc_msgSend)(self, sel, 1.0);
+            return;
+        }
+    }
+    if (gOrigHGTurnOff) ((void (*)(id, SEL, double))gOrigHGTurnOff)(self, _cmd, delay);
+}
+
 static void bp27_ls_reallySetUILocked(id self, SEL _cmd, BOOL locked) {
     if (gOrigLSReallySetLocked) ((void (*)(id, SEL, BOOL))gOrigLSReallySetLocked)(self, _cmd, locked);
     bp27_refresh_all_affordances_soon();
@@ -1701,6 +1967,28 @@ void BP27_RegisterTopAffordanceSlice(void) {
             BP27_ReplaceMethod(lsCls, rslSel, (IMP)bp27_ls_reallySetUILocked, "v@:B", &gOrigLSReallySetLocked);
             BP27_Log("topaff", @"hooked SBLockScreenManager _reallySetUILocked: for pill re-sync");
         }
+    }
+
+    Class sbProvCls = objc_getClass("SBDeviceApplicationSceneStatusBarStateProvider");
+    if (sbProvCls) {
+        SEL cdSel = NSSelectorFromString(@"sceneHandle:didUpdateClientSettingsWithDiff:transitionContext:");
+        SEL sdSel = NSSelectorFromString(@"sceneHandle:didUpdateSettingsWithDiff:previousSettings:");
+        if (class_getInstanceMethod(sbProvCls, cdSel))
+            BP27_ReplaceMethod(sbProvCls, cdSel, (IMP)bp27_sbprov_clientDiff, "v@:@@@", &gOrigSBProvClientDiff);
+        if (class_getInstanceMethod(sbProvCls, sdSel))
+            BP27_ReplaceMethod(sbProvCls, sdSel, (IMP)bp27_sbprov_settingsDiff, "v@:@@@", &gOrigSBProvSettingsDiff);
+        BP27_Log("topaff", @"hooked SBDeviceApplicationSceneStatusBarStateProvider client/settings diff (live chrome/status-bar sync)");
+    }
+
+    Class hgCls = objc_getClass("SBHomeGrabberView");
+    if (hgCls) {
+        SEL ahEff = NSSelectorFromString(@"_autohideEffectivelyEnabled");
+        SEL tOff = NSSelectorFromString(@"turnOffAutoHideWithDelay:");
+        if (class_getInstanceMethod(hgCls, ahEff))
+            BP27_ReplaceMethod(hgCls, ahEff, (IMP)bp27_hg_autohideEffectivelyEnabled, "B@:", &gOrigHGAutohideEff);
+        if (class_getInstanceMethod(hgCls, tOff))
+            BP27_ReplaceMethod(hgCls, tOff, (IMP)bp27_hg_turnOffAutoHide, "v@:d", &gOrigHGTurnOff);
+        BP27_Log("homebar", @"hooked SBHomeGrabberView (27.3.1 wantsAutoHideAlwaysEnabled + sbHidden auto-hide)");
     }
 
     int tok = 0;

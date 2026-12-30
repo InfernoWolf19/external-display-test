@@ -620,7 +620,7 @@ L_22ab55118:
     X[1] = (uint64_t)((uint64_t)SEL(LIFT27_SELS, 5)); /* methname */
     X[0] = (uint64_t)(X[31]);
     X[2] = (uint64_t)(X[19]);
-    CALLSUPER(x);
+    CALLSUPER(d);
 L_22ab55138:
     { uint64_t a_ = (X[31] + (48LL)); X[29] = (uint64_t)(LD64(a_)); X[30] = (uint64_t)(LD64(a_ + 8)); }
     { uint64_t a_ = (X[31] + (32LL)); X[20] = (uint64_t)(LD64(a_)); X[19] = (uint64_t)(LD64(a_ + 8)); }

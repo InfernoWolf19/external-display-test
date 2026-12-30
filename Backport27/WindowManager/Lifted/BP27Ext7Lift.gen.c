@@ -6738,7 +6738,7 @@ Lift27Rect bp27_ext7_SBGridSwitcherModifier_containerViewBounds(uint64_t a0, uin
     X[8] = (uint64_t)(0x1f6b15000ULL); /* adrp x8 */
     X[1] = (uint64_t)((uint64_t)SEL(LIFT27_SELS, 0)); /* methname */
     X[0] = (uint64_t)(X[31]);
-    CALLSUPER(x);
+    CALLSUPER(rect);
     goto L_22ac21b4c;
 L_22ac21b44:
     { uint64_t a_ = X[20]; VR[0][0] = LD64(a_); VR[0][1] = 0; VR[1][0] = LD64(a_+8); VR[1][1] = 0; }
@@ -6961,7 +6961,7 @@ uint64_t bp27_ext7_SBGridSwitcherModifier_handleScrollEvent(uint64_t a0, uint64_
     X[8] = (uint64_t)(0x1f6b15000ULL); /* adrp x8 */
     X[1] = (uint64_t)((uint64_t)SEL(LIFT27_SELS, 1)); /* methname */
     X[0] = (uint64_t)(X[31]);
-    CALLSUPER(size);
+    CALLSUPER(rect);
     { uint64_t a_ = X[21]; ST64(a_, VR[0][0]); ST64(a_+8, VR[1][0]); }
     { uint64_t a_ = (X[21] + (16LL)); ST64(a_, VR[2][0]); ST64(a_+8, VR[3][0]); }
     goto L_22ac21800;
@@ -7063,7 +7063,7 @@ L_22ac218c8:
     X[8] = (uint64_t)(0x1f6b15000ULL); /* adrp x8 */
     X[1] = (uint64_t)((uint64_t)SEL(LIFT27_SELS, 4)); /* methname */
     X[0] = (uint64_t)(X[31]);
-    CALLSUPER(size);
+    CALLSUPER(rect);
     { uint64_t a_ = X[23]; ST64(a_, VR[0][0]); ST64(a_+8, VR[1][0]); }
     { uint64_t a_ = (X[23] + (16LL)); ST64(a_, VR[2][0]); ST64(a_+8, VR[3][0]); }
 L_22ac218f4:

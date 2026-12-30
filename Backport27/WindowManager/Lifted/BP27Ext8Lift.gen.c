@@ -2650,7 +2650,7 @@ double bp27_ext8_SBHomeScreenZoomSwitcherModifier_homeScreenAlpha(uint64_t a0, u
     X[8] = (uint64_t)(0x1f63ac000ULL); /* adrp x8 */
     X[1] = (uint64_t)((uint64_t)SEL(LIFT27_SELS, 1)); /* methname */
     X[0] = (uint64_t)(X[31]);
-    CALLSUPER(x);
+    CALLSUPER(d);
     goto L_22abdf53c;
 L_22abdf50c:
     X[0] = (uint64_t)(X[19]);
@@ -2715,7 +2715,7 @@ double bp27_ext8_SBHomeScreenZoomSwitcherModifier_homeScreenBackdropBlurProgress
     X[8] = (uint64_t)(0x1f62cf000ULL); /* adrp x8 */
     X[1] = (uint64_t)((uint64_t)SEL(LIFT27_SELS, 1)); /* methname */
     X[0] = (uint64_t)(X[31]);
-    CALLSUPER(x);
+    CALLSUPER(d);
     goto L_22abdf5c4;
 L_22abdf594:
     X[0] = (uint64_t)(X[19]);
@@ -2820,7 +2820,7 @@ double bp27_ext8_SBHomeScreenZoomSwitcherModifier_homeScreenDimmingAlpha(uint64_
     X[8] = (uint64_t)(0x1f6407000ULL); /* adrp x8 */
     X[1] = (uint64_t)((uint64_t)SEL(LIFT27_SELS, 1)); /* methname */
     X[0] = (uint64_t)(X[31]);
-    CALLSUPER(x);
+    CALLSUPER(d);
     goto L_22abdf670;
 L_22abdf640:
     X[0] = (uint64_t)(X[19]);
@@ -2885,7 +2885,7 @@ double bp27_ext8_SBHomeScreenZoomSwitcherModifier_homeScreenScale(uint64_t a0, u
     X[8] = (uint64_t)(0x1f6415000ULL); /* adrp x8 */
     X[1] = (uint64_t)((uint64_t)SEL(LIFT27_SELS, 1)); /* methname */
     X[0] = (uint64_t)(X[31]);
-    CALLSUPER(x);
+    CALLSUPER(d);
     goto L_22abdf6f8;
 L_22abdf6c8:
     X[0] = (uint64_t)(X[19]);
@@ -3066,7 +3066,7 @@ double bp27_ext8_SBHomeScreenZoomSwitcherModifier_wallpaperScale(uint64_t a0, ui
     X[8] = (uint64_t)(0x1f6375000ULL); /* adrp x8 */
     X[1] = (uint64_t)((uint64_t)SEL(LIFT27_SELS, 1)); /* methname */
     X[0] = (uint64_t)(X[31]);
-    CALLSUPER(x);
+    CALLSUPER(d);
     goto L_22abdf790;
 L_22abdf760:
     X[0] = (uint64_t)(X[19]);

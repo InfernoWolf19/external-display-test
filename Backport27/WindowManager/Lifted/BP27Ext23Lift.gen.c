@@ -108,7 +108,7 @@ Lift27Size bp27_ext23_SBFluidSwitcherTitledButton_sizeThatFits(uint64_t a0, uint
     VR[10][0] = VR[2][0]; VR[10][1] = VR[2][1];
     VR[11][0] = VR[3][0]; VR[11][1] = VR[3][1];
     X[0] = (uint64_t)(X[19]);
-    X[1] = (uint64_t)SEL(LIFT27_SELS, 2); CALLMSG(d);
+    X[1] = (uint64_t)SEL(LIFT27_SELS, 2); CALLMSG(size);
     VR[2][0] = 0x0ULL; VR[2][1] = 0x0ULL;
     VR[4][0] = DB((double)(FD(VR[9][0]) + FD(VR[2][0]))); VR[4][1] = 0ULL;
     VR[5][0] = DB((double)(FD(VR[8][0]) + FD(VR[2][0]))); VR[5][1] = 0ULL;

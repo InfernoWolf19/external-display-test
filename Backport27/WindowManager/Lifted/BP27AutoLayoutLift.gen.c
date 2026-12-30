@@ -1783,7 +1783,7 @@ L_22a6762d4:
     VR[13][0] = VR[5][0]; VR[13][1] = VR[5][1];
     VR[12][0] = DB((double)(FD(VR[0][0]) + FD(VR[5][0]))); VR[12][1] = 0ULL;
     X[0] = (uint64_t)(X[19]);
-    X[1] = (uint64_t)SEL(LIFT27_SELS, 10); CALLMSG(d);
+    X[1] = (uint64_t)SEL(LIFT27_SELS, 10); CALLMSG(point);
     VR[3][0] = VR[0][0]; VR[3][1] = VR[0][1];
     VR[2][0] = VR[1][0]; VR[2][1] = VR[1][1];
     if (((uint64_t)(uint32_t)X[24]) == 0ULL) goto L_22a67640c;

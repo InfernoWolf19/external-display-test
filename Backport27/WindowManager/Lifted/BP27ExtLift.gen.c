@@ -24833,7 +24833,7 @@ uint64_t bp27_ext_SBTransientOverlayScenePresenter__isPresentationStatusBarHidde
     X[1] = (uint64_t)SEL(LIFT27_SELS, 0); CALLMSG(x);
     X[0] = (uint64_t)RT_CLAIM(((void *)X[0]));
     X[20] = (uint64_t)(X[0]);
-    X[1] = (uint64_t)SEL(LIFT27_SELS, 1); CALLMSG(x);
+    X[1] = (uint64_t)SEL(LIFT27_SELS, 1); CALLMSG(d);
     VR[1][0] = 0x0ULL; VR[1][1] = 0x0ULL;
     CALLFN(LIFT27_GSYM, 0, x);
     { uint32_t a_ = ((uint64_t)(uint32_t)X[0]), b_ = 0U, r_ = a_ - b_; lift27_set_nzcv_sub32(a_, b_, r_, &N, &Z, &C, &V); }
@@ -31216,7 +31216,7 @@ Lift27Insets bp27_ext_SBTransientOverlayViewController__edgeInsetsForChildViewCo
     X[8] = (uint64_t)((uint64_t)IVOFF(LIFT27_IVS, 0));
     X[8] = (uint64_t)(X[20] + X[8]);
     X[0] = (uint64_t)(LD64(X[8]));
-    X[1] = (uint64_t)SEL(LIFT27_SELS, 2); CALLMSG(x);
+    X[1] = (uint64_t)SEL(LIFT27_SELS, 2); CALLMSG(d);
 L_22ad78e04:
     X[0] = (uint64_t)(X[22]);
     X[1] = (uint64_t)SEL(LIFT27_SELS, 3); CALLMSG(x);
