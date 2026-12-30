@@ -734,6 +734,8 @@ static void bp27_dump_sb_diag(UIViewController *vc, NSString *reason) {
     }
 }
 
+static BOOL bp27_is_system_status_bar_hidden(UIViewController *vc);
+
 static void bp27_refresh_status_bar_avoidance(void) {
     if (gAvoidanceRefreshPending) return;
     if ([UIApplication sharedApplication].connectedScenes.count == 0) return;
@@ -994,6 +996,9 @@ static void bp27_sync_traffic_lights(UIViewController *vc) {
         if (underlaps && envMode == 3 && !lockOrCC) {
             dispatch_async(dispatch_get_main_queue(), ^{
                 bp27_dump_sb_diag(vc, sbHidden ? @"u1_sbH1" : @"u1_sbH0");
+            });
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.35 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+                bp27_refresh_status_bar_avoidance();
             });
             dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1.1 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
                 bp27_dump_sb_diag(vc, @"u1_settled");

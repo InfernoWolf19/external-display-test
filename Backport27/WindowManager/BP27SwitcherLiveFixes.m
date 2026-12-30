@@ -983,32 +983,22 @@ static id bp27_ce2h_transitionWillBegin(id self, SEL _cmd) {
     if (ulCls && chainCls && [chainCls respondsToSelector:appSel]) {
         id ul = [ulCls alloc];
         if ([ul respondsToSelector:ulInit]) {
-            // Match 16.0 SBHomeToSwitcherSwitcherModifier.transitionWillBegin (0x1c5ed2d34):
-            // dir==1 (Home->Switcher) uses options=0x1e, um=2; dir==0 (Switcher->Home) uses options=0x2, um=2
-            // so we don't synchronously rebuild Home backdrop / style during prepare (#038 sharp flash!).
-            unsigned long long prepOpts = (dir == 1) ? 0x1eULL : 0x2ULL;
-            ul = ((id (*)(id, SEL, unsigned long long, long long))objc_msgSend)(ul, ulInit, prepOpts, 2LL);
+            // Use options=0x1e, um=2 for BOTH dir==1 and dir==0 (matches P5):
+            // dir==0 with options=0x2 omitted backdrop/homeScreen flags and let the underlying
+            // floor flash a 1-2 frame sharp unblurred Home screen (P8 #041, P6B #034..#035).
+            ul = ((id (*)(id, SEL, unsigned long long, long long))objc_msgSend)(ul, ulInit, 0x1eULL, 2LL);
             if (ul) resp = ((id (*)(id, SEL, id, id))objc_msgSend)(chainCls, appSel, ul, resp);
         }
     }
+    BP27_DebugLog("ce2h", @"willBegin dir=%lld resp=%@", dir, resp ? NSStringFromClass(object_getClass(resp)) : @"nil");
     return resp;
 }
 
 static id bp27_ce2h_transitionWillUpdate(id self, SEL _cmd) {
+    // Match 27.3.1 SBContinuousExposeToHomeSwitcherModifier (does NOT override transitionWillUpdate);
+    // emitting an extra ulInit(0x1e, 3) here re-triggered backdrop.setBlur(0, mode=3) at dt=34ms.
     struct objc_super sup = { self, class_getSuperclass(gBP27CE2HClass) };
-    id resp = ((id (*)(struct objc_super *, SEL))objc_msgSendSuper)(&sup, _cmd);
-    Class ulCls = objc_getClass("SBUpdateLayoutSwitcherEventResponse");
-    Class chainCls = objc_getClass("SBSwitcherModifierEventResponse");
-    SEL appSel = NSSelectorFromString(@"responseByAppendingResponse:toResponse:");
-    SEL ulInit = NSSelectorFromString(@"initWithOptions:updateMode:");
-    if (ulCls && chainCls && [chainCls respondsToSelector:appSel]) {
-        id ul = [ulCls alloc];
-        if ([ul respondsToSelector:ulInit]) {
-            ul = ((id (*)(id, SEL, unsigned long long, long long))objc_msgSend)(ul, ulInit, 0x1eULL, 3LL);
-            if (ul) resp = ((id (*)(id, SEL, id, id))objc_msgSend)(chainCls, appSel, ul, resp);
-        }
-    }
-    return resp;
+    return ((id (*)(struct objc_super *, SEL))objc_msgSendSuper)(&sup, _cmd);
 }
 
 static id bp27_ce2h_visibleAppLayouts(id self, SEL _cmd) {
@@ -1017,27 +1007,10 @@ static id bp27_ce2h_visibleAppLayouts(id self, SEL _cmd) {
 }
 
 static CGRect bp27_ce2h_frameForIndex(id self, SEL _cmd, NSUInteger idx) {
-    CGRect f = CGRectZero;
     NSValue *v = bp27_ce2h_snapshot(self)[@"frames"][@(idx)];
-    if (v) {
-        f = [v CGRectValue];
-    } else {
-        struct objc_super sup = { self, class_getSuperclass(gBP27CE2HClass) };
-        f = ((CGRect (*)(struct objc_super *, SEL, NSUInteger))objc_msgSendSuper)(&sup, _cmd, idx);
-    }
-    if (bp27_ce2h_is_effectively_home(self) && isfinite(f.origin.x) && isfinite(f.size.width)) {
-        SEL vbSel = NSSelectorFromString(@"switcherViewBounds");
-        CGRect bounds = [self respondsToSelector:vbSel]
-            ? ((CGRect (*)(id, SEL))objc_msgSend)(self, vbSel)
-            : CGRectMake(0.0, 0.0, 1194.0, 834.0);
-        BOOL rtl = [self respondsToSelector:NSSelectorFromString(@"isRTLEnabled")] &&
-                   ((BOOL (*)(id, SEL))objc_msgSend)(self, NSSelectorFromString(@"isRTLEnabled"));
-        // Slide all cards smoothly off the leading edge instead of dropping opacity to 0 in 1 frame
-        // (16.0 SBFluidSwitcherViewController skips CE opacitySettings on 2->1, vanishing all cards on #035).
-        double slide = MAX(bounds.size.width, 834.0) + 96.0;
-        f.origin.x += rtl ? slide : -slide;
-    }
-    return f;
+    if (v) return [v CGRectValue];
+    struct objc_super sup = { self, class_getSuperclass(gBP27CE2HClass) };
+    return ((CGRect (*)(struct objc_super *, SEL, NSUInteger))objc_msgSendSuper)(&sup, _cmd, idx);
 }
 
 static double bp27_ce2h_scaleForIndex(id self, SEL _cmd, NSUInteger idx) {
@@ -1047,32 +1020,35 @@ static double bp27_ce2h_scaleForIndex(id self, SEL _cmd, NSUInteger idx) {
         struct objc_super sup = { self, class_getSuperclass(gBP27CE2HClass) };
         base = ((double (*)(struct objc_super *, SEL, NSUInteger))objc_msgSendSuper)(&sup, _cmd, idx);
     }
-    return bp27_ce2h_is_effectively_home(self) ? (base * 0.96) : base;
+    return bp27_ce2h_is_effectively_home(self) ? (base * 0.88) : base;
 }
 
 static double bp27_ce2h_opacityForRole(id self, SEL _cmd, long long role, id appLayout, NSUInteger idx) {
     (void)_cmd; (void)role; (void)appLayout;
-    // Keep cards opaque during the slide-out/slide-in so every frame shows smooth spring motion
-    // instead of popping out on frame 0 when 16.0 skips opacitySettings on CE 2->1 transitions.
-    NSNumber *n = bp27_ce2h_snapshot(self)[@"opacities"][@(idx)];
-    double ret = n ? n.doubleValue : 1.0;
+    double ret = 1.0;
+    if (bp27_ce2h_is_effectively_home(self)) {
+        ret = 0.0;
+    } else {
+        NSNumber *n = bp27_ce2h_snapshot(self)[@"opacities"][@(idx)];
+        ret = n ? n.doubleValue : 1.0;
+    }
     if (idx == 0) bp27_ce2h_trace(self, "op0", ret);
     return ret;
 }
 
 static double bp27_ce2h_titleAndIconOpacity(id self, SEL _cmd, NSUInteger idx) {
-    (void)self; (void)_cmd; (void)idx;
-    return 1.0;
+    (void)_cmd; (void)idx;
+    return bp27_ce2h_is_effectively_home(self) ? 0.0 : 1.0;
 }
 
 static double bp27_ce2h_shadowOpacity(id self, SEL _cmd, long long role, NSUInteger idx) {
-    (void)self; (void)_cmd; (void)role; (void)idx;
-    return 1.0;
+    (void)_cmd; (void)role; (void)idx;
+    return bp27_ce2h_is_effectively_home(self) ? 0.0 : 1.0;
 }
 
 static double bp27_ce2h_titleOpacity(id self, SEL _cmd, NSUInteger idx) {
-    (void)self; (void)_cmd; (void)idx;
-    return 1.0;
+    (void)_cmd; (void)idx;
+    return bp27_ce2h_is_effectively_home(self) ? 0.0 : 1.0;
 }
 
 static double bp27_ce2h_hsAlpha(id self, SEL _cmd) {

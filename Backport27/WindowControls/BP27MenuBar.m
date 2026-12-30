@@ -55,6 +55,20 @@ extern BOOL BP27_TopAffordanceApplyTilingZone(BP27TilingZone zone);
 @implementation BP27MenuBarAppNameProvider
 + (NSString *)displayNameForBundleIdentifier:(NSString *)bundleID {
     if (!bundleID.length) return @"App";
+    Class acCls = objc_getClass("SBApplicationController");
+    SEL sharedSel = NSSelectorFromString(@"sharedInstance");
+    SEL appSel = NSSelectorFromString(@"applicationWithBundleIdentifier:");
+    if (acCls && [acCls respondsToSelector:sharedSel]) {
+        id ac = ((id (*)(id, SEL))objc_msgSend)(acCls, sharedSel);
+        if (ac && [ac respondsToSelector:appSel]) {
+            id app = ((id (*)(id, SEL, id))objc_msgSend)(ac, appSel, bundleID);
+            SEL dnSel = NSSelectorFromString(@"displayName");
+            if (app && [app respondsToSelector:dnSel]) {
+                NSString *dn = ((id (*)(id, SEL))objc_msgSend)(app, dnSel);
+                if ([dn isKindOfClass:[NSString class]] && dn.length) return dn;
+            }
+        }
+    }
     NSString *last = [bundleID componentsSeparatedByString:@"."].lastObject;
     return last.length ? last.capitalizedString : bundleID;
 }
@@ -156,6 +170,11 @@ extern BOOL BP27_TopAffordanceApplyTilingZone(BP27TilingZone zone);
     CGFloat minX = b.size.width * 0.40;
     CGFloat maxX = b.size.width * 0.60;
     return (p.x >= minX && p.x <= maxX);
+}
+- (void)touchesEnded:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event {
+    [super touchesEnded:touches withEvent:event];
+    CGPoint p = touches.anyObject ? [touches.anyObject locationInView:self] : CGPointZero;
+    BP27_DebugLog("menubar", @"activationView touchesEnded pt=(%.1f,%.1f) b=%.0fx%.0f", p.x, p.y, self.bounds.size.width, self.bounds.size.height);
 }
 @end
 
@@ -259,6 +278,11 @@ extern BOOL BP27_TopAffordanceApplyTilingZone(BP27TilingZone zone);
 
 // ------------------------------------------------------------------ Window & View Controller
 
+@interface BP27MenuBarViewController (BP27DropdownInternal)
+- (BOOL)hasOpenDropdown;
+- (BOOL)handleSystemTapAtWindowPoint:(CGPoint)p inWindow:(UIWindow *)srcWin;
+@end
+
 @implementation BP27MenuBarWindow
 - (instancetype)initWithWindowScene:(UIWindowScene *)windowScene {
     self = [super initWithWindowScene:windowScene];
@@ -272,13 +296,20 @@ extern BOOL BP27_TopAffordanceApplyTilingZone(BP27TilingZone zone);
 }
 - (BOOL)pointInside:(CGPoint)point withEvent:(UIEvent *)event {
     UIViewController *root = self.rootViewController;
-    if ([root isKindOfClass:[BP27MenuBarViewController class]] && ((BP27MenuBarViewController *)root).isBarRevealed) {
+    BOOL rev = [root isKindOfClass:[BP27MenuBarViewController class]] && ((BP27MenuBarViewController *)root).isBarRevealed;
+    if (rev) {
+        BP27MenuBarViewController *mbvc = (BP27MenuBarViewController *)root;
+        if ([mbvc hasOpenDropdown]) {
+            return YES;
+        }
         if (point.y <= _activeBarHeight + self.safeAreaInsets.top + 8.0) {
             return [super pointInside:point withEvent:event];
         }
         return NO;
     }
-    // Pass ALL touches through outside the bar when hidden (activation handled by SBMenuBarManager center strip).
+    // Pass all touches straight through when hidden; activation uses SBSystemGestureManager
+    // (0xB2702 tap / 0xB2703 swipeDown in 40%..60% x 0..24pt), matching 27.3.1 SBMenuBarManager
+    // <SBSystemGestureRecognizerDelegate> and leaving NC/CC/status bar untouched.
     return NO;
 }
 @end
@@ -287,8 +318,15 @@ extern BOOL BP27_TopAffordanceApplyTilingZone(BP27TilingZone zone);
 @property (nonatomic, strong) BP27MenuBarBackgroundVariableBlurView *blurView;
 @property (nonatomic, strong) BP27MenuBarBackgroundGradientView *gradientView;
 @property (nonatomic, strong) BP27MenuBarHeaderContainerView *headerContainer;
+@property (nonatomic, strong) UIButton *dismissButton;
 @property (nonatomic, strong) UILabel *appNameLabel;
 @property (nonatomic, strong) BP27MenuBarDemoMenuProvider *provider;
+@property (nonatomic, copy) NSArray<UIMenu *> *cachedMenus;
+@property (nonatomic, strong) UIView *dropdownBackdrop;
+@property (nonatomic, strong) UIView *dropdownCard;
+@property (nonatomic, strong) UIStackView *dropdownStack;
+@property (nonatomic, copy) NSString *openMenuIdentifier;
+@property (nonatomic, strong) NSMutableArray<UIAction *> *openMenuActions;
 @end
 
 @implementation BP27MenuBarViewController
@@ -320,7 +358,10 @@ extern BOOL BP27_TopAffordanceApplyTilingZone(BP27TilingZone zone);
 
     _headerContainer = [[BP27MenuBarHeaderContainerView alloc] initWithFrame:CGRectZero];
     _headerContainer.translatesAutoresizingMaskIntoConstraints = NO;
-    [_blurView addSubview:_headerContainer];
+    _headerContainer.alpha = _barRevealed ? 1.0 : 0.0;
+    // Add interactive header and dismiss button directly to root ABOVE _blurView
+    // (never as direct subviews of UIVisualEffectView, which breaks hit-testing).
+    [root addSubview:_headerContainer];
 
     _appNameLabel = [UILabel new];
     _appNameLabel.font = [UIFont systemFontOfSize:13.0 weight:UIFontWeightSemibold];
@@ -328,23 +369,32 @@ extern BOOL BP27_TopAffordanceApplyTilingZone(BP27TilingZone zone);
     _appNameLabel.text = _activeApplicationName;
     [_headerContainer.stackView addArrangedSubview:_appNameLabel];
 
-    for (UIMenu *menu in [self standardMenus]) {
+    _cachedMenus = [self standardMenus];
+    _openMenuActions = [NSMutableArray array];
+    for (UIMenu *menu in _cachedMenus) {
         BP27MenuBarMainMenuView *btn = [BP27MenuBarMainMenuView buttonWithType:UIButtonTypeSystem];
         btn.menuIdentifier = menu.title.lowercaseString;
         [btn setTitle:menu.title forState:UIControlStateNormal];
         btn.titleLabel.font = [UIFont systemFontOfSize:13.0 weight:UIFontWeightRegular];
         [btn setTitleColor:[UIColor labelColor] forState:UIControlStateNormal];
-        btn.menu = menu;
-        btn.showsMenuAsPrimaryAction = YES;
+        // Use a SpringBoard-safe anchored dropdown popover instead of UIButton.menu
+        // (UIContextMenuInteraction silently drops popovers in non-key SpringBoard windows on 16.0).
+        [btn addTarget:self action:@selector(_didTapMenuButton:) forControlEvents:UIControlEventTouchUpInside];
         [_headerContainer.stackView addArrangedSubview:btn];
     }
 
-    UIButton *dismissBtn = [UIButton buttonWithType:UIButtonTypeSystem];
-    [dismissBtn setImage:[UIImage systemImageNamed:@"chevron.up"] forState:UIControlStateNormal];
-    dismissBtn.tintColor = [UIColor secondaryLabelColor];
-    [dismissBtn addTarget:self action:@selector(_didTapDismiss) forControlEvents:UIControlEventTouchUpInside];
-    dismissBtn.translatesAutoresizingMaskIntoConstraints = NO;
-    [_blurView addSubview:dismissBtn];
+    _dismissButton = [UIButton buttonWithType:UIButtonTypeSystem];
+    [_dismissButton setImage:[UIImage systemImageNamed:@"chevron.up"] forState:UIControlStateNormal];
+    _dismissButton.tintColor = [UIColor secondaryLabelColor];
+    _dismissButton.alpha = _barRevealed ? 1.0 : 0.0;
+    [_dismissButton addTarget:self action:@selector(_didTapDismiss) forControlEvents:UIControlEventTouchUpInside];
+    _dismissButton.translatesAutoresizingMaskIntoConstraints = NO;
+    [root addSubview:_dismissButton];
+
+    // Allow swiping up anywhere on the revealed bar to dismiss cleanly.
+    UISwipeGestureRecognizer *swipeUp = [[UISwipeGestureRecognizer alloc] initWithTarget:self action:@selector(_didTapDismiss)];
+    swipeUp.direction = UISwipeGestureRecognizerDirectionUp;
+    [_headerContainer addGestureRecognizer:swipeUp];
 
     [NSLayoutConstraint activateConstraints:@[
         [_blurView.topAnchor constraintEqualToAnchor:root.topAnchor],
@@ -358,14 +408,160 @@ extern BOOL BP27_TopAffordanceApplyTilingZone(BP27TilingZone zone);
         [_headerContainer.topAnchor constraintEqualToAnchor:_blurView.topAnchor],
         [_headerContainer.bottomAnchor constraintEqualToAnchor:_blurView.bottomAnchor],
         [_headerContainer.leadingAnchor constraintEqualToAnchor:_blurView.leadingAnchor],
-        [_headerContainer.trailingAnchor constraintLessThanOrEqualToAnchor:dismissBtn.leadingAnchor constant:-12.0],
-        [dismissBtn.trailingAnchor constraintEqualToAnchor:_blurView.trailingAnchor constant:-14.0],
-        [dismissBtn.centerYAnchor constraintEqualToAnchor:_blurView.centerYAnchor],
+        [_headerContainer.trailingAnchor constraintLessThanOrEqualToAnchor:_dismissButton.leadingAnchor constant:-8.0],
+        [_dismissButton.trailingAnchor constraintEqualToAnchor:_blurView.trailingAnchor constant:-2.0],
+        [_dismissButton.centerYAnchor constraintEqualToAnchor:_blurView.centerYAnchor],
+        [_dismissButton.widthAnchor constraintEqualToConstant:44.0],
+        [_dismissButton.heightAnchor constraintEqualToConstant:32.0],
     ]];
     self.view = root;
 }
 
+- (BOOL)hasOpenDropdown {
+    return _dropdownCard != nil;
+}
+
+- (void)_closeDropdown {
+    [_dropdownCard removeFromSuperview];
+    [_dropdownBackdrop removeFromSuperview];
+    _dropdownCard = nil;
+    _dropdownStack = nil;
+    _dropdownBackdrop = nil;
+    _openMenuIdentifier = nil;
+    [_openMenuActions removeAllObjects];
+}
+
+- (void)_didTapDropdownItem:(UIButton *)sender {
+    NSInteger idx = sender.tag;
+    UIAction *act = (idx >= 0 && (NSUInteger)idx < _openMenuActions.count) ? _openMenuActions[(NSUInteger)idx] : nil;
+    [self _closeDropdown];
+    if (act) {
+        BP27_Log("menubar", @"menu item tapped: %@", act.title);
+        [act performWithSender:sender target:nil];
+    }
+}
+
+- (void)_didTapMenuButton:(BP27MenuBarMainMenuView *)btn {
+    if (!btn.menuIdentifier) return;
+    if (_openMenuIdentifier && [_openMenuIdentifier isEqualToString:btn.menuIdentifier]) {
+        [self _closeDropdown];
+        return;
+    }
+    [self _closeDropdown];
+    UIMenu *matched = nil;
+    for (UIMenu *m in _cachedMenus) {
+        if ([m.title.lowercaseString isEqualToString:btn.menuIdentifier]) { matched = m; break; }
+    }
+    if (!matched) return;
+    _openMenuIdentifier = [btn.menuIdentifier copy];
+
+    UIView *bd = [[UIView alloc] initWithFrame:self.view.bounds];
+    bd.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+    bd.backgroundColor = [UIColor clearColor];
+    UITapGestureRecognizer *tapOut = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(_closeDropdown)];
+    [bd addGestureRecognizer:tapOut];
+    [self.view insertSubview:bd belowSubview:_headerContainer];
+    _dropdownBackdrop = bd;
+
+    UIVisualEffectView *card = [[UIVisualEffectView alloc] initWithEffect:[UIBlurEffect effectWithStyle:UIBlurEffectStyleSystemMaterial]];
+    card.layer.cornerRadius = 12.0;
+    card.layer.cornerCurve = kCACornerCurveContinuous;
+    card.clipsToBounds = YES;
+    card.layer.borderWidth = 0.5;
+    card.layer.borderColor = [[UIColor labelColor] colorWithAlphaComponent:0.14].CGColor;
+
+    UIStackView *stack = [UIStackView new];
+    stack.axis = UILayoutConstraintAxisVertical;
+    stack.spacing = 2.0;
+    stack.layoutMargins = UIEdgeInsetsMake(6.0, 6.0, 6.0, 6.0);
+    stack.layoutMarginsRelativeArrangement = YES;
+    stack.translatesAutoresizingMaskIntoConstraints = NO;
+    [card.contentView addSubview:stack];
+
+    [_openMenuActions removeAllObjects];
+    NSInteger idx = 0;
+    for (UIMenuElement *el in matched.children) {
+        if (![el isKindOfClass:[UIAction class]]) continue;
+        UIAction *act = (UIAction *)el;
+        [_openMenuActions addObject:act];
+        UIButton *row = [UIButton buttonWithType:UIButtonTypeSystem];
+        row.tag = idx++;
+        row.contentHorizontalAlignment = UIControlContentHorizontalAlignmentLeading;
+        UIButtonConfiguration *cfg = [UIButtonConfiguration plainButtonConfiguration];
+        cfg.title = act.title;
+        cfg.image = act.image;
+        cfg.imagePadding = 8.0;
+        cfg.baseForegroundColor = [UIColor labelColor];
+        cfg.contentInsets = NSDirectionalEdgeInsetsMake(6.0, 10.0, 6.0, 12.0);
+        cfg.titleTextAttributesTransformer = ^NSDictionary<NSAttributedStringKey, id> *(NSDictionary<NSAttributedStringKey, id> *inAttrs) {
+            NSMutableDictionary *d = [inAttrs mutableCopy];
+            d[NSFontAttributeName] = [UIFont systemFontOfSize:13.0 weight:UIFontWeightRegular];
+            return d;
+        };
+        row.configuration = cfg;
+        [row addTarget:self action:@selector(_didTapDropdownItem:) forControlEvents:UIControlEventTouchUpInside];
+        [stack addArrangedSubview:row];
+    }
+
+    [NSLayoutConstraint activateConstraints:@[
+        [stack.topAnchor constraintEqualToAnchor:card.contentView.topAnchor],
+        [stack.bottomAnchor constraintEqualToAnchor:card.contentView.bottomAnchor],
+        [stack.leadingAnchor constraintEqualToAnchor:card.contentView.leadingAnchor],
+        [stack.trailingAnchor constraintEqualToAnchor:card.contentView.trailingAnchor],
+        [stack.widthAnchor constraintGreaterThanOrEqualToConstant:196.0],
+    ]];
+
+    CGRect btnRect = [btn convertRect:btn.bounds toView:self.view];
+    CGSize fit = [card.contentView systemLayoutSizeFittingSize:UILayoutFittingCompressedSize];
+    CGFloat x = MAX(8.0, MIN(btnRect.origin.x - 6.0, self.view.bounds.size.width - fit.width - 8.0));
+    card.frame = CGRectMake(x, 34.0, fit.width, fit.height);
+    [self.view addSubview:card];
+    _dropdownCard = card;
+    _dropdownStack = stack;
+    BP27_Log("menubar", @"opened dropdown '%@' (%ld items) at x=%.0f w=%.0f h=%.0f",
+             matched.title, (long)idx, x, fit.width, fit.height);
+}
+
+- (BOOL)handleSystemTapAtWindowPoint:(CGPoint)p inWindow:(UIWindow *)srcWin {
+    if (!_barRevealed || !self.view.window) return NO;
+    CGPoint local = srcWin
+        ? [self.view convertPoint:[srcWin convertPoint:p toWindow:self.view.window] fromView:self.view.window]
+        : p;
+    if (_dropdownStack && _dropdownCard) {
+        for (UIView *sub in _dropdownStack.arrangedSubviews) {
+            if (![sub isKindOfClass:[UIButton class]]) continue;
+            CGRect r = [sub convertRect:sub.bounds toView:self.view];
+            if (CGRectContainsPoint(r, local)) {
+                [self _didTapDropdownItem:(UIButton *)sub];
+                return YES;
+            }
+        }
+        if (local.y > 34.0) {
+            [self _closeDropdown];
+            return YES;
+        }
+    }
+    if (local.y >= 0.0 && local.y <= 34.0) {
+        CGRect dbR = CGRectInset([_dismissButton convertRect:_dismissButton.bounds toView:self.view], -6.0, -4.0);
+        if (CGRectContainsPoint(dbR, local)) {
+            [self _didTapDismiss];
+            return YES;
+        }
+        for (UIView *sub in _headerContainer.stackView.arrangedSubviews) {
+            if (![sub isKindOfClass:[BP27MenuBarMainMenuView class]]) continue;
+            CGRect bR = CGRectInset([sub convertRect:sub.bounds toView:self.view], -6.0, -6.0);
+            if (CGRectContainsPoint(bR, local)) {
+                [self _didTapMenuButton:(BP27MenuBarMainMenuView *)sub];
+                return YES;
+            }
+        }
+    }
+    return NO;
+}
+
 - (void)_didTapDismiss {
+    [self _closeDropdown];
+    BP27_Log("menubar", @"dismissButton / swipeUp -> visible=0");
     if ([_delegate respondsToSelector:@selector(menuBarViewControllerDidRequestDismiss:)]) {
         [_delegate menuBarViewControllerDidRequestDismiss:self];
     } else {
@@ -379,14 +575,20 @@ extern BOOL BP27_TopAffordanceApplyTilingZone(BP27TilingZone zone);
 }
 
 - (void)setBarRevealed:(BOOL)revealed animated:(BOOL)animated {
+    if (!revealed) [self _closeDropdown];
     _barRevealed = revealed;
     if (!_blurView) return;
     BP27MenuBarSettings *st = [BP27MenuBarSettings sharedSettings];
     void (^apply)(void) = ^{
         CGFloat a = revealed ? 1.0 : 0.0;
+        CGAffineTransform tf = revealed ? CGAffineTransformIdentity : CGAffineTransformMakeTranslation(0, -10.0);
         self->_blurView.alpha = a;
         self->_gradientView.alpha = a;
-        self->_blurView.transform = revealed ? CGAffineTransformIdentity : CGAffineTransformMakeTranslation(0, -10.0);
+        self->_headerContainer.alpha = a;
+        self->_dismissButton.alpha = a;
+        self->_blurView.transform = tf;
+        self->_headerContainer.transform = tf;
+        self->_dismissButton.transform = tf;
     };
     if (animated) {
         [UIView animateWithDuration:revealed ? st.entryAnimationDuration : st.exitAnimationDuration
@@ -452,7 +654,131 @@ extern BOOL BP27_TopAffordanceApplyTilingZone(BP27TilingZone zone);
 
 static const void *kBP27MBWindowKey = &kBP27MBWindowKey;
 static const void *kBP27MBVCKey = &kBP27MBVCKey;
-static const void *kBP27MBActivationKey = &kBP27MBActivationKey;
+
+@interface BP27MenuBarManager (BP27ActiveVCInternal)
+- (BP27MenuBarViewController *)activeViewController;
+@end
+
+@interface BP27MenuBarSystemGestureDelegate : NSObject <UIGestureRecognizerDelegate>
+@property (nonatomic, weak) BP27MenuBarManager *manager;
+@property (nonatomic, assign) CGPoint lastPoint;
+@property (nonatomic, weak) UIWindow *lastWindow;
+@end
+
+@implementation BP27MenuBarSystemGestureDelegate
+- (BOOL)gestureRecognizer:(UIGestureRecognizer *)gr shouldReceiveTouch:(UITouch *)touch {
+    BP27MenuBarManager *m = self.manager;
+    if (!m || !BP27_SwitchEnabled("menu_bar") || BP27_CurrentLiveMode() == BP27WindowingModeOff) return NO;
+    UIWindow *win = touch.view.window;
+    if (!win) return NO;
+    CGPoint p = [touch locationInView:win];
+    CGFloat w = win.bounds.size.width;
+    if (m.isMenuBarVisible) {
+        if ([gr isKindOfClass:[UISwipeGestureRecognizer class]]) return NO;
+        // When revealed, accept taps on top bar (0..34pt) or anywhere while a dropdown is open.
+        BP27MenuBarViewController *vc = [m activeViewController];
+        BOOL dd = vc ? [vc hasOpenDropdown] : NO;
+        BOOL hit = dd || (p.y >= 0.0 && p.y <= 34.0);
+        if (hit) {
+            self.lastPoint = p;
+            self.lastWindow = win;
+        }
+        return hit;
+    }
+    BOOL hit = (w > 100.0 && p.y >= 0.0 && p.y <= 24.0 && p.x >= w * 0.40 && p.x <= w * 0.60);
+    if (hit) {
+        self.lastPoint = p;
+        self.lastWindow = win;
+    }
+    static int sLog;
+    if (hit || (p.y <= 28.0 && sLog < 12)) {
+        sLog++;
+        BP27_DebugLog("menubar", @"sgm shouldReceive wp=(%.1f,%.1f) w=%.0f hit=%d", p.x, p.y, w, hit ? 1 : 0);
+    }
+    return hit;
+}
+- (BOOL)gestureRecognizer:(UIGestureRecognizer *)gr
+shouldRecognizeSimultaneouslyWithGestureRecognizer:(UIGestureRecognizer *)other {
+    (void)gr; (void)other;
+    return YES;
+}
+- (void)handleTap:(UITapGestureRecognizer *)gr {
+    if (gr.state != UIGestureRecognizerStateEnded) return;
+    BP27MenuBarManager *m = self.manager;
+    if (!m || !BP27_SwitchEnabled("menu_bar") || BP27_CurrentLiveMode() == BP27WindowingModeOff) return;
+    if (!m.isMenuBarVisible) {
+        BP27_Log("menubar", @"activation SGM tap -> visible=1");
+        [m setMenuBarVisible:YES animated:YES source:@"statusBarCenterTap"];
+        return;
+    }
+    BP27MenuBarViewController *vc = [m activeViewController];
+    if (vc) {
+        CGPoint p = self.lastPoint;
+        UIWindow *w = self.lastWindow;
+        [vc handleSystemTapAtWindowPoint:p inWindow:w];
+    }
+}
+- (void)handleSwipeDown:(UISwipeGestureRecognizer *)gr {
+    if (gr.state != UIGestureRecognizerStateEnded) return;
+    BP27MenuBarManager *m = self.manager;
+    if (!m || !BP27_SwitchEnabled("menu_bar") || BP27_CurrentLiveMode() == BP27WindowingModeOff) return;
+    if (m.isMenuBarVisible) return;
+    BP27_Log("menubar", @"activation SGM centerSwipeDown -> visible=1");
+    [m setMenuBarVisible:YES animated:YES source:@"statusBarCenterSwipeDown"];
+}
+@end
+
+static IMP gOrigMBSGMIsTouch;
+static IMP gOrigMBSGMShouldEnable;
+static BP27MenuBarSystemGestureDelegate *gMBSGMDelegate;
+static UITapGestureRecognizer *gMBSGMTapGR;
+static UISwipeGestureRecognizer *gMBSGMSwipeGR;
+
+static BOOL bp27_mb_sgm_isTouch(id self, SEL _cmd, unsigned long long type) {
+    if (type == 0xB2702ULL || type == 0xB2703ULL) return YES;
+    return gOrigMBSGMIsTouch ? ((BOOL (*)(id, SEL, unsigned long long))gOrigMBSGMIsTouch)(self, _cmd, type) : NO;
+}
+static BOOL bp27_mb_sgm_shouldEnable(id self, SEL _cmd, unsigned long long type) {
+    if (type == 0xB2702ULL || type == 0xB2703ULL) {
+        return BP27_SwitchEnabled("menu_bar") && BP27_CurrentLiveMode() != BP27WindowingModeOff;
+    }
+    return gOrigMBSGMShouldEnable ? ((BOOL (*)(id, SEL, unsigned long long))gOrigMBSGMShouldEnable)(self, _cmd, type) : NO;
+}
+
+static void bp27_mb_register_system_gestures(BP27MenuBarManager *mgr) {
+    if (gMBSGMTapGR) return;
+    Class sgmCls = objc_getClass("SBSystemGestureManager");
+    SEL mdSel = NSSelectorFromString(@"mainDisplayManager");
+    SEL addSel = NSSelectorFromString(@"addGestureRecognizer:withType:");
+    if (!sgmCls || ![sgmCls respondsToSelector:mdSel]) return;
+    if (!gOrigMBSGMIsTouch) {
+        SEL itSel = NSSelectorFromString(@"_isTouchGestureWithType:");
+        if (class_getInstanceMethod(sgmCls, itSel))
+            BP27_ReplaceMethod(sgmCls, itSel, (IMP)bp27_mb_sgm_isTouch, "B@:Q", &gOrigMBSGMIsTouch);
+        SEL seSel = NSSelectorFromString(@"shouldEnableSystemGestureWithType:");
+        if (class_getInstanceMethod(sgmCls, seSel))
+            BP27_ReplaceMethod(sgmCls, seSel, (IMP)bp27_mb_sgm_shouldEnable, "B@:Q", &gOrigMBSGMShouldEnable);
+    }
+    id sgm = ((id (*)(id, SEL))objc_msgSend)(sgmCls, mdSel);
+    if (!sgm || ![sgm respondsToSelector:addSel]) return;
+    gMBSGMDelegate = [BP27MenuBarSystemGestureDelegate new];
+    gMBSGMDelegate.manager = mgr;
+    UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc] initWithTarget:gMBSGMDelegate action:@selector(handleTap:)];
+    tap.numberOfTapsRequired = 1;
+    tap.cancelsTouchesInView = NO;
+    tap.delaysTouchesBegan = NO;
+    tap.delegate = gMBSGMDelegate;
+    ((void (*)(id, SEL, id, unsigned long long))objc_msgSend)(sgm, addSel, tap, 0xB2702ULL);
+    gMBSGMTapGR = tap;
+    UISwipeGestureRecognizer *sw = [[UISwipeGestureRecognizer alloc] initWithTarget:gMBSGMDelegate action:@selector(handleSwipeDown:)];
+    sw.direction = UISwipeGestureRecognizerDirectionDown;
+    sw.cancelsTouchesInView = NO;
+    sw.delaysTouchesBegan = NO;
+    sw.delegate = gMBSGMDelegate;
+    ((void (*)(id, SEL, id, unsigned long long))objc_msgSend)(sgm, addSel, sw, 0xB2703ULL);
+    gMBSGMSwipeGR = sw;
+    BP27_Log("menubar", @"registered SBSystemGestureManager top-center gestures (0xB2702 tap, 0xB2703 swipeDown)");
+}
 
 @implementation BP27MenuBarManager {
     BOOL _menuBarVisible;
@@ -482,6 +808,7 @@ static const void *kBP27MBActivationKey = &kBP27MBActivationKey;
 
 - (BOOL)isMenuBarVisible { return _menuBarVisible; }
 - (BOOL)menuBarUsesStatusBarCenterRegion { return YES; }
+- (BP27MenuBarViewController *)activeViewController { return _activeVC; }
 
 - (void)registerAllClassAliases {
     if (!BP27_LiftRegisterClassAlias) return;
@@ -514,7 +841,17 @@ static const void *kBP27MBActivationKey = &kBP27MBActivationKey;
 - (void)_handleCenterTap:(UITapGestureRecognizer *)gr {
     if (gr.state != UIGestureRecognizerStateEnded) return;
     if (!BP27_SwitchEnabled("menu_bar") || BP27_CurrentLiveMode() == BP27WindowingModeOff) return;
-    [self setMenuBarVisible:!_menuBarVisible animated:YES source:@"statusBarCenterTap"];
+    BOOL next = !_menuBarVisible;
+    BP27_Log("menubar", @"activation statusBarCenterTap -> visible=%d", next ? 1 : 0);
+    [self setMenuBarVisible:next animated:YES source:@"statusBarCenterTap"];
+}
+
+- (void)_handleCenterSwipeDown:(UISwipeGestureRecognizer *)gr {
+    if (gr.state != UIGestureRecognizerStateEnded) return;
+    if (!BP27_SwitchEnabled("menu_bar") || BP27_CurrentLiveMode() == BP27WindowingModeOff) return;
+    if (_menuBarVisible) return;
+    BP27_Log("menubar", @"activation statusBarCenterSwipeDown -> visible=1");
+    [self setMenuBarVisible:YES animated:YES source:@"statusBarCenterSwipeDown"];
 }
 
 - (void)attachToWindowScene:(UIWindowScene *)ws {
@@ -525,37 +862,47 @@ static const void *kBP27MBActivationKey = &kBP27MBActivationKey;
     if (objc_getAssociatedObject(ws, kBP27MBWindowKey)) return;
 
     BP27MenuBarWindow *win = [[BP27MenuBarWindow alloc] initWithWindowScene:ws];
+    win.frame = ws.coordinateSpace.bounds;
+    win.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
     BP27MenuBarViewController *vc = [BP27MenuBarViewController new];
     vc.delegate = self;
     win.rootViewController = vc;
     win.hidden = NO;
+
+    // Install safe top-center activation strip (40%..60% width, y<=24pt) directly inside
+    // BP27MenuBarWindow (windowLevel = StatusBar + 50), not ws.windows.firstObject which sits
+    // buried beneath SBMainSwitcherWindow / UIStatusBarWindow.
+    BP27MenuBarActivationView *act = [BP27MenuBarActivationView new];
+    act.translatesAutoresizingMaskIntoConstraints = NO;
+    UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(_handleCenterTap:)];
+    tap.cancelsTouchesInView = NO;
+    [act addGestureRecognizer:tap];
+    UISwipeGestureRecognizer *swipe = [[UISwipeGestureRecognizer alloc] initWithTarget:self action:@selector(_handleCenterSwipeDown:)];
+    swipe.direction = UISwipeGestureRecognizerDirectionDown;
+    swipe.cancelsTouchesInView = NO;
+    [act addGestureRecognizer:swipe];
+    [vc.view insertSubview:act atIndex:0];
+    [NSLayoutConstraint activateConstraints:@[
+        [act.topAnchor constraintEqualToAnchor:vc.view.topAnchor],
+        [act.centerXAnchor constraintEqualToAnchor:vc.view.centerXAnchor],
+        [act.widthAnchor constraintEqualToAnchor:vc.view.widthAnchor multiplier:0.20],
+        [act.heightAnchor constraintEqualToConstant:24.0],
+    ]];
+
     objc_setAssociatedObject(ws, kBP27MBWindowKey, win, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     objc_setAssociatedObject(ws, kBP27MBVCKey, vc, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     _activeWindow = win;
     _activeVC = vc;
-
-    // Install safe top-center activation strip (40%..60% width) so NC/CC swipes are 100% untouched.
-    UIWindow *hostWin = ws.windows.firstObject;
-    if (hostWin && !objc_getAssociatedObject(hostWin, kBP27MBActivationKey)) {
-        BP27MenuBarActivationView *act = [BP27MenuBarActivationView new];
-        act.translatesAutoresizingMaskIntoConstraints = NO;
-        UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(_handleCenterTap:)];
-        tap.cancelsTouchesInView = NO;
-        [act addGestureRecognizer:tap];
-        [hostWin addSubview:act];
-        [NSLayoutConstraint activateConstraints:@[
-            [act.topAnchor constraintEqualToAnchor:hostWin.topAnchor],
-            [act.centerXAnchor constraintEqualToAnchor:hostWin.centerXAnchor],
-            [act.widthAnchor constraintEqualToAnchor:hostWin.widthAnchor multiplier:0.20],
-            [act.heightAnchor constraintEqualToConstant:16.0],
-        ]];
-        objc_setAssociatedObject(hostWin, kBP27MBActivationKey, act, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-    }
-    BP27_Log("menubar", @"attached live SBMenuBarManager + center activation strip to scene %@", ws);
+    bp27_mb_register_system_gestures(self);
+    BP27_Log("menubar", @"attached live SBMenuBarManager + SGM center activation frame=%.0f,%.0f %.0fx%.0f lvl=%.0f scene=%@",
+             win.frame.origin.x, win.frame.origin.y, win.frame.size.width, win.frame.size.height, win.windowLevel, ws);
 }
 
 - (void)setMenuBarVisible:(BOOL)visible animated:(BOOL)animated source:(NSString *)source {
     if (visible) {
+        if (_activeWindow && _activeWindow.windowScene) {
+            _activeWindow.frame = _activeWindow.windowScene.coordinateSpace.bounds;
+        }
         [_invMetric recordInvocationFromSource:source ?: @"unknown"];
         // Refresh frontmost application name live via verified 16.0 SBMainWorkspace -> mainWindowScene -> layoutStateProvider -> layoutState -> elements.
         Class wsCls = objc_getClass("SBMainWorkspace");
@@ -598,7 +945,7 @@ static const void *kBP27MBActivationKey = &kBP27MBActivationKey;
     (void)controller;
     [self setMenuBarVisible:NO animated:YES source:@"tilingAction"];
     BOOL fired = BP27_TopAffordanceApplyTilingZone(zone);
-    BP27_DebugLog("menubar", @"menu bar tiling zone selected: %ld (fired=%d)", (long)zone, fired ? 1 : 0);
+    BP27_Log("menubar", @"menu bar tiling zone selected: %ld (fired=%d)", (long)zone, fired ? 1 : 0);
 }
 
 - (void)menuBarViewController:(BP27MenuBarViewController *)controller didSelectCommandIdentifier:(NSString *)identifier {
