@@ -282,6 +282,39 @@ static void bp27_mark_closing(UIViewController *vc, double seconds) {
                              OBJC_ASSOCIATION_COPY_NONATOMIC);
 }
 
+static BOOL bp27_is_affordance_hidden(UIViewController *vc);
+
+// Returns YES if any visible foreground scene requests or is forced to hide its status bar
+// (used by BP27SwitcherLiveFixes.m so empty-parts repair never forces bars onto fullscreen video/games).
+BOOL BP27_ActiveSceneWantsStatusBarHidden(void) {
+    if (bp27_is_lock_or_cc_active()) return YES;
+    if (!gLiveAffordances) return NO;
+    for (UIViewController *vc in gLiveAffordances.allObjects) {
+        if (!vc || bp27_is_closing_suppressed(vc)) continue;
+        if (!vc.isViewLoaded || !vc.view.window || vc.view.hidden || vc.view.alpha <= 0.05) continue;
+        id sh = nil;
+        SEL shSel = @selector(sceneHandle);
+        if ([vc respondsToSelector:shSel]) sh = ((id (*)(id, SEL))objc_msgSend)(vc, shSel);
+        if (!sh && [vc respondsToSelector:@selector(delegate)]) {
+            id del = ((id (*)(id, SEL))objc_msgSend)(vc, @selector(delegate));
+            if (del && [del respondsToSelector:shSel]) sh = ((id (*)(id, SEL))objc_msgSend)(del, shSel);
+        }
+        if (!sh) continue;
+        NSSet *forced = BP27_GetObjIvar(sh, "_statusBarForcedHiddenReasons");
+        if ([forced isKindOfClass:[NSSet class]] && forced.count > 0) return YES;
+        SEL scIfSel = NSSelectorFromString(@"sceneIfExists");
+        id fbScene = [sh respondsToSelector:scIfSel] ? ((id (*)(id, SEL))objc_msgSend)(sh, scIfSel) : nil;
+        if (fbScene && [fbScene respondsToSelector:@selector(uiClientSettings)]) {
+            id cs = ((id (*)(id, SEL))objc_msgSend)(fbScene, @selector(uiClientSettings));
+            if (cs && [cs respondsToSelector:@selector(statusBarHidden)] &&
+                ((BOOL (*)(id, SEL))objc_msgSend)(cs, @selector(statusBarHidden))) {
+                return YES;
+            }
+        }
+    }
+    return NO;
+}
+
 static BOOL bp27_is_affordance_hidden(UIViewController *vc) {
     if (!vc || !vc.isViewLoaded) return YES;
     if (bp27_is_closing_suppressed(vc)) return YES;
@@ -681,8 +714,20 @@ static void bp27_dump_sb_diag(UIViewController *vc, NSString *reason) {
                 double tA = (t && [t respondsToSelector:@selector(alpha)]) ? ((double (*)(id, SEL))objc_msgSend)(t, @selector(alpha)) : -1;
                 long long st = [cur respondsToSelector:@selector(style)] ? ((long long (*)(id, SEL))objc_msgSend)(cur, @selector(style)) : -1;
                 id fg = [cur respondsToSelector:@selector(foregroundColor)] ? ((id (*)(id, SEL))objc_msgSend)(cur, @selector(foregroundColor)) : nil;
-                BP27_DebugLog("sbdiag", @"  gWin_UISB#%d h=%d a=%.2f lead(en=%d,a=%.2f) trail(en=%d,a=%.2f) style=%lld fg=%@",
-                         gf++, cur.hidden ? 1 : 0, cur.alpha, lEn ? 1 : 0, lA, tEn ? 1 : 0, tA, st, fg ?: @"nil");
+                id ep = [cur respondsToSelector:@selector(enabledPartIdentifiers)] ? ((id (*)(id, SEL))objc_msgSend)(cur, @selector(enabledPartIdentifiers)) : nil;
+                UIView *lc = (l && [l respondsToSelector:@selector(contentView)]) ? ((id (*)(id, SEL))objc_msgSend)(l, @selector(contentView)) : nil;
+                UIView *tc = (t && [t respondsToSelector:@selector(contentView)]) ? ((id (*)(id, SEL))objc_msgSend)(t, @selector(contentView)) : nil;
+                NSMutableString *chain = [NSMutableString string];
+                UIView *pv = cur.superview; int dep = 0;
+                while (pv && dep < 5) {
+                    [chain appendFormat:@"->%@(h=%d,a=%.2f)", NSStringFromClass(pv.class), pv.hidden ? 1 : 0, pv.alpha];
+                    pv = pv.superview; dep++;
+                }
+                BP27_DebugLog("sbdiag", @"  gWin_UISB#%d h=%d a=%.2f lead(en=%d,a=%.2f,cv=%d/%.2f) trail(en=%d,a=%.2f,cv=%d/%.2f) style=%lld parts=%@ fg=%@ %@",
+                         gf++, cur.hidden ? 1 : 0, cur.alpha,
+                         lEn ? 1 : 0, lA, lc ? (lc.hidden ? 1 : 0) : -1, lc ? lc.alpha : -1.0,
+                         tEn ? 1 : 0, tA, tc ? (tc.hidden ? 1 : 0) : -1, tc ? tc.alpha : -1.0,
+                         st, ep ?: @"nil", fg ?: @"nil", chain);
                 continue;
             }
             for (UIView *sub in cur.subviews) [gq addObject:sub];
@@ -722,11 +767,21 @@ static void bp27_dump_sb_diag(UIViewController *vc, NSString *reason) {
                 double tA = (t && [t respondsToSelector:@selector(alpha)]) ? ((double (*)(id, SEL))objc_msgSend)(t, @selector(alpha)) : -1;
                 long long st = [cur respondsToSelector:@selector(style)] ? ((long long (*)(id, SEL))objc_msgSend)(cur, @selector(style)) : -1;
                 UIView *sup = cur.superview;
-                BP27_DebugLog("sbdiag", @"  _UISB#%d h=%d a=%.2f sup=%@(h=%d,a=%.2f) lead(en=%d,a=%.2f) trail(en=%d,a=%.2f) style=%lld f=%.0f,%.0f %.0fx%.0f",
-                         found++, cur.hidden ? 1 : 0, cur.alpha, sup ? NSStringFromClass(sup.class) : @"nil",
-                         sup ? (sup.hidden ? 1 : 0) : -1, sup ? sup.alpha : -1.0,
-                         lEn ? 1 : 0, lA, tEn ? 1 : 0, tA, st,
-                         cur.frame.origin.x, cur.frame.origin.y, cur.frame.size.width, cur.frame.size.height);
+                id ep = [cur respondsToSelector:@selector(enabledPartIdentifiers)] ? ((id (*)(id, SEL))objc_msgSend)(cur, @selector(enabledPartIdentifiers)) : nil;
+                UIView *lc = (l && [l respondsToSelector:@selector(contentView)]) ? ((id (*)(id, SEL))objc_msgSend)(l, @selector(contentView)) : nil;
+                UIView *tc = (t && [t respondsToSelector:@selector(contentView)]) ? ((id (*)(id, SEL))objc_msgSend)(t, @selector(contentView)) : nil;
+                NSMutableString *chain = [NSMutableString string];
+                UIView *pv = sup; int dep = 0;
+                while (pv && dep < 5) {
+                    [chain appendFormat:@"->%@(h=%d,a=%.2f)", NSStringFromClass(pv.class), pv.hidden ? 1 : 0, pv.alpha];
+                    pv = pv.superview; dep++;
+                }
+                BP27_DebugLog("sbdiag", @"  _UISB#%d h=%d a=%.2f lead(en=%d,a=%.2f,cv=%d/%.2f) trail(en=%d,a=%.2f,cv=%d/%.2f) style=%lld parts=%@ f=%.0f,%.0f %.0fx%.0f %@",
+                         found++, cur.hidden ? 1 : 0, cur.alpha,
+                         lEn ? 1 : 0, lA, lc ? (lc.hidden ? 1 : 0) : -1, lc ? lc.alpha : -1.0,
+                         tEn ? 1 : 0, tA, tc ? (tc.hidden ? 1 : 0) : -1, tc ? tc.alpha : -1.0,
+                         st, ep ?: @"nil",
+                         cur.frame.origin.x, cur.frame.origin.y, cur.frame.size.width, cur.frame.size.height, chain);
                 continue;
             }
             for (UIView *sub in cur.subviews) [q addObject:sub];

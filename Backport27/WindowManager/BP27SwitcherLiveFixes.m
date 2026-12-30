@@ -25,6 +25,7 @@
 #import <QuartzCore/QuartzCore.h>
 #import <objc/message.h>
 #import <objc/runtime.h>
+#include <dlfcn.h>
 #include <notify.h>
 #include <unistd.h>
 
@@ -93,6 +94,7 @@ static NSHashTable *gLiveEmptyTransitions;
 static id gLastEmptyDismissEvent;
 
 // Reads the authoritative live mode written by BP27Settings.m / BP27SystemUI.m (0=Off, 1=Windowed, 2=StageManager).
+extern BOOL BP27_ActiveSceneWantsStatusBarHidden(void);
 BP27WindowingMode BP27_CurrentLiveMode(void) {
     Boolean exists = false;
     CFIndex val = CFPreferencesGetAppIntegerValue(CFSTR("BP27WindowingMode"), CFSTR("com.apple.springboard"), &exists);
@@ -259,6 +261,223 @@ static id bp27_layoutAttrsForContainerBounds(id self, SEL _cmd,
 
 // Cached stage-area bridge: avoids allocating BP27WindowingConfig + calling lifted 16 KB stack code
 // 120x/sec during scroll/drag when geometry has not changed (fixes Windowed Apps switcher lag).
+static BOOL bp27_class_has_own_sel(Class cls, SEL sel) {
+    unsigned int mCount = 0;
+    Method *mlist = class_copyMethodList(cls, &mCount);
+    BOOL own = NO;
+    if (mlist) {
+        for (unsigned int i = 0; i < mCount; i++) {
+            if (sel_isEqual(method_getName(mlist[i]), sel)) { own = YES; break; }
+        }
+        free(mlist);
+    }
+    return own;
+}
+
+static double gCE2HDir0ActiveUntil;
+static double gCE2HBlurFadeActiveUntil;
+static NSUInteger gCE2HBlurTypeGen;
+static IMP gOrigCoordSetHSBlur;
+static IMP gOrigCoordSetHSBlurType;
+static IMP gOrigDragAnchorPoint;
+static IMP gOrigDragFrame;
+static IMP gOrigFSHiddenSBParts;
+static IMP gOrigSBValidParts;
+static IMP gOrigUISBSetEnabledParts;
+static int gSBFixLogs;
+static __thread BOOL tInDragFrame;
+static int gDragFixLogs;
+static int gSBEmptyPartLogs;
+
+static BOOL bp27_global_sb_is_faded_out(void) {
+    Class mgrCls = objc_getClass("SBWindowSceneStatusBarManager");
+    SEL sharedSel = NSSelectorFromString(@"windowSceneStatusBarManagerForEmbeddedDisplay");
+    id mgr = (mgrCls && [mgrCls respondsToSelector:sharedSel]) ? ((id (*)(id, SEL))objc_msgSend)(mgrCls, sharedSel) : nil;
+    UIWindow *gWin = (mgr && [mgr respondsToSelector:@selector(statusBarWindow)]) ? ((id (*)(id, SEL))objc_msgSend)(mgr, @selector(statusBarWindow)) : nil;
+    if (!gWin) return YES;
+    if (gWin.hidden || gWin.alpha < 0.05) return YES;
+    for (UIView *sub in gWin.subviews) {
+        if ([NSStringFromClass(sub.class) containsString:@"UIStatusBar"]) {
+            if (!sub.hidden && sub.alpha >= 0.05) return NO;
+        }
+    }
+    return YES;
+}
+
+// Fixes stock 16.0 blank status bar on full-screen Settings (p22_stock_set_fs.png, p32/p34_set_fs.png):
+// SpringBoard fades out the global UIStatusBarWindow and renders the scene's own _UIStatusBar
+// (style=2, alpha=1.00, 834x24), but leaves enabledPartIdentifiers=@[] (both time and battery hidden)
+// even when cliH==0 and forced=={}. Re-enable all parts (nil, matching 0x1c5e5bde8) only for a
+// full-width top-edge scene status bar when the global bar is faded out and the app wants a status bar.
+static void bp27_uisb_setEnabledParts(UIView *self, SEL _cmd, NSArray *parts) {
+    NSArray *eff = parts;
+    if (parts != nil && [parts isKindOfClass:[NSArray class]] && parts.count == 0 &&
+        BP27_SwitchEnabled("window_manager") && BP27_SwitchEnabled("top_affordance") &&
+        BP27_CurrentLiveMode() != BP27WindowingModeOff && self.window &&
+        [NSStringFromClass(self.window.class) isEqualToString:@"SBMainSwitcherWindow"] &&
+        self.bounds.size.width >= 300.0 && self.bounds.size.height <= 40.0) {
+        CGRect inWin = [self convertRect:self.bounds toView:self.window];
+        if (inWin.origin.y <= 4.0 && inWin.size.width >= self.window.bounds.size.width - 10.0 &&
+            bp27_global_sb_is_faded_out() && !BP27_ActiveSceneWantsStatusBarHidden()) {
+            eff = nil;
+            if (gSBFixLogs < 8) {
+                gSBFixLogs++;
+                BP27_Log("sbfix", @"restored empty enabledPartIdentifiers -> nil on full-width scene _UIStatusBar (%.0fx%.0f)",
+                         inWin.size.width, inWin.size.height);
+            }
+        }
+    }
+    if (gOrigUISBSetEnabledParts) {
+        ((void (*)(id, SEL, id))gOrigUISBSetEnabledParts)(self, _cmd, eff);
+    }
+}
+
+static void bp27_coord_setHSBlur(id self, SEL _cmd, id cc, double prog, long long mode, id comp) {
+    if (BP27_SwitchEnabled("window_manager") && BP27_SwitchEnabled("switcher_animations")) {
+        double now = CACurrentMediaTime();
+        if (prog <= 0.01 && mode == 3 && now <= gCE2HDir0ActiveUntil) {
+            gCE2HBlurFadeActiveUntil = now + 0.48;
+        } else if (prog <= 0.01 && mode == 1 && now < gCE2HBlurFadeActiveUntil) {
+            // Skip redundant non-animated setBlur(0.0, mode=1) calls arriving immediately after
+            // CE2H's animated setBlur(0.0, mode=3); otherwise they slam _materialView.weighting
+            // to 0.00 mid-fade and cause a 2-frame sharp Home flash (#046..#047).
+            if (comp) ((void (^)(BOOL, BOOL))comp)(YES, NO);
+            return;
+        } else if (prog > 0.01) {
+            gCE2HBlurTypeGen++;
+            gCE2HBlurFadeActiveUntil = 0.0;
+        }
+    }
+    if (gOrigCoordSetHSBlur) ((void (*)(id, SEL, id, double, long long, id))gOrigCoordSetHSBlur)(self, _cmd, cc, prog, mode, comp);
+}
+
+// Fixes CE2H dir==0 sharp Home flash (#046) + 96.8ms CABackdropLayer rebuild stall:
+// 16.0's _SBHomeScreenFloorSwitcherModifier returns homeScreenBackdropBlurType=1 (None),
+// which tears down the blurType=2 backdrop layer immediately after setBlur(0, mode=3).
+// Defer applying type=1 until the 0.48s animated blur-out finishes (canceled on re-blur or other type).
+static void bp27_coord_setHSBlurType(id self, SEL _cmd, id cc, long long type) {
+    if (type != 1) {
+        gCE2HBlurTypeGen++;
+        if (gOrigCoordSetHSBlurType) ((void (*)(id, SEL, id, long long))gOrigCoordSetHSBlurType)(self, _cmd, cc, type);
+        return;
+    }
+    double now = CACurrentMediaTime();
+    if (BP27_SwitchEnabled("window_manager") && BP27_SwitchEnabled("switcher_animations") &&
+        now < gCE2HBlurFadeActiveUntil && self && cc && gOrigCoordSetHSBlurType) {
+        double delay = MAX(0.05, gCE2HBlurFadeActiveUntil - now);
+        NSUInteger gen = ++gCE2HBlurTypeGen;
+        __weak id weakSelf = self;
+        __weak id weakCC = cc;
+        static int sDeferLogs;
+        if (sDeferLogs < 8) {
+            sDeferLogs++;
+            BP27_DebugLog("ce2h", @"deferred HSBlurType=1 by %.0fms during CE2H blur-out fade", delay * 1000.0);
+        }
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(delay * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+            id strongSelf = weakSelf;
+            id strongCC = weakCC;
+            if (gen == gCE2HBlurTypeGen && strongSelf && strongCC && gOrigCoordSetHSBlurType) {
+                gCE2HBlurFadeActiveUntil = 0.0;
+                ((void (*)(id, SEL, id, long long))gOrigCoordSetHSBlurType)(strongSelf, _cmd, strongCC, 1LL);
+            }
+        });
+        return;
+    }
+    gCE2HBlurTypeGen++;
+    if (gOrigCoordSetHSBlurType) ((void (*)(id, SEL, id, long long))gOrigCoordSetHSBlurType)(self, _cmd, cc, type);
+}
+
+static BOOL bp27_drag_is_selected_index(id self, NSUInteger index) {
+    id selectedItem = BP27_GetObjIvar(self, "_selectedDisplayItem");
+    if (!selectedItem || ![self respondsToSelector:@selector(appLayouts)]) return NO;
+    NSArray *layouts = ((NSArray *(*)(id, SEL))objc_msgSend)(self, @selector(appLayouts));
+    if (![layouts isKindOfClass:[NSArray class]] || index >= layouts.count) return NO;
+    id al = layouts[index];
+    SEL containsSel = NSSelectorFromString(@"containsItem:");
+    return al && [al respondsToSelector:containsSel] &&
+           ((BOOL (*)(id, SEL, id))objc_msgSend)(al, containsSel, selectedItem);
+}
+
+// Fixes 1-2 frame upward jump on window drag release (p20 #087, p21_ab #093, p33 #095..#096).
+// 1:1 port of 27.3.1 SBFlexibleWindowingWindowDragSwitcherModifier _draggingItemScreenCenterForSize:scale: (0x22aaf80e4):
+// keep anchorPoint at (0.5, 0.5) and bake the grab-offset into frameForIndex: so resetting
+// anchorPoint at drag handoff can never teleport the window center to the finger endpoint.
+static CGPoint bp27_drag_anchorPointForIndex(id self, SEL _cmd, NSUInteger index) {
+    CGPoint orig = gOrigDragAnchorPoint
+        ? ((CGPoint (*)(id, SEL, NSUInteger))gOrigDragAnchorPoint)(self, _cmd, index)
+        : CGPointMake(0.5, 0.5);
+    if (BP27_SwitchEnabled("window_manager") && BP27_CurrentLiveMode() != BP27WindowingModeOff &&
+        bp27_drag_is_selected_index(self, index)) {
+        return CGPointMake(0.5, 0.5);
+    }
+    return orig;
+}
+
+static CGRect bp27_drag_frameForIndex(id self, SEL _cmd, NSUInteger index) {
+    CGRect orig = gOrigDragFrame
+        ? ((CGRect (*)(id, SEL, NSUInteger))gOrigDragFrame)(self, _cmd, index)
+        : CGRectZero;
+    if (tInDragFrame || !BP27_SwitchEnabled("window_manager") || BP27_CurrentLiveMode() == BP27WindowingModeOff ||
+        !gOrigDragAnchorPoint || !bp27_drag_is_selected_index(self, index)) {
+        return orig;
+    }
+    CGPoint origAnchor = ((CGPoint (*)(id, SEL, NSUInteger))gOrigDragAnchorPoint)(self, @selector(anchorPointForIndex:), index);
+    if (!isfinite(origAnchor.x) || !isfinite(origAnchor.y) ||
+        origAnchor.x < 0.0 || origAnchor.x > 1.0 || origAnchor.y < 0.0 || origAnchor.y > 1.0) {
+        return orig;
+    }
+    if (fabs(origAnchor.x - 0.5) <= 1e-4 && fabs(origAnchor.y - 0.5) <= 1e-4) {
+        return orig;
+    }
+    double scale = 1.0;
+    SEL sSel = @selector(scaleForIndex:);
+    if ([self respondsToSelector:sSel]) {
+        tInDragFrame = YES;
+        scale = ((double (*)(id, SEL, NSUInteger))objc_msgSend)(self, sSel, index);
+        tInDragFrame = NO;
+        if (!isfinite(scale) || scale < 0.1 || scale > 2.0) scale = 1.0;
+    }
+    CGRect shifted = orig;
+    shifted.origin.x += orig.size.width * (0.5 - origAnchor.x) * scale;
+    shifted.origin.y += orig.size.height * (0.5 - origAnchor.y) * scale;
+    if (gDragFixLogs < 8) {
+        gDragFixLogs++;
+        BP27_DebugLog("dragfix", @"anchor=(%.2f,%.2f) sc=%.2f orig=(%.0f,%.0f %.0fx%.0f) -> (%.0f,%.0f %.0fx%.0f)",
+                      origAnchor.x, origAnchor.y, scale,
+                      orig.origin.x, orig.origin.y, orig.size.width, orig.size.height,
+                      shifted.origin.x, shifted.origin.y, shifted.size.width, shifted.size.height);
+    }
+    return shifted;
+}
+
+// Matches 27.3.1 (which removed 16.0's hiddenContentStatusBarPartsForLayoutRole:inAppLayout: override
+// at 0x1c613f898 that returned 0xa whenever !isHomeAffordanceSupportedForAppLayout:).
+static unsigned long long bp27_fs_hiddenContentStatusBarParts(id self, SEL _cmd, long long role, id appLayout) {
+    if (BP27_SwitchEnabled("window_manager") && BP27_SwitchEnabled("top_affordance") &&
+        BP27_CurrentLiveMode() != BP27WindowingModeOff) {
+        return 0ULL;
+    }
+    return gOrigFSHiddenSBParts
+        ? ((unsigned long long (*)(id, SEL, long long, id))gOrigFSHiddenSBParts)(self, _cmd, role, appLayout)
+        : 0ULL;
+}
+
+static id bp27_sbValidPartIdentifiers(id self, SEL _cmd, NSString *sceneID) {
+    id res = gOrigSBValidParts
+        ? ((id (*)(id, SEL, id))gOrigSBValidParts)(self, _cmd, sceneID)
+        : nil;
+    if ([res isKindOfClass:[NSArray class]] && ((NSArray *)res).count == 0 && gSBEmptyPartLogs < 8) {
+        gSBEmptyPartLogs++;
+        id ds = BP27_GetObjIvar(self, "_dataSource");
+        SEL pSel = NSSelectorFromString(@"statusBarPartsForSceneWithIdentifier:");
+        unsigned long long dsParts = (ds && [ds respondsToSelector:pSel])
+            ? ((unsigned long long (*)(id, SEL, id))objc_msgSend)(ds, pSel, sceneID) : 0xdeadULL;
+        BP27_DebugLog("sbparts", @"EMPTY validParts scene=%@ ds=%@ dsParts=0x%llx",
+                      sceneID ?: @"nil", ds ? NSStringFromClass(object_getClass(ds)) : @"nil", dsParts);
+    }
+    return res;
+}
+
 static id bp27_modelForPreferredModel(id self, SEL _cmd, id preferredModel, CGRect initialStageFrame,
                                       id layoutAttributes, id draggingItem, id modelBeforeDragging) {
     if (BP27_SwitchEnabled("window_manager") && BP27_CurrentLiveMode() == BP27WindowingModeWindowed && preferredModel) {
@@ -305,19 +524,6 @@ static id bp27_modelForPreferredModel(id self, SEL _cmd, id preferredModel, CGRe
     }
     id res = ((id (*)(id, SEL, id, CGRect, id, id, id))gOrigModelForPreferred)(
         self, _cmd, preferredModel, initialStageFrame, layoutAttributes, draggingItem, modelBeforeDragging);
-    static const void *sPrevDragItem;
-    const void *curDragItem = (__bridge const void *)draggingItem;
-    if (curDragItem != sPrevDragItem) {
-        sPrevDragItem = curDragItem;
-        if (res && [res respondsToSelector:@selector(boundingBox)]) {
-            CGRect bb = ((CGRect (*)(id, SEL))objc_msgSend)(res, @selector(boundingBox));
-            BP27_DebugLog("dragdiag", @"drag %s -> pre-lift bb=%.0f,%.0f %.0fx%.0f init=%.0f,%.0f %.0fx%.0f",
-                          curDragItem ? "BEGIN" : "END",
-                          bb.origin.x, bb.origin.y, bb.size.width, bb.size.height,
-                          initialStageFrame.origin.x, initialStageFrame.origin.y,
-                          initialStageFrame.size.width, initialStageFrame.size.height);
-        }
-    }
     if (res && gAutoLayoutLiftReady && BP27_SwitchEnabled("window_manager") &&
         BP27_SwitchEnabled("lift_autolayout") && BP27_CurrentLiveMode() != BP27WindowingModeOff) {
         SEL boundsSel = @selector(containerBounds);
@@ -618,20 +824,31 @@ static id bp27_flexGridHeights(id self, SEL _cmd, double safeHeight, double mini
 static id bp27_flexGridWidths(id self, SEL _cmd, double safeWidth, double minimumWidth) {
     if (BP27_SwitchEnabled("window_manager") && BP27_CurrentLiveMode() != BP27WindowingModeOff) {
         // Match iPadOS 27.3.1 SBSwitcherWindowingSettings minimumWindowWidthDuringPairResize = 300.0
-        // so narrow 1/3 windows never crowd inline traffic lights against navbars.
-        double loweredMin = MIN(minimumWidth, 300.0);
-        id res = ((id (*)(id, SEL, double, double))gOrigFlexGridWidths)(self, _cmd, safeWidth, loweredMin);
-        if ([res isKindOfClass:[NSArray class]] && safeWidth >= 600.0) {
-            NSMutableArray<NSNumber *> *mut = [res isKindOfClass:[NSMutableArray class]] ? res : [res mutableCopy];
-            double spacing = 16.0;
-            id attrs = BP27_GetObjIvar(self, "_chamoisLayoutAttributes");
-            if (attrs && [attrs respondsToSelector:@selector(stageInterItemSpacing)]) {
-                double s = ((double (*)(id, SEL))objc_msgSend)(attrs, @selector(stageInterItemSpacing));
-                if (isfinite(s) && s >= 0.0 && s <= 64.0) spacing = s;
+        // so narrow 1/3 windows never crowd inline traffic lights against navbars (both raising <300
+        // inputs and capping >300 inputs so 1/3 tiles remain selectable).
+        double effectiveMin = (safeWidth >= 300.0) ? 300.0 : minimumWidth;
+        id res = ((id (*)(id, SEL, double, double))gOrigFlexGridWidths)(self, _cmd, safeWidth, effectiveMin);
+        if ([res isKindOfClass:[NSArray class]]) {
+            NSMutableArray<NSNumber *> *mut = [NSMutableArray array];
+            for (NSNumber *n in (NSArray *)res) {
+                if ([n isKindOfClass:[NSNumber class]] && isfinite(n.doubleValue)) {
+                    if (safeWidth < 300.0 || n.doubleValue >= 300.0 - 0.5) {
+                        [mut addObject:n];
+                    }
+                }
             }
-            bp27_insert_desc_unique(mut, MAX(300.0, (safeWidth - spacing) * 0.5));
-            double third = (safeWidth - spacing * 2.0) / 3.0;
-            bp27_insert_desc_unique(mut, MAX(300.0, third));
+            if (safeWidth >= 600.0) {
+                double spacing = 16.0;
+                id attrs = BP27_GetObjIvar(self, "_chamoisLayoutAttributes");
+                if (attrs && [attrs respondsToSelector:@selector(stageInterItemSpacing)]) {
+                    double s = ((double (*)(id, SEL))objc_msgSend)(attrs, @selector(stageInterItemSpacing));
+                    if (isfinite(s) && s >= 0.0 && s <= 64.0) spacing = s;
+                }
+                bp27_insert_desc_unique(mut, MAX(300.0, (safeWidth - spacing) * 0.5));
+                double third = (safeWidth - spacing * 2.0) / 3.0;
+                bp27_insert_desc_unique(mut, MAX(300.0, third));
+            }
+            if (mut.count == 0 && safeWidth >= 300.0) [mut addObject:@(300.0)];
             return mut;
         }
         return res;
@@ -962,6 +1179,9 @@ static id bp27_ce2h_transitionWillBegin(id self, SEL _cmd) {
     SEL appSel = NSSelectorFromString(@"responseByAppendingResponse:toResponse:");
     SEL ulInit = NSSelectorFromString(@"initWithOptions:updateMode:");
     long long dir = [objc_getAssociatedObject(self, kBP27CE2HDirKey) longLongValue];
+    if (dir == 0) {
+        gCE2HDir0ActiveUntil = CACurrentMediaTime() + 0.8;
+    }
     if (dir == 1) {
         SEL recSel = NSSelectorFromString(@"recentAppLayouts");
         SEL adjSel = NSSelectorFromString(@"adjustedAppLayoutsForAppLayouts:");
@@ -1079,9 +1299,11 @@ static double bp27_ce2h_hsDimming(id self, SEL _cmd) {
 
 static long long bp27_ce2h_blurType(id self, SEL _cmd) {
     (void)self; (void)_cmd;
-    // Match SBAppSwitcherContinuousExposeSwitcherModifier homeScreenBackdropBlurType (2).
-    // Returning 3 rebuilt CABackdropLayer on 2->1 (#038..#039 unblurred Home flash!).
-    return 2LL;
+    // Match 16.0 SBHomeToGridSwitcherModifier homeScreenBackdropBlurType (3 = live backdrop):
+    // returning 2 (static snapshot) triggers updateBD(inv=1) -> mv(h=0,w=0) snap(h=1) wait=1,
+    // flashing sharp Home for 2 frames (#046..#047) on 2->1 dismiss. With type=3 + deferred type=1
+    // + skipped redundant mode=1 setBlur(0), _materialView fades out continuously without waiting.
+    return 3LL;
 }
 
 static long long bp27_ce2h_wallpaperStyle(id self, SEL _cmd) {
@@ -1097,25 +1319,26 @@ static BOOL bp27_ce2h_swInteractive(id self, SEL _cmd) {
 }
 
 static id bp27_ce2h_animAttrs(id self, SEL _cmd, id elem) {
-    (void)_cmd;
-    Class attrCls = objc_getClass("SBMutableSwitcherAnimationAttributes");
-    if (!attrCls) return nil;
-    id attrs = [[attrCls alloc] init];
+    // Match 16.0 SBHomeToGridSwitcherModifier.animationAttributesForLayoutElement: (0x1c5f65488):
+    // mutableCopy super's attributes and override layoutSettings + opacitySettings only.
+    struct objc_super sup = { self, class_getSuperclass(gBP27CE2HClass) };
+    id base = ((id (*)(struct objc_super *, SEL, id))objc_msgSendSuper)(&sup, _cmd, elem);
+    id attrs = (base && [base respondsToSelector:@selector(mutableCopy)]) ? [base mutableCopy] : nil;
+    if (!attrs) {
+        Class attrCls = objc_getClass("SBMutableSwitcherAnimationAttributes");
+        if (!attrCls) return nil;
+        attrs = [[attrCls alloc] init];
+    }
     long long dir = [objc_getAssociatedObject(self, kBP27CE2HDirKey) longLongValue];
     SEL setUM = NSSelectorFromString(@"setUpdateMode:");
     SEL setLS = NSSelectorFromString(@"setLayoutSettings:");
     SEL setOS = NSSelectorFromString(@"setOpacitySettings:");
-    SEL setPS = NSSelectorFromString(@"setPositionSettings:");
-    SEL setSS = NSSelectorFromString(@"setScaleSettings:");
-    SEL setCS = NSSelectorFromString(@"setCornerRadiusSettings:");
-    if ([attrs respondsToSelector:setUM]) ((void (*)(id, SEL, long long))objc_msgSend)(attrs, setUM, 3LL);
+    SEL umSel = @selector(updateMode);
+    long long origUM = [attrs respondsToSelector:umSel] ? ((long long (*)(id, SEL))objc_msgSend)(attrs, umSel) : -1;
     id sw = [self respondsToSelector:@selector(switcherSettings)]
         ? ((id (*)(id, SEL))objc_msgSend)(self, @selector(switcherSettings)) : nil;
     id anim = (sw && [sw respondsToSelector:@selector(animationSettings)])
         ? ((id (*)(id, SEL))objc_msgSend)(sw, @selector(animationSettings)) : nil;
-    // Match 16.0 SBHomeToGridSwitcherModifier.animationAttributesForLayoutElement:
-    // dir==0 -> switcherToHomeSettings + switcherToHomeOpacitySettings
-    // dir==1 -> toggleAppSwitcherSettings
     SEL lsSel = (dir == 1) ? NSSelectorFromString(@"toggleAppSwitcherSettings")
                            : NSSelectorFromString(@"switcherToHomeSettings");
     SEL osSel = NSSelectorFromString(@"switcherToHomeOpacitySettings");
@@ -1136,26 +1359,22 @@ static id bp27_ce2h_animAttrs(id self, SEL _cmd, id elem) {
     double osResp = (os && [os respondsToSelector:@selector(response)])
         ? ((double (*)(id, SEL))objc_msgSend)(os, @selector(response)) : 0.0;
     if ((!os || !isfinite(osResp) || osResp < 0.12) && bsCls) {
-        // 16.0's switcherToHomeOpacitySettings returns response=0.000, causing all 6 cards to
-        // vanish in 1 frame and a 1-frame unblurred Home flash (#038). Use smooth 0.26s decay.
         os = [[bsCls alloc] init];
         if ([os respondsToSelector:@selector(setDefaultValues)]) ((void (*)(id, SEL))objc_msgSend)(os, @selector(setDefaultValues));
         if ([os respondsToSelector:@selector(setDampingRatio:)]) ((void (*)(id, SEL, double))objc_msgSend)(os, @selector(setDampingRatio:), 1.0);
         if ([os respondsToSelector:@selector(setResponse:)]) ((void (*)(id, SEL, double))objc_msgSend)(os, @selector(setResponse:), 0.26);
     }
+    if (origUM <= 0 && [attrs respondsToSelector:setUM]) ((void (*)(id, SEL, long long))objc_msgSend)(attrs, setUM, 3LL);
     if (ls && [attrs respondsToSelector:setLS]) ((void (*)(id, SEL, id))objc_msgSend)(attrs, setLS, ls);
     if (os && [attrs respondsToSelector:setOS]) ((void (*)(id, SEL, id))objc_msgSend)(attrs, setOS, os);
-    if (ls && [attrs respondsToSelector:setPS]) ((void (*)(id, SEL, id))objc_msgSend)(attrs, setPS, ls);
-    if (ls && [attrs respondsToSelector:setSS]) ((void (*)(id, SEL, id))objc_msgSend)(attrs, setSS, ls);
-    if (ls && [attrs respondsToSelector:setCS]) ((void (*)(id, SEL, id))objc_msgSend)(attrs, setCS, ls);
     static int sCe2hAnimLogsDir[2];
     int dIdx = (dir == 1) ? 1 : 0;
-    if (sCe2hAnimLogsDir[dIdx] < 4) {
+    if (sCe2hAnimLogsDir[dIdx] < 6) {
         sCe2hAnimLogsDir[dIdx]++;
         double lsR = (ls && [ls respondsToSelector:@selector(response)]) ? ((double (*)(id, SEL))objc_msgSend)(ls, @selector(response)) : -1;
         double osR = (os && [os respondsToSelector:@selector(response)]) ? ((double (*)(id, SEL))objc_msgSend)(os, @selector(response)) : -1;
-        BP27_DebugLog("ce2h", @"animAttrs dir=%d elem=%@ lsR=%.3f osR=%.3f",
-                      dIdx, elem ? NSStringFromClass(object_getClass(elem)) : @"nil", lsR, osR);
+        BP27_DebugLog("ce2h", @"animAttrs dir=%d elem=%@ origUM=%lld lsR=%.3f osR=%.3f",
+                      dIdx, elem ? NSStringFromClass(object_getClass(elem)) : @"nil", origUM, lsR, osR);
     }
     return attrs;
 }
@@ -2008,6 +2227,61 @@ void BP27_RegisterSwitcherLiveFixes(void) {
             BP27_ReplaceMethod(ceSw, sDist, (IMP)bp27_ceDistanceToLeadingEdge, "d@:Q", &gOrigCEDistLead);
             BP27_Log("livewm", @"hooked SBAppSwitcherContinuousExposeSwitcherModifier distanceToLeadingEdge... (smooth off-screen slide-out)");
         }
+    }
+
+    // Fix 3: Defer homeScreenBackdropBlurType=1 during CE2H dir==0 animated blur-out (prevents #046 sharp Home flash & 96ms rebuild stall).
+    Class coordCls = objc_getClass("SBMainSwitcherControllerCoordinator");
+    if (coordCls) {
+        SEL sHSB = NSSelectorFromString(@"switcherContentController:setHomeScreenBackdropBlurProgress:withAnimationMode:completion:");
+        SEL sHST = NSSelectorFromString(@"switcherContentController:setHomeScreenBackdropBlurType:");
+        if (bp27_class_has_own_sel(coordCls, sHSB))
+            BP27_ReplaceMethod(coordCls, sHSB, (IMP)bp27_coord_setHSBlur, "v@:@dq@?", &gOrigCoordSetHSBlur);
+        if (bp27_class_has_own_sel(coordCls, sHST))
+            BP27_ReplaceMethod(coordCls, sHST, (IMP)bp27_coord_setHSBlurType, "v@:@q", &gOrigCoordSetHSBlurType);
+        BP27_Log("livewm", @"hooked SBMainSwitcherControllerCoordinator backdrop blurType deferral (CE2H #046 flash fix)");
+    }
+
+    // Fix 1: 27.3.1 anchor-normalized drag frame (prevents 1-2 frame upward jump on drag release).
+    Class dragCls = objc_getClass("SBContinuousExposeWindowDragSwitcherModifier");
+    if (dragCls) {
+        SEL sAP = NSSelectorFromString(@"anchorPointForIndex:");
+        SEL sFr = NSSelectorFromString(@"frameForIndex:");
+        if (bp27_class_has_own_sel(dragCls, sAP))
+            BP27_ReplaceMethod(dragCls, sAP, (IMP)bp27_drag_anchorPointForIndex, "{CGPoint=dd}@:Q", &gOrigDragAnchorPoint);
+        if (bp27_class_has_own_sel(dragCls, sFr))
+            BP27_ReplaceMethod(dragCls, sFr, (IMP)bp27_drag_frameForIndex, "{CGRect={CGPoint=dd}{CGSize=dd}}@:Q", &gOrigDragFrame);
+        BP27_Log("livewm", @"hooked SBContinuousExposeWindowDragSwitcherModifier anchorPoint/frameForIndex: (27.3.1 drag-jump fix)");
+    }
+
+    // Fix 2: Match 27.3.1 removing hiddenContentStatusBarPartsForLayoutRole:inAppLayout: (0xa override).
+    Class fsCE = objc_getClass("SBFullScreenContinuousExposeSwitcherModifier");
+    if (fsCE) {
+        SEL sHid = NSSelectorFromString(@"hiddenContentStatusBarPartsForLayoutRole:inAppLayout:");
+        if (bp27_class_has_own_sel(fsCE, sHid)) {
+            BP27_ReplaceMethod(fsCE, sHid, (IMP)bp27_fs_hiddenContentStatusBarParts, "Q@:q@", &gOrigFSHiddenSBParts);
+            BP27_Log("livewm", @"hooked SBFullScreenContinuousExposeSwitcherModifier hiddenContentStatusBarPartsForLayoutRole: (status bar visibility fix)");
+        }
+    }
+
+    // Minimal 1-shot diagnostic in case Settings still returns empty validPartIdentifiers after Fix 2.
+    Class sbViewCls = objc_getClass("SBMainDisplaySceneLayoutStatusBarView");
+    if (sbViewCls) {
+        SEL sVP = NSSelectorFromString(@"_validStatusBarPartIdentifiersForSceneWithIdentifier:");
+        if (bp27_class_has_own_sel(sbViewCls, sVP)) {
+            BP27_ReplaceMethod(sbViewCls, sVP, (IMP)bp27_sbValidPartIdentifiers, "@@:@", &gOrigSBValidParts);
+        }
+    }
+    Class uisbCls = objc_getClass("_UIStatusBar");
+    if (uisbCls) {
+        SEL sEP = NSSelectorFromString(@"setEnabledPartIdentifiers:");
+        if (bp27_class_has_own_sel(uisbCls, sEP)) {
+            BP27_ReplaceMethod(uisbCls, sEP, (IMP)bp27_uisb_setEnabledParts, "v@:@", &gOrigUISBSetEnabledParts);
+        } else if (class_getInstanceMethod(uisbCls, sEP)) {
+            Class baseCls = class_getSuperclass(uisbCls);
+            while (baseCls && !bp27_class_has_own_sel(baseCls, sEP)) baseCls = class_getSuperclass(baseCls);
+            if (baseCls) BP27_ReplaceMethod(baseCls, sEP, (IMP)bp27_uisb_setEnabledParts, "v@:@", &gOrigUISBSetEnabledParts);
+        }
+        BP27_Log("livewm", @"hooked _UIStatusBar setEnabledPartIdentifiers: (full-width Settings status bar fix)");
     }
 
     int tok = 0;
