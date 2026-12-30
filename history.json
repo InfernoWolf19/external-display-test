@@ -479,15 +479,6 @@
   "subject": "DELTA-SWEEP Pass 9: the 2239 SpringBoard methods that exist only in 16.2 (1577 relevant): verdicts PORTED / NEEDED / CHAIN / UNREACHED / NOCALLER with the caller scan",
   "version": "0.7.9+415.85c4342"
  },
- "com.infernowolf19.backport27:0.1.0+20.ba68bb2": {
-  "date": "2026-12-29T00:20:52Z",
-  "file": "debs/com.infernowolf19.backport27_0.1.0+20.ba68bb2_iphoneos-arm64.deb",
-  "package": "com.infernowolf19.backport27",
-  "run": 20,
-  "sha": "ba68bb247b7d7a4d37f85b69c461fc74f965d830",
-  "subject": "Backport27: parity matrix, canonical mode coordinator, live TopAffordance sync, and Settings strip/dock toggles",
-  "version": "0.1.0+20.ba68bb2"
- },
  "com.infernowolf19.backport27:0.1.0+21.8b06a0f": {
   "date": "2026-12-29T00:22:18Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+21.8b06a0f_iphoneos-arm64.deb",
@@ -1018,5 +1009,14 @@
   "sha": "461a29365a68b73097f6f959d97068ed21b6b6fa",
   "subject": "Fix live SBMenuBarManager (SGM activation, anchored popovers, localized names, dismiss), clean CE2H revert, and 350ms SB avoidance refresh",
   "version": "0.1.0+80.461a293"
+ },
+ "com.infernowolf19.backport27:0.1.0+81.8f883aa": {
+  "date": "2026-12-30T10:54:56Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+81.8f883aa_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 81,
+  "sha": "8f883aa683ec8b719d26fb3349c7d37d6ff8a7fe",
+  "subject": "Fix drag-release jump, CE2H sharp Home flash, Settings blank status bar, and 300pt floor",
+  "version": "0.1.0+81.8f883aa"
  }
 }
