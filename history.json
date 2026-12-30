@@ -479,15 +479,6 @@
   "subject": "DELTA-SWEEP Pass 9: the 2239 SpringBoard methods that exist only in 16.2 (1577 relevant): verdicts PORTED / NEEDED / CHAIN / UNREACHED / NOCALLER with the caller scan",
   "version": "0.7.9+415.85c4342"
  },
- "com.infernowolf19.backport27:0.1.0+18.5d95365": {
-  "date": "2026-12-29T00:14:30Z",
-  "file": "debs/com.infernowolf19.backport27_0.1.0+18.5d95365_iphoneos-arm64.deb",
-  "package": "com.infernowolf19.backport27",
-  "run": 18,
-  "sha": "5d953655e7966350a8f14f1622c5c35062190786",
-  "subject": "Backport27: add Slice 7 spec documenting Unicorn-proven 27.3.1 constants and layout proofs",
-  "version": "0.1.0+18.5d95365"
- },
  "com.infernowolf19.backport27:0.1.0+19.6b8ffc9": {
   "date": "2026-12-29T00:15:15Z",
   "file": "debs/com.infernowolf19.backport27_0.1.0+19.6b8ffc9_iphoneos-arm64.deb",
@@ -1018,5 +1009,14 @@
   "sha": "8c43b95c29cc7d70607b138a2a471c0a5e536a43",
   "subject": "Fix CE2H switcher dismiss, SBSystemGestureManager double-tap zoom, CC/LS pill re-sync, tiling safe-area, and 0x1c611b6ec right-edge pinning",
   "version": "0.1.0+78.8c43b95"
+ },
+ "com.infernowolf19.backport27:0.1.0+79.9e30167": {
+  "date": "2026-12-30T02:47:07Z",
+  "file": "debs/com.infernowolf19.backport27_0.1.0+79.9e30167_iphoneos-arm64.deb",
+  "package": "com.infernowolf19.backport27",
+  "run": 79,
+  "sha": "9e30167a1cbce29df0b759ca6528d6381a562a8e",
+  "subject": "Fix Portrait Recent Apps strip (prefersStripHidden), live isZoomed sync, keyboard dismiss on Add/Close/Minimize, and CE2H prepare/slide-out",
+  "version": "0.1.0+79.9e30167"
  }
 }
